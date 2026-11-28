@@ -35,6 +35,7 @@ void tp_buff_holding_on_hook_attached(Gamep g, Levelsp v, Levelp l, Thingp me)
   // begin sort marker1 {
   thing_detail_set(tp, tp_debuff_holding_detail_get);
   thing_on_hook_attached_set(tp, tp_buff_holding_on_hook_attached);
+  tp_flag_set(tp, is_able_to_be_a_leader);
   tp_flag_set(tp, is_blocker_engulfed);
   tp_flag_set(tp, is_blocker_ensnared);
   tp_flag_set(tp, is_blocker_falling);
@@ -42,8 +43,7 @@ void tp_buff_holding_on_hook_attached(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_flag_set(tp, is_blocker_teleport);
   tp_flag_set(tp, is_debuff);
   tp_flag_set(tp, is_hook);
-  tp_flag_set(tp, is_leader_kill_followers_on_death);
-  tp_flag_set(tp, is_leader);
+  tp_flag_set(tp, is_leader_kill_all_on_death);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_tick_on_use);

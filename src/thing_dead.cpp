@@ -636,7 +636,7 @@ void thing_dead(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
   //
   // Unleash minions from mobs
   //
-  if (thing_is_minion(me)) {
+  if (thing_is_minion(g, v, l, me)) {
     TRACE_INDENT();
     (void) thing_minion_detach_me_from_mob(g, v, l, me);
   }
@@ -644,14 +644,14 @@ void thing_dead(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
   //
   // If the leader dies, unleash or kill followers
   //
-  if (thing_is_leader(me)) {
+  if (thing_is_leader(g, v, l, me)) {
     thing_leader_dead(g, v, l, me, e);
   }
 
   //
   // Unleash followers from leaders
   //
-  if (thing_is_follower(me)) {
+  if (thing_is_follower(g, v, l, me)) {
     TRACE_INDENT();
     (void) thing_follower_detach_me_from_leader(g, v, l, me);
   }
@@ -841,7 +841,7 @@ void thing_is_dead_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
   return tp_flag(thing_tp(me), is_wait_on_dead_anim) != 0;
 }
 
-[[nodiscard]] auto thing_is_mob_kill_minions_on_death(Thingp me) -> bool
+[[nodiscard]] auto thing_is_mob_kill_all_on_death(Thingp me) -> bool
 {
   TRACE_DEBUG();
 
@@ -849,7 +849,7 @@ void thing_is_dead_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(me), is_mob_kill_minions_on_death) != 0;
+  return tp_flag(thing_tp(me), is_mob_kill_all_on_death) != 0;
 }
 
 [[nodiscard]] auto thing_is_extinguished_on_death(Thingp me) -> bool

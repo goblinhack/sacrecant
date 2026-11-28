@@ -528,7 +528,7 @@ void wid_set_thing_context(Gamep g, Levelsp v, Widp w, Thingp t)
     return;
   }
 
-  THING_DBG(g, v, l, t, "set wid %p context %p", (void *) w, (void *) t);
+  IF_DEBUG2 { THING_DBG(g, v, l, t, "set wid %p context %p", (void *) w, (void *) t); }
 
   for (auto i = 0; i < UI_MAX_WID_CONTEXT; i++) {
     auto *cand = thing_find_optional(g, v, w->thing_id_context[ i ]);

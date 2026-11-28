@@ -573,10 +573,10 @@
   return level_flag_cached(g, v, l, is_minion, p);
 }
 
-[[nodiscard]] auto level_is_mob_kill_minions_on_death_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_mob_kill_all_on_death_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_mob_kill_minions_on_death, p);
+  return level_flag_cached(g, v, l, is_mob_kill_all_on_death, p);
 }
 
 [[nodiscard]] auto level_is_mob_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
@@ -1467,22 +1467,16 @@
   return level_flag_cached(g, v, l, is_water_dweller, p);
 }
 
-[[nodiscard]] auto level_is_leader_kill_followers_on_death_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_leader_kill_all_on_death_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_leader_kill_followers_on_death, p);
+  return level_flag_cached(g, v, l, is_leader_kill_all_on_death, p);
 }
 
-[[nodiscard]] auto level_is_follower_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_able_to_be_a_leader_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_follower, p);
-}
-
-[[nodiscard]] auto level_is_leader_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
-{
-  TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_leader, p);
+  return level_flag_cached(g, v, l, is_able_to_be_a_leader, p);
 }
 
 [[nodiscard]] auto level_is_effect_teleport_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool

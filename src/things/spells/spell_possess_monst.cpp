@@ -58,6 +58,11 @@ static bool tp_spell_possess_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp l
       continue;
     }
 
+    auto *leader = thing_follower_leader_get(g, v, l, it);
+    if (leader == user) {
+      continue;
+    }
+
     if (thing_leader_adopt(g, v, l, user, it)) {
       if (thing_is_player(user)) {
         auto the_thing = thing_name_long_the(g, v, l, it);

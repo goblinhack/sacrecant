@@ -20,11 +20,9 @@
 //
 [[nodiscard]] auto thing_minion_mob_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Thingp
 {
-  if (me == nullptr) {
-    return nullptr;
-  }
+  TRACE();
 
-  if (! thing_is_minion(me)) {
+  if (me == nullptr) {
     return nullptr;
   }
 
@@ -68,11 +66,6 @@
   TRACE();
 
   if (me == nullptr) {
-    return false;
-  }
-
-  if (! thing_is_minion(me)) {
-    thing_err(g, v, l, me, "non minion trying to detach itself");
     return false;
   }
 
@@ -196,10 +189,6 @@
 {
   TRACE();
 
-  if (! thing_is_minion(me)) {
-    return true;
-  }
-
   //
   // If a minion, check we're not moving too far from the mob
   //
@@ -218,7 +207,7 @@
   return true;
 }
 
-[[nodiscard]] auto thing_is_minion(Thingp me) -> bool
+[[nodiscard]] auto thing_is_minion(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
   TRACE_DEBUG();
 
@@ -226,6 +215,12 @@
     no_thing_pointer();
     return false;
   }
+
+  auto *mob = thing_minion_mob_get(g, v, l, me);
+  if (mob == nullptr) {
+    return false;
+  }
+
   return tp_flag(thing_tp(me), is_minion) != 0;
 }
 

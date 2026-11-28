@@ -44,9 +44,6 @@
   final_damage   = tp_damage(tp, event_type);
   initial_damage = final_damage;
 
-  THING_DBG(g, v, l, me, "base damage: %d", final_damage);
-  TRACE_INDENT();
-
   //
   // Add on damage modifier from owner if any
   //
@@ -72,6 +69,7 @@
   }
 
   if (final_damage != initial_damage) {
+    THING_DBG(g, v, l, me, "base damage: %d", initial_damage);
     THING_DBG(g, v, l, me, "final damage: %d", final_damage);
   }
 

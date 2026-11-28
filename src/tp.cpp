@@ -511,7 +511,7 @@ static void tp_fixup()
         tp_flag_set(tp, is_able_to_be_buffed);
       }
 
-      if (tp_is_leader(tp)) {
+      if (tp_is_able_to_be_a_leader(tp)) {
         if (tp_follower_count_max_get(tp) == 0) {
           tp_err(tp, "is a leader with no follower count");
         }

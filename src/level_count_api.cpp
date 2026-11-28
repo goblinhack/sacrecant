@@ -573,10 +573,10 @@
   return level_count(g, v, l, is_minion, p);
 }
 
-[[nodiscard]] auto level_count_is_mob_kill_minions_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_mob_kill_all_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_mob_kill_minions_on_death, p);
+  return level_count(g, v, l, is_mob_kill_all_on_death, p);
 }
 
 [[nodiscard]] auto level_count_is_mob(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
@@ -1431,22 +1431,16 @@
   return level_count(g, v, l, is_water_dweller, p);
 }
 
-[[nodiscard]] auto level_count_is_leader_kill_followers_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_leader_kill_all_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_leader_kill_followers_on_death, p);
+  return level_count(g, v, l, is_leader_kill_all_on_death, p);
 }
 
-[[nodiscard]] auto level_count_is_follower(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_able_to_be_a_leader(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_follower, p);
-}
-
-[[nodiscard]] auto level_count_is_leader(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
-{
-  TRACE_DEBUG();
-  return level_count(g, v, l, is_leader, p);
+  return level_count(g, v, l, is_able_to_be_a_leader, p);
 }
 
 [[nodiscard]] auto level_count_is_effect_teleport(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t

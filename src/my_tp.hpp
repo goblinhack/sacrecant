@@ -185,7 +185,7 @@
       list_macro(is_meltable, "is_meltable"),                                               /* newline */                                       \
       list_macro(is_metal, "is_metal"),                                                     /* newline */                                       \
       list_macro(is_minion, "is_minion"),                                                   /* newline */                                       \
-      list_macro(is_mob_kill_minions_on_death, "is_mob_kill_minions_on_death"),             /* newline */                                       \
+      list_macro(is_mob_kill_all_on_death, "is_mob_kill_all_on_death"),                     /* newline */                                       \
       list_macro(is_mob, "is_mob"),                                                         /* newline */                                       \
       list_macro(is_mob1, "is_mob1"),                                                       /* newline */                                       \
       list_macro(is_mob2, "is_mob2"),                                                       /* newline */                                       \
@@ -268,8 +268,7 @@
       list_macro(is_always_hit, "is_always_hit"),                                           /* newline */                                       \
       list_macro(is_unused1, "is_unused1"),                                                 /* newline */                                       \
       list_macro(is_unused10, "is_unused10"),                                               /* newline */                                       \
-      list_macro(is_follower, "is_follower"),                                               /* newline */                                       \
-      list_macro(is_leader, "is_leader"),                                                   /* newline */                                       \
+      list_macro(is_able_to_be_a_leader, "is_able_to_be_a_leader"),                         /* newline */                                       \
       list_macro(is_effect_teleport, "is_effect_teleport"),                                 /* newline */                                       \
       list_macro(is_able_to_recoil, "is_able_to_recoil"),                                   /* newline */                                       \
       list_macro(is_effect_sparks, "is_effect_sparks"),                                     /* newline */                                       \
@@ -410,7 +409,7 @@
       list_macro(is_spell_stone, "is_spell_stone"),                                         /* newline */                                       \
       list_macro(is_water_common, "is_water_common"),                                       /* newline */                                       \
       list_macro(is_water_dweller, "is_water_dweller"),                                     /* newline */                                       \
-      list_macro(is_leader_kill_followers_on_death, "is_leader_kill_followers_on_death"),   /* newline */                                       \
+      list_macro(is_leader_kill_all_on_death, "is_leader_kill_all_on_death"),               /* newline */                                       \
       list_macro(is_usable, "is_usable"),                                                   /* newline */                                       \
       list_macro(is_vault, "is_vault"),                                                     /* newline */                                       \
       list_macro(is_venomous, "is_venomous"),                                               /* newline */                                       \
@@ -890,6 +889,7 @@ class Tp;
 [[nodiscard]] auto tp_id_get(Tpp tp) -> TpId;
 [[nodiscard]] auto tp_id_max() -> int;
 [[nodiscard]] auto tp_init() -> bool;
+[[nodiscard]] auto tp_is_able_to_be_a_leader(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_be_buffed(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_be_engulfed(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_be_ensnared(Tpp tp) -> bool;
@@ -1055,7 +1055,6 @@ class Tp;
 [[nodiscard]] auto tp_is_floor(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_flying(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_foliage(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_follower(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_fungus(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_gas_death(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_gas_explosive(Tpp tp) -> bool;
@@ -1081,8 +1080,7 @@ class Tp;
 [[nodiscard]] auto tp_is_kobalos(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_lava_bg(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_lava(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_leader_kill_followers_on_death(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_leader(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_leader_kill_all_on_death(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_leather(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_level_boss_icon(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_level_closed_icon(Tpp tp) -> bool;
@@ -1104,7 +1102,7 @@ class Tp;
 [[nodiscard]] auto tp_is_memory_ext(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_metal(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_minion(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_mob_kill_minions_on_death(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_mob_kill_all_on_death(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_mob(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_mob1(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_mob2(Tpp tp) -> bool;

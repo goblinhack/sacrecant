@@ -28,10 +28,10 @@ void thing_mob_dead(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e)
     return;
   }
 
-  if (thing_is_mob_kill_minions_on_death(mob)) {
+  if (thing_is_mob_kill_all_on_death(mob)) {
     (void) thing_mob_kill_all_minions(g, v, l, mob, e);
   } else {
-    (void) thing_mob_detach_all_minions(g, v, l, mob);
+    (void) thing_mob_detach_all(g, v, l, mob);
   }
 }
 
@@ -283,7 +283,7 @@ void thing_mob_dead(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e)
 //
 // Detach all minions from their mob
 //
-[[nodiscard]] auto thing_mob_detach_all_minions(Gamep g, Levelsp v, Levelp l, Thingp mob) -> bool
+[[nodiscard]] auto thing_mob_detach_all(Gamep g, Levelsp v, Levelp l, Thingp mob) -> bool
 {
   TRACE();
 

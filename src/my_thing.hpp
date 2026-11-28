@@ -788,10 +788,6 @@ using Thing = struct Thing {
   uint8_t _is_thrown            : 1;
   uint8_t _is_thrown_processing : 1;
   //
-  // Can be dynamically set when attached
-  //
-  uint8_t _is_follower : 1;
-  //
   // The type of wall
   //
   uint8_t _variant : 5;
@@ -800,7 +796,6 @@ using Thing = struct Thing {
 // begin sort marker1 {
 [[nodiscard]] auto astar_solve(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint src, bpoint dst) -> std::vector< bpoint >;
 [[nodiscard]] auto level_vision_blocker_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at) -> bool;
-[[nodiscard]] auto thing_leader_adopt(Gamep g, Levelsp v, Levelp l, Thingp leader, Thingp new_follower) -> bool;
 [[nodiscard]] auto monst_state_to_string(MonstState state) -> std::string;
 [[nodiscard]] auto monst_state(Gamep g, Levelsp v, Levelp l, Thingp me) -> MonstState;
 [[nodiscard]] auto player_check_if_target_needs_jump_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
@@ -955,6 +950,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_inventory_item_mergeable(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b) -> bool;
 [[nodiscard]] auto thing_inventory_remove(Gamep g, Levelsp v, Levelp l, Thingp drop_item, Thingp owner) -> bool;
 [[nodiscard]] auto thing_invisible(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
+[[nodiscard]] auto thing_is_able_to_be_a_leader(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_able_to_be_buffed(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_able_to_be_engulfed(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
 [[nodiscard]] auto thing_is_able_to_be_ensnared(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
@@ -1131,7 +1127,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_flesh_eater(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_flesh(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_flying(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
-[[nodiscard]] auto thing_is_follower(Thingp me) -> bool;
+[[nodiscard]] auto thing_is_follower(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
 [[nodiscard]] auto thing_is_fungus(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_game_over(Thingp player) -> bool;
 [[nodiscard]] auto thing_is_gas_death(Thingp t) -> bool;
@@ -1159,8 +1155,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_item(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_key(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_kobalos(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_leader_kill_followers_on_death(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_leader(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_leader_kill_all_on_death(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_leader(Gamep g, Levelsp v, Levelp l, Thingp t) -> bool;
 [[nodiscard]] auto thing_is_leather(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_level_boss_icon(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_level_closed_icon(Thingp t) -> bool;
@@ -1180,8 +1176,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_meltable(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_memory_ext(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_metal(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_minion(Thingp me) -> bool;
-[[nodiscard]] auto thing_is_mob_kill_minions_on_death(Thingp me) -> bool;
+[[nodiscard]] auto thing_is_minion(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
+[[nodiscard]] auto thing_is_mob_kill_all_on_death(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_mob(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_mob1(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_mob2(Thingp t) -> bool;
@@ -1400,7 +1396,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_keys_carried_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val = 1) -> int;
 [[nodiscard]] auto thing_keys_carried_set(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int;
 [[nodiscard]] auto thing_keys_carried(Gamep g, Levelsp v, Levelp l, Thingp me) -> int;
-[[nodiscard]] auto thing_leader_detach_all_followers(Gamep g, Levelsp v, Levelp l, Thingp leader) -> bool;
+[[nodiscard]] auto thing_leader_adopt(Gamep g, Levelsp v, Levelp l, Thingp leader, Thingp new_follower) -> bool;
+[[nodiscard]] auto thing_leader_detach_all(Gamep g, Levelsp v, Levelp l, Thingp leader) -> bool;
 [[nodiscard]] auto thing_leader_detach_follower(Gamep g, Levelsp v, Levelp l, Thingp leader, Thingp follower) -> bool;
 [[nodiscard]] auto thing_leader_follower_count_get(Gamep g, Levelsp v, Levelp l, Thingp leader) -> int;
 [[nodiscard]] auto thing_leader_kill_all_followers(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &e) -> bool;
@@ -1445,7 +1442,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_missile_fired_by_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Thingp;
 [[nodiscard]] auto thing_missile_get_delta_from_dt(Gamep g, Levelsp v, Levelp l, Thingp me, float dt) -> fpoint;
 [[nodiscard]] auto thing_missile_get_direction(Gamep g, Levelsp v, Levelp l, Thingp me) -> fpoint;
-[[nodiscard]] auto thing_mob_detach_all_minions(Gamep g, Levelsp v, Levelp l, Thingp mob) -> bool;
+[[nodiscard]] auto thing_mob_detach_all(Gamep g, Levelsp v, Levelp l, Thingp mob) -> bool;
 [[nodiscard]] auto thing_mob_detach_minion(Gamep g, Levelsp v, Levelp l, Thingp mob, Thingp minion) -> bool;
 [[nodiscard]] auto thing_mob_kill_all_minions(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e) -> bool;
 [[nodiscard]] auto thing_mob_minion_count_get(Gamep g, Levelsp v, Levelp l, Thingp mob) -> int;
@@ -1749,8 +1746,8 @@ auto thing_lunge_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int time_ste
 auto thing_melt(Gamep g, Levelsp v, Levelp l, Thingp t) -> void;
 auto thing_mob_dump_minions(Gamep g, Levelsp v, Levelp l, Thingp mob) -> void;
 auto thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
-auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &val) -> void;
 auto thing_monst_target_clear(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
+auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &val) -> void;
 auto thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_move_finish(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
@@ -1849,7 +1846,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_minion_ext_) = thing_ext_struct(_g_, _v_, _mob_))                                                                                 \
       for (auto _minion_n_ = 0; _minion_n_ < THING_MINION_MAX; _minion_n_++)                                                                    \
         if (AUTO(_minion_slot_) = &_minion_ext_->minions.minion[ _minion_n_ ])                                                                  \
-          if (AUTO(_minion_) = thing_find_optional(g, v, _minion_slot_->minion_id))
+          if ((_minion_slot_)->minion_id)                                                                                                       \
+            if (AUTO(_minion_) = thing_find_optional(g, v, _minion_slot_->minion_id))
 
 //
 // NOTE: break will not work
@@ -1867,7 +1865,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_follower_ext_) = thing_ext_struct(_g_, _v_, _mob_))                                                                               \
       for (auto _follower_n_ = 0; _follower_n_ < THING_FOLLOWER_MAX; _follower_n_++)                                                            \
         if (AUTO(_follower_slot_) = &_follower_ext_->followers.follower[ _follower_n_ ])                                                        \
-          if (AUTO(_follower_) = thing_find_optional(g, v, _follower_slot_->follower_id))
+          if ((_follower_slot_)->follower_id)                                                                                                   \
+            if (AUTO(_follower_) = thing_find_optional(g, v, _follower_slot_->follower_id))
 
 //
 // NOTE: break will not work
@@ -1884,7 +1883,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_MISSILE_MAX; _n_++)                                                                                        \
         if (AUTO(_slot_) = &_ext_->missiles.missile[ _n_ ])                                                                                     \
-          if (AUTO(_missile_) = thing_find_optional(g, v, _slot_->missile_id))
+          if ((_slot_)->missile_id)                                                                                                             \
+            if (AUTO(_missile_) = thing_find_optional(g, v, _slot_->missile_id))
 
 //
 // NOTE: break will not work
@@ -1911,7 +1911,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
         if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))
+          if ((_slot_)->hook_id)                                                                                                                \
+            if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))
 
 #define FOR_ALL_BUFFS(_g_, _v_, _l_, _owner_, _hook_)                                                                                           \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
@@ -1919,31 +1920,35 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
         if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
           if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                        \
-            if (thing_is_buff(_hook_))
+            if ((_slot_)->hook_id)                                                                                                              \
+              if (thing_is_buff(_hook_))
 
 #define FOR_ALL_DEBUFFS(_g_, _v_, _l_, _owner_, _hook_)                                                                                         \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
         if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                        \
-            if (thing_is_debuff(_hook_))
+          if ((_slot_)->hook_id)                                                                                                                \
+            if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                      \
+              if (thing_is_debuff(_hook_))
 
 #define FOR_ALL_SACRIFICES(_g_, _v_, _l_, _owner_, _hook_)                                                                                      \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
         if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                        \
-            if (thing_is_sacrifice(_hook_))
+          if ((_slot_)->hook_id)                                                                                                                \
+            if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                      \
+              if (thing_is_sacrifice(_hook_))
 
 #define FOR_ALL_BOOSTS(_g_, _v_, _l_, _owner_, _hook_)                                                                                          \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
         if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                        \
-            if (thing_is_boost(_hook_))
+          if ((_slot_)->hook_id)                                                                                                                \
+            if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                      \
+              if (thing_is_boost(_hook_))
 
 //
 // NOTE: break will not work
@@ -1960,23 +1965,26 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_INVENTORY_MAX; _n_++)                                                                                      \
         if (AUTO(_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                      \
-          if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))
+          if ((_slot_)->thing_id)                                                                                                               \
+            if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))
 
 #define FOR_ALL_WORN_ITEMS(_g_, _v_, _l_, _owner_, _item_)                                                                                      \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_INVENTORY_MAX; _n_++)                                                                                      \
         if (AUTO(_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                      \
-          if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))                                                                       \
-            if (thing_is_worn(_item_))
+          if ((_slot_)->thing_id)                                                                                                               \
+            if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))                                                                     \
+              if (thing_is_worn(_item_))
 
 #define FOR_ALL_ACTIVE_ITEMS(_g_, _v_, _l_, _owner_, _item_)                                                                                    \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_INVENTORY_MAX; _n_++)                                                                                      \
         if (AUTO(_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                      \
-          if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))                                                                       \
-            if ((thing_is_worn(_item_) && thing_is_active_when_worn(_item_)) || thing_is_active_when_carried(_item_) /* horseshoe */)
+          if ((_slot_)->thing_id)                                                                                                               \
+            if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))                                                                     \
+              if ((thing_is_worn(_item_) && thing_is_active_when_worn(_item_)) || thing_is_active_when_carried(_item_) /* horseshoe */)
 
 //
 // NOTE: break will not work
@@ -1993,7 +2001,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_SPELLBOOK_MAX; _n_++)                                                                                      \
         if (AUTO(_slot_) = &_ext_->spellbook.slots[ _n_ ])                                                                                      \
-          if (AUTO(_spell_) = thing_find_optional(g, v, _slot_->thing_id))
+          if ((_slot_)->thing_id)                                                                                                               \
+            if (AUTO(_spell_) = thing_find_optional(g, v, _slot_->thing_id))
 
 #define THING_DBG IF_DEBUG thing_dbg
 #define LEVEL_DBG IF_DEBUG level_dbg

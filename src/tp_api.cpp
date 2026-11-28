@@ -595,10 +595,10 @@
   return tp_flag(tp, is_minion) != 0;
 }
 
-[[nodiscard]] auto tp_is_mob_kill_minions_on_death(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_mob_kill_all_on_death(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_mob_kill_minions_on_death) != 0;
+  return tp_flag(tp, is_mob_kill_all_on_death) != 0;
 }
 
 [[nodiscard]] auto tp_is_mob(Tpp tp) -> bool
@@ -1453,22 +1453,16 @@
   return tp_flag(tp, is_water_dweller) != 0;
 }
 
-[[nodiscard]] auto tp_is_leader_kill_followers_on_death(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_leader_kill_all_on_death(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_leader_kill_followers_on_death) != 0;
+  return tp_flag(tp, is_leader_kill_all_on_death) != 0;
 }
 
-[[nodiscard]] auto tp_is_follower(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_able_to_be_a_leader(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_follower) != 0;
-}
-
-[[nodiscard]] auto tp_is_leader(Tpp tp) -> bool
-{
-  TRACE_DEBUG();
-  return tp_flag(tp, is_leader) != 0;
+  return tp_flag(tp, is_able_to_be_a_leader) != 0;
 }
 
 [[nodiscard]] auto tp_is_effect_teleport(Tpp tp) -> bool

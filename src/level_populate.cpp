@@ -1117,12 +1117,12 @@ static auto level_populate_fixup_biome_underhell(class LevelPopulate &lp, Tpp tp
         }
       }
     }
-  }
 
-  if (compiler_unused) {
-    if (l->entrance.x > 0) {
-      if (thing_spawn(g, v, l, tp_find_random(g, v, l, is_exit), l->entrance + bpoint(1, 1)) == nullptr) {
-        return false;
+    if (compiler_unused) {
+      if (l->entrance.x > 0) {
+        if (thing_spawn(g, v, l, tp_find_random(g, v, l, is_exit), l->entrance + bpoint(1, 1)) == nullptr) {
+          return false;
+        }
       }
     }
   }

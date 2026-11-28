@@ -510,6 +510,7 @@ void tp_load_player_common(Tpp tp)
   tp_distance_jump_set(tp, 3);
   tp_distance_throw_set(tp, 6);
   tp_distance_vision_set(tp, vision_distance);
+  tp_flag_set(tp, is_able_to_be_a_leader);
   tp_flag_set(tp, is_able_to_be_buffed);
   tp_flag_set(tp, is_able_to_be_engulfed);
   tp_flag_set(tp, is_able_to_be_ensnared);
@@ -555,9 +556,7 @@ void tp_load_player_common(Tpp tp)
   tp_flag_set(tp, is_flesh);
   tp_flag_set(tp, is_light_flicker);
   tp_flag_set(tp, is_light_source, vision_distance);
-  tp_follower_count_max_set(tp, THING_FOLLOWER_MAX / 2);
   tp_flag_set(tp, is_loggable);
-  tp_flag_set(tp, is_leader);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_obs_to_beam);
   tp_flag_set(tp, is_obs_to_jumping_onto);
@@ -572,6 +571,7 @@ void tp_load_player_common(Tpp tp)
   tp_flag_set(tp, is_shown_stamina);
   tp_flag_set(tp, is_submergible); // is seen submerged when in water
   tp_flag_set(tp, is_tickable);
+  tp_follower_count_max_set(tp, THING_FOLLOWER_MAX / 2);
   tp_health_set(tp, "100");
   tp_hearing_threshold_set(tp, 10); // smaller values => better hearing
   tp_light_color_set(tp, "white");

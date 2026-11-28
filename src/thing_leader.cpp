@@ -21,14 +21,14 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
     return;
   }
 
-  if (! thing_is_leader(leader)) {
+  if (! thing_is_leader(g, v, l, leader)) {
     return;
   }
 
-  if (thing_is_leader_kill_followers_on_death(leader)) {
+  if (thing_is_leader_kill_all_on_death(leader)) {
     (void) thing_leader_kill_all_followers(g, v, l, leader, e);
   } else {
-    (void) thing_leader_detach_all_followers(g, v, l, leader);
+    (void) thing_leader_detach_all(g, v, l, leader);
   }
 }
 
@@ -40,10 +40,6 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
   TRACE();
 
   if (leader == nullptr) {
-    return 0;
-  }
-
-  if (! thing_is_leader(leader)) {
     return 0;
   }
 
@@ -66,7 +62,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
     return nullptr;
   }
 
-  if (! thing_is_leader(leader)) {
+  if (! thing_is_able_to_be_a_leader(leader)) {
     thing_err(g, v, l, leader, "non leader trying to spawn followers");
     return nullptr;
   }
@@ -164,7 +160,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
     return false;
   }
 
-  if (! thing_is_leader(leader)) {
+  if (! thing_is_able_to_be_a_leader(leader)) {
     thing_err(g, v, l, leader, "non leader trying to adopt followers");
     return false;
   }
@@ -197,7 +193,18 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
   //
   // Detach if it has an existing leader
   //
-  (void) thing_follower_detach_me_from_leader(g, v, l, new_follower);
+  if (thing_is_follower(g, v, l, new_follower)) {
+    TRACE_INDENT();
+    (void) thing_follower_detach_me_from_leader(g, v, l, new_follower);
+  }
+
+  //
+  // Detach if it has an existing mob
+  //
+  if (thing_is_minion(g, v, l, new_follower)) {
+    TRACE_INDENT();
+    (void) thing_minion_detach_me_from_mob(g, v, l, new_follower);
+  }
 
   //
   // Look for a free slot
@@ -223,7 +230,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
 
     THING_DBG(g, v, l, leader, "adopt follower %s (max %d)", to_string(g, v, l, new_follower).c_str(),
               thing_follower_count_max(g, v, l, leader));
-    THING_DBG(g, v, l, new_follower, "new born follower");
+    THING_DBG(g, v, l, new_follower, "adopted follower");
 
     thing_is_follower_set(g, v, l, new_follower);
 
@@ -259,8 +266,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
     return false;
   }
 
-  if (! thing_is_leader(leader)) {
-    thing_err(g, v, l, leader, "non leader trying to detach followers");
+  if (! thing_is_leader(g, v, l, leader)) {
     return false;
   }
 
@@ -327,7 +333,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
 //
 // Detach all followers from their leader
 //
-[[nodiscard]] auto thing_leader_detach_all_followers(Gamep g, Levelsp v, Levelp l, Thingp leader) -> bool
+[[nodiscard]] auto thing_leader_detach_all(Gamep g, Levelsp v, Levelp l, Thingp leader) -> bool
 {
   TRACE();
 
@@ -376,8 +382,7 @@ void thing_leader_dump_followers(Gamep g, Levelsp v, Levelp l, Thingp leader)
     return;
   }
 
-  if (! thing_is_leader(leader)) {
-    thing_err(g, v, l, leader, "non leader trying to detach follower");
+  if (! thing_is_leader(g, v, l, leader)) {
     return;
   }
 
@@ -398,15 +403,33 @@ void thing_leader_dump_followers(Gamep g, Levelsp v, Levelp l, Thingp leader)
   }
 }
 
-[[nodiscard]] auto thing_is_leader(Thingp t) -> bool
+[[nodiscard]] auto thing_is_leader(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
-  TRACE_DEBUG();
+  TRACE();
 
-  if (t == nullptr) {
+  if (me == nullptr) {
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_leader) != 0;
+
+  auto *ext = thing_ext_struct(g, v, me);
+  if (ext == nullptr) {
+    return false;
+  }
+
+  return ext->followers.count;
+}
+
+[[nodiscard]] auto thing_is_able_to_be_a_leader(Thingp me) -> bool
+{
+  TRACE();
+
+  if (me == nullptr) {
+    no_thing_pointer();
+    return false;
+  }
+
+  return tp_flag(thing_tp(me), is_able_to_be_a_leader) != 0;
 }
 
 //
@@ -458,22 +481,21 @@ void thing_leader_warp_followers_to(Gamep g, Levelsp v, Levelp old_level, Levelp
 {
   TRACE();
 
-  //
-  // Move all followers
-  //
-  if (! thing_is_leader(me)) {
-    return;
-  }
-
   FOR_ALL_FOLLOWERS(g, v, old_level, me, follower)
   {
     TRACE();
 
-    //
-    // Monsters follow at their own pace
-    //
-    if (thing_is_monst(follower)) {
-      continue;
+    if (old_level == new_level) {
+      //
+      // Monsters follow at their own pace
+      //
+      if (thing_is_monst(follower)) {
+        continue;
+      }
+    } else {
+      //
+      // Monsters need to change to the same level
+      //
     }
 
     auto offset  = thing_at(g, v, old_level, follower) - from;

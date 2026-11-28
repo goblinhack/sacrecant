@@ -475,7 +475,7 @@
   //
   // If a minion, check we're not moving too far from the mob
   //
-  if (thing_is_minion(me)) {
+  if (thing_is_minion(g, v, l, me)) {
     if (! thing_minion_can_move_to_possible(g, v, l, me, to)) {
       return false;
     }

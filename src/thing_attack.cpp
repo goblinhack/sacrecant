@@ -334,7 +334,7 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
       //
       // Attack outside the cult
       //
-      if (thing_is_follower(attacker)) {
+      if (thing_is_follower(g, v, l, attacker)) {
         if (o == leader) {
           continue;
         }

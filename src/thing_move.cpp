@@ -95,7 +95,7 @@
   //
   // Move all followers
   //
-  if (thing_is_leader(me)) {
+  if (thing_is_leader(g, v, l, me)) {
     thing_leader_move_followers_offset(g, v, l, me, delta);
   }
 
@@ -282,7 +282,7 @@
   //
   // Move all followers
   //
-  if (thing_is_leader(me)) {
+  if (thing_is_able_to_be_a_leader(me)) {
     thing_leader_warp_followers_to(g, v, old_level, new_level, me, at, to);
   }
 
@@ -365,11 +365,9 @@ void thing_move_finish(Gamep g, Levelsp v, Levelp l, Thingp me)
   //
   // Check minions have not strayed too far
   //
-  if (thing_is_minion(me)) {
-    auto *mob = thing_minion_mob_get(g, v, l, me);
-    if (mob != nullptr) {
-      thing_mob_minions_kill_if_too_far(g, v, l, me);
-    }
+  auto *mob = thing_minion_mob_get(g, v, l, me);
+  if (mob != nullptr) {
+    thing_mob_minions_kill_if_too_far(g, v, l, me);
   }
 
   //

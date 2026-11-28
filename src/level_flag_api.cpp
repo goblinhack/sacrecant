@@ -572,10 +572,10 @@
   return level_flag(g, v, l, is_minion, p, me);
 }
 
-[[nodiscard]] auto level_is_mob_kill_minions_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
+[[nodiscard]] auto level_is_mob_kill_all_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();
-  return level_flag(g, v, l, is_mob_kill_minions_on_death, p, me);
+  return level_flag(g, v, l, is_mob_kill_all_on_death, p, me);
 }
 
 [[nodiscard]] auto level_is_mob(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
@@ -1430,22 +1430,16 @@
   return level_flag(g, v, l, is_water_dweller, p, me);
 }
 
-[[nodiscard]] auto level_is_leader_kill_followers_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
+[[nodiscard]] auto level_is_leader_kill_all_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();
-  return level_flag(g, v, l, is_leader_kill_followers_on_death, p, me);
+  return level_flag(g, v, l, is_leader_kill_all_on_death, p, me);
 }
 
-[[nodiscard]] auto level_is_follower(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
+[[nodiscard]] auto level_is_able_to_be_a_leader(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();
-  return level_flag(g, v, l, is_follower, p, me);
-}
-
-[[nodiscard]] auto level_is_leader(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
-{
-  TRACE_DEBUG();
-  return level_flag(g, v, l, is_leader, p, me);
+  return level_flag(g, v, l, is_able_to_be_a_leader, p, me);
 }
 
 [[nodiscard]] auto level_is_effect_teleport(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp

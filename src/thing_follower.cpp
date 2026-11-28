@@ -370,7 +370,7 @@
   return true;
 }
 
-[[nodiscard]] auto thing_is_follower(Thingp me) -> bool
+[[nodiscard]] auto thing_is_follower(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
   TRACE_DEBUG();
 
@@ -379,11 +379,12 @@
     return false;
   }
 
-  if (me->_is_follower) {
+  auto *leader = thing_follower_leader_get(g, v, l, me);
+  if (leader != nullptr) {
     return true;
   }
 
-  return tp_flag(thing_tp(me), is_follower) != 0;
+  return false;
 }
 
 void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
@@ -394,8 +395,6 @@ void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
     no_thing_pointer();
     return;
   }
-
-  me->_is_follower = true;
 
   //
   // Need to choose new targets

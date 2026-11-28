@@ -938,7 +938,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   THING_DBG(g, v, l, me, "monst attack at %d,%d", target.x, target.y);
   TRACE_INDENT();
 
-  if (thing_is_follower(me)) {
+  if (thing_is_follower(g, v, l, me)) {
     auto *leader = thing_follower_leader_get(g, v, l, me);
     if (! leader) {
       thing_err(g, v, l, me, "monst: no leader, but follower is set");
@@ -1173,7 +1173,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return false;
   }
 
-  if (thing_is_follower(me)) {
+  if (thing_is_follower(g, v, l, me)) {
     THING_DBG(g, v, l, me, "choose target: thing is a follower");
     TRACE_INDENT();
     return thing_follower_choose_target_near_leader(g, v, l, me);
@@ -1200,7 +1200,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return true;
   }
 
-  if (thing_is_minion(me)) {
+  if (thing_is_minion(g, v, l, me)) {
     THING_DBG(g, v, l, me, "choose target: one near mob?");
     TRACE_INDENT();
 

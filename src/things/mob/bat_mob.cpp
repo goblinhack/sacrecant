@@ -83,7 +83,7 @@ static void tp_bat_mob_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_flag_set(tp, is_light_source, 3);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_memory_ext);
-  tp_flag_set(tp, is_mob_kill_minions_on_death);
+  tp_flag_set(tp, is_mob_kill_all_on_death);
   tp_flag_set(tp, is_mob);
   tp_flag_set(tp, is_obs_to_beam);
   tp_flag_set(tp, is_obs_to_jumping_onto);
