@@ -561,6 +561,10 @@ void thing_fall(Gamep g, Levelsp v, Levelp l, Thingp me)
   //
   // Unleash minions from mobs
   //
+  if (thing_is_mob(me)) {
+    (void) thing_mob_detach_all_minions(g, v, l, me);
+  }
+
   if (thing_is_minion(me)) {
     TRACE_INDENT();
     (void) thing_minion_detach_me_from_mob(g, v, l, me);
@@ -569,6 +573,10 @@ void thing_fall(Gamep g, Levelsp v, Levelp l, Thingp me)
   //
   // Unleash followers from leaders
   //
+  if (thing_is_leader(me)) {
+    (void) thing_leader_detach_all_followers(g, v, l, me);
+  }
+
   if (thing_is_follower(me)) {
     TRACE_INDENT();
     (void) thing_follower_detach_me_from_leader(g, v, l, me);

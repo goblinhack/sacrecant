@@ -577,7 +577,7 @@ void levels_test(Gamep g)
                     /* line */ (const char *) "CCCCCCCCCCCCCCCCCCCxxxxxxxxxxxCC",
                     /* line */ (const char *) "CCCCCCCCCCCCCCCCCCCx....@....xCC",
                     /* line */ (const char *) "CCCCCCCCCCCCCCCCCCCx......R,.xCC",
-                    /* line */ (const char *) "CCCCCCCCCCCCCCCCCCCx.....R.,.xCC",
+                    /* line */ (const char *) "CCCCCCCCCCCCCCCCCCCx....gR.,.xCC",
                     /* line */ (const char *) "CCCCCCCCCCCCCCCCCCCx~~~.C.W,.xCC",
                     /* line */ (const char *) "CCCCCCCCCCCCCCCCCCCx$.~.C.W..xCC",
                     /* line */ (const char *) "CCCCCCCCCCCCCCCCCCCx...CCCLLxxCC",

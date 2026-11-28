@@ -48,7 +48,7 @@
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x.......C.................x"
         "x......CCC................x"
-        "x.....CCCCC...............x"
+        "x.....CCCCC.m.............x"
         "x......CCC................x"
         "x.......C.................x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
@@ -56,7 +56,7 @@
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x.........................x"
         "x.........................x"
-        "x.......@m................x"
+        "x.......@.................x"
         "x.........................x"
         "x.........................x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";

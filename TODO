@@ -1,6 +1,7 @@
 bugs
 ----
 followers across levels
+chance of possession failing with psi
 
 todo
 ----
@@ -9,12 +10,14 @@ spells
     - flood area
     - descent
   - necromancy
+    - rats
     - death knights
     - straight to hell
     - powerword kill
   - biomancy
   - pyromancy
     - penetrating fire to hit ghosts in walls
+    - firehounds
   - spell multiplier - doubles the points of any orbs collected on same level
   - spell coupons?
   - more lich like spells
