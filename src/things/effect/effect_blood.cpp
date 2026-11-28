@@ -25,6 +25,7 @@
   tp_flag_set(tp, is_effect_blood);
   tp_flag_set(tp, is_effect);
   tp_flag_set(tp, is_removable_on_err);
+  tp_flag_set(tp, is_one_per_tile_only);
   tp_flag_set(tp, is_submergible);
   tp_flag_set(tp, is_wait_on_dead_anim);
   tp_z_depth_set(tp, MAP_Z_DEPTH_EFFECT);

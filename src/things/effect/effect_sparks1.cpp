@@ -23,6 +23,7 @@
   tp_flag_set(tp, is_blit_centered);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_blit_shown_in_overlay);
+  tp_flag_set(tp, is_one_per_tile_only);
   tp_flag_set(tp, is_effect_sparks);
   tp_flag_set(tp, is_effect);
   tp_flag_set(tp, is_removable_on_err);

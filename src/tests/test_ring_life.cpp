@@ -7,6 +7,7 @@
 #include "../my_main.hpp"
 #include "../my_test.hpp"
 #include "../my_thing_inlines.hpp"
+#include "../my_wids.hpp"
 
 [[nodiscard]] static auto test_ring_life(Gamep g, Testp t) -> bool
 {
@@ -92,8 +93,7 @@
     }
   }
 
-  TEST_ASSERT(t, thing_is_dead(player), "expected dead player");
-  TEST_ASSERT(t, game_tick_get(g, v) == 16, "final tick counter value");
+  TEST_ASSERT(t, wid_console_find_text(g, "Your ring of life saves you"), "did not find console text");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

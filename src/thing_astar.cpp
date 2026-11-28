@@ -331,6 +331,18 @@ void Astar::init()
       case THING_ENVIRON_ENUM_MAX : break;
     }
 
+    //
+    // Steer monsters around other monsters
+    //
+    if (thing_is_monst(me)) {
+      if (level_is_monst_bool(g, v, l, to)) {
+        cost += 50;
+      }
+    }
+
+    //
+    // Steer monsters around other chasms
+    //
     if (! thing_is_flying(g, v, l, me) && ! thing_is_levitating(g, v, l, me)) {
       if (level_is_chasm_bool(g, v, l, to)) {
         cost += 150;

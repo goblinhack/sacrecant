@@ -14,7 +14,7 @@
 
   LevelArrIdx const level_num = 0;
   auto              w         = 7;
-  auto              h         = 7;
+  auto              h         = 10;
 
   //
   // How the dungeon starts out, and how we expect it to change
@@ -25,6 +25,9 @@
         "X`````X"
         "X`````X"
         "X.....X"
+        "X.....X"
+        "X.....X"
+        "X.....X"
         "X....mX"
         "XXXXXXX";
   std::string const expect1
@@ -32,6 +35,9 @@
         "X@````X"
         "X`````X"
         "X`````X"
+        "X.....X"
+        "X.....X"
+        "X.....X"
         "X.m...X"
         "X.....X"
         "XXXXXXX";
@@ -40,16 +46,22 @@
         "X@````X"
         "X`````X"
         "X`````X"
-        "X.m...X"
+        "X.....X"
+        "X...m.X"
+        "X.....X"
+        "X.....X"
         "X.....X"
         "XXXXXXX";
   std::string const expect3
       = "XXXXXXX"
         "X.`@``X"
         "X`````X"
-        "X`````X"
+        "X```m`X"
         "X.....X"
-        "X..m..X"
+        "X.....X"
+        "X.....X"
+        "X.....X"
+        "X.....X"
         "XXXXXXX";
   std::string const expect4
       = "XXXXXXX"
@@ -58,20 +70,29 @@
         "X```m`X"
         "X.....X"
         "X.....X"
+        "X.....X"
+        "X.....X"
+        "X.....X"
         "XXXXXXX";
   std::string const expect5
       = "XXXXXXX"
-        "X.`@``X"
+        "Xm`@``X"
         "X`````X"
         "X`````X"
         "X.....X"
-        "X...m.X"
+        "X.....X"
+        "X.....X"
+        "X.....X"
+        "X.....X"
         "XXXXXXX";
   std::string const expect6
       = "XXXXXXX"
         "X.`@``X"
-        "X````mX"
         "X`````X"
+        "X```m`X"
+        "X.....X"
+        "X.....X"
+        "X.....X"
         "X.....X"
         "X.....X"
         "XXXXXXX";

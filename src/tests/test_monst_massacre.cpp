@@ -31,11 +31,11 @@
         "XXXXXXXXXXXXXXX";
   std::string const expect1
       = "XXXXXXXXXXXXXXX"
-        "Xmmmmmmm...m..X"
-        "Xmmmmmmm.mmmmmX"
-        "Xmmmmmmmmmmm..X"
-        "Xxxmmmmmmmm.mmX"
-        "X@xmmmmmm.mmm.X"
+        "XmmmmmmmmmmmmmX"
+        "Xmmmmmmmmmmmm.X"
+        "Xmmmmmmmmmm.mmX"
+        "Xxxmmmmmmmmmm.X"
+        "X@xmmmmmmmmm..X"
         "XXXXXXXXXXXXXXX";
 
   //
@@ -103,10 +103,10 @@
   TEST_LOG(t, "spider_giant_count: %d", spider_giant_count);
   TEST_LOG(t, "spider_baby_count: %d", spider_baby_count);
 
-  TEST_ASSERT(t, dead_kobalos == 11, "missing dead kobalos");
-  TEST_ASSERT(t, spider_count == 6, "missing spiders");
+  TEST_ASSERT(t, dead_kobalos == 8, "missing dead kobalos");
+  TEST_ASSERT(t, spider_count == 5, "missing spiders");
   TEST_ASSERT(t, spider_giant_count == 1, "missing giant spiders");
-  TEST_ASSERT(t, spider_baby_count == 5, "missing baby spiders");
+  TEST_ASSERT(t, spider_baby_count == 4, "missing baby spiders");
 
   //
   // Check the tick is as expected

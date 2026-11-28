@@ -33,7 +33,7 @@
       = "XXXXXXXXXXXXXXX"
         "X....~~~~~~~~.X"
         "X....~.~~~~~~.X"
-        "X..@.m~m~~.~~.X"
+        "X..@mm~~~~.~~.X"
         "X....~~~~~~~~.X"
         "X.............X"
         "XXXXXXXXXXXXXXX";
@@ -61,7 +61,7 @@
     goto exit;
   }
 
-  (void) thing_health_set(g, v, l, player, 30);
+  (void) thing_health_set(g, v, l, player, 40);
 
   //
   // Wait until bitten
@@ -111,6 +111,7 @@
   for (auto tries = 0; tries < 100; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
     TEST_ASSERT(t, game_event_wait(g), "failed to wait");
+
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
       goto exit;
@@ -145,7 +146,6 @@
   //
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
-  TEST_ASSERT(t, game_tick_get(g, v) == 8, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

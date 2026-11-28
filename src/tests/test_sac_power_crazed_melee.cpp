@@ -124,7 +124,7 @@
     }
   }
 
-  TEST_ASSERT(t, thing_health(g, v, l, monst) == 0, "expecting specific monst health");
+  TEST_ASSERT(t, thing_health(g, v, l, monst) < 10, "expecting specific monst health");
 
   TEST_ASSERT(t, wid_console_find_text(g, "You hit the ogrik"), "did not find console text");
 

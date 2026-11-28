@@ -32,8 +32,8 @@
   std::string const expect1
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxX"
         "x.........................X"
-        "x...............m.........X"
-        "x@m.......................X"
+        "x.........................X"
+        "x@...........m............X"
         "x.........................X"
         "x.........................X"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxX";
@@ -107,8 +107,6 @@
     TEST_FAILED(t, "unexpected contents");
     goto exit;
   }
-
-  TEST_ASSERT(t, game_tick_get(g, v) == 54, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

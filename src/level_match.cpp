@@ -18,7 +18,7 @@
 //
 // Compare level contents
 //
-[[nodiscard]] auto level_match_contents(Gamep g, Levelsp v, Levelp l, Testp t, int w, int h, const char *expected) -> bool
+[[nodiscard]] static auto level_match_contents_do(Gamep g, Levelsp v, Levelp l, Testp t, int w, int h, const char *expected, bool quiet) -> bool
 {
   TRACE();
 
@@ -35,13 +35,15 @@
       auto c      = found[ offset ];
       auto e      = expected[ offset ];
       if (c != e) {
-        con_newline();
-        level_log(g, v, l, "Expected:");
-        level_dump(g, v, l, w, h, expected);
-        level_log(g, v, l, "Found:");
-        level_dump(g, v, l, w, h);
-        level_err(g, v, l, "Level contents not as expected");
-        TEST_CON(t, "Level contents not as expected");
+        if (! quiet) {
+          con_newline();
+          level_log(g, v, l, "Expected:");
+          level_dump(g, v, l, w, h, expected);
+          level_log(g, v, l, "Found:");
+          level_dump(g, v, l, w, h);
+          level_err(g, v, l, "Level contents not as expected");
+          TEST_CON(t, "Level contents not as expected");
+        }
         return false;
       }
     }
@@ -74,4 +76,24 @@
   }
 
   return true;
+}
+
+//
+// Compare level contents with error
+//
+[[nodiscard]] auto level_match_contents(Gamep g, Levelsp v, Levelp l, Testp t, int w, int h, const char *expected) -> bool
+{
+  TRACE();
+
+  return level_match_contents_do(g, v, l, t, w, h, expected, false);
+}
+
+//
+// Compare level contents
+//
+[[nodiscard]] auto level_match_contents_quiet(Gamep g, Levelsp v, Levelp l, Testp t, int w, int h, const char *expected) -> bool
+{
+  TRACE();
+
+  return level_match_contents_do(g, v, l, t, w, h, expected, true);
 }

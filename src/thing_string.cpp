@@ -13,34 +13,34 @@
 #include <format>
 #include <string>
 
-[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, Thingp t) -> std::string
+[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
 {
   TRACE();
 
-  if (t == nullptr) {
+  if (me == nullptr) {
     no_thing_pointer();
     return "<no thing>";
   }
 
-  //  log("to_string: thing id %08" PRIX32 "", t->id);
+  //  log("to_string: thing id %08" PRIX32 "", me->id);
 
-  auto *tp = thing_tp(t);
-  if (t == nullptr) {
+  auto *tp = thing_tp(me);
+  if (me == nullptr) {
     no_tp_pointer();
     return "<no tp>";
   }
 
   auto name = tp_name(tp);
-  if ((g != nullptr) && thing_is_player(t)) {
+  if ((g != nullptr) && thing_is_player(me)) {
     name = game_player_name_get(g);
   }
 
-  auto at = thing_at(g, v, l, t);
+  auto at = thing_at(g, v, l, me);
 
   std::string out
       = /* keep ( */ (std::format("{:08X}"
                                   /* level num                     */ " l{}"
-                                  /* tick                          */ " t{:3}"
+                                  /* tick                          */ " me{:3}"
                                   /* thing_health                  */ " h{:<3}"
                                   /* at                            */ " @{:2},{:2}"
                                   /* name                          */ "{}"
@@ -50,6 +50,7 @@
                                   /* is_worn                       */ "{}"
                                   /* is_jumping                    */ "{}"
                                   /* is_levitating                 */ "{}"
+                                  /* is_follower                   */ "{}"
                                   /* is_thrown                     */ "{}"
                                   /* is_engulfed                   */ "{}"
                                   /* is_ensnared                   */ "{}"
@@ -60,28 +61,29 @@
                                   /* is_open                       */ "{}"
                                   /* is_burning                    */ "{}"
                                   /* is_scheduled_for_cleanup      */ "{}",
-                                  /* newline */ t->id,
-                                  /* newline */ t->level_arr_idx + 1,
-                                  /* newline */ t->tick,
-                                  /* newline */ thing_health(g, v, l, t),
+                                  /* newline */ me->id,
+                                  /* newline */ me->level_arr_idx + 1,
+                                  /* newline */ me->tick,
+                                  /* newline */ thing_health(g, v, l, me),
                                   /* newline */ at.x, at.y,
-                                  /* newline */ t->_is_on_map ? "" : "(nomap)",
+                                  /* newline */ me->_is_on_map ? "" : "(nomap)",
                                   /* newline */ name,
-                                  /* newline */ thing_is_moving(t) ? "/move" : "",
-                                  /* newline */ thing_is_worn(t) ? "/worn" : "",
-                                  /* newline */ thing_is_jumping(t) ? "/jump" : "",
-                                  /* newline */ thing_is_levitating(g, v, l, t) ? "/lev" : "",
-                                  /* newline */ thing_is_thrown(t) ? "/thrw" : "",
-                                  /* newline */ thing_is_engulfed(t) ? "/gulf" : "",
-                                  /* newline */ thing_is_ensnared(t) ? "/snrd" : "",
-                                  /* newline */ thing_is_carried(t) ? "/carr" : "",
-                                  /* newline */ thing_is_dead(t) ? "/dead" : "",
-                                  /* newline */ (thing_dormant(g, v, l, t) != 0) ? "/dormant" : "",
-                                  /* newline */ thing_is_sleeping(t) ? "/zzz" : "",
-                                  /* newline */ (thing_is_falling(t) != 0) ? "/fall" : "",
-                                  /* newline */ thing_is_open(t) ? "/open" : "",
-                                  /* newline */ thing_is_burning(t) ? "/burn" : "",
-                                  /* newline */ thing_is_scheduled_for_cleanup(t) ? "/fre" : ""));
+                                  /* newline */ thing_is_moving(me) ? "/move" : "",
+                                  /* newline */ thing_is_worn(me) ? "/worn" : "",
+                                  /* newline */ thing_is_jumping(me) ? "/jump" : "",
+                                  /* newline */ thing_is_levitating(g, v, l, me) ? "/lev" : "",
+                                  /* newline */ thing_is_follower(me) ? "/foll" : "",
+                                  /* newline */ thing_is_thrown(me) ? "/thrw" : "",
+                                  /* newline */ thing_is_engulfed(me) ? "/gulf" : "",
+                                  /* newline */ thing_is_ensnared(me) ? "/snrd" : "",
+                                  /* newline */ thing_is_carried(me) ? "/carr" : "",
+                                  /* newline */ thing_is_dead(me) ? "/dead" : "",
+                                  /* newline */ (thing_dormant(g, v, l, me) != 0) ? "/dormant" : "",
+                                  /* newline */ thing_is_sleeping(me) ? "/zzz" : "",
+                                  /* newline */ (thing_is_falling(me) != 0) ? "/fall" : "",
+                                  /* newline */ thing_is_open(me) ? "/open" : "",
+                                  /* newline */ thing_is_burning(me) ? "/burn" : "",
+                                  /* newline */ thing_is_scheduled_for_cleanup(me) ? "/fre" : ""));
 
   return out;
 }
@@ -89,23 +91,23 @@
 //
 // This is mainly for error conditions
 //
-[[nodiscard]] auto to_string(Gamep g, Levelsp v, Thingp t) -> std::string
+[[nodiscard]] auto to_string(Gamep g, Levelsp v, Thingp me) -> std::string
 {
   TRACE();
 
-  if (t == nullptr) {
+  if (me == nullptr) {
     no_thing_pointer();
     return "<no thing>";
   }
 
-  //  log("to_string: thing id %08" PRIX32 "", t->id);
+  //  log("to_string: thing id %08" PRIX32 "", me->id);
 
-  auto at = t->_at;
+  auto at = me->_at;
 
   std::string out
       = /* keep ( */ (std::format("{:08X}"
                                   /* level num                     */ " l{}"
-                                  /* tick                          */ " t{:3}"
+                                  /* tick                          */ " me{:3}"
                                   /* thing_health                  */ " h{:<3}"
                                   /* at                            */ " @{:2},{:2}"
                                   /* on map                        */ " {}"
@@ -122,25 +124,25 @@
                                   /* is_open                       */ "{}"
                                   /* is_burning                    */ "{}"
                                   /* is_scheduled_for_cleanup      */ "{}",
-                                  /* newline */ t->id,
-                                  /* newline */ t->level_arr_idx + 1,
-                                  /* newline */ t->tick,
-                                  /* newline */ t->_health,
+                                  /* newline */ me->id,
+                                  /* newline */ me->level_arr_idx + 1,
+                                  /* newline */ me->tick,
+                                  /* newline */ me->_health,
                                   /* newline */ at.x, at.y,
-                                  /* newline */ t->_is_on_map ? "" : "(nomap)",
-                                  /* newline */ thing_is_moving(t) ? "/move" : "",
-                                  /* newline */ thing_is_worn(t) ? "/worn" : "",
-                                  /* newline */ thing_is_jumping(t) ? "/jump" : "",
-                                  /* newline */ thing_is_thrown(t) ? "/thrw" : "",
-                                  /* newline */ thing_is_engulfed(t) ? "/gulf" : "",
-                                  /* newline */ thing_is_ensnared(t) ? "/snrd" : "",
-                                  /* newline */ thing_is_carried(t) ? "/carr" : "",
-                                  /* newline */ thing_is_dead(t) ? "/dead" : "",
-                                  /* newline */ thing_is_sleeping(t) ? "/zzz" : "",
-                                  /* newline */ (thing_is_falling(t) != 0) ? "/fall" : "",
-                                  /* newline */ thing_is_open(t) ? "/open" : "",
-                                  /* newline */ thing_is_burning(t) ? "/burn" : "",
-                                  /* newline */ thing_is_scheduled_for_cleanup(t) ? "/fre" : ""));
+                                  /* newline */ me->_is_on_map ? "" : "(nomap)",
+                                  /* newline */ thing_is_moving(me) ? "/move" : "",
+                                  /* newline */ thing_is_worn(me) ? "/worn" : "",
+                                  /* newline */ thing_is_jumping(me) ? "/jump" : "",
+                                  /* newline */ thing_is_thrown(me) ? "/thrw" : "",
+                                  /* newline */ thing_is_engulfed(me) ? "/gulf" : "",
+                                  /* newline */ thing_is_ensnared(me) ? "/snrd" : "",
+                                  /* newline */ thing_is_carried(me) ? "/carr" : "",
+                                  /* newline */ thing_is_dead(me) ? "/dead" : "",
+                                  /* newline */ thing_is_sleeping(me) ? "/zzz" : "",
+                                  /* newline */ (thing_is_falling(me) != 0) ? "/fall" : "",
+                                  /* newline */ thing_is_open(me) ? "/open" : "",
+                                  /* newline */ thing_is_burning(me) ? "/burn" : "",
+                                  /* newline */ thing_is_scheduled_for_cleanup(me) ? "/fre" : ""));
 
   return out;
 }
@@ -176,7 +178,7 @@
   return s;
 }
 
-[[nodiscard]] auto to_death_reason_string(Gamep g, Levelsp v, Levelp l, Thingp t, ThingEvent &e) -> std::string
+[[nodiscard]] auto to_death_reason_string(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e) -> std::string
 {
   TRACE();
 
@@ -267,15 +269,15 @@
   //
   // Add some more spice to the message
   //
-  if (level_is_lava_bool(g, v, l, thing_at(g, v, l, t)) || ((source != nullptr) && thing_is_lava(source))) {
+  if (level_is_lava_bool(g, v, l, thing_at(g, v, l, me)) || ((source != nullptr) && thing_is_lava(source))) {
     s += " in lava";
-  } else if (level_is_water_deep_bool(g, v, l, thing_at(g, v, l, t)) || ((source != nullptr) && thing_is_water_deep(source))) {
+  } else if (level_is_water_deep_bool(g, v, l, thing_at(g, v, l, me)) || ((source != nullptr) && thing_is_water_deep(source))) {
     s += " in the depths";
-  } else if (level_is_water_shallow_bool(g, v, l, thing_at(g, v, l, t)) || ((source != nullptr) && thing_is_water_shallow(source))) {
+  } else if (level_is_water_shallow_bool(g, v, l, thing_at(g, v, l, me)) || ((source != nullptr) && thing_is_water_shallow(source))) {
     s += " in a puddle";
-  } else if (level_is_steam_bool(g, v, l, thing_at(g, v, l, t)) || ((source != nullptr) && thing_is_steam(source))) {
+  } else if (level_is_steam_bool(g, v, l, thing_at(g, v, l, me)) || ((source != nullptr) && thing_is_steam(source))) {
     s += " in the steam";
-  } else if (level_is_smoke_bool(g, v, l, thing_at(g, v, l, t)) || ((source != nullptr) && thing_is_smoke(source))) {
+  } else if (level_is_smoke_bool(g, v, l, thing_at(g, v, l, me)) || ((source != nullptr) && thing_is_smoke(source))) {
     s += " in the smoke";
   }
 

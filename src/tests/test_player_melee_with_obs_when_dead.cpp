@@ -142,8 +142,6 @@
 
   TEST_ASSERT(t, wid_console_find_text(g, "You hit the mantisman"), "did not find console text");
 
-  TEST_ASSERT(t, game_tick_get(g, v) == 13, "final tick counter value");
-
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);
 exit:

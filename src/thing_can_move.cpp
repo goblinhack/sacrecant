@@ -402,6 +402,10 @@
       if (thing_is_monst(it)) {
         if (! thing_is_monst_overlap_allowed(me)) {
           if (! thing_is_monst_overlap_allowed(it)) {
+            if (from_astar) {
+              continue;
+            }
+
             return false;
           }
         }

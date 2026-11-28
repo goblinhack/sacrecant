@@ -140,7 +140,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
               thing_follower_count_max(g, v, l, leader));
     THING_DBG(g, v, l, new_follower, "new born follower");
 
-    thing_is_follower_set(new_follower);
+    thing_is_follower_set(g, v, l, new_follower);
 
     return new_follower;
   }
@@ -151,6 +151,90 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
   thing_err(g, v, l, leader, "unexpectedly out of follower slots");
 
   return nullptr;
+}
+
+//
+// Add a follower to the leader if possible
+//
+[[nodiscard]] auto thing_leader_adopt(Gamep g, Levelsp v, Levelp l, Thingp leader, Thingp new_follower) -> bool
+{
+  TRACE();
+
+  if (leader == nullptr) {
+    return false;
+  }
+
+  if (! thing_is_leader(leader)) {
+    thing_err(g, v, l, leader, "non leader trying to adopt followers");
+    return false;
+  }
+
+  if (new_follower == nullptr) {
+    thing_err(g, v, l, leader, "no follower to adopt");
+    return false;
+  }
+
+  if (thing_follower_leader_get(g, v, l, new_follower) == leader) {
+    THING_DBG(g, v, l, leader, "failed to adopt %s (already adopted)", to_string(g, v, l, new_follower).c_str());
+    return true;
+  }
+
+  auto *ext = thing_ext_struct(g, v, leader);
+  if (ext == nullptr) {
+    THING_DBG(g, v, l, leader, "failed to adopt %s (no memory)", to_string(g, v, l, new_follower).c_str());
+    no_thing_ext_pointer();
+    return false;
+  }
+
+  //
+  // Too many followers
+  //
+  if (thing_leader_follower_count_get(g, v, l, leader) >= thing_follower_count_max(g, v, l, leader)) {
+    THING_DBG(g, v, l, leader, "failed to adopt %s (too many)", to_string(g, v, l, new_follower).c_str());
+    return false;
+  }
+
+  //
+  // Detach if it has an existing leader
+  //
+  (void) thing_follower_detach_me_from_leader(g, v, l, new_follower);
+
+  //
+  // Look for a free slot
+  //
+  FOR_ALL_FOLLOWER_SLOTS_NO_BREAK(g, v, l, leader, slot, existing_follower)
+  {
+    if (existing_follower != nullptr) {
+      continue;
+    }
+
+    auto *new_follower_ext = thing_ext_struct(g, v, new_follower);
+    if (new_follower_ext == nullptr) [[unlikely]] {
+      thing_err(g, v, l, new_follower, "no thing ext pointer");
+      THING_DBG(g, v, l, leader, "failed to adopt %s (no follower ext)", to_string(g, v, l, new_follower).c_str());
+      no_thing_ext_pointer();
+      return false;
+    }
+
+    memset(slot, 0, sizeof(*slot));
+    slot->follower_id           = new_follower->id;
+    new_follower_ext->leader_id = leader->id;
+    ext->followers.count++;
+
+    THING_DBG(g, v, l, leader, "adopt follower %s (max %d)", to_string(g, v, l, new_follower).c_str(),
+              thing_follower_count_max(g, v, l, leader));
+    THING_DBG(g, v, l, new_follower, "new born follower");
+
+    thing_is_follower_set(g, v, l, new_follower);
+
+    return true;
+  }
+
+  //
+  // Out of slots; but we checked above
+  //
+  thing_err(g, v, l, leader, "unexpectedly out of follower slots");
+  return false;
 }
 
 //
@@ -338,6 +422,13 @@ void thing_leader_followers_kill_if_too_far(Gamep g, Levelsp v, Levelp l, Thingp
   {
     TRACE();
 
+    //
+    // Monsters are kept as they can return
+    //
+    if (thing_is_monst(follower)) {
+      continue;
+    }
+
     auto follower_at = thing_at(g, v, l, follower);
 
     if (distance(leader_at, follower_at) > thing_distance_follower_from_leader_max(g, v, l, follower)) {
@@ -378,6 +469,13 @@ void thing_leader_warp_followers_to(Gamep g, Levelsp v, Levelp old_level, Levelp
   {
     TRACE();
 
+    //
+    // Monsters follow at their own pace
+    //
+    if (thing_is_monst(follower)) {
+      continue;
+    }
+
     auto offset  = thing_at(g, v, old_level, follower) - from;
     auto warp_to = to + offset;
 
@@ -406,6 +504,13 @@ void thing_leader_move_followers_offset(Gamep g, Levelsp v, Levelp l, Thingp me,
   FOR_ALL_FOLLOWERS(g, v, l, me, follower)
   {
     TRACE();
+
+    //
+    // Monsters follow at their own pace
+    //
+    if (thing_is_monst(follower)) {
+      continue;
+    }
 
     auto move_to = thing_at(g, v, l, follower) + offset;
 

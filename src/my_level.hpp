@@ -735,6 +735,7 @@ enum {
 [[nodiscard]] auto level_is_valid_grid_coord(int x, int y) -> bool;
 [[nodiscard]] auto level_light_blocker_at(Gamep g, Levelsp v, Levelp l, const bpoint &pov, Thingp me) -> Thingp;
 [[nodiscard]] auto level_match_contents(Gamep g, Levelsp v, Levelp l, Testp t, int w, int h, const char *expected) -> bool;
+[[nodiscard]] auto level_match_contents_quiet(Gamep g, Levelsp v, Levelp l, Testp t, int w, int h, const char *expected) -> bool;
 [[nodiscard]] auto level_open(Gamep g, Levelsp v, Levelp l, ThingFlagType f, bpoint p, Thingp me = nullptr) -> Thingp;
 [[nodiscard]] auto level_open(Gamep g, Levelsp v, Levelp l, ThingFlagType f, Thingp me) -> Thingp;
 [[nodiscard]] auto level_populate_thing_id_at(Gamep g, Levelsp v, Levelp l, const bpoint &p, int slot, ThingId id) -> bool;

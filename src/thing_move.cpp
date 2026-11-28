@@ -101,9 +101,26 @@
 
   FOR_ALL_HOOKS(g, v, l, me, hook)
   {
+    THING_DBG(g, v, l, me, "move hooks");
+    TRACE_INDENT();
+    THING_DBG(g, v, l, hook, "move hook");
+    TRACE_INDENT();
+
     (void) thing_move_to(g, v, l, hook, to);
 
-    FOR_ALL_FOLLOWERS(g, v, l, hook, follower) { (void) thing_move_to(g, v, l, follower, to); }
+    FOR_ALL_FOLLOWERS(g, v, l, hook, follower)
+    {
+      if (thing_is_monst(follower)) {
+        continue;
+      }
+
+      THING_DBG(g, v, l, hook, "move followers");
+      TRACE_INDENT();
+      THING_DBG(g, v, l, follower, "move follower");
+      TRACE_INDENT();
+
+      (void) thing_move_to(g, v, l, follower, to);
+    }
   }
 
   return true;
@@ -143,6 +160,8 @@
 [[nodiscard]] auto thing_warp_to(Gamep g, Levelsp v, Levelp new_level, Thingp me, bpoint to) -> bool
 {
   THING_DBG(g, v, new_level, me, "warp to @%d,%d", to.x, to.y);
+  LEVEL_DBG(g, v, new_level, "new level");
+
   TRACE_INDENT();
 
   if (is_oob(to)) [[unlikely]] {
@@ -267,11 +286,28 @@
     thing_leader_warp_followers_to(g, v, old_level, new_level, me, at, to);
   }
 
-  FOR_ALL_HOOKS(g, v, new_level, me, buff)
+  FOR_ALL_HOOKS(g, v, new_level, me, hook)
   {
-    (void) thing_warp_to(g, v, new_level, buff, to);
+    THING_DBG(g, v, new_level, me, "move hooks");
+    TRACE_INDENT();
+    THING_DBG(g, v, new_level, hook, "move hook");
+    TRACE_INDENT();
 
-    FOR_ALL_FOLLOWERS(g, v, new_level, buff, follower) { (void) thing_warp_to(g, v, new_level, follower, to); }
+    (void) thing_warp_to(g, v, new_level, hook, to);
+
+    FOR_ALL_FOLLOWERS(g, v, new_level, hook, follower)
+    {
+      if (thing_is_monst(follower)) {
+        continue;
+      }
+
+      THING_DBG(g, v, new_level, hook, "move followers");
+      TRACE_INDENT();
+      THING_DBG(g, v, new_level, follower, "move follower");
+      TRACE_INDENT();
+
+      (void) thing_warp_to(g, v, new_level, follower, to);
+    }
   }
 
   return true;

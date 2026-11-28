@@ -242,7 +242,7 @@ static void wid_thing_info_stats_psi_mouse_over_begin(Gamep g, Widp w, int /*rel
   wid_over_stats = new WidPopup(g, "stats", tl, br, nullptr, "", false, false);
   wid_over_stats->log(g, UI_HIGHLIGHT_FMT_STR "Psi");
   wid_over_stats->log_empty_line(g);
-  wid_over_stats->log(g, UI_INFO1_FMT_STR "Psi rolls aid you in learning spells and fending off attacks of domination.\n", TEXT_FORMAT_LHS);
+  wid_over_stats->log(g, UI_INFO1_FMT_STR "Psi rolls aid you domination and the number of creatures you can control.\n", TEXT_FORMAT_LHS);
   wid_over_stats->log(g, UI_INFO2_FMT_STR "Increased Psi reduces spell expense e.g. a +2 Psi cuts costs by 20%%\n", TEXT_FORMAT_LHS);
   wid_over_stats->log_empty_line(g);
   wid_over_stats->compress(g);

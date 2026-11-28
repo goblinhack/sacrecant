@@ -195,7 +195,7 @@
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
 
-  for (auto tries = 0; tries < 10; tries++) {
+  for (auto tries = 0; tries < 12; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
 
     TEST_ASSERT(t, thing_open(g, v, l, door, player), "door open failed");
@@ -213,7 +213,7 @@
 
   TEST_ASSERT(t, thing_is_dead(monst), "monster not killed in slam attack");
 
-  TEST_ASSERT(t, game_tick_get(g, v) == 23, "final tick counter value");
+  TEST_ASSERT(t, game_tick_get(g, v) == 27, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

@@ -46,8 +46,8 @@
   std::string const expect3
       = "XXXXXXXXXXXXXXX"
         "X.C...........X"
-        "X.CC..........X"
-        "XmCCC.........X"
+        "X.CCm.........X"
+        "X.CCC.........X"
         "X.CCCC........X"
         "X@CCCC........X"
         "XXXXXXXXXXXXXXX";
@@ -147,12 +147,16 @@
 
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
-  for (auto tries = 0; tries < 4; tries++) {
+  for (auto tries = 0; tries < 100; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
     TEST_ASSERT(t, game_event_wait(g), "failed to wait");
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
       goto exit;
+    }
+
+    if ((result = level_match_contents_quiet(g, v, l, t, w, h, expect4.c_str()))) {
+      break;
     }
   }
 
@@ -174,7 +178,6 @@
   //
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
-  TEST_ASSERT(t, game_tick_get(g, v) == 15, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

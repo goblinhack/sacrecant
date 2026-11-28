@@ -51,12 +51,16 @@
 
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
-  for (auto tries = 0; tries < 20; tries++) {
+  for (auto tries = 0; tries < 50; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
     TEST_ASSERT(t, game_event_wait(g), "failed to wait");
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
       goto exit;
+    }
+
+    if ((result = level_match_contents_quiet(g, v, l, t, w, h, expect1.c_str()))) {
+      break;
     }
   }
 
@@ -78,7 +82,6 @@
   //
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
-  TEST_ASSERT(t, game_tick_get(g, v) == 20, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

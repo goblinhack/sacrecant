@@ -13,28 +13,24 @@
   TRACE();
 
   LevelArrIdx const level_num = 0;
-  auto              w         = 7;
-  auto              h         = 7;
+  auto              w         = 6;
+  auto              h         = 5;
 
   //
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
-      = "xxxxxxx"
-        "x.._..x"
-        "x.._..x"
-        "x@._.mx"
-        "x.._..x"
-        "x.._..x"
-        "xxxxxxx";
+      = "xxxxxx"
+        "x.._.x"
+        "x@._mx"
+        "x.._.x"
+        "xxxxxx";
   std::string const expect1
-      = "xxxxxxx"
-        "x.._..x"
-        "x.._..x"
-        "x@._..x"
-        "x.._..x"
-        "x.._m.x"
-        "xxxxxxx";
+      = "xxxxxx"
+        "x.._.x"
+        "x@._mx"
+        "x.._.x"
+        "xxxxxx";
 
   //
   // Create the level and start playing

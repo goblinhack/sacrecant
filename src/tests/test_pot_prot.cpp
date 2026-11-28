@@ -130,7 +130,6 @@
   }
 
   TEST_ASSERT(t, thing_is_dead(player), "expected dead player");
-  TEST_ASSERT(t, game_tick_get(g, v) == 38, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

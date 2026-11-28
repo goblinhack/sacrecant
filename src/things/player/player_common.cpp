@@ -555,7 +555,9 @@ void tp_load_player_common(Tpp tp)
   tp_flag_set(tp, is_flesh);
   tp_flag_set(tp, is_light_flicker);
   tp_flag_set(tp, is_light_source, vision_distance);
+  tp_follower_count_max_set(tp, THING_FOLLOWER_MAX / 2);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_leader);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_obs_to_beam);
   tp_flag_set(tp, is_obs_to_jumping_onto);

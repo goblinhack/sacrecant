@@ -32,10 +32,10 @@
         "xxxxxxx";
   std::string const expect1
       = "xxxxxxx"
+        "x!;!;!x"
         "x!!!!!x"
-        "x!!!!!x"
-        "x!!@!!x"
-        "x!!!!!x"
+        "x!!@!;x"
+        "x!!;!!x"
         "x!!!!!x"
         "xxxxxxx";
 
@@ -81,7 +81,7 @@
     goto exit;
   }
 
-  TEST_ASSERT(t, game_tick_get(g, v) == 9, "final tick counter value");
+  TEST_ASSERT(t, game_tick_get(g, v) == 8, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

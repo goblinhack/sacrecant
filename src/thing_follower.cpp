@@ -2,9 +2,11 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include "my_age_map_inlines.hpp"
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_dmap.hpp"
+#include "my_fov_map_inlines.hpp"
 #include "my_level_inlines.hpp"
 #include "my_random.hpp"
 #include "my_thing.hpp"
@@ -118,22 +120,164 @@
 }
 
 //
-// Given a leader, choose somewhere to wander, near the leader.
+// What can we attack for the leader?
 //
-[[nodiscard]] auto thing_follower_choose_target_near_leader(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
+[[nodiscard]] static auto thing_follower_choose_attack_target_near_leader(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
-  THING_DBG(g, v, l, me, "choose target: near leader");
+  THING_DBG(g, v, l, me, "choose leader target: best");
   TRACE_INDENT();
 
   auto *leader = thing_follower_leader_get(g, v, l, me);
   if (leader == nullptr) {
-    THING_DBG(g, v, l, me, "choose target: no leader");
+    return false;
+  }
+
+  auto *ext = thing_ext_struct(g, v, me);
+  if (ext == nullptr) [[unlikely]] {
+    return false;
+  }
+
+  THING_DBG(g, v, l, leader, "my leader");
+  TRACE_INDENT();
+
+  auto at        = thing_at(g, v, l, me);
+  auto leader_at = thing_at(g, v, l, leader);
+
+  auto radius = thing_distance_vision(g, v, l, leader) + 1;
+  if (radius == 0) {
+    return false;
+  }
+
+  bpoint best_target;
+  float  best_score = 0;
+  float  score      = 0;
+
+  for (auto y = leader_at.y - radius; y <= leader_at.y + radius; y++) {
+    for (auto x = leader_at.x - radius; x <= leader_at.x + radius; x++) {
+      bpoint const target(x, y);
+
+      if (is_oob(target)) {
+        continue;
+      }
+
+      if (target == leader_at) {
+        continue;
+      }
+
+      if (static_cast< uint32_t >(fov_map_get(&ext->can_see, x, y)) != 0U) {
+        score = 2;
+      } else if (static_cast< uint32_t >(age_map_get(&ext->has_seen, x, y)) != 0U) {
+        score = 1;
+      } else {
+        continue;
+      }
+
+      if (compiler_unused) {
+        THING_DBG(g, v, l, me, "choose leader target: consider %d,%d", x, y);
+      }
+
+      bool skip {};
+      switch (thing_assess_tile(g, v, l, target, me)) {
+        case THING_ENVIRON_HATES :    skip = true; break;
+        case THING_ENVIRON_DISLIKES : skip = true; break;
+        case THING_ENVIRON_NEUTRAL :  break;
+        case THING_ENVIRON_LIKES :    score *= 100; break;
+        case THING_ENVIRON_ENUM_MAX : break;
+      }
+
+      if (skip) {
+        THING_DBG(g, v, l, me, "choose leader target: skip");
+        continue;
+      }
+
+      bool   got_cand = {};
+      Thingp cand     = {};
+
+      FOR_ALL_THINGS_AT(g, v, l, it, target)
+      {
+        if (it == me) {
+          continue;
+        }
+
+        if (thing_is_dead(it)) {
+          continue;
+        }
+
+        if (! thing_is_monst(it) && ! thing_is_player(it)) {
+          continue;
+        }
+
+        if (thing_follower_leader_get(g, v, l, it) == leader) {
+          continue;
+        }
+
+        THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
+
+        got_cand = true;
+        cand     = it;
+        score += 200;
+        break;
+      }
+
+      if (! got_cand) {
+        continue;
+      }
+
+      auto p = thing_monst_ai_solve(g, v, l, me, at, target);
+      if (p.empty()) {
+        THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path)", to_string(g, v, l, cand).c_str(), target.x, target.y, best_score);
+        continue;
+      }
+
+      auto leader_distance = distance(leader_at, target);
+
+      score -= leader_distance;
+
+      THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) (leader dist %f) score %f (best %f)", to_string(g, v, l, cand).c_str(), target.x, target.y,
+                leader_distance, score, best_score);
+
+      if (score > best_score) {
+
+        if (! thing_move_path_apply(g, v, l, me, p)) {
+          THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path to apply)", to_string(g, v, l, cand).c_str(), target.x, target.y,
+                    best_score);
+          continue;
+        }
+
+        best_score  = score;
+        best_target = target;
+        thing_monst_target_set(g, v, l, me, target);
+        THING_DBG(g, v, l, me, "best cand attack: %s (%d,%d) score %f", to_string(g, v, l, cand).c_str(), target.x, target.y, best_score);
+      }
+    }
+  }
+
+  if (best_score > 0) {
+    thing_monst_target_set(g, v, l, me, best_target);
+    THING_DBG(g, v, l, me, "chose leader target: best (%d,%d) score %f", best_target.x, best_target.y, best_score);
+    return true;
+  }
+
+  return false;
+}
+
+//
+// Given a leader, choose somewhere to wander, near the leader.
+//
+[[nodiscard]] static auto thing_follower_choose_wander_target_near_leader(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
+{
+  THING_DBG(g, v, l, me, "choose wander target: near leader");
+  TRACE_INDENT();
+
+  auto *leader = thing_follower_leader_get(g, v, l, me);
+  if (leader == nullptr) {
+    THING_DBG(g, v, l, me, "choose wander target: no leader");
     return false; // can be normal if detached
   }
 
   auto *dmap = thing_follower_get_leader_dmap(g, v, l, me);
   if (dmap == nullptr) {
-    THING_DBG(g, v, l, me, "choose target: no leader dmap");
+    THING_DBG(g, v, l, me, "choose wander target: no leader dmap");
     return false;
   }
 
@@ -143,9 +287,9 @@
   //
   // How far to look for a target?
   //
-  auto radius = thing_distance_follower_from_leader_max(g, v, l, me);
+  auto radius = thing_distance_vision(g, v, l, leader) + 1;
   if (radius == 0) {
-    thing_err(g, v, l, me, "unexpected value for radius");
+    THING_DBG(g, v, l, me, "choose wander target: no radius");
     return false;
   }
 
@@ -168,9 +312,30 @@
 
     if (thing_move_path_apply(g, v, l, me, p)) {
       thing_monst_target_set(g, v, l, me, target);
-      THING_DBG(g, v, l, me, "choose target: wander around leader");
+      THING_DBG(g, v, l, me, "chose target: wander around leader");
       return true;
     }
+  }
+
+  return false;
+}
+
+//
+// Given a leader, choose somewhere to wander, near the leader.
+//
+[[nodiscard]] auto thing_follower_choose_target_near_leader(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
+{
+  THING_DBG(g, v, l, me, "choose leader target:");
+  TRACE_INDENT();
+
+  if (thing_follower_choose_attack_target_near_leader(g, v, l, me)) {
+    monst_state_change(g, v, l, me, MONST_STATE_CHASING);
+    return true;
+  }
+
+  if (thing_follower_choose_wander_target_near_leader(g, v, l, me)) {
+    monst_state_change(g, v, l, me, MONST_STATE_WANDER);
+    return true;
   }
 
   return false;
@@ -221,7 +386,7 @@
   return tp_flag(thing_tp(me), is_follower) != 0;
 }
 
-void thing_is_follower_set(Thingp me)
+void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE_DEBUG();
 
@@ -231,6 +396,11 @@ void thing_is_follower_set(Thingp me)
   }
 
   me->_is_follower = true;
+
+  //
+  // Need to choose new targets
+  //
+  thing_monst_target_clear(g, v, l, me);
 }
 
 [[nodiscard]] auto thing_follower_count_max(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
@@ -247,7 +417,18 @@ void thing_is_follower_set(Thingp me)
     return 0;
   }
 
-  return ext->_follower_count_max;
+  auto out = thing_stat_mod(g, v, l, me, THING_STAT_PSI);
+
+  out += ext->_follower_count_max;
+
+  if (out < 0) {
+    return 0;
+  }
+  if (out >= THING_FOLLOWER_MAX) {
+    return THING_FOLLOWER_MAX;
+  }
+
+  return out;
 }
 
 [[nodiscard]] auto thing_follower_count_max_set(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

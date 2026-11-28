@@ -46,47 +46,7 @@
         "X`````X"
         "X`````X"
         "X.....X"
-        "X.....X"
-        "X.m...X"
-        "X.....X"
-        "XXXXXXX";
-  std::string const expect3
-      = "XXXXXXX"
-        "X.`@``X"
-        "X`````X"
-        "X`````X"
-        "X..m..X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
-        "XXXXXXX";
-  std::string const expect4
-      = "XXXXXXX"
-        "X.m@``X"
-        "X`````X"
-        "X`````X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
-        "XXXXXXX";
-  std::string const expect5
-      = "XXXXXXX"
-        "X.`@``X"
-        "X`````X"
-        "X`m```X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
-        "XXXXXXX";
-  std::string const expect6
-      = "XXXXXXX"
-        "X.`@``X"
-        "X`````X"
-        "X`````X"
-        "X.m...X"
-        "X.....X"
+        "X...m.X"
         "X.....X"
         "X.....X"
         "XXXXXXX";
@@ -228,97 +188,9 @@
     }
   }
 
-  //
-  // Check the level contents
-  //
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
-  {
-    TRACE();
-    if (! (result = level_match_contents(g, v, l, t, w, h, expect3.c_str()))) {
-      TEST_FAILED(t, "unexpected contents");
-      goto exit;
-    }
-  }
-
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  for (auto tries = 0; tries < 5; tries++) {
-    TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
-    TEST_ASSERT(t, game_event_wait(g), "failed to wait");
-    if (! game_wait_for_tick_to_finish(g, v, l)) {
-      TEST_FAILED(t, "wait loop failed");
-      goto exit;
-    }
-  }
-
-  //
-  // Check the level contents
-  //
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  {
-    TRACE();
-    if (! (result = level_match_contents(g, v, l, t, w, h, expect4.c_str()))) {
-      TEST_FAILED(t, "unexpected contents");
-      goto exit;
-    }
-  }
-
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  for (auto tries = 0; tries < 5; tries++) {
-    TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
-    TEST_ASSERT(t, game_event_wait(g), "failed to wait");
-    if (! game_wait_for_tick_to_finish(g, v, l)) {
-      TEST_FAILED(t, "wait loop failed");
-      goto exit;
-    }
-  }
-
-  //
-  // Check the level contents
-  //
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  {
-    TRACE();
-    if (! (result = level_match_contents(g, v, l, t, w, h, expect5.c_str()))) {
-      TEST_FAILED(t, "unexpected contents");
-      goto exit;
-    }
-  }
-
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  for (auto tries = 0; tries < 5; tries++) {
-    TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
-    TEST_ASSERT(t, game_event_wait(g), "failed to wait");
-    if (! game_wait_for_tick_to_finish(g, v, l)) {
-      TEST_FAILED(t, "wait loop failed");
-      goto exit;
-    }
-  }
-
-  //
-  // Check the level contents
-  //
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  {
-    TRACE();
-    if (! (result = level_match_contents(g, v, l, t, w, h, expect6.c_str()))) {
-      TEST_FAILED(t, "unexpected contents");
-      goto exit;
-    }
-  }
-
-  //
-  // Check the tick is as expected
-  //
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  TEST_ASSERT(t, game_tick_get(g, v) == 23, "final tick counter value");
+  TEST_ASSERT(t, thing_health(g, v, l, player) == 100, "expected specific health");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

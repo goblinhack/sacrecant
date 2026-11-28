@@ -289,6 +289,8 @@ static void thing_fall_end(Gamep g, Levelsp v, Levelp l, Thingp me)
     return;
   }
 
+  LEVEL_DBG(g, v, next_level, "next level");
+
   //
   // Floor tiles die on falling
   //
@@ -556,7 +558,24 @@ void thing_fall(Gamep g, Levelsp v, Levelp l, Thingp me)
     thing_sound_play(g, v, l, me, "fall");
   }
 
+  //
+  // Unleash minions from mobs
+  //
+  if (thing_is_minion(me)) {
+    TRACE_INDENT();
+    (void) thing_minion_detach_me_from_mob(g, v, l, me);
+  }
+
+  //
+  // Unleash followers from leaders
+  //
+  if (thing_is_follower(me)) {
+    TRACE_INDENT();
+    (void) thing_follower_detach_me_from_leader(g, v, l, me);
+  }
+
   thing_is_falling_set(g, v, l, me, true);
+  THING_DBG(g, v, l, me, "falling");
 
   //
   // Watching some poor thing fall?

@@ -431,6 +431,11 @@ void thing_mob_warp_minions_to(Gamep g, Levelsp v, Levelp old_level, Levelp new_
 
   FOR_ALL_MINIONS(g, v, old_level, me, minion)
   {
+    THING_DBG(g, v, old_level, me, "move minions");
+    TRACE_INDENT();
+    THING_DBG(g, v, old_level, minion, "move minion");
+    TRACE_INDENT();
+
     TRACE();
 
     auto offset  = thing_at(g, v, old_level, minion) - from;

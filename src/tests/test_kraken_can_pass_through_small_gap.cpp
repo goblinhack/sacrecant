@@ -44,8 +44,8 @@
         "XWWWWWWWWWWWWX"
         "XWWWWWWWWWWWWX"
         "XxxxWmWWWxxxxX"
-        "XWWWmmmmWWWWWX"
-        "XWWWWmmWWWWWWX"
+        "XWWmmmmWWWWWWX"
+        "XWWWWmmmWWWWWX"
         "XWWWmW@WWWWWWX"
         "XWWWWWWWWWWWWX"
         "XXXXXXXXXXXXXX";

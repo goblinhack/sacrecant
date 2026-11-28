@@ -32,7 +32,7 @@
         "x..x..x"
         "x..x..x"
         "x@.D..x"
-        "x..xm.x"
+        "x..x.mx"
         "x..x..x"
         "xxxxxxx";
 

@@ -38,7 +38,33 @@ static bool tp_spell_possess_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp l
 {
   TRACE();
 
-  // TODO
+  (void) thing_spawn(g, v, l, tp_first(is_effect_white_explosion), p);
+
+  FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
+  {
+    if (it == user) {
+      continue;
+    }
+
+    if (thing_is_dead(it)) {
+      continue;
+    }
+
+    if (! thing_is_monst(it)) {
+      continue;
+    }
+
+    if (thing_is_boss(it)) {
+      continue;
+    }
+
+    if (thing_leader_adopt(g, v, l, user, it)) {
+      if (thing_is_player(user)) {
+        auto the_thing = thing_name_long_the(g, v, l, it);
+        topcon(UI_GOOD_FMT_STR "You possess the %s." UI_RESET_FMT, the_thing.c_str());
+      }
+    }
+  }
 
   return true;
 }
@@ -47,7 +73,23 @@ static bool tp_spell_possess_monst_on_cast_do(Gamep g, Levelsp v, Levelp l, Thin
 {
   TRACE();
 
-  return tp_spell_common_on_cast_do(g, v, l, spell, user, e, tp_spell_possess_monst_on_cast_per_tile);
+  auto old_count = thing_leader_follower_count_get(g, v, l, user);
+
+  auto out = tp_spell_common_on_cast_do(g, v, l, spell, user, e, tp_spell_possess_monst_on_cast_per_tile);
+
+  auto new_count = thing_leader_follower_count_get(g, v, l, user);
+
+  if (thing_is_player(user)) {
+    if (old_count == new_count) {
+      topcon(UI_GOOD_FMT_STR "You fail to possess anything!" UI_RESET_FMT);
+      thing_sound_play(g, v, l, user, "error");
+    }
+  } else {
+    topcon(UI_GOOD_FMT_STR "You feel powerful!" UI_RESET_FMT);
+    thing_sound_play(g, v, l, user, "bonus");
+  }
+
+  return out;
 }
 
 static auto tp_spell_possess_monst_on_upgrade_possible(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool

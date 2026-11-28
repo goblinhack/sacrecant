@@ -322,6 +322,8 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
 
   std::vector< Thingp > cands;
 
+  auto *leader = thing_follower_leader_get(g, v, l, attacker);
+
   FOR_ALL_THINGS_AT_UNSAFE(g, v, l, o, attack_at)
   {
     if (o == attacker) {
@@ -329,7 +331,21 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
     }
 
     if (thing_is_monst(attacker) || ((e != nullptr) && (e->source != nullptr) && thing_is_monst(e->source))) {
-      if (thing_is_attackable_by_monst(o)) {
+      //
+      // Attack outside the cult
+      //
+      if (thing_is_follower(attacker)) {
+        if (o == leader) {
+          continue;
+        }
+
+        auto *o_leader = thing_follower_leader_get(g, v, l, o);
+        if (leader == o_leader) {
+          continue;
+        }
+
+        cands.push_back(o);
+      } else if (thing_is_attackable_by_monst(o)) {
         cands.push_back(o);
       } else if (thing_is_flesh_eater(attacker) && thing_is_flesh(o)) {
         THING_DBG(g, v, l, o, "add flesh candidate");
@@ -345,6 +361,7 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
   }
 
   if (cands.empty()) {
+    (void) thing_lunge(g, v, l, attacker, attack_at);
     return false;
   }
 
