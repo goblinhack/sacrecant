@@ -431,7 +431,7 @@ static void wid_actionbar_fire_over_begin(Gamep g, Widp w, int /*relx*/, int /*r
   tly -= height;
 
   bry -= 2;
-  tly += 3;
+  tly += 2;
 
   spoint const tl(tlx, tly);
   spoint const br(brx, bry);
@@ -637,7 +637,7 @@ static void wid_actionbar_zoom_toggle_over_begin(Gamep g, Widp w, int /*relx*/, 
   wid_over_zoom_toggle = new WidPopup(g, "Zoom", tl, br, nullptr, "", false, false);
   wid_over_zoom_toggle->log(g, UI_HIGHLIGHT_FMT_STR "Zoom");
   wid_over_zoom_toggle->log_empty_line(g);
-  wid_over_zoom_toggle->log(g, "Select this to toggle map zoom_toggle.");
+  wid_over_zoom_toggle->log(g, "Select to toggle map zoom.");
   wid_over_zoom_toggle->compress(g);
 
   level_cursor_path_reset(g);
