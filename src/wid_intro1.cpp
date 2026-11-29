@@ -45,7 +45,7 @@ static void wid_intro1_destroy(Gamep g)
 
   auto s = to_string(*key);
 
-  if (s == "<Sp>" || s == "<Ret>" || s == "n" || s == "N") {
+  if (s == "<Spc>" || s == "<Ret>" || s == "n" || s == "N") {
     TRACE();
     wid_intro1_destroy(g);
     (void) sound_play(g, "keypress");

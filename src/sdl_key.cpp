@@ -765,7 +765,7 @@
   }
 
   if ((k.scancode == SDL_SCANCODE_SPACE) || (k.sym == SDLK_SPACE)) {
-    return "<Sp>";
+    return "<Spc>";
   }
 
   if ((k.scancode == SDL_SCANCODE_STOP) || (k.sym == SDLK_STOP)) {

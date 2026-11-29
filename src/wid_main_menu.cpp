@@ -179,7 +179,7 @@ void wid_main_menu_hide(Gamep g)
 
   auto s = to_string(*key);
 
-  if (s == "<Sp>" || s == "<Ret>") {
+  if (s == "<Spc>" || s == "<Ret>") {
     TRACE();
     ((void) sound_play(g, "keypress"));
 

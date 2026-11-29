@@ -748,6 +748,12 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
   }
 #endif
 
+  IF_DEBUG
+  {
+    opt_load = true;
+    opt_save = true;
+  }
+
   if (level_is_level_select(g, v, l)) {
     opt_ascend      = false;
     opt_descend     = false;
@@ -848,7 +854,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
   last_menu_string = menu_string;
 
   {
-    auto tl = spoint(0, TERM_HEIGHT - 2);
+    auto tl = spoint(0, TERM_HEIGHT - 5);
     auto br = spoint(TERM_WIDTH, TERM_HEIGHT - 2);
 
     wid_actionbar = wid_new_window(g, "widget actionbar");
@@ -861,7 +867,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
 
   {
     auto tl = spoint(0, 0);
-    auto br = spoint(TERM_WIDTH, 0);
+    auto br = spoint(TERM_WIDTH, 3);
 
     wid_actionbar_container = wid_new_container(g, wid_actionbar, "widget actionbar container");
     wid_set_pos(wid_actionbar_container, tl, br);
@@ -871,209 +877,489 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
   int x_at = 0;
 
   if (opt_fire) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar fire");
-    option_width = (::to_string(game_key_fire_get(g)) + "Fire").size();
-    auto tl      = spoint(x_at, 0);
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_fire);
-    wid_set_on_mouse_held(w, wid_actionbar_repeat_fire);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_fire_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_fire_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_fire_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Fire");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar fire");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_fire);
+      wid_set_on_mouse_held(w, wid_actionbar_repeat_fire);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_fire_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_fire_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar fire");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_fire);
+        wid_set_on_mouse_held(w, wid_actionbar_repeat_fire);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_fire_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_fire_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_fire");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar fire");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_fire);
+      wid_set_on_mouse_held(w, wid_actionbar_repeat_fire);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_fire_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_fire_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_fire_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_descend) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar descend");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_descend_get(g)) + "Down").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_descend);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_descend_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_descend_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_descend_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Down");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar descend");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_descend);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_descend_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_descend_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar descend");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_descend);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_descend_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_descend_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_descend");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar descend");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_descend);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_descend_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_descend_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_descend_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_ascend) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar ascend");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_ascend_get(g)) + "Up").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_ascend);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_ascend_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_ascend_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_ascend_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Up");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar ascend");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_ascend);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_ascend_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_ascend_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar ascend");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_ascend);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_ascend_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_ascend_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_ascend");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar ascend");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_ascend);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_ascend_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_ascend_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_ascend_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_wait) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar wait");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_wait_get(g)) + "Wait").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_wait);
-    wid_set_on_mouse_held(w, wid_actionbar_repeat_wait);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_wait_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_wait_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_wait_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Wait");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar wait");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_wait);
+      wid_set_on_mouse_held(w, wid_actionbar_repeat_wait);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_wait_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_wait_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar wait");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_wait);
+        wid_set_on_mouse_held(w, wid_actionbar_repeat_wait);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_wait_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_wait_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_wait");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar wait");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_wait);
+      wid_set_on_mouse_held(w, wid_actionbar_repeat_wait);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_wait_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_wait_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_wait_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_learn) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar learn");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_learn_get(g)) + "Lrn").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_learn);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_learn_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_learn_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_learn_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Lrn");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar learn");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_learn);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_learn_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_learn_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar learn");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_learn);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_learn_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_learn_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_learn");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar learn");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_learn);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_learn_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_learn_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_learn_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_cast) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar cast");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_cast_get(g)) + "Cst").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_cast);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_cast_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_cast_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_cast_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Cst");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar cast");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_cast);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_cast_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_cast_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar cast");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_cast);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_cast_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_cast_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_cast");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar cast");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_cast);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_cast_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_cast_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_cast_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_inventory) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar inventory");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_inventory_get(g)) + "Inv").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_inventory);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_inventory_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_inventory_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_inventory_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Inv");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar inventory");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_inventory);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_inventory_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_inventory_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar inventory");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_inventory);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_inventory_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_inventory_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_inventory");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar inventory");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_inventory);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_inventory_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_inventory_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_inventory_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_load) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar load");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_load_get(g)) + "Load").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_load);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_load_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_load_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_load_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Load");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar load");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_load);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_load_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_load_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar load");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_load);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_load_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_load_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_load");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar load");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_load);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_load_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_load_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_load_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_save) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar save");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_save_get(g)) + "Save").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_save);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_save_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_save_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_save_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Save");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar save");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_save);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_save_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_save_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar save");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_save);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_save_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_save_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_save");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar save");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_save);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_save_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_save_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_save_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_zoom_toggle) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar zoom_toggle");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_zoom_toggle_get(g)) + "Zoom").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_zoom_toggle);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_zoom_toggle_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_zoom_toggle_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_zoom_toggle_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Zoom");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar zoom_toggle");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_zoom_toggle);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_zoom_toggle_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_zoom_toggle_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar zoom_toggle");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_zoom_toggle);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_zoom_toggle_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_zoom_toggle_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_zoom_toggle");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar zoom_toggle");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_zoom_toggle);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_zoom_toggle_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_zoom_toggle_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_zoom_toggle_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_help) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar help");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_help_get(g)) + "Key").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_help);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_help_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_help_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_help_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Key");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar help");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_help);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_help_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_help_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar help");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_help);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_help_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_help_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_help");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar help");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_help);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_help_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_help_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_help_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   if (opt_quit) {
-    auto *w      = wid_new_square_button(g, wid_actionbar_container, "widget actionbar quit");
-    auto  tl     = spoint(x_at, 0);
-    option_width = (::to_string(game_key_quit_get(g)) + "Ext").size();
-    auto br      = spoint(x_at + option_width - 1, 0);
-    wid_set_pos(w, tl, br);
-    wid_set_on_mouse_down(w, wid_actionbar_quit);
-    wid_set_on_mouse_over_begin(w, wid_actionbar_quit_over_begin);
-    wid_set_on_mouse_over_end(w, wid_actionbar_quit_over_end);
-    wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_quit_get(g)) + UI_HIGHLIGHT_FMT_STR "" + "Ext");
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_style(w, box_highlight_style);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_style(w, box_style);
-    x_at += option_width + 1;
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar quit");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_quit);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_quit_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_quit_over_end);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar quit");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_quit);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_quit_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_quit_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_quit");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar quit");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_quit);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_quit_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_quit_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_quit_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
   }
 
   {
