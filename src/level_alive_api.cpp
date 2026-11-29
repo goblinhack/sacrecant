@@ -1430,12 +1430,6 @@
   return level_alive(g, v, l, is_water_dweller, p);
 }
 
-[[nodiscard]] auto level_alive_is_leader_kill_all_on_death(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
-{
-  TRACE_DEBUG();
-  return level_alive(g, v, l, is_leader_kill_all_on_death, p);
-}
-
 [[nodiscard]] auto level_alive_is_able_to_be_a_leader(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();

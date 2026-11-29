@@ -417,7 +417,7 @@ void thing_leader_dump_followers(Gamep g, Levelsp v, Levelp l, Thingp leader)
     return false;
   }
 
-  return ext->followers.count;
+  return ext->followers.count != 0;
 }
 
 [[nodiscard]] auto thing_is_able_to_be_a_leader(Thingp me) -> bool

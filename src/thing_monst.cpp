@@ -9,7 +9,6 @@
 #include "my_fov_map_inlines.hpp"
 #include "my_game_defs.hpp"
 #include "my_game_inlines.hpp"
-#include "my_globals.hpp"
 #include "my_level.hpp"
 #include "my_level_inlines.hpp"
 #include "my_main.hpp"
@@ -940,7 +939,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
 
   if (thing_is_follower(g, v, l, me)) {
     auto *leader = thing_follower_leader_get(g, v, l, me);
-    if (! leader) {
+    if (leader == nullptr) {
       thing_err(g, v, l, me, "monst: no leader, but follower is set");
       return false;
     }
