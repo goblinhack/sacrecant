@@ -735,30 +735,24 @@ void config_game_gfx_update(Gamep g)
 
   log("SDL: Map:");
 
-  auto      w          = game_ascii_pix_width_get(g);
-  auto      h          = game_ascii_pix_height_get(g);
-  int const map_term_w = TERM_WIDTH - (UI_LEFTBAR_WIDTH + UI_RIGHTBAR_WIDTH);
-  int const map_term_h = (TERM_HEIGHT - 3) - UI_TOPCON_HEIGHT;
-
-  int visible_map_tl_x = w * UI_LEFTBAR_WIDTH;
-  int visible_map_br_x = (TERM_WIDTH - UI_RIGHTBAR_WIDTH) * w;
-
-  int const visible_map_tl_y = h * UI_TOPCON_HEIGHT;
-  int const visible_map_br_y = (TERM_HEIGHT - 3) * h;
+  auto w = game_ascii_pix_width_get(g);
+  auto h = game_ascii_pix_height_get(g);
 
   //
-  // For screens that are very wide, unstretch the map
+  // Partial screen
   //
-  if (compiler_unused) {
-    if (map_term_w > map_term_h) {
-      int const pad = (((map_term_w * w) - (map_term_h * h)) / w) / 2;
-      if (pad > 0) {
-        log("SDL: - map is over wide      : %dx%d (reduce by %d cells either side)", map_term_w, map_term_h, pad);
-        visible_map_tl_x += w * pad;
-        visible_map_br_x -= w * pad;
-      }
-    }
-  }
+  // int visible_map_tl_x = w * UI_LEFTBAR_WIDTH;
+  // int visible_map_br_x = (TERM_WIDTH - UI_RIGHTBAR_WIDTH) * w;
+  // int const visible_map_tl_y = h * UI_TOPCON_HEIGHT;
+  // int const visible_map_br_y = (TERM_HEIGHT - 3) * h;
+  //
+  //
+  //  Use the full screen instead
+  //
+  int       visible_map_tl_x = 0;
+  int       visible_map_br_x = TERM_WIDTH * w;
+  int const visible_map_tl_y = 0;
+  int const visible_map_br_y = TERM_HEIGHT * h;
 
   int const map_w = visible_map_br_x - visible_map_tl_x;
   int const map_h = visible_map_br_y - visible_map_tl_y;
