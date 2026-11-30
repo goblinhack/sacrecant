@@ -59,6 +59,36 @@ static WidPopup *wid_leftbar;
 
   wid_thing_info(g, v, l, player, wid_leftbar, UI_LEFTBAR_WIDTH);
 
+  switch (game_state(g)) {
+    case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
+    case STATE_SPELL_LEARN_MENU :    [[fallthrough]];
+    case STATE_SPELLBOOK_MENU :      [[fallthrough]];
+    case STATE_THROW_MENU :          [[fallthrough]];
+    case STATE_ITEM_MENU :           [[fallthrough]];
+    case STATE_COLLECT_MENU :        [[fallthrough]];
+    case STATE_INVENTORY_MENU :      [[fallthrough]];
+    case STATE_MAIN_MENU :           [[fallthrough]];
+    case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
+    case STATE_DEAD_MENU :           [[fallthrough]];
+    case STATE_STATISTICS_MENU :     [[fallthrough]];
+    case STATE_GENERATED :           [[fallthrough]];
+    case STATE_GENERATING :          [[fallthrough]];
+    case STATE_INIT :                [[fallthrough]];
+    case STATE_KEYBOARD_MENU :       [[fallthrough]];
+    case STATE_LOAD_MENU :           [[fallthrough]];
+    case STATE_LOADED :              [[fallthrough]];
+    case STATE_MOVE_WARNING_MENU :   [[fallthrough]];
+    case STATE_QUIT_MENU :           [[fallthrough]];
+    case STATE_QUITTING :            [[fallthrough]];
+    case STATE_SAVE_MENU :           [[fallthrough]];
+    case STATE_GAME_OVER_MENU :      [[fallthrough]];
+    case STATE_PLAYING :             wid_leftbar->compress(g); break;
+    case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
+    case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
+    case STATE_LEVEL_SELECT_MENU :   break;
+    case GAME_STATE_ENUM_MAX :       break;
+  }
+
   return true;
 }
 

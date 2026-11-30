@@ -24,40 +24,25 @@
 #include <utility>
 
 static WidPopup *wid_rightbar;
+static Widp      wid_minimap;
 static auto      minimap_size = 14;
 
 void wid_rightbar_create_minimap_level(Gamep g)
 {
   TRACE();
 
-  {
-    auto        *w = wid_new_square_button(g, wid_rightbar->wid_popup_container, "level map text");
-    spoint const minimap_tl(1, TERM_HEIGHT - minimap_size);
-    spoint const minimap_br(minimap_size + 2, TERM_HEIGHT - minimap_size);
-    wid_set_text(w, "Minimap:");
-    wid_set_text_lhs(w);
-    wid_set_text_top(w);
-    wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
-    wid_set_pos(w, minimap_tl, minimap_br);
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_color(w, WID_COLOR_BG, WHITE);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_color(w, WID_COLOR_BG, WHITE);
-  }
+  spoint const tl(TERM_WIDTH - minimap_size - 1, TERM_HEIGHT - minimap_size - 1);
+  spoint const br(TERM_WIDTH - 1, TERM_HEIGHT - 1);
 
-  {
-    auto        *w = wid_new_square_button(g, wid_rightbar->wid_popup_container, "level map");
-    spoint const minimap_tl(1, TERM_HEIGHT - minimap_size + 1);
-    spoint const minimap_br(minimap_size + 2, TERM_HEIGHT - 2);
-    wid_set_tilename(TILE_LAYER_BOX_FG, w, "FBO_MINIMAP_LEVEL");
-    wid_set_text_lhs(w);
-    wid_set_text_top(w);
-    wid_set_pos(w, minimap_tl, minimap_br);
-    wid_set_mode(w, WID_MODE_OVER);
-    wid_set_color(w, WID_COLOR_BG, WHITE);
-    wid_set_mode(w, WID_MODE_NORMAL);
-    wid_set_color(w, WID_COLOR_BG, WHITE);
-  }
+  wid_minimap = wid_new_window(g, "level map");
+  wid_set_pos(wid_minimap, tl, br);
+  wid_set_tilename(TILE_LAYER_BOX_FG, wid_minimap, "FBO_MINIMAP_LEVEL");
+  wid_set_mode(wid_minimap, WID_MODE_OVER);
+  wid_set_color(wid_minimap, WID_COLOR_BG, WHITE);
+  wid_set_mode(wid_minimap, WID_MODE_NORMAL);
+  wid_set_color(wid_minimap, WID_COLOR_BG, WHITE);
+
+  wid_update(g, wid_minimap);
 }
 
 [[nodiscard]] auto wid_rightbar_thing_info_count(Gamep g, Levelsp v) -> int
@@ -296,15 +281,42 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
     auto mv = std::format("Move:{}", v->tick);
     wid_rightbar->log(g, mv);
 
-    //
-    // Minimaps
-    //
-    if (! level_is_level_select(g, v, l)) {
-      wid_rightbar_create_minimap_level(g);
-    }
+    wid_rightbar->log_empty_line(g);
   }
 
+  wid_rightbar_create_minimap_level(g);
+
   wid_update(g, wid_rightbar->wid_popup_container);
+
+  switch (game_state(g)) {
+    case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
+    case STATE_SPELL_LEARN_MENU :    [[fallthrough]];
+    case STATE_SPELLBOOK_MENU :      [[fallthrough]];
+    case STATE_THROW_MENU :          [[fallthrough]];
+    case STATE_ITEM_MENU :           [[fallthrough]];
+    case STATE_COLLECT_MENU :        [[fallthrough]];
+    case STATE_INVENTORY_MENU :      [[fallthrough]];
+    case STATE_MAIN_MENU :           [[fallthrough]];
+    case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
+    case STATE_DEAD_MENU :           [[fallthrough]];
+    case STATE_STATISTICS_MENU :     [[fallthrough]];
+    case STATE_GENERATED :           [[fallthrough]];
+    case STATE_GENERATING :          [[fallthrough]];
+    case STATE_INIT :                [[fallthrough]];
+    case STATE_KEYBOARD_MENU :       [[fallthrough]];
+    case STATE_LOAD_MENU :           [[fallthrough]];
+    case STATE_LOADED :              [[fallthrough]];
+    case STATE_MOVE_WARNING_MENU :   [[fallthrough]];
+    case STATE_QUIT_MENU :           [[fallthrough]];
+    case STATE_QUITTING :            [[fallthrough]];
+    case STATE_SAVE_MENU :           [[fallthrough]];
+    case STATE_GAME_OVER_MENU :      [[fallthrough]];
+    case STATE_PLAYING :             wid_rightbar->compress(g); break;
+    case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
+    case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
+    case STATE_LEVEL_SELECT_MENU :   break;
+    case GAME_STATE_ENUM_MAX :       break;
+  }
 
   return true;
 }
@@ -315,6 +327,8 @@ void wid_rightbar_fini(Gamep g)
 
   delete wid_rightbar;
   wid_rightbar = nullptr;
+
+  wid_destroy_nodelay(g, &wid_minimap);
 }
 
 [[nodiscard]] auto wid_rightbar_init(Gamep g) -> bool
