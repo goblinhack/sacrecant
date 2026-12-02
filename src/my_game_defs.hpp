@@ -11,10 +11,10 @@
 enum {
   MAP_HEIGHT       = 48,
   MAP_WIDTH        = 48,
-  MAP_SMALL_HEIGHT = 32,
-  MAP_SMALL_WIDTH  = 32,
-  MAP_MED_HEIGHT   = 40,
-  MAP_MED_WIDTH    = 40,
+  MAP_MED_HEIGHT   = 44,
+  MAP_MED_WIDTH    = 44,
+  MAP_SMALL_HEIGHT = 40,
+  MAP_SMALL_WIDTH  = 40,
   MAP_BORDER       = 1,
   MAP_THING_SLOTS  = 10,
   MAP_TP_SLOTS     = 4,
@@ -240,7 +240,7 @@ enum {
 enum {
   TEST_ITERATIONS           = 100, // newline
   TICK_DURATION_MS          = 125, // newline
-  TICK_FAR_OFF_MONST_CHANCE = 10,  // newline
+  TICK_FAR_OFF_MONST_CHANCE = 20,  // newline
 };
 
 enum {

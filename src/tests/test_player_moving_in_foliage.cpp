@@ -45,18 +45,18 @@
       = "XXXXXXX"
         "X@````X"
         "X`````X"
-        "X`````X"
+        "Xm````X"
         "X.....X"
-        "X...m.X"
+        "X.....X"
         "X.....X"
         "X.....X"
         "X.....X"
         "XXXXXXX";
   std::string const expect3
       = "XXXXXXX"
-        "X.`@``X"
+        "Xm`@``X"
         "X`````X"
-        "X```m`X"
+        "X`````X"
         "X.....X"
         "X.....X"
         "X.....X"
@@ -76,8 +76,8 @@
         "XXXXXXX";
   std::string const expect5
       = "XXXXXXX"
-        "Xm`@``X"
-        "X`````X"
+        "X.`@``X"
+        "X``m``X"
         "X`````X"
         "X.....X"
         "X.....X"
@@ -88,8 +88,8 @@
   std::string const expect6
       = "XXXXXXX"
         "X.`@``X"
+        "X``m``X"
         "X`````X"
-        "X```m`X"
         "X.....X"
         "X.....X"
         "X.....X"

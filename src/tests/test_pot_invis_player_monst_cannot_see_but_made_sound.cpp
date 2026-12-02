@@ -33,8 +33,8 @@
       = "xxxxxxx"
         "x.....x"
         "x...xxx"
-        "x..m..x"
         "x.....x"
+        "x...m.x"
         "x..@..x"
         "xxxxxxx";
 

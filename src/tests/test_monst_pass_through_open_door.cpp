@@ -14,30 +14,26 @@
 
   LevelArrIdx const level_num = 0;
   auto              w         = 7;
-  auto              h         = 4;
+  auto              h         = 3;
 
   //
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
       = "xxxxxxx"
-        "x.@k+.x"
-        "x...xmx"
+        "x.@k+mx"
         "xxxxxxx";
   std::string const expect1
       = "xxxxxxx"
-        "x..@+.x"
-        "x...xmx"
+        "x..@+mx"
         "xxxxxxx";
   std::string const expect2
       = "xxxxxxx"
-        "x...@.x"
-        "x...xmx"
+        "x...@mx"
         "xxxxxxx";
   std::string const expect3
       = "xxxxxxx"
         "x@m...x"
-        "x...x.x"
         "xxxxxxx";
 
   //

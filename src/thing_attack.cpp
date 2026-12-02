@@ -56,11 +56,48 @@ auto thing_get_attacker(Gamep g, Levelsp v, Levelp l, ThingEvent &e) -> Thingp
 //
 // The monster missed
 //
-static void thing_attack_missed_player(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thingp me_player, ThingEvent &e)
+static void thing_attack_missed_other(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thingp victim, ThingEvent &e)
 {
   TRACE();
 
-  auto at = thing_at(g, v, l, me_player);
+  auto at = thing_at(g, v, l, victim);
+  game_popup_text_add(g, at.x, at.y, "Misses it!", WHITE);
+
+  //
+  // Player can see the infighting message?
+  //
+  auto *player = thing_player(g);
+  if (player) {
+    auto damage_name = e.special_attack.name;
+
+    std::string by_the_thing;
+    auto       *fired_by = thing_missile_fired_by_get(g, v, l, attacker);
+    if (fired_by != nullptr) {
+      if (fired_by == victim) {
+        by_the_thing = "it's " + thing_name_long(g, v, l, attacker);
+      } else {
+        by_the_thing = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, attacker);
+      }
+    } else {
+      by_the_thing = thing_name_long_the(g, v, l, attacker);
+    }
+
+    if (thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, victim))) {
+      auto victim_the_thing = thing_name_long_the(g, v, l, victim);
+
+      topcon(UI_WARN_FMT_STR "%s misses %s." UI_RESET_FMT, string_capitalize_first(by_the_thing).c_str(), victim_the_thing.c_str());
+    }
+  }
+}
+
+//
+// The monster missed
+//
+static void thing_attack_missed_player(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thingp player, ThingEvent &e)
+{
+  TRACE();
+
+  auto at = thing_at(g, v, l, player);
   game_popup_text_add(g, at.x, at.y, "Misses you!", WHITE);
 
   auto damage_name = e.special_attack.name;
@@ -68,7 +105,7 @@ static void thing_attack_missed_player(Gamep g, Levelsp v, Levelp l, Thingp atta
   std::string by_the_thing;
   auto       *fired_by = thing_missile_fired_by_get(g, v, l, attacker);
   if (fired_by != nullptr) {
-    if (fired_by == me_player) {
+    if (fired_by == player) {
       by_the_thing = "your " + thing_name_long(g, v, l, attacker);
     } else {
       by_the_thing = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, attacker);
@@ -218,7 +255,11 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
     if (thing_is_monst(attacker)) {
       // Misses you
       if (adjacent(attacker_at, victim_at)) {
-        thing_attack_missed_player(g, v, l, attacker, me, e);
+        if (thing_is_player(me)) {
+          thing_attack_missed_player(g, v, l, attacker, me, e);
+        } else {
+          thing_attack_missed_other(g, v, l, attacker, me, e);
+        }
       }
       return false;
     }

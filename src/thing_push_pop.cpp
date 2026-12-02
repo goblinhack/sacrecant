@@ -56,14 +56,107 @@
 }
 
 //
+// We failed to push. Try to clean some things up to make space.
+//
+[[nodiscard]] static auto thing_push_cleanup(Gamep g, Levelsp v, Levelp l, Thingp t) -> bool
+{
+  TRACE();
+
+  auto at = thing_at_no_owner(g, v, l, t);
+  if (is_oob(at)) [[unlikely]] {
+    THING_DBG(g, v, l, t, "push cleanup, failed, is oob");
+    return false;
+  }
+
+  for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
+    auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
+    if (o_id != 0U) {
+      auto *it = thing_find(g, v, o_id);
+      if (it) {
+        THING_DBG(g, v, l, it, "cand to remove? (1)");
+      }
+      if ((it != nullptr) && thing_is_removable_on_err(it)) {
+        if (thing_pop(g, v, it)) {
+          THING_DBG(g, v, l, it, "removed from the map due to lack of slots (1)");
+          return true;
+        }
+      }
+    }
+  }
+
+  //
+  // We failed to push this thing. Try to remove something and try again.
+  // Try to remove any higher priority things if we're still stuck.
+  //
+  for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
+    auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
+    if (o_id != 0U) {
+      auto *it = thing_find(g, v, o_id);
+      if (it) {
+        THING_DBG(g, v, l, it, "cand to remove? (2)");
+      }
+      if ((it != nullptr) && (thing_is_dead(it) || thing_is_removable_when_dead_on_err(it))) {
+        if (thing_pop(g, v, it)) {
+          THING_DBG(g, v, l, it, "removed from the map due to lack of slots (2)");
+          return true;
+        }
+      }
+    }
+  }
+
+  //
+  // Try again
+  //
+  for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
+    auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
+    if (o_id != 0U) {
+      auto *it = thing_find(g, v, o_id);
+      if (it) {
+        THING_DBG(g, v, l, it, "cand to remove? (3)");
+      }
+      if ((it != nullptr) && thing_is_item(it)) {
+        if (thing_pop(g, v, it)) {
+          THING_DBG(g, v, l, it, "removed from the map due to lack of slots (3)");
+          return true;
+        }
+      }
+    }
+  }
+
+  //
+  // Last resort
+  //
+  for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
+    auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
+    if (o_id != 0U) {
+      auto *it = thing_find(g, v, o_id);
+      if (it) {
+        THING_DBG(g, v, l, it, "cand to remove? (4)");
+      }
+      if ((it != nullptr) && thing_is_monst(it) && ! thing_is_boss(it)) {
+        if (thing_pop(g, v, it)) {
+          THING_DBG(g, v, l, it, "removed from the map due to lack of slots (4)");
+          return true;
+        }
+      }
+    }
+  }
+
+  return false;
+}
+
+//
 // Push the thing onto the level
 //
 [[nodiscard]] static auto thing_push_internal(Gamep g, Levelsp v, Levelp l, Thingp t) -> bool
 {
   TRACE();
 
+  THING_DBG(g, v, l, t, "push internal");
+
   auto at = thing_at_no_owner(g, v, l, t);
   if (is_oob(at)) [[unlikely]] {
+    THING_DBG(g, v, l, t, "push internal, failed, is oob");
     return false;
   }
 
@@ -76,6 +169,7 @@
     if (o_id == t->id) {
       return true;
     }
+
     if (o_id != 0U) {
       slot_count++;
     }
@@ -85,8 +179,39 @@
   // Try and keep some space for critical things like the player
   //
   if (slot_count > MAP_THING_SLOTS - 2) {
-    if (! thing_is_critical_to_gameplay(t)) {
+    //
+    // An item can be placed on other tiles if we fail this
+    //
+    if (thing_is_item(t)) {
+      THING_DBG(g, v, l, t, "push internal, failed for item");
       return false;
+    }
+
+    THING_DBG(g, v, l, t, "push internal, failed try and make space");
+
+    for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
+      auto dump_id = l->thing_id[ at.x ][ at.y ][ slot ];
+      if (dump_id != 0U) {
+        auto *it = thing_find(g, v, dump_id);
+        thing_con(g, v, l, it, "DUMP: is using slot %u", slot);
+      }
+    }
+
+    (void) thing_push_cleanup(g, v, l, t);
+
+    slot_count = 0;
+    for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
+      auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
+      if (o_id != 0U) {
+        slot_count++;
+      }
+    }
+
+    if (slot_count > MAP_THING_SLOTS - 2) {
+      if (! thing_is_critical_to_gameplay(t)) {
+        THING_DBG(g, v, l, t, "push internal, failed and not critical to gameplay");
+        return false;
+      }
     }
   }
 
@@ -127,94 +252,9 @@
       }
     }
 
-    //
-    // We failed to push this thing. Try to remove something and try again.
-    // Try the lowest priority stuff first.
-    //
-    bool removed_one = false;
-
-    for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
-      auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
-      if (o_id != 0U) {
-        auto *it = thing_find(g, v, o_id);
-        if ((it != nullptr) && thing_is_removable_on_err(it)) {
-          if (thing_pop(g, v, it)) {
-            THING_DBG(g, v, l, t, "removed from the map due to lack of slots");
-            removed_one = true;
-            break;
-          }
-        }
-      }
+    if (! thing_push_cleanup(g, v, l, t)) {
+      break;
     }
-
-    if (removed_one) {
-      continue;
-    }
-
-    //
-    // We failed to push this thing. Try to remove something and try again.
-    // Try to remove any higher priority things if we're still stuck.
-    //
-    for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
-      auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
-      if (o_id != 0U) {
-        auto *it = thing_find(g, v, o_id);
-        if ((it != nullptr) && thing_is_dead(it) && thing_is_removable_when_dead_on_err(it)) {
-          if (thing_pop(g, v, it)) {
-            THING_DBG(g, v, l, t, "removed from the map due to lack of slots");
-            removed_one = true;
-            break;
-          }
-        }
-      }
-    }
-
-    if (removed_one) {
-      continue;
-    }
-
-    //
-    // Try again
-    //
-    for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
-      auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
-      if (o_id != 0U) {
-        auto *it = thing_find(g, v, o_id);
-        if ((it != nullptr) && thing_is_item(it)) {
-          if (thing_pop(g, v, it)) {
-            THING_DBG(g, v, l, t, "removed from the map due to lack of slots");
-            removed_one = true;
-            break;
-          }
-        }
-      }
-    }
-
-    if (removed_one) {
-      continue;
-    }
-
-    //
-    // Last resort
-    //
-    for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
-      auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
-      if (o_id != 0U) {
-        auto *it = thing_find(g, v, o_id);
-        if ((it != nullptr) && thing_is_monst(it) && ! thing_is_boss(it)) {
-          if (thing_pop(g, v, it)) {
-            THING_DBG(g, v, l, t, "removed from the map due to lack of slots");
-            removed_one = true;
-            break;
-          }
-        }
-      }
-    }
-
-    //
-    // Give up
-    //
-    break;
   }
 
   return false;

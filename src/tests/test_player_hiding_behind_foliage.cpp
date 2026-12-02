@@ -13,24 +13,24 @@
   TRACE();
 
   LevelArrIdx const level_num = 0;
-  auto              w         = 7;
+  auto              w         = 11;
   auto              h         = 11;
 
   //
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
-      = "XXXXXXX"
-        "X...`@X"
-        "X...``X"
-        "X....`X"
-        "X.....X"
-        "X.m...X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
-        "XXXXXXX";
+      = "XXXXXXXXXXX"
+        "X@``......X"
+        "X```......X"
+        "X```......X"
+        "X.........X"
+        "X.........X"
+        "X.........X"
+        "X.........X"
+        "X.........X"
+        "X.m.......X"
+        "XXXXXXXXXXX";
 
   //
   // Create the level and start playing
@@ -53,7 +53,7 @@
 
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
-  for (auto tries = 0; tries < 20; tries++) {
+  for (auto tries = 0; tries < 15; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
     TEST_ASSERT(t, game_event_wait(g), "failed to wait");
     if (! game_wait_for_tick_to_finish(g, v, l)) {

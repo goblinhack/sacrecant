@@ -53,18 +53,27 @@
   //
   Thingp from = thing_get_attacker(g, v, l, me);
 
-  if (from != nullptr) {
+  if ((from != nullptr) && (from != me)) {
     THING_DBG(g, v, l, from, "this the real attacker:");
-    THING_DBG(g, v, l, me, "this is the target:");
+    THING_DBG(g, v, l, me, "this is the current attacker:");
     TRACE_INDENT();
 
     additional_damage = thing_stat_mod(g, v, l, from, THING_STAT_DMG);
     if (additional_damage != 0) {
       new_damage = final_damage + additional_damage;
       if (new_damage != final_damage) {
-        THING_DBG(g, v, l, me, "damage: %d->%d (from DMG stat)", final_damage, new_damage);
+        THING_DBG(g, v, l, from, "damage: %d->%d (from DMG stat)", final_damage, new_damage);
         final_damage = new_damage;
       }
+    }
+  }
+
+  additional_damage = thing_stat_mod(g, v, l, me, THING_STAT_DMG);
+  if (additional_damage != 0) {
+    new_damage = final_damage + additional_damage;
+    if (new_damage != final_damage) {
+      THING_DBG(g, v, l, me, "damage: %d->%d (from DMG stat)", final_damage, new_damage);
+      final_damage = new_damage;
     }
   }
 

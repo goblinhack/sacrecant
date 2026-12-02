@@ -1064,13 +1064,19 @@ void level_bounds_set(Gamep g, Levelsp v, Levelp l)
 {
   TRACE_DEBUG();
 
-  auto pad_w = (MAP_WIDTH - MAP_SMALL_WIDTH) / 2;
-  auto pad_h = (MAP_HEIGHT - MAP_SMALL_HEIGHT) / 2;
-
   bpoint p;
 
-  p.x = PCG_RANDOM_RANGE(pad_w, pad_w + MAP_SMALL_WIDTH);
-  p.y = PCG_RANDOM_RANGE(pad_h, pad_h + MAP_SMALL_HEIGHT);
+  while (true) {
+    p.x = PCG_RANDOM_RANGE(MAP_BORDER, MAP_WIDTH - MAP_BORDER);
+    p.y = PCG_RANDOM_RANGE(MAP_BORDER, MAP_HEIGHT - MAP_BORDER);
+    if (is_oob_or_border(p)) {
+      continue;
+    }
 
-  return p;
+    if (level_is_empty_bool(g, v, l, p)) {
+      continue;
+    }
+
+    return p;
+  }
 }

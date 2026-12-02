@@ -21,7 +21,7 @@
   //
   std::string const start
       = "XXXXXXX"
-        "X````@X"
+        "X@````X"
         "X`````X"
         "X`````X"
         "X`````X"

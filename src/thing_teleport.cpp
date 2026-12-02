@@ -451,7 +451,7 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
 //
 [[nodiscard]] auto thing_teleport_random(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
-  THING_DBG(g, v, l, me, "teleport, try");
+  THING_DBG(g, v, l, me, "teleport random, try");
   TRACE_INDENT();
 
   auto *curr_level = thing_level(g, v, me);

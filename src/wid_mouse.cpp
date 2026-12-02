@@ -175,52 +175,61 @@ void wid_mouse_over_end(Gamep g)
 
   return true;
 }
+
 void wid_set_on_mouse_down(Widp w, on_mouse_down_t fn)
 {
   TRACE();
   w->on_mouse_down = fn;
+  wid_set_ignore_events(w, false);
 }
 
 void wid_set_on_mouse_held(Widp w, on_mouse_down_t fn)
 {
   TRACE();
   w->on_mouse_held = fn;
+  wid_set_ignore_events(w, false);
 }
 
 void wid_set_on_mouse_up(Widp w, on_mouse_up_t fn)
 {
   TRACE();
   w->on_mouse_up = fn;
+  wid_set_ignore_events(w, false);
 }
 
 void wid_set_on_mouse_motion(Widp w, on_mouse_motion_t fn)
 {
   TRACE();
   w->on_mouse_motion = fn;
+  wid_set_ignore_events(w, false);
 }
 
 void wid_set_on_mouse_focus_begin(Widp w, on_mouse_focus_begin_t fn)
 {
   TRACE();
   w->on_mouse_focus_begin = fn;
+  wid_set_ignore_events(w, false);
 }
 
 void wid_set_on_mouse_focus_end(Widp w, on_mouse_focus_end_t fn)
 {
   TRACE();
   w->on_mouse_focus_end = fn;
+  wid_set_ignore_events(w, false);
 }
 
 void wid_set_on_mouse_over_begin(Widp w, on_mouse_over_begin_t fn)
 {
   TRACE();
   w->on_mouse_over_begin = fn;
+  wid_set_ignore_events(w, false);
 }
 
 void wid_set_on_mouse_over_end(Widp w, on_mouse_over_end_t fn)
 {
   TRACE();
   w->on_mouse_over_end = fn;
+  wid_set_ignore_events(w, false);
 }
 
 [[nodiscard]] auto wid_scroll_pit_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool

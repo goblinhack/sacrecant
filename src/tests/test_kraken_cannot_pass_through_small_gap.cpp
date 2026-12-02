@@ -43,7 +43,7 @@
         "XWWWWWWWWWWWWX"
         "XWWWWWWWWmWWWX"
         "XWWWWmmmmWWWWX"
-        "XxxxxxWmWxxxxX"
+        "XxxxxxmmWxxxxX"
         "XWWWWWmWWWWWWX"
         "XWWWWWWmWWWWWX"
         "XWWWWW@WWWWWWX"

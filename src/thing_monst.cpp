@@ -303,7 +303,7 @@ static auto thing_monst_can_hear_player_nearby(Gamep g, Levelsp v, Levelp l, Thi
     return false;
   }
 
-  THING_DBG(g, v, l, me, "can hear player nearby");
+  THING_DBG(g, v, l, me, "choose target: check monst hearing");
   TRACE_INDENT();
 
   auto at     = thing_at(g, v, l, me);
@@ -313,9 +313,8 @@ static auto thing_monst_can_hear_player_nearby(Gamep g, Levelsp v, Levelp l, Thi
   // Can we hear anything half way?
   //
   auto middle = (target + at) / 2;
-  THING_DBG(g, v, l, me, "try middle hearing target %d,%d", middle.x, middle.y);
   if (thing_vision_can_hear_tile(g, v, l, me, middle)) {
-    THING_DBG(g, v, l, me, "choose target: can hear something half way to the player");
+    THING_DBG(g, v, l, me, "choose target: can hear something half way to player %d,%d", middle.x, middle.y);
     if (thing_monst_apply_target_path_if_possible(g, v, l, me, middle)) {
       return true;
     }
@@ -330,16 +329,15 @@ static auto thing_monst_can_hear_player_nearby(Gamep g, Levelsp v, Levelp l, Thi
       continue;
     }
 
-    THING_DBG(g, v, l, me, "try alt hearing target %d,%d", alt_target.x, alt_target.y);
     if (thing_vision_can_hear_tile(g, v, l, me, alt_target)) {
-      THING_DBG(g, v, l, me, "choose target: can hear something near the player");
+      THING_DBG(g, v, l, me, "choose target: can hear something at %d,%d", alt_target.x, alt_target.y);
       if (thing_monst_apply_target_path_if_possible(g, v, l, me, alt_target)) {
         return true;
       }
     }
   }
 
-  THING_DBG(g, v, l, me, "choose target: can hear the player but found no path");
+  THING_DBG(g, v, l, me, "choose target: cannot hear the player");
   return false;
 }
 
@@ -471,7 +469,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
   //
   int radius = 0;
   if (mob == nullptr) {
-    radius = thing_distance_vision(g, v, l, me) * 2;
+    radius = thing_distance_vision(g, v, l, me);
   } else {
     radius = thing_distance_minion_from_mob_max(g, v, l, me);
   }
@@ -593,7 +591,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   //
   int radius = 0;
   if (mob == nullptr) {
-    radius = thing_distance_vision(g, v, l, me) * 2;
+    radius = thing_distance_vision(g, v, l, me);
   } else {
     radius = thing_distance_minion_from_mob_max(g, v, l, me);
   }
@@ -1244,6 +1242,7 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
   const int player_speed = thing_speed(g, v, l, player);
   auto      rem          = thing_move_remaining(g, v, l, me);
   auto      at           = thing_at(g, v, l, me);
+  auto      player_at    = thing_at(g, v, l, player);
 
   //
   // If we have run out of moves, stop
@@ -1313,9 +1312,11 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
       // While wandering, if we see the player, change direction, but keep wandering
       // to the original target if we can't reach them
       //
-      if (thing_monst_choose_target(g, v, l, me)) {
-        THING_DBG(g, v, l, me, "sighted target");
-        monst_state_change(g, v, l, me, MONST_STATE_CHASING);
+      if (thing_is_boss(me) || thing_vision_can_see_tile(g, v, l, me, player_at)) {
+        if (thing_monst_choose_target(g, v, l, me)) {
+          THING_DBG(g, v, l, me, "sighted target");
+          monst_state_change(g, v, l, me, MONST_STATE_CHASING);
+        }
       }
       break;
     case MONST_STATE_ENUM_MAX : break;

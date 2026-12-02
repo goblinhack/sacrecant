@@ -31,19 +31,19 @@
   std::string const expect1
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x........xx...............x"
+        "x........xx...m.m.........x"
+        "x.......@mx....gm.........x"
         "x........xx...............x"
-        "x.......@mx..m.g..........x"
         "x........xx...............x"
-        "x........xx.....mm........x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
   std::string const expect2
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "x........xx!..............x"
-        "x........xx!!.............x"
+        "x........xx!...m..........x"
+        "x........xx!!..m..........x"
         "x.......@mx!!!.g..........x"
         "x........xx!!..m..........x"
         "x........xx!..............x"
-        "xxxxxxxxxxxxxxxmmxxxxxxxxxx";
+        "xxxxxxxxxxxxxmxxxxxxxxxxxxx";
 
   LevelGenOverrides overrides;
   overrides.o[ 'm' ].get_tp = [](char c, bpoint p) -> Tpp { return tp_find_mand("phantom"); };

@@ -1786,7 +1786,7 @@ auto tp_display_init(Tpp tp) -> void;
 auto tp_temperature_init(Tpp tp) -> void;
 auto wid_set_thing_context(Gamep g, Levelsp v, Widp w, Thingp t) -> void;
 auto wid_set_tp_context(Gamep g, Widp w, Tpp t) -> void;
-auto wid_thing_info(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, int width) -> void;
+auto wid_thing_info(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, int width, bool detail) -> void;
 auto wid_tp_info(Gamep g, Levelsp v, Levelp l, Tpp me, WidPopup *parent, int width) -> void;
 auto wid_unset_thing_context(Gamep g, Levelsp v, Widp w, Thingp t) -> void;
 auto wid_unset_tp_context(Gamep g, Widp w, Tpp tp) -> void;

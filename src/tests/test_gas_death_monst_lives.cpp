@@ -32,11 +32,11 @@
         "xxxxxxx";
   std::string const expect1
       = "xxxxxxx"
-        "x&&&&&x"
-        "x&&&&&x"
-        "x&&@&.x"
-        "x&&&&&x"
-        "x&&&&&x"
+        "x.....x"
+        "x...m.x"
+        "x..@..x"
+        "x.....x"
+        "x.....x"
         "xxxxxxx";
 
   //

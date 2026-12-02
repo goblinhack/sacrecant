@@ -30,15 +30,15 @@
   std::string const expect1
       = "XXXXXXX"
         "X@````X"
+        "X`m```X"
         "X`````X"
-        "X`````X"
-        "X.m...X"
+        "X.....X"
         "X.....X"
         "XXXXXXX";
   std::string const expect2
       = "XXXXXXX"
         "X@````X"
-        "Xm````X"
+        "X`m```X"
         "X`````X"
         "X.....X"
         "X.....X"

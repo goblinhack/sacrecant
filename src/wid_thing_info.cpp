@@ -2656,7 +2656,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 //
 // Display detailed thing information
 //
-void wid_thing_info(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, int width)
+void wid_thing_info(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, int width, bool detail)
 {
   ////////////////////////////////////////////////////////////////////////////////
   // Careful here. If we invoked the random number generator in here it can throw
@@ -2726,34 +2726,36 @@ void wid_thing_info(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, i
     parent->log_empty_line(g);
   }
 
-  if (thing_is_player(me)) {
-    if (wid_thing_info_player_stats(g, v, l, me, parent, width)) {}
+  if (detail) {
+    if (thing_is_player(me)) {
+      if (wid_thing_info_player_stats(g, v, l, me, parent, width)) {}
 
-    if (wid_thing_info_worn(g, v, l, me, parent, width)) {
-      parent->log_empty_line(g);
-    }
-    if (wid_tp_info_damage(g, v, l, tp, parent, width, true /* title allowed */)) {
-      parent->log_empty_line(g);
-    }
+      if (wid_thing_info_worn(g, v, l, me, parent, width)) {
+        parent->log_empty_line(g);
+      }
+      if (wid_tp_info_damage(g, v, l, tp, parent, width, true /* title allowed */)) {
+        parent->log_empty_line(g);
+      }
 
-    if (wid_tp_info_special_attacks(g, v, l, tp, parent, width, true /* title allowed */)) {
-      parent->log_empty_line(g);
-    }
+      if (wid_tp_info_special_attacks(g, v, l, tp, parent, width, true /* title allowed */)) {
+        parent->log_empty_line(g);
+      }
 
-    if (wid_thing_info_immunity(g, v, l, me, parent, width)) {
-      parent->log_empty_line(g);
-    }
+      if (wid_thing_info_immunity(g, v, l, me, parent, width)) {
+        parent->log_empty_line(g);
+      }
 
-    if (wid_thing_info_resistance(g, v, l, me, parent, width)) {
-      parent->log_empty_line(g);
-    }
+      if (wid_thing_info_resistance(g, v, l, me, parent, width)) {
+        parent->log_empty_line(g);
+      }
 
-    if (wid_thing_info_prone(g, v, l, me, parent, width)) {
-      parent->log_empty_line(g);
-    }
+      if (wid_thing_info_prone(g, v, l, me, parent, width)) {
+        parent->log_empty_line(g);
+      }
 
-    if (wid_thing_info_abilities(g, v, l, me, parent)) {
-      parent->log_empty_line(g);
+      if (wid_thing_info_abilities(g, v, l, me, parent)) {
+        parent->log_empty_line(g);
+      }
     }
   } else if (thing_is_monst(me)) {
     if (! thing_is_dead(me)) {
@@ -2880,26 +2882,28 @@ void wid_thing_info(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, i
     }
   }
 
-  if (wid_thing_info_items(g, v, l, me, parent)) {
-    parent->log_empty_line(g);
-  }
+  if (detail) {
+    if (thing_is_player(me)) {
+      if (wid_thing_info_items(g, v, l, me, parent)) {
+        parent->log_empty_line(g);
+      }
 
-  if (thing_is_player(me)) {
-    if (wid_thing_info_spellbook(g, v, l, me, parent)) {
-      parent->log_empty_line(g);
+      if (wid_thing_info_spellbook(g, v, l, me, parent)) {
+        parent->log_empty_line(g);
+      }
+
+      if (wid_thing_info_spell_owner_stats(g, v, l, me, parent, width)) {
+        parent->log_empty_line(g);
+      }
+
+      if (wid_thing_sacrifices(g, v, l, me, parent)) {
+        parent->log_empty_line(g);
+      }
+
+      if (wid_thing_boosts(g, v, l, me, parent)) {
+        parent->log_empty_line(g);
+      }
     }
-
-    if (wid_thing_info_spell_owner_stats(g, v, l, me, parent, width)) {
-      parent->log_empty_line(g);
-    }
-  }
-
-  if (wid_thing_sacrifices(g, v, l, me, parent)) {
-    parent->log_empty_line(g);
-  }
-
-  if (wid_thing_boosts(g, v, l, me, parent)) {
-    parent->log_empty_line(g);
   }
 
   IF_DEBUG

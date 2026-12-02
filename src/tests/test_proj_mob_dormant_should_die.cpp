@@ -33,9 +33,9 @@
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxX"
         "x.........................X"
         "x.........................X"
-        "x@...........m............X"
+        "x@..m.....................X"
         "x.........................X"
-        "x.........................X"
+        "x....................m....X"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxX";
 
   LevelGenOverrides overrides;

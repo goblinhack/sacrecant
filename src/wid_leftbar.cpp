@@ -15,6 +15,35 @@
 #include "my_wids.hpp"
 
 static WidPopup *wid_leftbar;
+static bool      wid_leftbar_detail;
+static uint32_t  wid_leftbar_last_change_ms;
+
+[[nodiscard]] static auto wid_leftbar_create_window(Gamep g) -> bool;
+
+static void wid_leftbar_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
+{
+  TRACE();
+
+  if (! wid_leftbar_detail) {
+    wid_leftbar_detail         = true;
+    wid_leftbar_last_change_ms = user_visible_time_ms();
+    (void) wid_leftbar_create_window(g);
+  }
+}
+
+static void wid_leftbar_over_end(Gamep g, Widp w)
+{
+  TRACE();
+
+  if (user_visible_time_ms() - wid_leftbar_last_change_ms < 100) {
+    return;
+  }
+
+  if (wid_leftbar_detail) {
+    wid_leftbar_detail = false;
+    (void) wid_leftbar_create_window(g);
+  }
+}
 
 [[nodiscard]] static auto wid_leftbar_create_window(Gamep g) -> bool
 {
@@ -57,7 +86,7 @@ static WidPopup *wid_leftbar;
     return false;
   }
 
-  wid_thing_info(g, v, l, player, wid_leftbar, UI_LEFTBAR_WIDTH);
+  bool detail = wid_leftbar_detail;
 
   switch (game_state(g)) {
     case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
@@ -69,7 +98,38 @@ static WidPopup *wid_leftbar;
     case STATE_INVENTORY_MENU :      [[fallthrough]];
     case STATE_MAIN_MENU :           [[fallthrough]];
     case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
+    case STATE_STATISTICS_MENU :     [[fallthrough]];
+    case STATE_GENERATED :           [[fallthrough]];
+    case STATE_GENERATING :          [[fallthrough]];
+    case STATE_INIT :                [[fallthrough]];
+    case STATE_KEYBOARD_MENU :       [[fallthrough]];
+    case STATE_LOAD_MENU :           [[fallthrough]];
+    case STATE_LOADED :              [[fallthrough]];
+    case STATE_MOVE_WARNING_MENU :   [[fallthrough]];
+    case STATE_QUIT_MENU :           [[fallthrough]];
+    case STATE_QUITTING :            [[fallthrough]];
+    case STATE_SAVE_MENU :           [[fallthrough]];
+    case STATE_GAME_OVER_MENU :      [[fallthrough]];
+    case STATE_PLAYING :             break;
+    case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
+    case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
     case STATE_DEAD_MENU :           [[fallthrough]];
+    case STATE_LEVEL_SELECT_MENU :   detail = true; break;
+    case GAME_STATE_ENUM_MAX :       break;
+  }
+
+  wid_thing_info(g, v, l, player, wid_leftbar, UI_LEFTBAR_WIDTH, detail);
+
+  switch (game_state(g)) {
+    case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
+    case STATE_SPELL_LEARN_MENU :    [[fallthrough]];
+    case STATE_SPELLBOOK_MENU :      [[fallthrough]];
+    case STATE_THROW_MENU :          [[fallthrough]];
+    case STATE_ITEM_MENU :           [[fallthrough]];
+    case STATE_COLLECT_MENU :        [[fallthrough]];
+    case STATE_INVENTORY_MENU :      [[fallthrough]];
+    case STATE_MAIN_MENU :           [[fallthrough]];
+    case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
     case STATE_STATISTICS_MENU :     [[fallthrough]];
     case STATE_GENERATED :           [[fallthrough]];
     case STATE_GENERATING :          [[fallthrough]];
@@ -83,11 +143,16 @@ static WidPopup *wid_leftbar;
     case STATE_SAVE_MENU :           [[fallthrough]];
     case STATE_GAME_OVER_MENU :      [[fallthrough]];
     case STATE_PLAYING :             wid_leftbar->compress(g); break;
+    case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
     case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
     case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
-    case STATE_LEVEL_SELECT_MENU :   break;
+    case STATE_DEAD_MENU :           [[fallthrough]];
     case GAME_STATE_ENUM_MAX :       break;
   }
+
+  wid_set_on_mouse_over_begin(wid_leftbar->wid_popup_container, wid_leftbar_over_begin);
+  wid_set_on_mouse_over_end(wid_leftbar->wid_popup_container, wid_leftbar_over_end);
+  wid_set_ignore_scroll_events(wid_leftbar->wid_popup_container, true);
 
   return true;
 }

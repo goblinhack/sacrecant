@@ -543,10 +543,19 @@ static void level_tick_begin(Gamep g, Levelsp v, Levelp l)
 
       if (! thing_is_dead(t)) {
         if (thing_is_monst(t)) {
-          if ((player != nullptr) && (distance(player_at, thing_at(g, v, l, t)) > MAP_WIDTH / 2)) {
-            if (d100() > TICK_FAR_OFF_MONST_CHANCE) {
-              if (! g_opt_tests) {
-                continue;
+          if (thing_is_boss(t)) {
+            //
+            // Never slow down bosses
+            //
+          } else {
+            if ((player != nullptr) && (distance(player_at, thing_at(g, v, l, t)) > MAP_WIDTH / 3)) {
+              //
+              // If too far, reduce the ticks
+              //
+              if (d100() > TICK_FAR_OFF_MONST_CHANCE) {
+                if (! g_opt_tests) {
+                  continue;
+                }
               }
             }
           }

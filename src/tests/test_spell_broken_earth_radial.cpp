@@ -40,15 +40,15 @@
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x.........................x"
         "x.........................x"
-        "x.......@G.m..............x"
-        "x........m................x"
+        "x.......@G...m............x"
+        "x.........................x"
         "x.........................x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
   std::string const level1_expect2
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x.......C.................x"
         "x......CCC................x"
-        "x.....CCCCC.m.............x"
+        "x.....CCCCC...m...........x"
         "x......CCC................x"
         "x.......C.................x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";

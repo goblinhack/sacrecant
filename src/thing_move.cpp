@@ -486,7 +486,16 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
   }
 
   //
-  // Unless open
+  // Ignore dead doors
+  //
+  if (thing_is_dead(me)) {
+    if (! thing_is_obs_when_dead(me)) {
+      return true;
+    }
+  }
+
+  //
+  // Ignore open doors
   //
   if (thing_is_openable(me)) {
     if (thing_is_open(me)) {

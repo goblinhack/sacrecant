@@ -430,8 +430,8 @@ static void wid_actionbar_fire_over_begin(Gamep g, Widp w, int /*relx*/, int /*r
   brx += width / 2;
   tly -= height;
 
-  bry -= 2;
-  tly += 2;
+  bry -= 3;
+  tly += 1;
 
   spoint const tl(tlx, tly);
   spoint const br(brx, bry);
@@ -884,9 +884,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
       wid_set_on_mouse_down(w, wid_actionbar_fire);
-      wid_set_on_mouse_held(w, wid_actionbar_repeat_fire);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_fire_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_fire_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar fire");
@@ -926,9 +923,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_descend);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_descend_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_descend_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar descend");
@@ -966,9 +960,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_ascend);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_ascend_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_ascend_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar ascend");
@@ -1007,9 +998,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
       wid_set_on_mouse_down(w, wid_actionbar_wait);
-      wid_set_on_mouse_held(w, wid_actionbar_repeat_wait);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_wait_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_wait_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar wait");
@@ -1049,9 +1037,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_learn);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_learn_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_learn_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar learn");
@@ -1089,9 +1074,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_cast);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_cast_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_cast_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar cast");
@@ -1129,9 +1111,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_inventory);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_inventory_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_inventory_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar inventory");
@@ -1169,9 +1148,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_load);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_load_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_load_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar load");
@@ -1209,9 +1185,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_save);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_save_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_save_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar save");
@@ -1249,9 +1222,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_zoom_toggle);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_zoom_toggle_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_zoom_toggle_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar zoom_toggle");
@@ -1289,9 +1259,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_help);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_help_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_help_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar help");
@@ -1329,9 +1296,6 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       auto  tl = spoint(x_at, 0);
       auto  br = spoint(x_at + 4, 2);
       wid_set_pos(w, tl, br);
-      wid_set_on_mouse_down(w, wid_actionbar_quit);
-      wid_set_on_mouse_over_begin(w, wid_actionbar_quit_over_begin);
-      wid_set_on_mouse_over_end(w, wid_actionbar_quit_over_end);
 
       {
         auto *w2  = wid_new_square_button(g, w, "widget actionbar quit");
