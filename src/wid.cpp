@@ -2621,6 +2621,7 @@ void wid_destroy_in(Gamep g, Widp w, uint32_t ms)
 
   if (parent == nullptr) {
     ERR("no parent widget");
+    return nullptr;
   }
 
   Widp w = wid_new(parent);
@@ -2668,6 +2669,7 @@ static auto wid_new_scroll_pit(Widp parent) -> Widp
 
   if (parent == nullptr) {
     ERR("no parent widget");
+    return nullptr;
   }
 
   Widp w = wid_new(parent);
@@ -2714,6 +2716,7 @@ static auto wid_new_scroll_bar(Gamep g, Widp parent, const std::string &name, Wi
 
   if (parent == nullptr) {
     ERR("no parent widget");
+    return nullptr;
   }
 
   Widp w = wid_new(parent);
@@ -2781,6 +2784,7 @@ static auto wid_new_scroll_bar(Gamep g, Widp parent, const std::string &name, Wi
 
   if (parent == nullptr) {
     ERR("no parent widget");
+    return nullptr;
   }
 
   spoint vert_tl = {};
@@ -2843,6 +2847,7 @@ static auto wid_new_scroll_bar(Gamep g, Widp parent, const std::string &name, Wi
 
   if (parent == nullptr) {
     ERR("no parent widget");
+    return nullptr;
   }
 
   spoint horiz_tl = {};
@@ -3834,7 +3839,10 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
     aftercursor  = origtext.substr(w->cursor);
   }
 
-  switch (key->mod) {
+  //
+  // Ignore num/caps lock, else ctrl shortcuts fail and the letter is typed instead (see sdlk_eq)
+  //
+  switch (key->mod & ~(KMOD_NUM | KMOD_CAPS)) {
     case KMOD_LCTRL :
     case KMOD_RCTRL :
       switch (wid_event_to_char(key)) {
@@ -5582,15 +5590,24 @@ static void wid_tick_all(Gamep g)
 
   wid_time = user_visible_time_ms();
 
-  std::vector< Widp > work;
+  //
+  // Snapshot the keys as well as the widgets. A callback may destroy a widget that is later in
+  // this list, which removes it from the tree and clears its callback.
+  //
+  std::vector< std::pair< decltype(wid_tick_top_level)::key_type, Widp > > work;
   for (auto &iter : wid_tick_top_level) {
-    auto *w = iter.second;
-    work.push_back(w);
+    work.emplace_back(iter.first, iter.second);
   }
 
-  for (auto &w : work) {
+  for (auto &[ key, w ] : work) {
+    auto found = wid_tick_top_level.find(key);
+    if ((found == wid_tick_top_level.end()) || (found->second != w)) {
+      continue;
+    }
+
     if (w->on_tick == nullptr) {
       ERR("widget on ticker tree, but no callback set");
+      continue;
     }
 
     (w->on_tick)(g, w);
@@ -5606,15 +5623,24 @@ static void wid_pre_tick_all(Gamep g)
 
   wid_time = user_visible_time_ms();
 
-  std::vector< Widp > work;
+  //
+  // Snapshot the keys as well as the widgets. A callback may destroy a widget that is later in
+  // this list, which removes it from the tree and clears its callback.
+  //
+  std::vector< std::pair< decltype(wid_pre_tick_top_level)::key_type, Widp > > work;
   for (auto &iter : wid_pre_tick_top_level) {
-    auto *w = iter.second;
-    work.push_back(w);
+    work.emplace_back(iter.first, iter.second);
   }
 
-  for (auto &w : work) {
+  for (auto &[ key, w ] : work) {
+    auto found = wid_pre_tick_top_level.find(key);
+    if ((found == wid_pre_tick_top_level.end()) || (found->second != w)) {
+      continue;
+    }
+
     if (w->on_pre_tick == nullptr) {
       ERR("widget on pre_ticker tree, but no callback set");
+      continue;
     }
 
     (w->on_pre_tick)(g, w);
@@ -5630,15 +5656,24 @@ static void wid_post_tick_all(Gamep g)
 
   wid_time = user_visible_time_ms();
 
-  std::vector< Widp > work;
+  //
+  // Snapshot the keys as well as the widgets. A callback may destroy a widget that is later in
+  // this list, which removes it from the tree and clears its callback.
+  //
+  std::vector< std::pair< decltype(wid_post_tick_top_level)::key_type, Widp > > work;
   for (auto &iter : wid_post_tick_top_level) {
-    auto *w = iter.second;
-    work.push_back(w);
+    work.emplace_back(iter.first, iter.second);
   }
 
-  for (auto &w : work) {
+  for (auto &[ key, w ] : work) {
+    auto found = wid_post_tick_top_level.find(key);
+    if ((found == wid_post_tick_top_level.end()) || (found->second != w)) {
+      continue;
+    }
+
     if (w->on_post_tick == nullptr) {
       ERR("widget on post_ticker tree, but no callback set");
+      continue;
     }
 
     (w->on_post_tick)(g, w);

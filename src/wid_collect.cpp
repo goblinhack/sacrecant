@@ -136,7 +136,15 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
       break;
     }
 
-    items.erase(std::ranges::find(items, item));
+    //
+    // Erasing end() is undefined, so be defensive in case the list was changed under us.
+    //
+    auto found = std::ranges::find(items, item);
+    if (found != items.end()) {
+      items.erase(found);
+    } else {
+      items.erase(items.begin());
+    }
   }
 
   if (items.empty()) {
@@ -182,7 +190,12 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
     (void) sound_play(g, "error");
   }
 
-  items.erase(std::ranges::find(items, item));
+  {
+    auto found = std::ranges::find(items, item);
+    if (found != items.end()) {
+      items.erase(found);
+    }
+  }
 
   if (items.empty()) {
     wid_collect_destroy(g);

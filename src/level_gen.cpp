@@ -3755,13 +3755,6 @@ static void level_gen_connect_adjacent_rooms_with_distance_and_chance(class Leve
               }
 
               //
-              // Both ends must belong to a room; the entrance checks below dereference them
-              //
-              if ((room_a == nullptr) || (room_b == nullptr)) {
-                continue;
-              }
-
-              //
               // Keep connections to the start room minimal
               //
               if (room_a->room_type == ROOM_TYPE_ENTRANCE) {
