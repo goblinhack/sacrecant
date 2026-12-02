@@ -1429,7 +1429,7 @@ static auto fragment_alt_rotate(class FragmentAlt *r) -> class FragmentAlt *
   fragment_alts_all.push_back(n);
   fragment_alts_curr.push_back(n);
 
-  n->id         = fragment_no++;
+  n->id         = fragment_alt_no++;
   n->chance     = r->chance;
   n->room_flags = r->room_flags;
   n->file       = r->file;
@@ -1478,6 +1478,34 @@ static auto fragment_alt_flip_horiz(class FragmentAlt *r) -> class FragmentAlt *
   }
 
   return n;
+}
+
+//
+// Sanity check that the alternates just built line up with the fragments they will be attached to.
+// Each alt is built in the same order as the fragment variants (original, 3 rotations, flip and
+// its 3 rotations), so alt[i] must be the same size as fragment[i]. A mismatch would not crash,
+// as reads are bounds checked, but the alt would be silently placed wrongly or truncated.
+//
+static void fragment_alt_check_matches_fragments(const char *file, int line)
+{
+  if (fragments_curr.empty()) {
+    CROAK("fragment_alt has no preceding fragment_add in fragment_alt @ %s:%d", file, line);
+  }
+
+  if (fragment_alts_curr.size() != fragments_curr.size()) {
+    CROAK("fragment_alt has %d variants but its fragment has %d in fragment_alt @ %s:%d", static_cast< int >(fragment_alts_curr.size()),
+          static_cast< int >(fragments_curr.size()), file, line);
+  }
+
+  for (size_t i = 0; i < fragments_curr.size(); i++) {
+    const auto *f = fragments_curr[ i ];
+    const auto *a = fragment_alts_curr[ i ];
+
+    if ((f->width != a->width) || (f->height != a->height)) {
+      CROAK("fragment_alt is %dx%d but fragment is %dx%d (variant %d) in fragment_alt @ %s:%d, fragment @ %s:%d", a->width, a->height, f->width,
+            f->height, static_cast< int >(i), file, line, f->file, f->line);
+    }
+  }
 }
 
 //
@@ -1631,6 +1659,11 @@ static auto fragment_alt_flip_horiz(class FragmentAlt *r) -> class FragmentAlt *
   //
   fragment_alt_rotate(fragment_alt_rotate(fragment_alt_rotate(f)));
   fragment_alt_rotate(fragment_alt_rotate(fragment_alt_rotate(fragment_alt_flip_horiz(f))));
+
+  //
+  // Catch authoring mistakes at load time
+  //
+  fragment_alt_check_matches_fragments(file, line);
 
   //
   // Push the alternatives onto the end of each fragment
@@ -3711,6 +3744,13 @@ static void level_gen_connect_adjacent_rooms_with_distance_and_chance(class Leve
               // Check the two rooms at either end of the corridor are different.
               //
               if (room_a == room_b) {
+                continue;
+              }
+
+              //
+              // Both ends must belong to a room; the entrance checks below dereference them
+              //
+              if ((room_a == nullptr) || (room_b == nullptr)) {
                 continue;
               }
 
