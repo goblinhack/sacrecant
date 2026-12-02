@@ -187,7 +187,11 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
   };
 
   if (! thing_carry(g, v, l, player, item, e)) {
+    //
+    // Could not carry it (e.g. inventory full), so it is still on the ground. Keep it in the menu.
+    //
     (void) sound_play(g, "error");
+    return true;
   }
 
   {
