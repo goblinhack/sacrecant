@@ -4254,7 +4254,7 @@ static void level_gen_add_foliage_around_secret_doors(Gamep g, class LevelGen *l
                   lg->data[ x - dx ][ y - dy ].c = CHARMAP_FOLIAGE;
                 }
                 if (d100() < LEVEL_GEN_CHANCE_OF_RUBBLE_AROUND_TRAPS) {
-                  lg->data[ x - dx ][ y - dy ].c = CHARMAP_FOLIAGE;
+                  lg->data[ x - dx ][ y - dy ].c = CHARMAP_RUBBLE;
                 }
               }
             }
@@ -4687,32 +4687,39 @@ static void level_gen_add_missing_keys_do(class LevelGen *lg)
 {
   TRACE();
 
-  for (int y = 1; y < lg->map_height - 1; y++) {
-    for (int x = 1; x < lg->map_width - 1; x++) {
-      auto *r = lg->data[ x ][ y ].room;
+  auto border = LEVEL_GEN_BORDER_FOR_ITEM_PLACEMENT;
 
-      if ((r != nullptr) && ((r->flags & ROOM_FLAG_LOCKED) != 0U)) {
+  //
+  // First try to place the key in an ordinary room, i.e. not the entrance, exit or the locked
+  // room itself (the key must be findable without opening its own door). If that fails, place
+  // it on any floor tile, as a locked door with no key at all would be worse.
+  //
+  for (auto strict : {true, false}) {
+    auto tries = MAX_LEVEL_GEN_PLACE_MISSING_KEY_TRIES;
+
+    while (tries-- > 0) {
+      auto kx = PCG_RANDOM_RANGE(border, lg->map_width - border);
+      auto ky = PCG_RANDOM_RANGE(border, lg->map_height - border);
+
+      if (lg->data[ kx ][ ky ].c != CHARMAP_FLOOR) {
         continue;
       }
-      if ((r != nullptr) && (lg->room_entrance == r)) {
-        continue;
-      }
-      if ((r != nullptr) && (lg->room_exit == r)) {
-        continue;
-      }
 
-      auto tries  = MAX_LEVEL_GEN_PLACE_MISSING_KEY_TRIES;
-      auto border = LEVEL_GEN_BORDER_FOR_ITEM_PLACEMENT;
-
-      while (tries-- > 0) {
-        auto kx = PCG_RANDOM_RANGE(border, lg->map_width - border);
-        auto ky = PCG_RANDOM_RANGE(border, lg->map_height - border);
-        auto c  = lg->data[ kx ][ ky ].c;
-        if (c == CHARMAP_FLOOR) {
-          lg->data[ kx ][ ky ].c = CHARMAP_KEY;
-          return;
+      if (strict) {
+        auto *r = lg->data[ kx ][ ky ].room;
+        if ((r != nullptr) && ((r->flags & ROOM_FLAG_LOCKED) != 0U)) {
+          continue;
+        }
+        if ((r != nullptr) && (lg->room_entrance == r)) {
+          continue;
+        }
+        if ((r != nullptr) && (lg->room_exit == r)) {
+          continue;
         }
       }
+
+      lg->data[ kx ][ ky ].c = CHARMAP_KEY;
+      return;
     }
   }
 }
@@ -4742,26 +4749,35 @@ static void level_gen_add_missing_keys(class LevelGen *lg)
 
   std::vector< bpoint > cands[ 4 ];
   size_t                max_quadrant = 0;
+  size_t                max_count    = 0;
 
   for (int y = 1; y < lg->map_height - 1; y++) {
     for (int x = 1; x < lg->map_width - 1; x++) {
       auto c = lg->data[ x ][ y ].c;
-
       if (c != what) {
         continue;
       }
-      int const qx = x / (lg->map_width / 2);
-      int const qy = y / (lg->map_height / 2);
-      int const q  = qx + qy;
+
+      //
+      // Four distinct quadrants, 0..3
+      //
+      int const qx = (x * 2) / lg->map_width;
+      int const qy = (y * 2) / lg->map_height;
+      int const q  = qx + (qy * 2);
 
       cands[ q ].push_back(bpoint(x, y));
-      if (cands[ q ].size() > max_quadrant) {
+
+      //
+      // Track the quadrant with the most things in it (compare counts, not the quadrant index)
+      //
+      if (cands[ q ].size() > max_count) {
+        max_count    = cands[ q ].size();
         max_quadrant = q;
       }
     }
   }
 
-  const auto most_cands = cands[ max_quadrant ];
+  const auto &most_cands = cands[ max_quadrant ];
   if (most_cands.empty()) {
     return false;
   }
@@ -5340,22 +5356,25 @@ static void level_gen_extend_bridges_do(Gamep g, class LevelGenAll *lga, LevelGe
         lg->data[ x ][ y ].c = CHARMAP_CORRIDOR;
       }
 
+      //
+      // Only keep going if there is room in the direction of travel
+      //
       if (lr > 0) {
-        if (x >= 3) {
+        if (x <= lg->map_width - 3) {
           level_gen_extend_bridges_do(g, lga, lg, x + 1, y, lr, ud);
         }
       } else if (lr < 0) {
-        if (x <= lg->map_width - 3) {
+        if (x >= 3) {
           level_gen_extend_bridges_do(g, lga, lg, x - 1, y, lr, ud);
         }
       }
 
       if (ud > 0) {
-        if (y >= 3) {
+        if (y <= lg->map_height - 3) {
           level_gen_extend_bridges_do(g, lga, lg, x, y + 1, lr, ud);
         }
       } else if (ud < 0) {
-        if (y <= lg->map_height - 3) {
+        if (y >= 3) {
           level_gen_extend_bridges_do(g, lga, lg, x, y - 1, lr, ud);
         }
       }
