@@ -322,15 +322,15 @@ static inline void sdl_list_video_size()
   log("SDL: Call SDL_GL_CreateContext(%dx%d)", game_window_pix_width_get(g), game_window_pix_height_get(g));
   sdl.context = SDL_GL_CreateContext(sdl.window);
   if (sdl.context == nullptr) {
-    SDL_ClearError();
     ERR("SDL_GL_CreateContext failed %s", SDL_GetError());
+    SDL_ClearError();
     return false;
   }
 
   log("SDL: Call sdl_compat_gl_make_current()");
   if (sdl_compat_gl_make_current(sdl.window, sdl.context) < 0) {
-    SDL_ClearError();
     ERR("SDL_GL_MakeCurrent failed %s", SDL_GetError());
+    SDL_ClearError();
     return false;
   }
 

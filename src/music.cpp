@@ -212,7 +212,6 @@ void music_update_volume(Gamep g)
   if (name == music_current) {
     return true;
   }
-  music_current = name;
 
   auto *m = find_one(name);
   if (m == nullptr) {
@@ -223,6 +222,7 @@ void music_update_volume(Gamep g)
   }
 
   if (g_opt_tests || g_opt_do_level_gen || g_opt_do_level_select_gen || g_opt_do_room_gen) {
+    music_current = name;
     return true;
   }
 
@@ -247,6 +247,7 @@ void music_update_volume(Gamep g)
     return false;
   }
 
+  music_current = name;
   music_update_volume(g);
 
   DBG("playing %s volume %d", m->name.c_str(), game_music_volume_get(g));

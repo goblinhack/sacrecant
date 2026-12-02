@@ -654,6 +654,9 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   FOR_ALL_THINGS_ON_LEVEL_NO_BREAK_UNSAFE(g, v, l, t)
   {
     auto *tp = thing_tp(t);
+    if (tp == nullptr) [[unlikely]] {
+      continue;
+    }
     auto  at = thing_at(g, v, l, t);
 
     for (auto f = 0; f < THING_FLAG_ENUM_MAX; f++) {

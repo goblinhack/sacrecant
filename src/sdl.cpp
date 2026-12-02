@@ -212,7 +212,7 @@ static void sdl_init_joystick()
   sdl.joy = SDL_JoystickOpen(sdl.joy_index);
   if (sdl.joy != nullptr) {
     log("- Opened Joystick  : %d", sdl.joy_index);
-    log("- Name             : %s", SDL_JoystickNameForIndex(0));
+    log("- Name             : %s", SDL_JoystickNameForIndex(sdl.joy_index));
     log("- Number of Axes   : %d", SDL_JoystickNumAxes(sdl.joy));
     log("- Number of Buttons: %d", SDL_JoystickNumButtons(sdl.joy));
     log("- Number of Balls  : %d", SDL_JoystickNumBalls(sdl.joy));

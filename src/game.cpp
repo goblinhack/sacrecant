@@ -637,6 +637,21 @@ void game_test_init_level(Gamep g, Levelsp v, Levelp *l_out, LevelArrIdx level_a
   log("GAME: test init level");
   TRACE_INDENT();
 
+  //
+  // Validate before use: game_level_get returns nullptr for an out of range index
+  //
+  if (level_arr_idx >= LEVEL_ARR_IDX_MAX) {
+    CROAK("too many levels deep, level_arr_idx %d", level_arr_idx);
+  }
+
+  if ((level_at.x < 0) || (level_at.x >= LEVEL_GRID_ACROSS)) {
+    CROAK("level oob (%d,%d)", level_at.x, level_at.y);
+  }
+
+  if ((level_at.y < 0) || (level_at.y >= LEVEL_GRID_DOWN)) {
+    CROAK("level oob (%d,%d)", level_at.x, level_at.y);
+  }
+
   auto *l = game_level_get(g, v, level_arr_idx);
   if (l_out != nullptr) {
     *l_out = l;
@@ -646,18 +661,6 @@ void game_test_init_level(Gamep g, Levelsp v, Levelp *l_out, LevelArrIdx level_a
 
   if (! level_populate(g, v, l, nullptr, w, h, contents, overrides)) {
     CROAK("level populate failed");
-  }
-
-  if (level_arr_idx >= LEVEL_ARR_IDX_MAX) {
-    CROAK("too many levels deep, level_arr_idx %d", level_arr_idx);
-  }
-
-  if (level_at.x >= LEVEL_GRID_ACROSS) {
-    CROAK("level oob (%d,%d)", level_at.x, level_at.y);
-  }
-
-  if (level_at.y >= LEVEL_GRID_DOWN) {
-    CROAK("level oob (%d,%d)", level_at.x, level_at.y);
   }
 
   //

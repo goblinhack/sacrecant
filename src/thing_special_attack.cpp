@@ -24,6 +24,9 @@ auto thing_special_attack_get_random(Gamep g, Levelsp v, Levelp l, Thingp attack
   }
 
   auto *tp = thing_tp(attacker);
+  if (tp == nullptr) [[unlikely]] {
+    return false;
+  }
 
   if (tp->special_attacks.empty()) {
     return false;
@@ -99,6 +102,9 @@ auto thing_special_attack_get_all(Gamep g, Levelsp v, Levelp l, Thingp me) -> st
   }
 
   auto *tp = thing_tp(me);
+  if (tp == nullptr) [[unlikely]] {
+    return out;
+  }
 
   for (const auto &i : tp->special_attacks) {
     out.push_back(i.second);

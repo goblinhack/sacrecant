@@ -173,6 +173,9 @@
   int initial_damage {};
 
   auto *tp = thing_tp(me);
+  if (tp == nullptr) [[unlikely]] {
+    return 0;
+  }
 
   max_damage     = std::max(max_damage, tp_damage_max(tp));
   initial_damage = max_damage;
@@ -261,6 +264,9 @@
   std::vector< ThingEventType > out;
 
   auto *tp = thing_tp(me);
+  if (tp == nullptr) [[unlikely]] {
+    return out;
+  }
 
   {
     auto tmp = tp_damage_types(tp);

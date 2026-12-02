@@ -1650,6 +1650,13 @@ static auto fragment_alt_flip_horiz(class FragmentAlt *r) -> class FragmentAlt *
 {
   TRACE();
 
+  //
+  // PCG_RANDOM_RANGE(0, 0) yields 0, so indexing an empty vector would be a null deref below
+  //
+  if (f->fragment_alts.empty()) {
+    return nullptr;
+  }
+
   int tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
     auto *a = f->fragment_alts[ PCG_RANDOM_RANGE(0, f->fragment_alts.size()) ];
@@ -3708,6 +3715,13 @@ static void level_gen_connect_adjacent_rooms_with_distance_and_chance(class Leve
               }
 
               //
+              // Both ends must belong to a room; the entrance checks below dereference them
+              //
+              if ((room_a == nullptr) || (room_b == nullptr)) {
+                continue;
+              }
+
+              //
               // Keep connections to the start room minimal
               //
               if (room_a->room_type == ROOM_TYPE_ENTRANCE) {
@@ -5039,7 +5053,8 @@ static void level_gen_add_doors_do(class LevelGen *lg)
 {
   TRACE();
 
-  class Room const *r = nullptr;
+  class Room const *r     = nullptr;
+  bool              found = false;
 
   //
   // Find a random room.
@@ -5066,7 +5081,15 @@ static void level_gen_add_doors_do(class LevelGen *lg)
     if (lg->room_exit == r) {
       continue;
     }
+    found = true;
     break;
+  }
+
+  //
+  // If every try was rejected, r is whatever the last (unsuitable or null) pick was. Do not add doors to it.
+  //
+  if (! found) {
+    return;
   }
 
   //

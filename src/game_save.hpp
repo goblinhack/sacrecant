@@ -628,9 +628,17 @@ auto Game::save(const std::string &file_to_save) -> bool
     wid_progress_bar(this, "Allocating dst buffer...", 0.6F);
   }
 
-  auto *dst = malloc(src_size MALLOC_PAD);
+#ifdef USE_LZ4
+  //
+  // The output buffer must be large enough for incompressible data
+  //
+  long const dst_capacity = LZ4_compressBound(static_cast< int >(src_size));
+#else
+  long const dst_capacity = src_size;
+#endif
+  auto *dst = malloc(dst_capacity MALLOC_PAD);
   if (dst == nullptr) {
-    CROAK("malloc %d failed", (int) src_size);
+    CROAK("malloc %d failed", (int) dst_capacity);
   }
 
   if (need_larger_src_buffer) {
@@ -666,7 +674,7 @@ auto Game::save(const std::string &file_to_save) -> bool
 
 #ifdef USE_LZ4
   const auto *which = "LZ4";
-  dst_size          = LZ4_compress_default(static_cast< const char * >(src), static_cast< char * >(dst), src_size, src_size);
+  dst_size          = LZ4_compress_default(static_cast< const char * >(src), static_cast< char * >(dst), src_size, dst_capacity);
   if (dst_size != 0)
 #else
   auto which  = "LZ0";
@@ -697,6 +705,13 @@ auto Game::save(const std::string &file_to_save) -> bool
         (long) dst_size / (1024 * 1024), //
         dst_size,                        //
         user_visible_time_ms() - start);
+    if (need_larger_src_buffer) {
+      free(src);
+    }
+    free(dst);
+#ifndef USE_LZ4
+    free(wrkmem);
+#endif
     wid_progress_bar_destroy(this);
     return false;
   }
@@ -722,6 +737,13 @@ auto Game::save(const std::string &file_to_save) -> bool
   auto *ofile = fopen(file_to_save.c_str(), "wb");
   if (ofile == nullptr) {
     ERR("failed to open '%s' for writing save file: %s", file_to_save.c_str(), strerror(errno));
+    if (need_larger_src_buffer) {
+      free(src);
+    }
+    free(dst);
+#ifndef USE_LZ4
+    free(wrkmem);
+#endif
     wid_progress_bar_destroy(this);
     return false;
   }
