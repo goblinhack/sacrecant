@@ -67,7 +67,7 @@ static void thing_attack_missed_other(Gamep g, Levelsp v, Levelp l, Thingp attac
   // Player can see the infighting message?
   //
   auto *player = thing_player(g);
-  if (player) {
+  if (player != nullptr) {
     auto damage_name = e.special_attack.name;
 
     std::string by_the_thing;

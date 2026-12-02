@@ -13,6 +13,7 @@
 #include "my_spoint.hpp"
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp"
+#include "my_tile.hpp"
 #include "my_time.hpp"
 #include "my_types.hpp"
 #include "my_ui.hpp"

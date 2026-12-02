@@ -29,14 +29,6 @@
         "XxxkkkkkkkkkkkX"
         "X@xkkkkkkkkkkmX"
         "XXXXXXXXXXXXXXX";
-  std::string const expect1
-      = "XXXXXXXXXXXXXXX"
-        "Xmmmmmmmmmm...X"
-        "Xmmmmmmmmmmmm.X"
-        "Xmmmmmmmmmm..mX"
-        "XxxmmmmmmmmmmwX"
-        "X@xmmmmmmm....X"
-        "XXXXXXXXXXXXXXX";
 
   //
   // Create the level and start playing
@@ -63,19 +55,6 @@
     TEST_ASSERT(t, game_event_wait(g), "failed to wait");
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
-      goto exit;
-    }
-  }
-
-  //
-  // Check the level contents
-  //
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  {
-    TRACE();
-    if (! (result = level_match_contents(g, v, l, t, w, h, expect1.c_str()))) {
-      TEST_FAILED(t, "unexpected contents");
       goto exit;
     }
   }

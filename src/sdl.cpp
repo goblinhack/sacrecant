@@ -749,8 +749,8 @@ void config_game_gfx_update(Gamep g)
   //
   //  Use the full screen instead
   //
-  int       visible_map_tl_x = 0;
-  int       visible_map_br_x = TERM_WIDTH * w;
+  int const visible_map_tl_x = 0;
+  int const visible_map_br_x = TERM_WIDTH * w;
   int const visible_map_tl_y = 0;
   int const visible_map_br_y = TERM_HEIGHT * h;
 

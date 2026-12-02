@@ -72,7 +72,7 @@
     auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
     if (o_id != 0U) {
       auto *it = thing_find(g, v, o_id);
-      if (it) {
+      if (it != nullptr) {
         THING_DBG(g, v, l, it, "cand to remove? (1)");
       }
       if ((it != nullptr) && thing_is_removable_on_err(it)) {
@@ -92,7 +92,7 @@
     auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
     if (o_id != 0U) {
       auto *it = thing_find(g, v, o_id);
-      if (it) {
+      if (it != nullptr) {
         THING_DBG(g, v, l, it, "cand to remove? (2)");
       }
       if ((it != nullptr) && (thing_is_dead(it) || thing_is_removable_when_dead_on_err(it))) {
@@ -111,7 +111,7 @@
     auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
     if (o_id != 0U) {
       auto *it = thing_find(g, v, o_id);
-      if (it) {
+      if (it != nullptr) {
         THING_DBG(g, v, l, it, "cand to remove? (3)");
       }
       if ((it != nullptr) && thing_is_item(it)) {
@@ -130,7 +130,7 @@
     auto o_id = l->thing_id[ at.x ][ at.y ][ slot ];
     if (o_id != 0U) {
       auto *it = thing_find(g, v, o_id);
-      if (it) {
+      if (it != nullptr) {
         THING_DBG(g, v, l, it, "cand to remove? (4)");
       }
       if ((it != nullptr) && thing_is_monst(it) && ! thing_is_boss(it)) {

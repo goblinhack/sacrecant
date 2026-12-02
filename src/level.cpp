@@ -657,7 +657,7 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
     if (tp == nullptr) [[unlikely]] {
       continue;
     }
-    auto  at = thing_at(g, v, l, t);
+    auto at = thing_at(g, v, l, t);
 
     for (auto f = 0; f < THING_FLAG_ENUM_MAX; f++) {
       l->flag[ at.x ][ at.y ][ f ] |= tp->flag[ f ];
