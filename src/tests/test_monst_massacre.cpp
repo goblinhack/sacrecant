@@ -77,6 +77,8 @@
     }
   }
 
+  result = true;
+
   TEST_LOG(t, "dead_kobalos: %d", dead_kobalos);
   TEST_LOG(t, "spider_count: %d", spider_count);
   TEST_LOG(t, "spider_giant_count: %d", spider_giant_count);

@@ -1359,10 +1359,10 @@
   return level_count(g, v, l, is_unused86, p);
 }
 
-[[nodiscard]] auto level_count_is_unused87(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_cannibal(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_unused87, p);
+  return level_count(g, v, l, is_cannibal, p);
 }
 
 [[nodiscard]] auto level_count_is_blocker_trap_activation(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t

@@ -1419,10 +1419,10 @@
   return level_flag_bool(g, v, l, is_unused86, p, me);
 }
 
-[[nodiscard]] auto level_is_unused87_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
+[[nodiscard]] auto level_is_cannibal_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_bool(g, v, l, is_unused87, p, me);
+  return level_flag_bool(g, v, l, is_cannibal, p, me);
 }
 
 [[nodiscard]] auto level_is_blocker_trap_activation_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool

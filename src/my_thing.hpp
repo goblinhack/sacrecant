@@ -1363,7 +1363,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused84(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused85(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused86(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused87(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_cannibal(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;

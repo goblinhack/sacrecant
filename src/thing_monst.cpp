@@ -962,15 +962,35 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
 
   if (thing_is_flesh_eater(me)) {
     if (level_alive_is_flesh(g, v, l, target) != nullptr) {
-      THING_DBG(g, v, l, me, "monst: try attack on flesh");
-      TRACE_INDENT();
+      //
+      // Don't have monsters eating each other of the same species
+      //
+      if (level_is_same_obj_type_at(g, v, l, target, thing_tp(me))) {
+        //
+        // Unless a cannibal
+        //
+        if (thing_is_cannibal(me)) {
+          THING_DBG(g, v, l, me, "monst: try cannibal attack on flesh");
+          TRACE_INDENT();
 
-      if (thing_attack_at(g, v, l, me, target)) {
-        THING_DBG(g, v, l, me, "monst: attack success");
-        return true;
+          if (thing_attack_at(g, v, l, me, target)) {
+            THING_DBG(g, v, l, me, "monst: cannibal attack success");
+            return true;
+          }
+          THING_DBG(g, v, l, me, "monst: cannibal attack missed");
+          return true; // still success of a sort
+        }
+      } else {
+        THING_DBG(g, v, l, me, "monst: try attack on flesh");
+        TRACE_INDENT();
+
+        if (thing_attack_at(g, v, l, me, target)) {
+          THING_DBG(g, v, l, me, "monst: attack success");
+          return true;
+        }
+        THING_DBG(g, v, l, me, "monst: attack missed");
+        return true; // still success of a sort
       }
-      THING_DBG(g, v, l, me, "monst: attack missed");
-      return true; // still success of a sort
     }
   }
 

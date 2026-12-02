@@ -1381,10 +1381,10 @@
   return tp_flag(tp, is_unused86) != 0;
 }
 
-[[nodiscard]] auto tp_is_unused87(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_cannibal(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_unused87) != 0;
+  return tp_flag(tp, is_cannibal) != 0;
 }
 
 [[nodiscard]] auto tp_is_blocker_trap_activation(Tpp tp) -> bool

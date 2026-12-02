@@ -1445,7 +1445,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_unused86) != 0;
 }
 
-[[nodiscard]] auto thing_is_unused87(Thingp t) -> bool
+[[nodiscard]] auto thing_is_cannibal(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -1453,7 +1453,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_unused87) != 0;
+  return tp_flag(thing_tp(t), is_cannibal) != 0;
 }
 
 [[nodiscard]] auto thing_is_blocker_falling(Thingp t) -> bool

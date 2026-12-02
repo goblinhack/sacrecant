@@ -1358,10 +1358,10 @@
   return level_flag(g, v, l, is_unused86, p, me);
 }
 
-[[nodiscard]] auto level_is_unused87(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
+[[nodiscard]] auto level_is_cannibal(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();
-  return level_flag(g, v, l, is_unused87, p, me);
+  return level_flag(g, v, l, is_cannibal, p, me);
 }
 
 [[nodiscard]] auto level_is_blocker_trap_activation(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
