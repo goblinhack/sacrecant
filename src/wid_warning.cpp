@@ -53,21 +53,22 @@ static void wid_warning_destroy()
               case 'Y' :
                 (void) sound_play(g, "keypress");
                 DBG("widget warning: yes");
+                //
+                // Destroy first, so a callback that raises another warning does not have it deleted under it.
+                //
+                wid_warning_destroy();
                 if (callback != nullptr) {
-                  (void) sound_play(g, "keypress");
                   (callback)(g, true);
                 }
-                wid_warning_destroy();
                 break;
               case 'n' :
               case 'N' :
                 (void) sound_play(g, "keypress");
                 DBG("widget warning: no");
+                wid_warning_destroy();
                 if (callback != nullptr) {
-                  (void) sound_play(g, "keypress");
                   (callback)(g, false);
                 }
-                wid_warning_destroy();
                 break;
               case '\n' :
               case 'b' :
@@ -75,12 +76,11 @@ static void wid_warning_destroy()
               case SDLK_ESCAPE :
                 {
                   (void) sound_play(g, "keypress");
+                  wid_warning_destroy();
                   if (callback != nullptr) {
                     DBG("widget warning: default, no");
-                    (void) sound_play(g, "keypress");
                     (callback)(g, false);
                   }
-                  wid_warning_destroy();
                   return true;
                 }
             }
@@ -97,10 +97,10 @@ static void wid_warning_destroy()
   TRACE();
 
   auto callback = reinterpret_cast< wid_warning_callback_t >(wid_get_void_context(w));
+  wid_warning_destroy();
   if (callback != nullptr) {
     (callback)(g, true);
   }
-  wid_warning_destroy();
   return true;
 }
 
@@ -110,10 +110,10 @@ static void wid_warning_destroy()
   TRACE();
 
   auto callback = reinterpret_cast< wid_warning_callback_t >(wid_get_void_context(w));
+  wid_warning_destroy();
   if (callback != nullptr) {
     (callback)(g, false);
   }
-  wid_warning_destroy();
   return true;
 }
 
