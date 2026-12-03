@@ -1049,6 +1049,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_buff(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_burnable(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_burning(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_cannibal(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_carried_unset(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp owner, ThingEvent & /*e*/) -> bool;
 [[nodiscard]] auto thing_is_carried(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_chasm(Thingp t) -> bool;
@@ -1363,7 +1364,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused84(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused85(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused86(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_cannibal(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;

@@ -48,10 +48,9 @@
     return 0;
   }
 
-  if (val < 0) {
-    thing_err(g, v, l, me, "value underflow: %d", val);
-    return 0;
-  }
+  //
+  // Cannot check for 0 here, as boosts have negative values
+  //
 
   game_request_to_remake_ui_set(g);
   ext->_sac_points = val;
@@ -75,6 +74,12 @@
   }
 
   THING_DBG(g, v, l, me, "sac points incr %u", val);
+
+  if (ext->_sac_points + val < 0) {
+    thing_err(g, v, l, me, "value underflow: %d", val);
+    return 0;
+  }
+
   return thing_sac_points_set(g, v, l, me, ext->_sac_points + val);
 }
 
@@ -93,5 +98,11 @@
   }
 
   THING_DBG(g, v, l, me, "sac points decr %u", val);
+
+  if (ext->_sac_points - val < 0) {
+    thing_err(g, v, l, me, "value underflow: %d", val);
+    return 0;
+  }
+
   return thing_sac_points_set(g, v, l, me, ext->_sac_points - val);
 }

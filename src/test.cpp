@@ -522,6 +522,11 @@ void tests_run(Gamep g)
       (void) tp_init();
       if (! skipped) {
         result = t->callback(g, t);
+
+        if (AN_ERROR_OCCURRED()) {
+          result = false;
+          error_clear(g);
+        }
       }
       tp_fini();
 

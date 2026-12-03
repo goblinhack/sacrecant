@@ -721,13 +721,6 @@ void Game::cleanup()
 
   state_change(STATE_INIT, "init");
 
-  //
-  // Clear previous test error
-  //
-  if (g_opt_tests) {
-    error_clear(this);
-  }
-
   wid_console_clear(this);
 
   request_to_remake_ui       = {};

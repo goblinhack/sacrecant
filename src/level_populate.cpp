@@ -842,7 +842,15 @@ static auto level_populate_fixup_biome_underhell(class LevelPopulate &lp, Tpp tp
       auto offset = (w * y) + x;
       Tpp  tp     = nullptr;
 
-      lp.c        = in[ offset ];
+      lp.c = in[ offset ];
+
+      //
+      // This is just a temporary to make sure fragments do not replace walls
+      //
+      if (lp.c == CHARMAP_WALL_DO_NOT_REMOVE) {
+        lp.c = CHARMAP_WALL;
+      }
+
       lp.at       = bpoint(x, y);
       lp.spawn_at = bpoint(x, y) + bpoint(pad_w, pad_h);
 

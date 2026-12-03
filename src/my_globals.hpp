@@ -66,12 +66,11 @@ extern thread_local FILE       *g_log_stdout;
 // Game threads > 0
 //
 enum {
-  MAIN_THREAD   = 0, // newline
-  VISION_THREAD = 99 // newline
+  MAIN_THREAD = 0, // newline
 };
 extern thread_local int g_thread_id;
 
-static inline auto AN_ERROR_OCCURRED() -> bool { return g_errored_thread_id != -1; }
-static inline auto NO_ERROR_OCCURRED() -> bool { return g_errored_thread_id == -1; }
+static inline auto AN_ERROR_OCCURRED() -> bool { return g_err_count != 0; }
+static inline auto NO_ERROR_OCCURRED() -> bool { return g_err_count == 0; }
 
 #endif

@@ -649,52 +649,53 @@ static auto room_flip_horiz(class Room *r) -> class Room *
 [[nodiscard]] static auto level_char_is_traversable(char c) -> bool
 {
   switch (c) {
-    case CHARMAP_BARREL :        return true;
-    case CHARMAP_BORDER :        return false;
-    case CHARMAP_BRAZIER :       return true;
-    case CHARMAP_BRIDGE :        return true;
-    case CHARMAP_CHASM :         return true;
-    case CHARMAP_CHASM_50 :      return true;
-    case CHARMAP_CORRIDOR :      return true;
-    case CHARMAP_DEEP_WATER :    return true;
-    case CHARMAP_DIRT :          return true;
-    case CHARMAP_DOOR_LOCKED :   return true;
-    case CHARMAP_DOOR_SECRET :   return true;
-    case CHARMAP_MAGIC_WALL :    return true;
-    case CHARMAP_DOOR_UNLOCKED : return true;
-    case CHARMAP_EMPTY :         return false;
-    case CHARMAP_ENTRANCE :      return true;
-    case CHARMAP_EXIT :          return true;
-    case CHARMAP_FIRE :          return true;
-    case CHARMAP_FLOOR :         return true;
-    case CHARMAP_FLOOR_50 :      return true;
-    case CHARMAP_FOLIAGE :       return true;
-    case CHARMAP_FUNGUS :        return true;
-    case CHARMAP_GRASS :         return true;
-    case CHARMAP_JOIN :          return true;
-    case CHARMAP_KEY :           return true;
-    case CHARMAP_LAVA :          return true;
-    case CHARMAP_MOB1 :          return true;
-    case CHARMAP_MOB2 :          return true;
-    case CHARMAP_MONST1 :        return true;
-    case CHARMAP_MONST2 :        return true;
-    case CHARMAP_PILLAR :        return false;
-    case CHARMAP_RUBBLE :        return true;
-    case CHARMAP_SPIDERWEB :     return true;
-    case CHARMAP_REEDS :         return true;
-    case CHARMAP_ROCK :          return false;
-    case CHARMAP_SMOKE :         return true;
-    case CHARMAP_STEAM :         return true;
-    case CHARMAP_TELEPORT :      return true;
-    case CHARMAP_TRAP :          return true;
-    case CHARMAP_TREASURE :      return true;
-    case CHARMAP_VAULT :         return false;
-    case CHARMAP_WALL :          return false;
-    case CHARMAP_WATER :         return true;
-    case CHARMAP_WEAPON :        return true;
-    case CHARMAP_TEMPLE :        return true;
-    case CHARMAP_SPELL_STONE :   return true;
-    case CHARMAP_WILDCARD :      return false;
+    case CHARMAP_BARREL :             return true;
+    case CHARMAP_BORDER :             return false;
+    case CHARMAP_BRAZIER :            return true;
+    case CHARMAP_BRIDGE :             return true;
+    case CHARMAP_CHASM :              return true;
+    case CHARMAP_CHASM_50 :           return true;
+    case CHARMAP_CORRIDOR :           return true;
+    case CHARMAP_DEEP_WATER :         return true;
+    case CHARMAP_DIRT :               return true;
+    case CHARMAP_DOOR_LOCKED :        return true;
+    case CHARMAP_DOOR_SECRET :        return true;
+    case CHARMAP_MAGIC_WALL :         return true;
+    case CHARMAP_DOOR_UNLOCKED :      return true;
+    case CHARMAP_EMPTY :              return false;
+    case CHARMAP_ENTRANCE :           return true;
+    case CHARMAP_EXIT :               return true;
+    case CHARMAP_FIRE :               return true;
+    case CHARMAP_FLOOR :              return true;
+    case CHARMAP_FLOOR_50 :           return true;
+    case CHARMAP_FOLIAGE :            return true;
+    case CHARMAP_FUNGUS :             return true;
+    case CHARMAP_GRASS :              return true;
+    case CHARMAP_JOIN :               return true;
+    case CHARMAP_KEY :                return true;
+    case CHARMAP_LAVA :               return true;
+    case CHARMAP_MOB1 :               return true;
+    case CHARMAP_MOB2 :               return true;
+    case CHARMAP_MONST1 :             return true;
+    case CHARMAP_MONST2 :             return true;
+    case CHARMAP_PILLAR :             return false;
+    case CHARMAP_RUBBLE :             return true;
+    case CHARMAP_SPIDERWEB :          return true;
+    case CHARMAP_REEDS :              return true;
+    case CHARMAP_ROCK :               return false;
+    case CHARMAP_SMOKE :              return true;
+    case CHARMAP_STEAM :              return true;
+    case CHARMAP_TELEPORT :           return true;
+    case CHARMAP_TRAP :               return true;
+    case CHARMAP_TREASURE :           return true;
+    case CHARMAP_VAULT :              return false;
+    case CHARMAP_WALL :               return false;
+    case CHARMAP_WALL_DO_NOT_REMOVE : return false;
+    case CHARMAP_WATER :              return true;
+    case CHARMAP_WEAPON :             return true;
+    case CHARMAP_TEMPLE :             return true;
+    case CHARMAP_SPELL_STONE :        return true;
+    case CHARMAP_WILDCARD :           return false;
   }
   return false;
 }
@@ -706,52 +707,53 @@ static auto room_flip_horiz(class Room *r) -> class Room *
   }
 
   switch (c) {
-    case CHARMAP_BARREL :        return false;
-    case CHARMAP_BORDER :        return false;
-    case CHARMAP_BRAZIER :       return false;
-    case CHARMAP_BRIDGE :        return false;
-    case CHARMAP_CHASM :         return false;
-    case CHARMAP_CHASM_50 :      return false;
-    case CHARMAP_CORRIDOR :      return false;
-    case CHARMAP_DEEP_WATER :    return false;
-    case CHARMAP_DIRT :          return false;
-    case CHARMAP_DOOR_LOCKED :   return false;
-    case CHARMAP_DOOR_SECRET :   return false;
-    case CHARMAP_MAGIC_WALL :    return false;
-    case CHARMAP_DOOR_UNLOCKED : return false;
-    case CHARMAP_EMPTY :         return true;
-    case CHARMAP_ENTRANCE :      return false;
-    case CHARMAP_EXIT :          return false;
-    case CHARMAP_FIRE :          return false;
-    case CHARMAP_FLOOR :         return false;
-    case CHARMAP_FLOOR_50 :      return false;
-    case CHARMAP_FOLIAGE :       return true;
-    case CHARMAP_FUNGUS :        return true;
-    case CHARMAP_GRASS :         return true;
-    case CHARMAP_JOIN :          return true;
-    case CHARMAP_KEY :           return false;
-    case CHARMAP_LAVA :          return false;
-    case CHARMAP_MOB1 :          return false;
-    case CHARMAP_MOB2 :          return false;
-    case CHARMAP_MONST1 :        return false;
-    case CHARMAP_MONST2 :        return false;
-    case CHARMAP_PILLAR :        return false;
-    case CHARMAP_RUBBLE :        return false;
-    case CHARMAP_SPIDERWEB :     return false;
-    case CHARMAP_REEDS :         return false;
-    case CHARMAP_ROCK :          return false;
-    case CHARMAP_SMOKE :         return false;
-    case CHARMAP_STEAM :         return false;
-    case CHARMAP_TELEPORT :      return false;
-    case CHARMAP_TRAP :          return false;
-    case CHARMAP_TREASURE :      return false;
-    case CHARMAP_VAULT :         return false;
-    case CHARMAP_WALL :          return false;
-    case CHARMAP_WATER :         return true;
-    case CHARMAP_WEAPON :        return false;
-    case CHARMAP_TEMPLE :        return false;
-    case CHARMAP_SPELL_STONE :   return false;
-    case CHARMAP_WILDCARD :      return false;
+    case CHARMAP_BARREL :             return false;
+    case CHARMAP_BORDER :             return false;
+    case CHARMAP_BRAZIER :            return false;
+    case CHARMAP_BRIDGE :             return false;
+    case CHARMAP_CHASM :              return false;
+    case CHARMAP_CHASM_50 :           return false;
+    case CHARMAP_CORRIDOR :           return false;
+    case CHARMAP_DEEP_WATER :         return false;
+    case CHARMAP_DIRT :               return false;
+    case CHARMAP_DOOR_LOCKED :        return false;
+    case CHARMAP_DOOR_SECRET :        return false;
+    case CHARMAP_MAGIC_WALL :         return false;
+    case CHARMAP_DOOR_UNLOCKED :      return false;
+    case CHARMAP_EMPTY :              return true;
+    case CHARMAP_ENTRANCE :           return false;
+    case CHARMAP_EXIT :               return false;
+    case CHARMAP_FIRE :               return false;
+    case CHARMAP_FLOOR :              return false;
+    case CHARMAP_FLOOR_50 :           return false;
+    case CHARMAP_FOLIAGE :            return true;
+    case CHARMAP_FUNGUS :             return true;
+    case CHARMAP_GRASS :              return true;
+    case CHARMAP_JOIN :               return true;
+    case CHARMAP_KEY :                return false;
+    case CHARMAP_LAVA :               return false;
+    case CHARMAP_MOB1 :               return false;
+    case CHARMAP_MOB2 :               return false;
+    case CHARMAP_MONST1 :             return false;
+    case CHARMAP_MONST2 :             return false;
+    case CHARMAP_PILLAR :             return false;
+    case CHARMAP_RUBBLE :             return false;
+    case CHARMAP_SPIDERWEB :          return false;
+    case CHARMAP_REEDS :              return false;
+    case CHARMAP_ROCK :               return false;
+    case CHARMAP_SMOKE :              return false;
+    case CHARMAP_STEAM :              return false;
+    case CHARMAP_TELEPORT :           return false;
+    case CHARMAP_TRAP :               return false;
+    case CHARMAP_TREASURE :           return false;
+    case CHARMAP_VAULT :              return false;
+    case CHARMAP_WALL :               return false;
+    case CHARMAP_WALL_DO_NOT_REMOVE : return false;
+    case CHARMAP_WATER :              return true;
+    case CHARMAP_WEAPON :             return false;
+    case CHARMAP_TEMPLE :             return false;
+    case CHARMAP_SPELL_STONE :        return false;
+    case CHARMAP_WILDCARD :           return false;
   }
   return false;
 }
@@ -762,52 +764,53 @@ static auto room_flip_horiz(class Room *r) -> class Room *
 [[nodiscard]] static auto level_char_is_tile_blocked_for_fragments(char c) -> bool
 {
   switch (c) {
-    case CHARMAP_BARREL :        return false;
-    case CHARMAP_BORDER :        return true;
-    case CHARMAP_BRAZIER :       return false;
-    case CHARMAP_BRIDGE :        return true;
-    case CHARMAP_CHASM :         return false;
-    case CHARMAP_CHASM_50 :      return false;
-    case CHARMAP_CORRIDOR :      return false;
-    case CHARMAP_DEEP_WATER :    return false;
-    case CHARMAP_DIRT :          return false;
-    case CHARMAP_DOOR_LOCKED :   return true;
-    case CHARMAP_DOOR_SECRET :   return true;
-    case CHARMAP_MAGIC_WALL :    return true;
-    case CHARMAP_DOOR_UNLOCKED : return true;
-    case CHARMAP_EMPTY :         return false;
-    case CHARMAP_ENTRANCE :      return true;
-    case CHARMAP_EXIT :          return true;
-    case CHARMAP_FIRE :          return false;
-    case CHARMAP_FLOOR :         return false;
-    case CHARMAP_FLOOR_50 :      return false;
-    case CHARMAP_FOLIAGE :       return false;
-    case CHARMAP_FUNGUS :        return false;
-    case CHARMAP_GRASS :         return false;
-    case CHARMAP_JOIN :          return false;
-    case CHARMAP_KEY :           return true;
-    case CHARMAP_LAVA :          return false;
-    case CHARMAP_MOB1 :          return false;
-    case CHARMAP_MOB2 :          return false;
-    case CHARMAP_MONST1 :        return false;
-    case CHARMAP_MONST2 :        return false;
-    case CHARMAP_PILLAR :        return false;
-    case CHARMAP_RUBBLE :        return false;
-    case CHARMAP_SPIDERWEB :     return false;
-    case CHARMAP_REEDS :         return false;
-    case CHARMAP_ROCK :          return false;
-    case CHARMAP_SMOKE :         return false;
-    case CHARMAP_STEAM :         return false;
-    case CHARMAP_TELEPORT :      return true;
-    case CHARMAP_TRAP :          return true;
-    case CHARMAP_TREASURE :      return false;
-    case CHARMAP_VAULT :         return true;
-    case CHARMAP_WALL :          return false;
-    case CHARMAP_WATER :         return false;
-    case CHARMAP_WEAPON :        return false;
-    case CHARMAP_TEMPLE :        return true;
-    case CHARMAP_SPELL_STONE :   return true;
-    case CHARMAP_WILDCARD :      return false;
+    case CHARMAP_BARREL :             return false;
+    case CHARMAP_BORDER :             return true;
+    case CHARMAP_BRAZIER :            return false;
+    case CHARMAP_BRIDGE :             return true;
+    case CHARMAP_CHASM :              return false;
+    case CHARMAP_CHASM_50 :           return false;
+    case CHARMAP_CORRIDOR :           return false;
+    case CHARMAP_DEEP_WATER :         return false;
+    case CHARMAP_DIRT :               return false;
+    case CHARMAP_DOOR_LOCKED :        return true;
+    case CHARMAP_DOOR_SECRET :        return true;
+    case CHARMAP_MAGIC_WALL :         return true;
+    case CHARMAP_DOOR_UNLOCKED :      return true;
+    case CHARMAP_EMPTY :              return false;
+    case CHARMAP_ENTRANCE :           return true;
+    case CHARMAP_EXIT :               return true;
+    case CHARMAP_FIRE :               return false;
+    case CHARMAP_FLOOR :              return false;
+    case CHARMAP_FLOOR_50 :           return false;
+    case CHARMAP_FOLIAGE :            return false;
+    case CHARMAP_FUNGUS :             return false;
+    case CHARMAP_GRASS :              return false;
+    case CHARMAP_JOIN :               return false;
+    case CHARMAP_KEY :                return true;
+    case CHARMAP_LAVA :               return false;
+    case CHARMAP_MOB1 :               return false;
+    case CHARMAP_MOB2 :               return false;
+    case CHARMAP_MONST1 :             return false;
+    case CHARMAP_MONST2 :             return false;
+    case CHARMAP_PILLAR :             return false;
+    case CHARMAP_RUBBLE :             return false;
+    case CHARMAP_SPIDERWEB :          return false;
+    case CHARMAP_REEDS :              return false;
+    case CHARMAP_ROCK :               return false;
+    case CHARMAP_SMOKE :              return false;
+    case CHARMAP_STEAM :              return false;
+    case CHARMAP_TELEPORT :           return true;
+    case CHARMAP_TRAP :               return true;
+    case CHARMAP_TREASURE :           return false;
+    case CHARMAP_VAULT :              return true;
+    case CHARMAP_WALL :               return false;
+    case CHARMAP_WALL_DO_NOT_REMOVE : return false;
+    case CHARMAP_WATER :              return false;
+    case CHARMAP_WEAPON :             return false;
+    case CHARMAP_TEMPLE :             return true;
+    case CHARMAP_SPELL_STONE :        return true;
+    case CHARMAP_WILDCARD :           return false;
   }
   return false;
 }
@@ -887,45 +890,46 @@ void room_add(Gamep g, int chance, int room_flags, const char *file, int line, .
     //
     for (auto i = 0; i < room_width; i++) {
       switch (room_line[ i ]) {
-        case CHARMAP_BARREL :        break;
-        case CHARMAP_BRAZIER :       break;
-        case CHARMAP_BRIDGE :        break;
-        case CHARMAP_CHASM :         break;
-        case CHARMAP_CHASM_50 :      break;
-        case CHARMAP_CORRIDOR :      break;
-        case CHARMAP_DEEP_WATER :    break;
-        case CHARMAP_DOOR_LOCKED :   break;
-        case CHARMAP_DOOR_SECRET :   break;
-        case CHARMAP_MAGIC_WALL :    break;
-        case CHARMAP_DOOR_UNLOCKED : break;
-        case CHARMAP_EMPTY :         break;
-        case CHARMAP_FLOOR :         break;
-        case CHARMAP_FLOOR_50 :      break;
-        case CHARMAP_FOLIAGE :       break;
-        case CHARMAP_FUNGUS :        break;
-        case CHARMAP_REEDS :         break;
-        case CHARMAP_GRASS :         break;
-        case CHARMAP_JOIN :          break;
-        case CHARMAP_KEY :           break;
-        case CHARMAP_LAVA :          break;
-        case CHARMAP_MOB1 :          break;
-        case CHARMAP_MOB2 :          break;
-        case CHARMAP_MONST1 :        break;
-        case CHARMAP_MONST2 :        break;
-        case CHARMAP_PILLAR :        break;
-        case CHARMAP_RUBBLE :        break;
-        case CHARMAP_SPIDERWEB :     break;
-        case CHARMAP_TELEPORT :      break;
-        case CHARMAP_TRAP :          break;
-        case CHARMAP_TREASURE :      break;
-        case CHARMAP_WALL :          break;
-        case CHARMAP_VAULT :         break;
-        case CHARMAP_WATER :         break;
-        case CHARMAP_ROCK :          break;
-        case CHARMAP_DIRT :          break;
-        case CHARMAP_FIRE :          break;
-        case CHARMAP_TEMPLE :        break;
-        case CHARMAP_SPELL_STONE :   break;
+        case CHARMAP_BARREL :             break;
+        case CHARMAP_BRAZIER :            break;
+        case CHARMAP_BRIDGE :             break;
+        case CHARMAP_CHASM :              break;
+        case CHARMAP_CHASM_50 :           break;
+        case CHARMAP_CORRIDOR :           break;
+        case CHARMAP_DEEP_WATER :         break;
+        case CHARMAP_DOOR_LOCKED :        break;
+        case CHARMAP_DOOR_SECRET :        break;
+        case CHARMAP_MAGIC_WALL :         break;
+        case CHARMAP_DOOR_UNLOCKED :      break;
+        case CHARMAP_EMPTY :              break;
+        case CHARMAP_FLOOR :              break;
+        case CHARMAP_FLOOR_50 :           break;
+        case CHARMAP_FOLIAGE :            break;
+        case CHARMAP_FUNGUS :             break;
+        case CHARMAP_REEDS :              break;
+        case CHARMAP_GRASS :              break;
+        case CHARMAP_JOIN :               break;
+        case CHARMAP_KEY :                break;
+        case CHARMAP_LAVA :               break;
+        case CHARMAP_MOB1 :               break;
+        case CHARMAP_MOB2 :               break;
+        case CHARMAP_MONST1 :             break;
+        case CHARMAP_MONST2 :             break;
+        case CHARMAP_PILLAR :             break;
+        case CHARMAP_RUBBLE :             break;
+        case CHARMAP_SPIDERWEB :          break;
+        case CHARMAP_TELEPORT :           break;
+        case CHARMAP_TRAP :               break;
+        case CHARMAP_TREASURE :           break;
+        case CHARMAP_WALL :               break;
+        case CHARMAP_WALL_DO_NOT_REMOVE : break;
+        case CHARMAP_VAULT :              break;
+        case CHARMAP_WATER :              break;
+        case CHARMAP_ROCK :               break;
+        case CHARMAP_DIRT :               break;
+        case CHARMAP_FIRE :               break;
+        case CHARMAP_TEMPLE :             break;
+        case CHARMAP_SPELL_STONE :        break;
         case CHARMAP_EXIT :
           if ((exit_count++) != 0) {
             CROAK("room has too many exits in room @ %s:%d", file, line);
@@ -1552,46 +1556,47 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
     //
     for (auto i = 0; i < fragment_alt_width; i++) {
       switch (fragment_alt_line[ i ]) {
-        case CHARMAP_BARREL :        break;
-        case CHARMAP_BRAZIER :       break;
-        case CHARMAP_BRIDGE :        break;
-        case CHARMAP_CHASM :         break;
-        case CHARMAP_CHASM_50 :      break;
-        case CHARMAP_CORRIDOR :      break;
-        case CHARMAP_DEEP_WATER :    break;
-        case CHARMAP_DOOR_LOCKED :   break;
-        case CHARMAP_DOOR_SECRET :   break;
-        case CHARMAP_MAGIC_WALL :    break;
-        case CHARMAP_DOOR_UNLOCKED : break;
-        case CHARMAP_EMPTY :         break;
-        case CHARMAP_ENTRANCE :      break;
-        case CHARMAP_EXIT :          break;
-        case CHARMAP_FLOOR :         break;
-        case CHARMAP_DIRT :          break;
-        case CHARMAP_FLOOR_50 :      break;
-        case CHARMAP_FOLIAGE :       break;
-        case CHARMAP_FUNGUS :        break;
-        case CHARMAP_REEDS :         break;
-        case CHARMAP_GRASS :         break;
-        case CHARMAP_JOIN :          break;
-        case CHARMAP_KEY :           break;
-        case CHARMAP_LAVA :          break;
-        case CHARMAP_MOB1 :          break;
-        case CHARMAP_MOB2 :          break;
-        case CHARMAP_MONST1 :        break;
-        case CHARMAP_MONST2 :        break;
-        case CHARMAP_PILLAR :        break;
-        case CHARMAP_RUBBLE :        break;
-        case CHARMAP_SPIDERWEB :     break;
-        case CHARMAP_TELEPORT :      break;
-        case CHARMAP_TRAP :          break;
-        case CHARMAP_TREASURE :      break;
-        case CHARMAP_WALL :          break;
-        case CHARMAP_VAULT :         break;
-        case CHARMAP_WATER :         break;
-        case CHARMAP_FIRE :          break;
-        case CHARMAP_ROCK :          break;
-        default :                    CROAK("fragment_alt has unknown char [%c] in fragment_alt @ %s:%d", fragment_alt_line[ i ], file, line); return false;
+        case CHARMAP_BARREL :             break;
+        case CHARMAP_BRAZIER :            break;
+        case CHARMAP_BRIDGE :             break;
+        case CHARMAP_CHASM :              break;
+        case CHARMAP_CHASM_50 :           break;
+        case CHARMAP_CORRIDOR :           break;
+        case CHARMAP_DEEP_WATER :         break;
+        case CHARMAP_DOOR_LOCKED :        break;
+        case CHARMAP_DOOR_SECRET :        break;
+        case CHARMAP_MAGIC_WALL :         break;
+        case CHARMAP_DOOR_UNLOCKED :      break;
+        case CHARMAP_EMPTY :              break;
+        case CHARMAP_ENTRANCE :           break;
+        case CHARMAP_EXIT :               break;
+        case CHARMAP_FLOOR :              break;
+        case CHARMAP_DIRT :               break;
+        case CHARMAP_FLOOR_50 :           break;
+        case CHARMAP_FOLIAGE :            break;
+        case CHARMAP_FUNGUS :             break;
+        case CHARMAP_REEDS :              break;
+        case CHARMAP_GRASS :              break;
+        case CHARMAP_JOIN :               break;
+        case CHARMAP_KEY :                break;
+        case CHARMAP_LAVA :               break;
+        case CHARMAP_MOB1 :               break;
+        case CHARMAP_MOB2 :               break;
+        case CHARMAP_MONST1 :             break;
+        case CHARMAP_MONST2 :             break;
+        case CHARMAP_PILLAR :             break;
+        case CHARMAP_RUBBLE :             break;
+        case CHARMAP_SPIDERWEB :          break;
+        case CHARMAP_TELEPORT :           break;
+        case CHARMAP_TRAP :               break;
+        case CHARMAP_TREASURE :           break;
+        case CHARMAP_WALL :               break;
+        case CHARMAP_WALL_DO_NOT_REMOVE : break;
+        case CHARMAP_VAULT :              break;
+        case CHARMAP_WATER :              break;
+        case CHARMAP_FIRE :               break;
+        case CHARMAP_ROCK :               break;
+        default :                         CROAK("fragment_alt has unknown char [%c] in fragment_alt @ %s:%d", fragment_alt_line[ i ], file, line); return false;
       }
     }
 
@@ -1944,46 +1949,47 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
     //
     for (auto i = 0; i < fragment_width; i++) {
       switch (fragment_line[ i ]) {
-        case CHARMAP_BARREL :        break;
-        case CHARMAP_BRAZIER :       break;
-        case CHARMAP_BRIDGE :        break;
-        case CHARMAP_CHASM :         break;
-        case CHARMAP_CHASM_50 :      break;
-        case CHARMAP_CORRIDOR :      break;
-        case CHARMAP_DEEP_WATER :    break;
-        case CHARMAP_DOOR_LOCKED :   break;
-        case CHARMAP_DOOR_SECRET :   break;
-        case CHARMAP_MAGIC_WALL :    break;
-        case CHARMAP_DOOR_UNLOCKED : break;
-        case CHARMAP_EMPTY :         break;
-        case CHARMAP_ENTRANCE :      break;
-        case CHARMAP_EXIT :          break;
-        case CHARMAP_FLOOR :         break;
-        case CHARMAP_FLOOR_50 :      break;
-        case CHARMAP_FOLIAGE :       break;
-        case CHARMAP_FUNGUS :        break;
-        case CHARMAP_REEDS :         break;
-        case CHARMAP_GRASS :         break;
-        case CHARMAP_JOIN :          break;
-        case CHARMAP_KEY :           break;
-        case CHARMAP_LAVA :          break;
-        case CHARMAP_MOB1 :          break;
-        case CHARMAP_MOB2 :          break;
-        case CHARMAP_MONST1 :        break;
-        case CHARMAP_MONST2 :        break;
-        case CHARMAP_PILLAR :        break;
-        case CHARMAP_RUBBLE :        break;
-        case CHARMAP_SPIDERWEB :     break;
-        case CHARMAP_TELEPORT :      break;
-        case CHARMAP_TRAP :          break;
-        case CHARMAP_TREASURE :      break;
-        case CHARMAP_WALL :          break;
-        case CHARMAP_VAULT :         break;
-        case CHARMAP_WATER :         break;
-        case CHARMAP_WILDCARD :      break;
-        case CHARMAP_ROCK :          break;
-        case CHARMAP_FIRE :          break;
-        default :                    CROAK("fragment has unknown char [%c] in fragment @ %s:%d", fragment_line[ i ], file, line); return false;
+        case CHARMAP_BARREL :             break;
+        case CHARMAP_BRAZIER :            break;
+        case CHARMAP_BRIDGE :             break;
+        case CHARMAP_CHASM :              break;
+        case CHARMAP_CHASM_50 :           break;
+        case CHARMAP_CORRIDOR :           break;
+        case CHARMAP_DEEP_WATER :         break;
+        case CHARMAP_DOOR_LOCKED :        break;
+        case CHARMAP_DOOR_SECRET :        break;
+        case CHARMAP_MAGIC_WALL :         break;
+        case CHARMAP_DOOR_UNLOCKED :      break;
+        case CHARMAP_EMPTY :              break;
+        case CHARMAP_ENTRANCE :           break;
+        case CHARMAP_EXIT :               break;
+        case CHARMAP_FLOOR :              break;
+        case CHARMAP_FLOOR_50 :           break;
+        case CHARMAP_FOLIAGE :            break;
+        case CHARMAP_FUNGUS :             break;
+        case CHARMAP_REEDS :              break;
+        case CHARMAP_GRASS :              break;
+        case CHARMAP_JOIN :               break;
+        case CHARMAP_KEY :                break;
+        case CHARMAP_LAVA :               break;
+        case CHARMAP_MOB1 :               break;
+        case CHARMAP_MOB2 :               break;
+        case CHARMAP_MONST1 :             break;
+        case CHARMAP_MONST2 :             break;
+        case CHARMAP_PILLAR :             break;
+        case CHARMAP_RUBBLE :             break;
+        case CHARMAP_SPIDERWEB :          break;
+        case CHARMAP_TELEPORT :           break;
+        case CHARMAP_TRAP :               break;
+        case CHARMAP_TREASURE :           break;
+        case CHARMAP_WALL :               break;
+        case CHARMAP_WALL_DO_NOT_REMOVE : break;
+        case CHARMAP_VAULT :              break;
+        case CHARMAP_WATER :              break;
+        case CHARMAP_WILDCARD :           break;
+        case CHARMAP_ROCK :               break;
+        case CHARMAP_FIRE :               break;
+        default :                         CROAK("fragment has unknown char [%c] in fragment @ %s:%d", fragment_line[ i ], file, line); return false;
       }
     }
 
@@ -2315,48 +2321,49 @@ void level_fixed_add(Gamep g, int chance, LevelType level_type, const std::strin
     for (auto i = 0; i < level_width; i++) {
       auto c = level_line[ i ];
       switch (c) {
-        case CHARMAP_BARREL :        break;
-        case CHARMAP_BRAZIER :       break;
-        case CHARMAP_BRIDGE :        break;
-        case CHARMAP_CHASM :         break;
-        case CHARMAP_CHASM_50 :      break;
-        case CHARMAP_CORRIDOR :      break;
-        case CHARMAP_DEEP_WATER :    break;
-        case CHARMAP_DOOR_SECRET :   break;
-        case CHARMAP_MAGIC_WALL :    break;
-        case CHARMAP_DIRT :          break;
-        case CHARMAP_DOOR_UNLOCKED : break;
-        case CHARMAP_DOOR_LOCKED :   break;
-        case CHARMAP_EMPTY :         break;
-        case CHARMAP_FLOOR :         break;
-        case CHARMAP_FLOOR_50 :      break;
-        case CHARMAP_FOLIAGE :       break;
-        case CHARMAP_REEDS :         break;
-        case CHARMAP_GRASS :         break;
-        case CHARMAP_JOIN :          break;
-        case CHARMAP_KEY :           break;
-        case CHARMAP_LAVA :          break;
-        case CHARMAP_MOB1 :          break;
-        case CHARMAP_MOB2 :          break;
-        case CHARMAP_MONST1 :        break;
-        case CHARMAP_MONST2 :        break;
-        case CHARMAP_PILLAR :        break;
-        case CHARMAP_RUBBLE :        break;
-        case CHARMAP_SPIDERWEB :     break;
-        case CHARMAP_TELEPORT :      break;
-        case CHARMAP_TRAP :          break;
-        case CHARMAP_TREASURE :      break;
-        case CHARMAP_WALL :          break;
-        case CHARMAP_VAULT :         break;
-        case CHARMAP_WATER :         break;
-        case CHARMAP_STEAM :         break;
-        case CHARMAP_SMOKE :         break;
-        case CHARMAP_ROCK :          break;
-        case CHARMAP_FUNGUS :        break;
-        case CHARMAP_BORDER :        break;
-        case CHARMAP_TEMPLE :        break;
-        case CHARMAP_SPELL_STONE :   break;
-        case CHARMAP_FIRE :          break;
+        case CHARMAP_BARREL :             break;
+        case CHARMAP_BRAZIER :            break;
+        case CHARMAP_BRIDGE :             break;
+        case CHARMAP_CHASM :              break;
+        case CHARMAP_CHASM_50 :           break;
+        case CHARMAP_CORRIDOR :           break;
+        case CHARMAP_DEEP_WATER :         break;
+        case CHARMAP_DOOR_SECRET :        break;
+        case CHARMAP_MAGIC_WALL :         break;
+        case CHARMAP_DIRT :               break;
+        case CHARMAP_DOOR_UNLOCKED :      break;
+        case CHARMAP_DOOR_LOCKED :        break;
+        case CHARMAP_EMPTY :              break;
+        case CHARMAP_FLOOR :              break;
+        case CHARMAP_FLOOR_50 :           break;
+        case CHARMAP_FOLIAGE :            break;
+        case CHARMAP_REEDS :              break;
+        case CHARMAP_GRASS :              break;
+        case CHARMAP_JOIN :               break;
+        case CHARMAP_KEY :                break;
+        case CHARMAP_LAVA :               break;
+        case CHARMAP_MOB1 :               break;
+        case CHARMAP_MOB2 :               break;
+        case CHARMAP_MONST1 :             break;
+        case CHARMAP_MONST2 :             break;
+        case CHARMAP_PILLAR :             break;
+        case CHARMAP_RUBBLE :             break;
+        case CHARMAP_SPIDERWEB :          break;
+        case CHARMAP_TELEPORT :           break;
+        case CHARMAP_TRAP :               break;
+        case CHARMAP_TREASURE :           break;
+        case CHARMAP_WALL :               break;
+        case CHARMAP_WALL_DO_NOT_REMOVE : break;
+        case CHARMAP_VAULT :              break;
+        case CHARMAP_WATER :              break;
+        case CHARMAP_STEAM :              break;
+        case CHARMAP_SMOKE :              break;
+        case CHARMAP_ROCK :               break;
+        case CHARMAP_FUNGUS :             break;
+        case CHARMAP_BORDER :             break;
+        case CHARMAP_TEMPLE :             break;
+        case CHARMAP_SPELL_STONE :        break;
+        case CHARMAP_FIRE :               break;
         case CHARMAP_EXIT :
           if ((exit_count++) != 0) {
             if (level_type == LEVEL_TYPE_NORMAL) {
@@ -2648,8 +2655,9 @@ static void level_gen_dump(LevelGen *lg, const char *msg)
           case CHARMAP_BRIDGE :
           case CHARMAP_LAVA :
           case CHARMAP_WALL :
+          case CHARMAP_WALL_DO_NOT_REMOVE :
           case CHARMAP_VAULT :
-          case CHARMAP_EMPTY :         break;
+          case CHARMAP_EMPTY :              break;
           case CHARMAP_BARREL :
           case CHARMAP_BRAZIER :
           case CHARMAP_CORRIDOR :
@@ -3299,6 +3307,7 @@ static void level_gen_blob(Gamep g, LevelGen *lg, char c)
           case CHARMAP_TRAP :
           case CHARMAP_TREASURE :
           case CHARMAP_WALL :
+          case CHARMAP_WALL_DO_NOT_REMOVE :
           case CHARMAP_VAULT :
           case CHARMAP_WILDCARD :
             //
@@ -4233,6 +4242,7 @@ static void level_gen_add_foliage_around_secret_doors(Gamep g, class LevelGen *l
         case CHARMAP_CHASM_50 :
         case CHARMAP_EMPTY :
         case CHARMAP_WALL :
+        case CHARMAP_WALL_DO_NOT_REMOVE :
         case CHARMAP_BRAZIER :
         case CHARMAP_BRIDGE :
         case CHARMAP_CORRIDOR :
@@ -4251,7 +4261,7 @@ static void level_gen_add_foliage_around_secret_doors(Gamep g, class LevelGen *l
         case CHARMAP_SPIDERWEB :
         case CHARMAP_MAGIC_WALL :
         case CHARMAP_MONST1 :
-        case CHARMAP_MONST2 :        break;
+        case CHARMAP_MONST2 :             break;
         case CHARMAP_VAULT :
         case CHARMAP_DOOR_SECRET :
           for (int dy = -2; dy <= 2; dy++) {
@@ -5347,33 +5357,34 @@ static void level_gen_extend_bridges_do(Gamep g, class LevelGenAll *lga, LevelGe
   }
 
   switch (lg->data[ x ][ y ].c) {
-    case CHARMAP_CHASM_50 :      break;
-    case CHARMAP_CORRIDOR :      break;
-    case CHARMAP_DEEP_WATER :    break;
-    case CHARMAP_FLOOR :         break;
-    case CHARMAP_FLOOR_50 :      break;
-    case CHARMAP_JOIN :          break;
-    case CHARMAP_KEY :           break;
-    case CHARMAP_MOB1 :          break;
-    case CHARMAP_MOB2 :          break;
-    case CHARMAP_MONST1 :        break;
-    case CHARMAP_MONST2 :        break;
-    case CHARMAP_PILLAR :        break;
-    case CHARMAP_TELEPORT :      break;
-    case CHARMAP_TRAP :          break;
-    case CHARMAP_FIRE :          break;
-    case CHARMAP_EXIT :          break;
-    case CHARMAP_MAGIC_WALL :    break;
-    case CHARMAP_ENTRANCE :      break;
-    case CHARMAP_DOOR_LOCKED :   break;
-    case CHARMAP_DOOR_SECRET :   break;
-    case CHARMAP_DOOR_UNLOCKED : break;
-    case CHARMAP_BARREL :        break;
-    case CHARMAP_BRAZIER :       break;
-    case CHARMAP_VAULT :         break;
-    case CHARMAP_WALL :          break;
-    case CHARMAP_SPIDERWEB :     break;
-    case CHARMAP_TREASURE :      break;
+    case CHARMAP_CHASM_50 :           break;
+    case CHARMAP_CORRIDOR :           break;
+    case CHARMAP_DEEP_WATER :         break;
+    case CHARMAP_FLOOR :              break;
+    case CHARMAP_FLOOR_50 :           break;
+    case CHARMAP_JOIN :               break;
+    case CHARMAP_KEY :                break;
+    case CHARMAP_MOB1 :               break;
+    case CHARMAP_MOB2 :               break;
+    case CHARMAP_MONST1 :             break;
+    case CHARMAP_MONST2 :             break;
+    case CHARMAP_PILLAR :             break;
+    case CHARMAP_TELEPORT :           break;
+    case CHARMAP_TRAP :               break;
+    case CHARMAP_FIRE :               break;
+    case CHARMAP_EXIT :               break;
+    case CHARMAP_MAGIC_WALL :         break;
+    case CHARMAP_ENTRANCE :           break;
+    case CHARMAP_DOOR_LOCKED :        break;
+    case CHARMAP_DOOR_SECRET :        break;
+    case CHARMAP_DOOR_UNLOCKED :      break;
+    case CHARMAP_BARREL :             break;
+    case CHARMAP_BRAZIER :            break;
+    case CHARMAP_VAULT :              break;
+    case CHARMAP_WALL :               break;
+    case CHARMAP_WALL_DO_NOT_REMOVE : break;
+    case CHARMAP_SPIDERWEB :          break;
+    case CHARMAP_TREASURE :           break;
     case CHARMAP_GRASS :
     case CHARMAP_RUBBLE :
     case CHARMAP_FOLIAGE :
