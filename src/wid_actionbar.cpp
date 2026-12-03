@@ -393,10 +393,6 @@ static void wid_actionbar_cast_over_end(Gamep g, Widp w)
     return true;
   }
 
-  if (! game_time_have_x_tenths_passed_since(1, wid_last_key_repeat)) {
-    return true;
-  }
-
   wid_last_key_repeat = game_time_ms_cached();
 
   auto *v = game_levels_get(g);
@@ -1341,6 +1337,7 @@ void wid_actionbar_fini(Gamep g)
 {
   TRACE();
   wid_destroy(g, &wid_actionbar);
+  wid_actionbar_container = {};
 
   delete wid_over_save;
   wid_over_save = nullptr;
@@ -1352,6 +1349,8 @@ void wid_actionbar_fini(Gamep g)
   wid_over_inventory = nullptr;
   delete wid_over_learn;
   wid_over_learn = nullptr;
+  delete wid_over_cast;
+  wid_over_cast = nullptr;
   delete wid_over_ascend;
   wid_over_ascend = nullptr;
   delete wid_over_fire;

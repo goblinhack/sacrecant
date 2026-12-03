@@ -48,6 +48,11 @@
     return 0;
   }
 
+  if (val < 0) {
+    thing_err(g, v, l, me, "value underflow: %d", val);
+    return 0;
+  }
+
   game_request_to_remake_ui_set(g);
   ext->_sac_points = val;
 

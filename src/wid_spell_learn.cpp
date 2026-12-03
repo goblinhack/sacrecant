@@ -102,7 +102,20 @@ static void wid_spell_upgrade_remove(Thingp spell, const std::string &upgrade)
 {
   TRACE();
 
-  wid_spell_upgrades[ spell ].erase(upgrade);
+  auto found = wid_spell_upgrades.find(spell);
+  if (found == wid_spell_upgrades.end()) {
+    return;
+  }
+
+  found->second.erase(upgrade);
+
+  //
+  // An empty entry would make wid_spell_upgrades.empty() false, so the "Upgrade?" button would
+  // stay up with nothing selected.
+  //
+  if (found->second.empty()) {
+    wid_spell_upgrades.erase(found);
+  }
 }
 
 static void wid_spell_checkout(Gamep g)
@@ -156,6 +169,12 @@ static void wid_spell_checkout(Gamep g)
         //
         topcon(UI_WARN_FMT_STR "You fail to learn %s and add it to your spellbook!" UI_RESET_FMT, string_capitalize_all(name).c_str());
         topcon("You have not been charged for this transaction!");
+
+        //
+        // The spell was spawned at the player's feet but never made it into the spellbook, so do
+        // not leave it lying around on the level.
+        //
+        thing_fini(g, v, l, spell);
       }
     } else {
       //

@@ -34,18 +34,27 @@ static void wid_leftbar_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, 
   }
 }
 
-static void wid_leftbar_over_end(Gamep g, Widp w)
+static void wid_leftbar_over_end(Gamep g, Widp w) { TRACE(); }
+
+static void wid_leftbar_tick(Gamep g, Widp w)
 {
   TRACE();
 
-  if (user_visible_time_ms() - wid_leftbar_last_change_ms < 100) {
+  if (wid_over == wid_leftbar->wid_popup_container) {
+    wid_leftbar_last_change_ms = user_visible_time_ms();
     return;
   }
 
-  if (wid_leftbar_detail) {
-    wid_leftbar_detail = false;
-    (void) wid_leftbar_create_window(g);
+  if (user_visible_time_ms() - wid_leftbar_last_change_ms < 2000) {
+    return;
   }
+
+  if (! wid_leftbar_detail) {
+    return;
+  }
+
+  wid_leftbar_detail = false;
+  (void) wid_leftbar_create_window(g);
 }
 
 [[nodiscard]] static auto wid_leftbar_create_window(Gamep g) -> bool
@@ -156,6 +165,7 @@ static void wid_leftbar_over_end(Gamep g, Widp w)
   wid_set_on_mouse_over_begin(wid_leftbar->wid_popup_container, wid_leftbar_over_begin);
   wid_set_on_mouse_over_end(wid_leftbar->wid_popup_container, wid_leftbar_over_end);
   wid_set_ignore_scroll_events(wid_leftbar->wid_popup_container, true);
+  wid_set_on_tick(wid_leftbar->wid_popup_container, wid_leftbar_tick);
 
   return true;
 }
