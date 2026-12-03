@@ -104,7 +104,7 @@ auto wid_arcana_bio_mouse_over_begin(Gamep g) -> WidPopup *
   w->log(g, UI_INFO2_FMT_STR "With this Arcana, you specialize in creating living things, plant summoning, healing of allies etc...\n",
          TEXT_FORMAT_LHS);
   wid_arcana_common_mouse_over_begin(g, w);
-  w->log(g, UI_WARN_FMT_STR "Specializing in Necromancy will make Biomancy spells more costly.\n", TEXT_FORMAT_LHS);
+  w->log(g, UI_WARN_FMT_STR "Specializing in Biomancy will make Necromancy spells more costly.\n", TEXT_FORMAT_LHS);
   w->compress(g);
 
   level_cursor_path_reset(g);
@@ -129,7 +129,7 @@ auto wid_arcana_necro_mouse_over_begin(Gamep g) -> WidPopup *
   w->log(g, UI_INFO2_FMT_STR "With this, the darkest of Arcana, you specialize in all things dead, undead summoning, finger of death etc...\n",
          TEXT_FORMAT_LHS);
   wid_arcana_common_mouse_over_begin(g, w);
-  w->log(g, UI_WARN_FMT_STR "Specializing in Biomancy will make Necromancy spells more costly.\n", TEXT_FORMAT_LHS);
+  w->log(g, UI_WARN_FMT_STR "Specializing in Necromancy will make Biomancy spells more costly.\n", TEXT_FORMAT_LHS);
   w->compress(g);
 
   level_cursor_path_reset(g);
