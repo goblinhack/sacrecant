@@ -56,6 +56,7 @@
   if (!tp_load_cursor_path()) { return false; }
   if (!tp_load_death_fungus()) { return false; }
   if (!tp_load_debuff_bad_luck()) { return false; }
+  if (!tp_load_debuff_enthrall()) { return false; }
   if (!tp_load_debuff_holding()) { return false; }
   if (!tp_load_debuff_poison()) { return false; }
   if (!tp_load_dirt()) { return false; }
@@ -64,6 +65,7 @@
   if (!tp_load_door_unlocked()) { return false; }
   if (!tp_load_effect_attack()) { return false; }
   if (!tp_load_effect_blood()) { return false; }
+  if (!tp_load_effect_enthrall()) { return false; }
   if (!tp_load_effect_holding()) { return false; }
   if (!tp_load_effect_orange_explosion()) { return false; }
   if (!tp_load_effect_protection()) { return false; }
@@ -169,12 +171,12 @@
   if (!tp_load_spell_cloud_death()) { return false; }
   if (!tp_load_spell_deep_cover()) { return false; }
   if (!tp_load_spell_dispel_obstacles()) { return false; }
+  if (!tp_load_spell_enthrall_monst()) { return false; }
   if (!tp_load_spell_fungus_amongus()) { return false; }
   if (!tp_load_spell_hellish_onslaught()) { return false; }
   if (!tp_load_spell_holding()) { return false; }
   if (!tp_load_spell_level_warp()) { return false; }
   if (!tp_load_spell_poison_spray()) { return false; }
-  if (!tp_load_spell_possess_monst()) { return false; }
   if (!tp_load_spell_stone()) { return false; }
   if (!tp_load_spell_watery_grave()) { return false; }
   if (!tp_load_spell_wildfire_storm()) { return false; }

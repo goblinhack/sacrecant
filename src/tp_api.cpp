@@ -1369,16 +1369,16 @@
   return tp_flag(tp, is_unused84) != 0;
 }
 
-[[nodiscard]] auto tp_is_unused85(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_enthralled(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_unused85) != 0;
+  return tp_flag(tp, is_enthralled) != 0;
 }
 
-[[nodiscard]] auto tp_is_unused86(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_effect_enthrall(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_unused86) != 0;
+  return tp_flag(tp, is_effect_enthrall) != 0;
 }
 
 [[nodiscard]] auto tp_is_cannibal(Tpp tp) -> bool
@@ -1417,10 +1417,10 @@
   return tp_flag(tp, is_effect_holding) != 0;
 }
 
-[[nodiscard]] auto tp_is_one_per_tile_only(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_one_per_tile(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_one_per_tile_only) != 0;
+  return tp_flag(tp, is_one_per_tile) != 0;
 }
 
 [[nodiscard]] auto tp_is_able_to_collect_spell_stones(Tpp tp) -> bool

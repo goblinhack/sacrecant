@@ -1347,16 +1347,16 @@
   return level_count(g, v, l, is_unused84, p);
 }
 
-[[nodiscard]] auto level_count_is_unused85(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_enthralled(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_unused85, p);
+  return level_count(g, v, l, is_enthralled, p);
 }
 
-[[nodiscard]] auto level_count_is_unused86(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_effect_enthrall(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_unused86, p);
+  return level_count(g, v, l, is_effect_enthrall, p);
 }
 
 [[nodiscard]] auto level_count_is_cannibal(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
@@ -1395,10 +1395,10 @@
   return level_count(g, v, l, is_effect_holding, p);
 }
 
-[[nodiscard]] auto level_count_is_one_per_tile_only(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_one_per_tile(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_one_per_tile_only, p);
+  return level_count(g, v, l, is_one_per_tile, p);
 }
 
 [[nodiscard]] auto level_count_is_able_to_collect_spell_stones(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t

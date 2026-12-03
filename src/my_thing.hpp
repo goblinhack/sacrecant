@@ -56,7 +56,7 @@ using ThingIdPacked = union {
 /* begin shell marker1 */
 /* shell printf "#define THING_HOOK_MAX " */
 /* shell find . -name "*.cpp" | xargs grep "tp_flag_set(tp, is_hook);" | wc -l */
-#define THING_HOOK_MAX 31
+#define THING_HOOK_MAX 32
 /* end shell marker1 */
 
 //
@@ -1101,6 +1101,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_edible(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_effect_attack(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_effect_blood(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_effect_enthrall(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_effect_holding(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_effect_orange_explosion(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_effect_protection(Thingp t) -> bool;
@@ -1111,6 +1112,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_effect(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_engulfed_try_unset(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
 [[nodiscard]] auto thing_is_ensnared_try_unset(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
+[[nodiscard]] auto thing_is_enthralled(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_entrance(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_ethereal(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
 [[nodiscard]] auto thing_is_exit_closed(Thingp t) -> bool;
@@ -1213,7 +1215,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_obs_to_wall_walker(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_obs_when_dead(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_on_map(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_one_per_tile_only(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_one_per_tile(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_open_try_set(Gamep g, Levelsp v, Levelp l, Thingp t, Thingp opener, bool val = true) -> bool;
 [[nodiscard]] auto thing_is_open_try_unset(Gamep g, Levelsp v, Levelp l, Thingp t, Thingp closer) -> bool;
 [[nodiscard]] auto thing_is_openable(Thingp t) -> bool;
@@ -1362,8 +1364,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused82(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused84(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused85(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused86(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;

@@ -126,10 +126,16 @@ static bool tp_spider_giant_on_killing(Gamep g, Levelsp v, Levelp l, Thingp atta
 {
   TRACE();
 
-  (void) thing_spawn(g, v, l, tp_first(is_spider_baby), target);
+  auto target_at = thing_at(g, v, l, target);
 
-  if (d100() < 10) {
-    (void) thing_spawn(g, v, l, tp_first(is_spiderweb), target);
+  if (! level_is_spider_baby_bool(g, v, l, target_at)) {
+    (void) thing_spawn(g, v, l, tp_first(is_spider_baby), target_at);
+  }
+
+  if (! level_is_spiderweb_bool(g, v, l, target_at)) {
+    if (d100() < 10) {
+      (void) thing_spawn(g, v, l, tp_first(is_spiderweb), target_at);
+    }
   }
 
   return true;

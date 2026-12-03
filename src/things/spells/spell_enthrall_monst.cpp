@@ -16,25 +16,25 @@
 
 static const std::string upgrade_1_increase_radius = "increase radius and range";
 
-static auto tp_spell_possess_monst_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
+static auto tp_spell_enthrall_monst_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
 {
   TRACE();
 
-  return                                                                                   //
-      UI_INFO1_FMT_STR "Create your own army of compliant minions with this dark spell.\n" //
-      UI_INFO1_FMT_STR "Upgrades are as follows:\n"                                        //
-      UI_INFO1_FMT_STR "- Radius and range:\n"                                             //
-      UI_INFO2_FMT_STR "  One extra tile radius per upgrade.\n";                           //
+  return                                                                                                  //
+      UI_INFO1_FMT_STR "Create your own army of compliant and enthralled minions with this dark spell.\n" //
+      UI_INFO1_FMT_STR "Upgrades are as follows:\n"                                                       //
+      UI_INFO1_FMT_STR "- Radius and range:\n"                                                            //
+      UI_INFO2_FMT_STR "  One extra tile radius per upgrade.\n";                                          //
 }
 
-static bool tp_spell_possess_monst_on_cast_request(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, ThingEvent &e)
+static bool tp_spell_enthrall_monst_on_cast_request(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, ThingEvent &e)
 {
   TRACE();
 
   return tp_spell_common_on_cast_request(g, v, l, spell, user, e);
 }
 
-static bool tp_spell_possess_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, const bpoint &p, ThingEvent &e)
+static bool tp_spell_enthrall_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, const bpoint &p, ThingEvent &e)
 {
   TRACE();
 
@@ -50,6 +50,10 @@ static bool tp_spell_possess_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp l
       continue;
     }
 
+    if (thing_is_player(it)) {
+      continue;
+    }
+
     if (! thing_is_monst(it)) {
       continue;
     }
@@ -58,29 +62,52 @@ static bool tp_spell_possess_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp l
       continue;
     }
 
+    if (thing_is_enthralled(it)) {
+      continue;
+    }
+
+    if (! thing_is_able_to_be_buffed(it)) {
+      continue;
+    }
+
     auto *leader = thing_follower_leader_get(g, v, l, it);
     if (leader == user) {
       continue;
     }
 
-    if (thing_leader_adopt(g, v, l, user, it)) {
+    if (! thing_leader_adopt(g, v, l, user, it)) {
+      continue;
+    }
+
+    if (! thing_hook_add(g, v, l, it, tp_find_mand("debuff_enthrall"))) {
+      //
+      // Failed to fully enthrall
+      //
+      (void) thing_follower_detach_me_from_leader(g, v, l, it);
+
       if (thing_is_player(user)) {
         auto the_thing = thing_name_long_the(g, v, l, it);
-        topcon(UI_GOOD_FMT_STR "You possess the %s." UI_RESET_FMT, the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You fail to possess the %s." UI_RESET_FMT, the_thing.c_str());
       }
+      continue;
+    }
+
+    if (thing_is_player(user)) {
+      auto the_thing = thing_name_long_the(g, v, l, it);
+      topcon(UI_GOOD_FMT_STR "You possess the %s." UI_RESET_FMT, the_thing.c_str());
     }
   }
 
   return true;
 }
 
-static bool tp_spell_possess_monst_on_cast_do(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, ThingEvent &e)
+static bool tp_spell_enthrall_monst_on_cast_do(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, ThingEvent &e)
 {
   TRACE();
 
   auto old_count = thing_leader_follower_count_get(g, v, l, user);
 
-  auto out = tp_spell_common_on_cast_do(g, v, l, spell, user, e, tp_spell_possess_monst_on_cast_per_tile);
+  auto out = tp_spell_common_on_cast_do(g, v, l, spell, user, e, tp_spell_enthrall_monst_on_cast_per_tile);
 
   auto new_count = thing_leader_follower_count_get(g, v, l, user);
 
@@ -97,7 +124,7 @@ static bool tp_spell_possess_monst_on_cast_do(Gamep g, Levelsp v, Levelp l, Thin
   return out;
 }
 
-static auto tp_spell_possess_monst_on_upgrade_possible(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool
+static auto tp_spell_enthrall_monst_on_upgrade_possible(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool
 {
   TRACE();
 
@@ -111,7 +138,7 @@ static auto tp_spell_possess_monst_on_upgrade_possible(Gamep g, Levelsp v, Level
   return upgradeable;
 }
 
-static auto tp_spell_possess_monst_on_upgrade_do(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool
+static auto tp_spell_enthrall_monst_on_upgrade_do(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool
 {
   TRACE();
 
@@ -126,23 +153,23 @@ static auto tp_spell_possess_monst_on_upgrade_do(Gamep g, Levelsp v, Levelp l, T
   return false;
 }
 
-[[nodiscard]] auto tp_load_spell_possess_monst() -> bool
+[[nodiscard]] auto tp_load_spell_enthrall_monst() -> bool
 {
   TRACE();
 
-  auto *tp   = tp_load("spell_possess_monst"); // keep as string for scripts
+  auto *tp   = tp_load("spell_enthrall_monst"); // keep as string for scripts
   auto  name = tp_name(tp);
 
   // begin sort marker1 {
-  thing_detail_set(tp, tp_spell_possess_monst_get);
-  thing_on_cast_do_set(tp, tp_spell_possess_monst_on_cast_do);
-  thing_on_cast_request_set(tp, tp_spell_possess_monst_on_cast_request);
-  thing_on_upgrade_do_set(tp, tp_spell_possess_monst_on_upgrade_do);
-  thing_on_upgrade_possible_set(tp, tp_spell_possess_monst_on_upgrade_possible);
+  thing_detail_set(tp, tp_spell_enthrall_monst_get);
+  thing_on_cast_do_set(tp, tp_spell_enthrall_monst_on_cast_do);
+  thing_on_cast_request_set(tp, tp_spell_enthrall_monst_on_cast_request);
+  thing_on_upgrade_do_set(tp, tp_spell_enthrall_monst_on_upgrade_do);
+  thing_on_upgrade_possible_set(tp, tp_spell_enthrall_monst_on_upgrade_possible);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_spell);
-  tp_name_long_set(tp, "possess monst");
+  tp_name_long_set(tp, "enthrall monst");
   tp_spell_cost_set(tp, 4);
   tp_spell_mana_cost_set(tp, 20);
   tp_spell_radius_max_set(tp, 6);

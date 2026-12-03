@@ -385,7 +385,15 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
           continue;
         }
 
-        cands.push_back(o);
+        if (thing_is_player(leader)) {
+          if (thing_is_attackable_by_player(leader)) {
+            cands.push_back(o);
+          }
+        } else {
+          if (thing_is_attackable_by_monst(leader)) {
+            cands.push_back(o);
+          }
+        }
       } else if (thing_is_attackable_by_monst(o)) {
         cands.push_back(o);
       } else if (thing_is_flesh_eater(attacker) && thing_is_flesh(o)) {

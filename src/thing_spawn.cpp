@@ -43,7 +43,7 @@ void thing_is_spawned_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
   //
   // Ensure we can't spawn chasms on chasms for example
   //
-  if (tp_is_one_per_tile_only(tp)) {
+  if (tp_is_one_per_tile(tp)) {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, at)
     {
       if (thing_tp(it) == tp) {

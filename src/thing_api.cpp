@@ -1423,7 +1423,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_unused84) != 0;
 }
 
-[[nodiscard]] auto thing_is_unused85(Thingp t) -> bool
+[[nodiscard]] auto thing_is_enthralled(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -1431,10 +1431,10 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_unused85) != 0;
+  return tp_flag(thing_tp(t), is_enthralled) != 0;
 }
 
-[[nodiscard]] auto thing_is_unused86(Thingp t) -> bool
+[[nodiscard]] auto thing_is_effect_enthrall(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -1442,7 +1442,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_unused86) != 0;
+  return tp_flag(thing_tp(t), is_effect_enthrall) != 0;
 }
 
 [[nodiscard]] auto thing_is_cannibal(Thingp t) -> bool
@@ -1478,7 +1478,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_effect_holding) != 0;
 }
 
-[[nodiscard]] auto thing_is_one_per_tile_only(Thingp t) -> bool
+[[nodiscard]] auto thing_is_one_per_tile(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -1486,7 +1486,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_one_per_tile_only) != 0;
+  return tp_flag(thing_tp(t), is_one_per_tile) != 0;
 }
 
 [[nodiscard]] auto thing_is_able_to_collect_spell_stones(Thingp t) -> bool

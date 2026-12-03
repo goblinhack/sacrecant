@@ -25,7 +25,7 @@
   tp_flag_set(tp, is_blit_shown_in_overlay);
   tp_flag_set(tp, is_effect_white_explosion);
   tp_flag_set(tp, is_effect);
-  tp_flag_set(tp, is_one_per_tile_only);
+  tp_flag_set(tp, is_one_per_tile);
   tp_flag_set(tp, is_removable_on_err);
   tp_flag_set(tp, is_submergible);
   tp_flag_set(tp, is_wait_on_dead_anim);

@@ -1383,16 +1383,16 @@
   return level_flag_cached(g, v, l, is_unused84, p);
 }
 
-[[nodiscard]] auto level_is_unused85_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_enthralled_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_unused85, p);
+  return level_flag_cached(g, v, l, is_enthralled, p);
 }
 
-[[nodiscard]] auto level_is_unused86_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_effect_enthrall_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_unused86, p);
+  return level_flag_cached(g, v, l, is_effect_enthrall, p);
 }
 
 [[nodiscard]] auto level_is_cannibal_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
@@ -1431,10 +1431,10 @@
   return level_flag_cached(g, v, l, is_effect_holding, p);
 }
 
-[[nodiscard]] auto level_is_one_per_tile_only_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_one_per_tile_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_one_per_tile_only, p);
+  return level_flag_cached(g, v, l, is_one_per_tile, p);
 }
 
 [[nodiscard]] auto level_is_able_to_collect_spell_stones_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool

@@ -1346,16 +1346,16 @@
   return level_open(g, v, l, is_unused84, p);
 }
 
-[[nodiscard]] auto level_open_is_unused85(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_open_is_enthralled(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_open(g, v, l, is_unused85, p);
+  return level_open(g, v, l, is_enthralled, p);
 }
 
-[[nodiscard]] auto level_open_is_unused86(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_open_is_effect_enthrall(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_open(g, v, l, is_unused86, p);
+  return level_open(g, v, l, is_effect_enthrall, p);
 }
 
 [[nodiscard]] auto level_open_is_cannibal(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
@@ -1394,10 +1394,10 @@
   return level_open(g, v, l, is_effect_holding, p);
 }
 
-[[nodiscard]] auto level_open_is_one_per_tile_only(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_open_is_one_per_tile(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_open(g, v, l, is_one_per_tile_only, p);
+  return level_open(g, v, l, is_one_per_tile, p);
 }
 
 [[nodiscard]] auto level_open_is_able_to_collect_spell_stones(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp

@@ -394,8 +394,8 @@
       list_macro(is_unused82, "is_unused82"),                                               /* newline */                                       \
       list_macro(is_unused83, "is_unused83"),                                               /* newline */                                       \
       list_macro(is_unused84, "is_unused84"),                                               /* newline */                                       \
-      list_macro(is_unused85, "is_unused85"),                                               /* newline */                                       \
-      list_macro(is_unused86, "is_unused86"),                                               /* newline */                                       \
+      list_macro(is_enthralled, "is_enthralled"),                                           /* newline */                                       \
+      list_macro(is_effect_enthrall, "is_effect_enthrall"),                                 /* newline */                                       \
       list_macro(is_cannibal, "is_cannibal"),                                               /* newline */                                       \
       list_macro(is_blocker_trap_activation, "is_blocker_trap_activation"),                 /* newline */                                       \
       list_macro(is_blocker_falling, "is_blocker_falling"),                                 /* newline */                                       \
@@ -403,7 +403,7 @@
       list_macro(is_blocker_teleport, "is_blocker_teleport"),                               /* newline */                                       \
       list_macro(is_blocker_movement, "is_blocker_movement"),                               /* newline */                                       \
       list_macro(is_effect_holding, "is_effect_holding"),                                   /* newline */                                       \
-      list_macro(is_one_per_tile_only, "is_one_per_tile_only"),                             /* newline */                                       \
+      list_macro(is_one_per_tile, "is_one_per_tile"),                             /* newline */                                       \
       list_macro(is_able_to_collect_spell_stones, "is_able_to_collect_spell_stones"),       /* newline */                                       \
       list_macro(is_temple, "is_temple"),                                                   /* newline */                                       \
       list_macro(is_spell_stone, "is_spell_stone"),                                         /* newline */                                       \
@@ -1030,6 +1030,7 @@ class Tp;
 [[nodiscard]] auto tp_is_edible(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_effect_attack(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_effect_blood(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_effect_enthrall(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_effect_holding(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_effect_orange_explosion(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_effect_protection(Tpp tp) -> bool;
@@ -1038,6 +1039,7 @@ class Tp;
 [[nodiscard]] auto tp_is_effect_teleport(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_effect_white_explosion(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_effect(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_enthralled(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_entrance(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_ethereal(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_exit_closed(Tpp tp) -> bool;
@@ -1135,7 +1137,7 @@ class Tp;
 [[nodiscard]] auto tp_is_obs_to_vision(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_obs_to_wall_walker(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_obs_when_dead(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_one_per_tile_only(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_one_per_tile(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_openable(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_phantom(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_physics_explosion(Tpp tp) -> bool;
@@ -1278,8 +1280,6 @@ class Tp;
 [[nodiscard]] auto tp_is_unused82(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused83(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused84(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_unused85(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_unused86(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused9(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_usable(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_vault(Tpp tp) -> bool;

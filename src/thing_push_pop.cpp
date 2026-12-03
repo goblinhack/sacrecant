@@ -189,11 +189,14 @@
 
     THING_DBG(g, v, l, t, "push internal, failed try and make space");
 
-    for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
-      auto dump_id = l->thing_id[ at.x ][ at.y ][ slot ];
-      if (dump_id != 0U) {
-        auto *it = thing_find(g, v, dump_id);
-        thing_con(g, v, l, it, "DUMP: is using slot %u", slot);
+    IF_DEBUG
+    {
+      for (auto slot = 0; slot < MAP_THING_SLOTS; slot++) {
+        auto dump_id = l->thing_id[ at.x ][ at.y ][ slot ];
+        if (dump_id != 0U) {
+          auto *it = thing_find(g, v, dump_id);
+          thing_con(g, v, l, it, "DUMP (push cleanup): is using slot %u", slot);
+        }
       }
     }
 
@@ -372,7 +375,7 @@
     auto dump_id = l->thing_id[ at.x ][ at.y ][ slot ];
     if (dump_id != 0U) {
       auto *it = thing_find(g, v, dump_id);
-      thing_con(g, v, l, it, "DUMP: is using slot %u", slot);
+      thing_con(g, v, l, it, "DUMP (push failed): is using slot %u", slot);
     }
   }
 
@@ -453,7 +456,7 @@
     auto dump_id = l->thing_id[ at.x ][ at.y ][ slot ];
     if (dump_id != 0U) {
       auto *it = thing_find(g, v, dump_id);
-      thing_con(g, v, l, it, "DUMP: is using slot %u", slot);
+      thing_con(g, v, l, it, "DUMP (pop failed): is using slot %u", slot);
     }
   }
 

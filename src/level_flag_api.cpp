@@ -1346,16 +1346,16 @@
   return level_flag(g, v, l, is_unused84, p, me);
 }
 
-[[nodiscard]] auto level_is_unused85(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
+[[nodiscard]] auto level_is_enthralled(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();
-  return level_flag(g, v, l, is_unused85, p, me);
+  return level_flag(g, v, l, is_enthralled, p, me);
 }
 
-[[nodiscard]] auto level_is_unused86(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
+[[nodiscard]] auto level_is_effect_enthrall(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();
-  return level_flag(g, v, l, is_unused86, p, me);
+  return level_flag(g, v, l, is_effect_enthrall, p, me);
 }
 
 [[nodiscard]] auto level_is_cannibal(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
@@ -1394,10 +1394,10 @@
   return level_flag(g, v, l, is_effect_holding, p, me);
 }
 
-[[nodiscard]] auto level_is_one_per_tile_only(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
+[[nodiscard]] auto level_is_one_per_tile(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();
-  return level_flag(g, v, l, is_one_per_tile_only, p, me);
+  return level_flag(g, v, l, is_one_per_tile, p, me);
 }
 
 [[nodiscard]] auto level_is_able_to_collect_spell_stones(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
