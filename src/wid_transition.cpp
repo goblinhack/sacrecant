@@ -57,8 +57,14 @@ static void wid_transition_display(Gamep g)
   if (OS_RANDOM_RANGE(0, 1000) > 0) {
     auto *player = thing_player(g);
     if (player != nullptr) {
-      auto *tp = thing_tp(player);
-      tile     = tp_tiles_get(tp, player->anim_type, player->anim_index);
+      auto *tp          = thing_tp(player);
+      auto *player_tile = tp_tiles_get(tp, player->anim_type, player->anim_index);
+      //
+      // The player may have no tile for this animation. Keep the transition tile rather than crash.
+      //
+      if (player_tile != nullptr) {
+        tile = player_tile;
+      }
     }
   }
 
