@@ -83,9 +83,20 @@ static void wid_player_and_sacrfifice_select_destroy(Gamep g)
   wid_player_and_sacrfifice_select_lucky_dip_window = nullptr;
 }
 
+static auto wid_player_total_sac_points(Gamep g) -> int;
+
 static void wid_player_and_sacrfifice_select_all_done(Gamep g)
 {
   TRACE();
+
+  //
+  // Boosts are paid for with SPs, so never start a game that has spent more than it has.
+  //
+  if (! game_cand_boost_get(g).empty() && (wid_player_total_sac_points(g) < 0)) {
+    (void) sound_play(g, "error");
+    topcon("Not enough SPs to pay for your boosts.\n");
+    return;
+  }
 
   auto *tp = game_cand_player_get(g);
   game_chosen_player_set(g, tp);
@@ -355,6 +366,28 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
 
   wid_destroy(g, &wid_player_and_sacrfifice_select_lucky_dip_window);
 
+  //
+  // Changing the player changes the SPs available. Do not allow that if boosts were already paid for with them.
+  //
+  if (! game_cand_boost_get(g).empty()) {
+    auto *current = game_cand_player_get_thing(g);
+    int   delta   = 0;
+    if (current == t) {
+      delta = -tp_sac_points_get(thing_tp(t));
+    } else {
+      delta = tp_sac_points_get(thing_tp(t));
+      if (current != nullptr) {
+        delta -= tp_sac_points_get(thing_tp(current));
+      }
+    }
+
+    if (wid_player_total_sac_points(g) + delta < 0) {
+      (void) sound_play(g, "error");
+      topcon("Not enough SPs left to pay for your boosts. Remove a boost first.\n");
+      return true;
+    }
+  }
+
   if (game_cand_player_get_thing(g) == t) {
     game_cand_player_unset(g);
   } else {
@@ -469,6 +502,15 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_end(Gamep 
   wid_destroy(g, &wid_player_and_sacrfifice_select_lucky_dip_window);
 
   if (game_cand_sacrifice_find(g, t)) {
+    //
+    // Removing a sacrifice removes its SPs. Do not allow that if boosts were already paid for with them.
+    //
+    if (! game_cand_boost_get(g).empty() && (wid_player_total_sac_points(g) - tp_sac_points_get(thing_tp(t)) < 0)) {
+      (void) sound_play(g, "error");
+      topcon("Not enough SPs left to pay for your boosts. Remove a boost first.\n");
+      return true;
+    }
+
     game_cand_sacrifice_unset(g, t);
   } else {
     game_cand_sacrifice_set(g, t);

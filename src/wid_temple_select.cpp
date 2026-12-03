@@ -67,9 +67,20 @@ static void wid_temple_sacrifice_select_destroy(Gamep g)
   wid_temple_sacrifice_select_continue_window = nullptr;
 }
 
+static auto wid_player_total_sac_points(Gamep g) -> int;
+
 static void wid_temple_sacrifice_select_all_done(Gamep g)
 {
   TRACE();
+
+  //
+  // Boosts are paid for with SPs, so never accept a selection that has spent more than it has.
+  //
+  if (! game_cand_boost_get(g).empty() && (wid_player_total_sac_points(g) < 0)) {
+    (void) sound_play(g, "error");
+    topcon("Not enough SPs to pay for your boosts.\n");
+    return;
+  }
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) {
@@ -361,6 +372,15 @@ static void wid_temple_sacrifice_select_sacrifice_via_mouse_over_end(Gamep g, Wi
   }
 
   if (game_cand_sacrifice_find(g, t)) {
+    //
+    // Removing a sacrifice removes its SPs. Do not allow that if boosts were already paid for with them.
+    //
+    if (! game_cand_boost_get(g).empty() && (wid_player_total_sac_points(g) - tp_sac_points_get(thing_tp(t)) < 0)) {
+      (void) sound_play(g, "error");
+      topcon("Not enough SPs left to pay for your boosts. Remove a boost first.\n");
+      return true;
+    }
+
     game_cand_sacrifice_unset(g, t);
   } else {
     game_cand_sacrifice_set(g, t);
