@@ -40,6 +40,7 @@ void wid_rightbar_create_minimap_level(Gamep g)
   wid_set_mode(wid_minimap, WID_MODE_OVER);
   wid_set_color(wid_minimap, WID_COLOR_BG, WHITE);
   wid_set_mode(wid_minimap, WID_MODE_NORMAL);
+  wid_set_style(wid_minimap, UI_WID_STYLE_SPARSE_NONE);
   wid_set_color(wid_minimap, WID_COLOR_BG, WHITE);
 
   wid_update(g, wid_minimap);
