@@ -1,5 +1,7 @@
 bugs
 ----
+m ; ./sacrecant --quick-start --seed 3 --debug2 
+door
 is_cannibal
 followers across levels
 chance of possession failing with psi

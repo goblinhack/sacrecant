@@ -1651,6 +1651,11 @@ void wid_set_tilename(int depth, Widp w, const std::string &name)
     return;
   }
 
+  if (w == nullptr) [[unlikely]] {
+    no_wid_pointer();
+    return;
+  }
+
   Tilep tile = tile_find(name);
   if (tile == nullptr) [[unlikely]] {
     ERR("failed to find wid tile [%s]", name.c_str());
@@ -1724,6 +1729,11 @@ void wid_set_tilename(int depth, Widp w, const std::string &name)
 
 void wid_set_style(Widp w, int style)
 {
+  if (w == nullptr) [[unlikely]] {
+    no_wid_pointer();
+    return;
+  }
+
   w->cfg[ wid_get_mode(w) ].style     = style;
   w->cfg[ wid_get_mode(w) ].style_set = 1U;
 }
@@ -1734,6 +1744,11 @@ void wid_set_style(Widp w, int style)
 void wid_set_color(Widp w, wid_color col, color val)
 {
   TRACE();
+
+  if (w == nullptr) [[unlikely]] {
+    no_wid_pointer();
+    return;
+  }
 
   w->cfg[ wid_get_mode(w) ].colors[ col ]    = val;
   w->cfg[ wid_get_mode(w) ].color_set[ col ] = 1U;

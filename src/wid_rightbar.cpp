@@ -35,6 +35,10 @@ void wid_rightbar_create_minimap_level(Gamep g)
   spoint const br(TERM_WIDTH - 1, TERM_HEIGHT - 1);
 
   wid_minimap = wid_new_window(g, "level map");
+  if (! wid_minimap) {
+    return;
+  }
+
   wid_set_pos(wid_minimap, tl, br);
   wid_set_tilename(TILE_LAYER_BOX_FG, wid_minimap, "FBO_MINIMAP_LEVEL");
   wid_set_mode(wid_minimap, WID_MODE_OVER);
