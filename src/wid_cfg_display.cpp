@@ -71,6 +71,11 @@ static void wid_cfg_display_destroy()
   con("Display config menu: cancel");
   TRACE_INDENT();
 
+  //
+  // Do not carry an un-applied resolution over to the next time the menu is opened
+  //
+  pending_mode_set = false;
+
   wid_cfg_display_destroy();
   if (menu_was_created_due_to_game_restarting) {
     wid_options_menu_destroy(g);
@@ -85,6 +90,8 @@ static void wid_cfg_display_destroy()
 {
   con("Display config menu: back");
   TRACE_INDENT();
+
+  pending_mode_set = false;
 
   wid_cfg_display_destroy();
   if (menu_was_created_due_to_game_restarting) {
@@ -114,7 +121,7 @@ static void wid_cfg_display_destroy()
 
 [[nodiscard]] static auto wid_cfg_display_font_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
-  con("Display config menu: vsync toggle");
+  con("Display config menu: font toggle");
   TRACE_INDENT();
 
   if (game_config_font_get(g) == UI_FONT_1) {
@@ -593,7 +600,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
       auto *p = wid_cfg_display_window->wid_text_area->wid_text_area;
       auto *w = wid_new_square_button(g, p, "Resolution value");
 
-      spoint const tl(width / 2, y_at);
+      spoint const tl(width / 2, y_at + 1);
       spoint const br((width / 2) + 10, y_at + 1);
       wid_set_shape_none(w);
       wid_set_pos(w, tl, br);

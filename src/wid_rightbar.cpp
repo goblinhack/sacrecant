@@ -59,7 +59,11 @@ void wid_rightbar_create_minimap_level(Gamep g)
       continue;
     }
 
-    if (thing_is_dead(t)) {
+    //
+    // Mirror wid_rightbar_thing_info_add, which shows live things first and then the dead ones. This
+    // loop was a copy of the live loop, so live things were counted twice and the dead never.
+    //
+    if (! thing_is_dead(t)) {
       continue;
     }
 

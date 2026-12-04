@@ -228,19 +228,19 @@ void wid_main_menu_hide(Gamep g)
     return true;
   }
 
-  if (s == "p" || s == "P") {
+  if ((s == "p" || s == "P") && ! g_opt_seed_name_previous.empty()) {
     (void) sound_play(g, "keypress");
     (void) game_menu_previous_seed(g, nullptr, 0, 0, 0);
     return true;
   }
 
-  if (s == "w" || s == "W") {
+  if ((s == "w" || s == "W") && ! g_opt_seed_name_weekly.empty()) {
     (void) sound_play(g, "keypress");
     (void) game_menu_weekly_seed(g, nullptr, 0, 0, 0);
     return true;
   }
 
-  if (s == "d" || s == "D") {
+  if ((s == "d" || s == "D") && ! g_opt_seed_name_daily.empty()) {
     (void) sound_play(g, "keypress");
     (void) game_menu_daily_seed(g, nullptr, 0, 0, 0);
     return true;
@@ -394,7 +394,7 @@ static void wid_main_menu_tick(Gamep g, Widp w)
 
 #ifdef WEB_BUILD
   std::string msg = "This is the web version. Desktop version is faster and has save game support.";
-  ascii_putf((TERM_WIDTH - msg.size()) / 2, 0, YELLOW, BLACK, msg.c_str());
+  ascii_putf((TERM_WIDTH - msg.size()) / 2, 0, YELLOW, BLACK, "%s", msg.c_str());
 #endif
 
   if (wid_main_menu_window != nullptr) {
@@ -410,7 +410,10 @@ static void wid_main_menu_tick(Gamep g, Widp w)
       case SEED_SOURCE_RANDOM :       seed_text += " (randomly generated)"; break;
     }
 
-    ascii_putf(0, TERM_HEIGHT - 1, YELLOW, BLACK, seed_text.c_str());
+    //
+    // The seed name is user supplied and ascii_putf is printf style, so never use it as the format
+    //
+    ascii_putf(0, TERM_HEIGHT - 1, YELLOW, BLACK, "%s", seed_text.c_str());
   }
 }
 

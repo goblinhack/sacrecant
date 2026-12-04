@@ -543,7 +543,11 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
   if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_A ])) {
     ret = static_cast< int >(wid_keyboard_mouse_event(g, w, ctx->focusx, ctx->focusy));
   } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_B ])) {
-    (ctx->selected)(g, ctx->w, wid_get_text(ctx->input));
+    //
+    // B cancels, as it does in wid_keyboard_parent_joy_button. This used to submit the text, which
+    // duplicated the Y button.
+    //
+    (ctx->cancelled)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
   } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_X ])) {
     SDL_Keysym key = {};
