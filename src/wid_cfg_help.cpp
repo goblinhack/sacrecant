@@ -54,13 +54,17 @@ static void wid_cfg_check_for_conflicts(Gamep g, SDL_Keysym code)
     con("%%fg=orange$Conflicting keyboard mapping, disabling key for move up." UI_RESET_FMT);
     game_key_move_up_set(g, none);
   }
-  if (sdlk_eq(game_key_ascend_get(g), code)) {
+  if (sdlk_eq(game_key_descend_get(g), code)) {
     con("%%fg=orange$Conflicting keyboard mapping, disabling key for descend" UI_RESET_FMT);
-    game_key_ascend_set(g, none);
+    game_key_descend_set(g, none);
   }
   if (sdlk_eq(game_key_ascend_get(g), code)) {
     con("%%fg=orange$Conflicting keyboard mapping, disabling key for ascend" UI_RESET_FMT);
     game_key_ascend_set(g, none);
+  }
+  if (sdlk_eq(game_key_wait_get(g), code)) {
+    con("%%fg=orange$Conflicting keyboard mapping, disabling key for wait" UI_RESET_FMT);
+    game_key_wait_set(g, none);
   }
   if (sdlk_eq(game_key_zoom_in_get(g), code)) {
     con("%%fg=orange$Conflicting keyboard mapping, disabling key for zoom" UI_RESET_FMT);
@@ -155,7 +159,7 @@ static void wid_cfg_check_for_conflicts(Gamep g, SDL_Keysym code)
     game_key_unused11_set(g, none);
   }
   if (sdlk_eq(game_key_cast_get(g), code)) {
-    con("%%fg=orange$Conflicting keyboard mapping, disabling key for unused12" UI_RESET_FMT);
+    con("%%fg=orange$Conflicting keyboard mapping, disabling key for cast" UI_RESET_FMT);
     game_key_cast_set(g, none);
   }
   if (sdlk_eq(game_key_spell1_get(g), code)) {
@@ -960,7 +964,7 @@ static void grab_key(const std::string &which)
 [[nodiscard]] static auto wid_cfg_key_wait(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
   TRACE();
-  grab_key("attack");
+  grab_key("wait");
   sdl.on_sdl_key_grab    = wid_cfg_key_wait_set;
   local_g_config_changed = true;
   return true;
@@ -1439,7 +1443,13 @@ void wid_cfg_help_select(Gamep g)
   wid_notice_destroy();
 
   if (wid_cfg_help_window != nullptr) {
+    //
+    // Each key rebind rebuilds this window to show the new key. Destroying it clears the changed flag,
+    // so keep it, else cancel would not reload the config and the rebound keys would stay in effect.
+    //
+    bool const config_changed = local_g_config_changed;
     wid_cfg_help_destroy(g);
+    local_g_config_changed = config_changed;
   }
 
   const int menu_width  = UI_INVENTORY_WIDTH;

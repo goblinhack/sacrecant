@@ -142,7 +142,13 @@ void wid_cfg_mouse_select(Gamep g)
 {
   TRACE();
   if (wid_cfg_mouse_window != nullptr) {
+    //
+    // The toggles rebuild this window to show the new value. Destroying it clears the changed flag, so
+    // keep it, else cancel would not reload the config and the toggled value would stay in effect.
+    //
+    bool const config_changed = local_g_config_changed;
     wid_cfg_mouse_destroy();
+    local_g_config_changed = config_changed;
   }
 
   int const    menu_height = 20;

@@ -40,6 +40,11 @@ static void wid_cfg_sound_destroy()
   if (local_g_config_changed) {
     local_g_config_changed = false;
     (void) game_load_config(g);
+
+    //
+    // The mixer has to be told the music volume is back to the saved value
+    //
+    music_update_volume(g);
   }
   wid_cfg_sound_destroy();
   wid_options_menu_select(g);
@@ -171,7 +176,13 @@ void wid_cfg_sound_select(Gamep g)
 {
   TRACE();
   if (wid_cfg_sound_window != nullptr) {
+    //
+    // The volume buttons rebuild this window to show the new value. Destroying it clears the changed
+    // flag, so keep it, else cancel would not reload the config.
+    //
+    bool const config_changed = local_g_config_changed;
     wid_cfg_sound_destroy();
+    local_g_config_changed = config_changed;
   }
 
   auto m = TERM_WIDTH / 2;

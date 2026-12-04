@@ -98,6 +98,13 @@ static void wid_powerup_display(Gamep g)
 
   auto *player = thing_player(g);
   if (player == nullptr) {
+    //
+    // Without a player there is nothing to draw, but still honour the timeout. Otherwise the window never
+    // goes away and wid_powerup_select refuses to run again.
+    //
+    if (game_time_have_x_ms_passed_since(duration_total, wid_powerup_window_created_ms)) {
+      wid_powerup_destroy(g);
+    }
     return;
   }
 

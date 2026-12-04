@@ -144,6 +144,13 @@ static void wid_statistics_show_defeated(Gamep g, Levelp l, Thingp player)
       continue;
     }
 
+    //
+    // defeated[] is a fixed size table
+    //
+    if (i >= static_cast< int >(TP_ID_MAX)) {
+      break;
+    }
+
     if (player_struct->defeated[ i ] == 0U) {
       continue;
     }

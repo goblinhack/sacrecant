@@ -121,7 +121,11 @@ void wid_intro1_select(Gamep g)
   con("Intro menu1: select");
   TRACE();
 
-  TRACE();
+  //
+  // Do not leak an existing window
+  //
+  wid_intro1_destroy(g);
+
   wid_intro1_window = wid_new_window(g, "continue");
 
   spoint const tl(0, 0);

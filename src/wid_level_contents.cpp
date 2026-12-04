@@ -146,7 +146,7 @@ void wid_level_show_contents(Gamep g, Levelsp v, Levelp l, WidPopup *parent)
 
   if (v->tick != 0U) {
     if (l->player_can_enter_this_level_next) {
-      if (player_level->player_completed_level_via_exit) {
+      if ((player_level != nullptr) && player_level->player_completed_level_via_exit) {
         //
         // Obvious
         //
@@ -154,7 +154,7 @@ void wid_level_show_contents(Gamep g, Levelsp v, Levelp l, WidPopup *parent)
           parent->log(g, "You can enter this level.", TEXT_FORMAT_LHS);
           parent->log_empty_line(g);
         }
-      } else if (player_level->player_fell_out_of_level) {
+      } else if ((player_level != nullptr) && player_level->player_fell_out_of_level) {
         parent->log(g, "You can climb back here.", TEXT_FORMAT_LHS);
         parent->log_empty_line(g);
       } else {

@@ -199,14 +199,11 @@
     if (! val.what.empty()) {
       auto *weapon = tp_find_mand(val.what);
       if (weapon != nullptr) {
-        FOR_ALL_THING_EVENT(e)
-        {
-          auto s = tp_damage_dice_roll_string(weapon, e);
-          if (! s.empty()) {
-            damage_str = s;
-            (void) wid_tp_info_damage(g, v, l, weapon, parent, width - 2, false);
-          }
-        }
+        //
+        // wid_tp_info_damage already walks every damage type, so call it once. Calling it per damage
+        // type printed the weapon's damage lines once for each type it has.
+        //
+        (void) wid_tp_info_damage(g, v, l, weapon, parent, width - 2, false);
       }
     }
 

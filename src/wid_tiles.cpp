@@ -37,6 +37,7 @@ void wid_tiles_fini()
 
     while (iter != wid_tiles_all.end()) {
       wid_tiles_destroy();
+      delete iter->second;
       iter = wid_tiles_all.erase(iter);
     }
   }
@@ -64,7 +65,10 @@ void wid_tiles_fini()
     CROAK("wid_tiles_all insert name [%s] failed", name.c_str());
   }
 
-  char tmp[ 32 ];
+  //
+  // Room for a long name plus "_right" and the tile number. A truncated name would fail the tile lookup.
+  //
+  char tmp[ 128 ];
 
   snprintf(tmp, SIZEOF(tmp) - 1, "%s_tl", name.c_str());
   Tilep a_tile = tile_find(tmp);
@@ -81,6 +85,14 @@ void wid_tiles_fini()
 
   t->across = static_cast< int >(tex_w / tile_w);
   t->down   = static_cast< int >(tex_h / tile_h);
+
+  //
+  // The tile table is fixed size
+  //
+  if ((t->across < 2) || (t->down < 2) || (t->across > static_cast< int >(t->tile.size())) || (t->down > static_cast< int >(t->tile[ 0 ].size()))) {
+    CROAK("wid %s tile grid %d x %d does not fit in %d x %d", name.c_str(), t->across, t->down, static_cast< int >(t->tile.size()),
+          static_cast< int >(t->tile[ 0 ].size()));
+  }
   t->tile_w = static_cast< int >(tile_w);
   t->tile_h = static_cast< int >(tile_h);
   t->scale  = scale;

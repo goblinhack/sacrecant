@@ -185,7 +185,7 @@ void wid_topcon_log(const std::string &s)
 
   int const chars_per_line = UI_TOPCON_WIDTH;
   if (chars_per_line <= 0) {
-    err("wid_topcon_log: no UI_BOTCON_WIDTH");
+    err("wid_topcon_log: no UI_TOPCON_WIDTH");
     return;
   }
 

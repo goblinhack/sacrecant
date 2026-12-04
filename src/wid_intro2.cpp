@@ -178,6 +178,11 @@ void wid_intro2_select(Gamep g)
   con("Intro menu2: select");
   TRACE_INDENT();
 
+  //
+  // Do not leak an existing window
+  //
+  wid_intro2_destroy(g);
+
   wid_intro2_window = wid_new_window(g, "continue");
 
   wid_intro2_anim_vert_scroll_offset = 0;

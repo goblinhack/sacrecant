@@ -195,7 +195,10 @@ WidTextBox::WidTextBox(Gamep g, spoint vtl, spoint vbr, Widp vparent, bool horiz
     }
   }
 
-  if (! col.empty()) {
+  //
+  // text_wid can be null if the scroll buffer has no head to write into
+  //
+  if ((text_wid != nullptr) && ! col.empty()) {
     wid_set_color(text_wid, WID_COLOR_TEXT_FG, color_find(col.c_str()));
   }
   return text_wid;

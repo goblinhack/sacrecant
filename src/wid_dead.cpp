@@ -26,6 +26,7 @@
 #include <cmath>
 #include <cstdint>
 #include <initializer_list>
+#include <utility>
 #include <vector>
 
 static WidPopup *wid_dead_window;
@@ -173,17 +174,23 @@ void wid_dead_select(Gamep g, const std::string &reason)
   // Center the player name
   //
   {
-    std::string const text    = string_capitalize_all(game_player_name_get(g));
-    int const         pad     = grave_text_width - text.size();
+    std::string text = string_capitalize_all(game_player_name_get(g));
+    if (std::cmp_greater(text.size(), grave_text_width)) {
+      //
+      // A name from a hand edited config can be longer than the grave. Do not let the padding go negative.
+      //
+      text.resize(grave_text_width);
+    }
+    int const pad = grave_text_width - static_cast< int >(text.size());
     int               lhs_pad = pad / 2;
     int               rhs_pad = pad - lhs_pad;
 
     std::string grave_name = "|";
-    while ((lhs_pad--) != 0) {
+    while ((lhs_pad--) > 0) {
       grave_name += " ";
     }
     grave_name += text;
-    while ((rhs_pad--) != 0) {
+    while ((rhs_pad--) > 0) {
       grave_name += " ";
     }
     grave_name += "|";
@@ -197,7 +204,7 @@ void wid_dead_select(Gamep g, const std::string &reason)
       "A brave end.",
       "A noble end.",
       "A pointless end.",
-      "As lifeless as a Norweigian blue.",
+      "As lifeless as a Norwegian blue.",
       "At rest. Sort of.",
       "Bade farewell to life.",
       "Bit the dust.",
@@ -258,11 +265,11 @@ void wid_dead_select(Gamep g, const std::string &reason)
       int       rhs_pad = pad - lhs_pad;
 
       std::string death_reason = " |";
-      while ((lhs_pad--) != 0) {
+      while ((lhs_pad--) > 0) {
         death_reason += " ";
       }
       death_reason += text;
-      while ((rhs_pad--) != 0) {
+      while ((rhs_pad--) > 0) {
         death_reason += " ";
       }
       death_reason += "|";
@@ -286,11 +293,11 @@ void wid_dead_select(Gamep g, const std::string &reason)
       int       rhs_pad = pad - lhs_pad;
 
       std::string death_reason = " |";
-      while ((lhs_pad--) != 0) {
+      while ((lhs_pad--) > 0) {
         death_reason += " ";
       }
       death_reason += text;
-      while ((rhs_pad--) != 0) {
+      while ((rhs_pad--) > 0) {
         death_reason += " ";
       }
       death_reason += "|";
