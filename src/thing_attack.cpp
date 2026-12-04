@@ -386,11 +386,11 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
         }
 
         if (thing_is_player(leader)) {
-          if (thing_is_attackable_by_player(leader)) {
+          if (thing_is_attackable_by_player(o)) {
             cands.push_back(o);
           }
         } else {
-          if (thing_is_attackable_by_monst(leader)) {
+          if (thing_is_attackable_by_monst(o)) {
             cands.push_back(o);
           }
         }

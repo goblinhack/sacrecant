@@ -936,6 +936,9 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   TRACE_INDENT();
 
   if (thing_is_follower(g, v, l, me)) {
+    THING_DBG(g, v, l, me, "monst follower attack at %d,%d", target.x, target.y);
+    TRACE_INDENT();
+
     auto *leader = thing_follower_leader_get(g, v, l, me);
     if (leader == nullptr) {
       thing_err(g, v, l, me, "monst: no leader, but follower is set");
@@ -947,16 +950,30 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
       return false;
     }
 
-    if (level_alive_is_monst(g, v, l, target) != nullptr) {
-      THING_DBG(g, v, l, me, "monst: try attack on non follower");
-      TRACE_INDENT();
+    if (thing_is_player(leader)) {
+      if (thing_is_attackable_by_player(leader)) {
+        THING_DBG(g, v, l, me, "monst: try attack on player attacker");
+        TRACE_INDENT();
 
-      if (thing_attack_at(g, v, l, me, target)) {
-        THING_DBG(g, v, l, me, "monst: attack success");
-        return true;
+        if (thing_attack_at(g, v, l, me, target)) {
+          THING_DBG(g, v, l, me, "monst: attack player attacker success");
+          return true;
+        }
+        THING_DBG(g, v, l, me, "monst: attack player attacker missed");
+        return true; // still success of a sort
       }
-      THING_DBG(g, v, l, me, "monst: attack missed");
-      return true; // still success of a sort
+    } else {
+      if (thing_is_attackable_by_monst(leader)) {
+        THING_DBG(g, v, l, me, "monst: try attack on non follower");
+        TRACE_INDENT();
+
+        if (thing_attack_at(g, v, l, me, target)) {
+          THING_DBG(g, v, l, me, "monst: attack success");
+          return true;
+        }
+        THING_DBG(g, v, l, me, "monst: attack missed");
+        return true; // still success of a sort
+      }
     }
   }
 
