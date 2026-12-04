@@ -867,7 +867,7 @@ static void player_check_if_target_needs_move_confirm_callback(Gamep g, bool val
     return true;
   }
 
-  THING_DBG(g, v, l, me, "player move to attempt failed, try shoving");
+  THING_DBG(g, v, l, me, "player move attempt did not succeed, try shoving");
   TRACE_INDENT();
 
   //
@@ -948,7 +948,7 @@ static void player_check_if_target_needs_move_confirm_callback(Gamep g, bool val
     (void) level_tick_begin_requested(g, v, l, "player bumped into obstacle");
   }
 
-  THING_DBG(g, v, l, me, "player move to attempt failed");
+  THING_DBG(g, v, l, me, "player move attempt did not succeed");
   TRACE_INDENT();
 
   {

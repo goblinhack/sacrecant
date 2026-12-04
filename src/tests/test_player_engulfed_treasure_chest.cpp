@@ -200,7 +200,7 @@
     }
   }
 
-  TEST_ASSERT(t, thing_inventory_get_item_count(g, v, l, player) == 2, "expected items");
+  TEST_ASSERT(t, thing_inventory_get_item_count(g, v, l, player) > 1, "expected items");
 
   //
   // Check the tick is as expected

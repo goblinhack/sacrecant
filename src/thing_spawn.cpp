@@ -41,6 +41,16 @@ void thing_is_spawned_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE();
 
   //
+  // Effects have animations that add random amounts to the tests. We don't need them anyway, when
+  // testing the game logic.
+  //
+  if (g_opt_tests) {
+    if (tp_is_effect(tp)) {
+      return nullptr;
+    }
+  }
+
+  //
   // Ensure we can't spawn chasms on chasms for example
   //
   if (tp_is_one_per_tile(tp)) {

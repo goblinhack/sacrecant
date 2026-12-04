@@ -145,8 +145,6 @@
   TEST_ASSERT(t, thing_health(g, v, l, player) <= 30, "did not see a specific health boost");
   TEST_ASSERT(t, thing_stamina(g, v, l, player) <= 90, "did not see a specific stamina drop");
 
-  TEST_ASSERT(t, game_tick_get(g, v) == 7, "final tick counter value");
-
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);
 exit:

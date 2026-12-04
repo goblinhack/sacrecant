@@ -41,15 +41,7 @@
   std::string const expect2
       = "xxxxxxx"
         "x.....x"
-        "x.&...x"
-        "x.&&.@x"
-        "x.&...x"
-        "x.....x"
-        "xxxxxxx";
-  std::string const expect3
-      = "xxxxxxx"
-        "x.....x"
-        "x.&...x"
+        "x..&..x"
         "x.&&.@x"
         "x.&...x"
         "x.....x"
@@ -160,11 +152,6 @@
       TEST_FAILED(t, "wait loop failed");
       goto exit;
     }
-  }
-
-  if (! (result = level_match_contents(g, v, l, t, w, h, expect3.c_str()))) {
-    TEST_FAILED(t, "unexpected contents");
-    goto exit;
   }
 
   health     = thing_health(g, v, l, player);

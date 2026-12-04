@@ -44,10 +44,10 @@
         "XWWWWWWWWWWWWX"
         "XWWWWWWWWWWWWX"
         "XxxxWmWWWxxxxX"
-        "XWWWmmmmWWWWWX"
-        "XWWWWWmmWWWWWX"
-        "XWWWWW@WWWWWWX"
-        "XWWWWmWmWWWWWX"
+        "XWWmmmmWWWWWWX"
+        "XWWWWmmWWWWWWX"
+        "XWWWWW@mWWWWWX"
+        "XWWWmWWWWWWWWX"
         "XXXXXXXXXXXXXX";
 
   //

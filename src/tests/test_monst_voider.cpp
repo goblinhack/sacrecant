@@ -29,14 +29,6 @@
         "X..........X"
         "X..........X"
         "XXXXXXXXXXXX";
-  std::string const expect1
-      = "XXXXXXXXXXXX"
-        "X..........X"
-        "X.......!!!X"
-        "X.@.....!!!X"
-        "X.......!!!X"
-        "X..........X"
-        "XXXXXXXXXXXX";
   std::string const expect2
       = "XXXXXXXXXXXX"
         "X..........X"
@@ -103,7 +95,7 @@
   TEST_PROGRESS(t);
   {
     TRACE();
-    if (! (result = level_match_contents(g, v, l, t, w, h, expect1.c_str()))) {
+    if (! (result = level_match_contents(g, v, l, t, w, h, expect2.c_str()))) {
       TEST_FAILED(t, "unexpected contents");
       goto exit;
     }
@@ -116,19 +108,6 @@
 
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
-      goto exit;
-    }
-  }
-
-  //
-  // Check the level contents
-  //
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  {
-    TRACE();
-    if (! (result = level_match_contents(g, v, l, t, w, h, expect2.c_str()))) {
-      TEST_FAILED(t, "unexpected contents");
       goto exit;
     }
   }

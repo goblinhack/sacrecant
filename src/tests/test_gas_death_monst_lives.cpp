@@ -23,21 +23,21 @@
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
-      = "xxxxxxx"
-        "x&&&&&x"
-        "x&&&&&x"
-        "x&&@&mx"
-        "x&&&&&x"
-        "x&&&&&x"
-        "xxxxxxx";
+      = "XXXXXXX"
+        "X&&&&&X"
+        "X&&&&&X"
+        "X&&@&mX"
+        "X&&&&&X"
+        "X&&&&&X"
+        "XXXXXXX";
   std::string const expect1
-      = "xxxxxxx"
-        "x.....x"
-        "x...m.x"
-        "x..@..x"
-        "x.....x"
-        "x.....x"
-        "xxxxxxx";
+      = "XXXXXXX"
+        "X&&&&&X"
+        "X&&&&&X"
+        "X&&@&.X"
+        "X&&&&&X"
+        "X&&&&&X"
+        "XXXXXXX";
 
   //
   // Create the level and start playing
@@ -80,6 +80,13 @@
   if (! (result = level_match_contents(g, v, l, t, w, h, expect1.c_str()))) {
     TEST_FAILED(t, "unexpected contents");
     goto exit;
+  }
+
+  FOR_ALL_THINGS_ON_LEVEL_NO_BREAK(g, v, l, me)
+  {
+    if (thing_is_monst(me)) {
+      TEST_ASSERT(t, ! thing_is_dead(me), "found dead monst, expecting alive");
+    }
   }
 
   TEST_ASSERT(t, wid_console_find_text(g, "You choke in"), "did not find console text");

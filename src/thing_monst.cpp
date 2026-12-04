@@ -903,7 +903,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   //
   // Bumped into obstacle
   //
-  THING_DBG(g, v, l, me, "move try: failed");
+  THING_DBG(g, v, l, me, "move try: did not succeedd");
   (void) thing_lunge(g, v, l, me, to);
   return false;
 }

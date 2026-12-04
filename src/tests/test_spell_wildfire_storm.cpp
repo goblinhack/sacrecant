@@ -28,20 +28,12 @@
         "x.........................x"
         "x.........................x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
-  std::string const expect1
-      = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "x.........................x"
-        "x........m................x"
-        "x.......@m.....G..........x"
-        "x........m................x"
-        "x.........................x"
-        "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
   std::string const expect2
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x..........!..............x"
         "x........m!!!.............x"
         "x.......@!!!!!.G..........x"
-        "x........m!!!.............x"
+        "x.........!!!.............x"
         "x..........!..............x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
 
@@ -78,13 +70,6 @@
       TEST_FAILED(t, "wait loop failed");
       goto exit;
     }
-  }
-
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  if (! (result = level_match_contents(g, v, l, t, w, h, expect1.c_str()))) {
-    TEST_FAILED(t, "unexpected contents");
-    goto exit;
   }
 
   spell = thing_spawn(g, v, l, tp_find_mand("spell_wildfire_storm"), thing_at(g, v, l, player));

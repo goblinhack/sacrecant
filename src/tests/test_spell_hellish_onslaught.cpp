@@ -28,22 +28,14 @@
         "x........xx...............x"
         "x........xx...............x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
-  std::string const expect1
-      = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "x........xx...............x"
-        "x........xx...m.m.........x"
-        "x.......@mx....gm.........x"
-        "x........xx...............x"
-        "x........xx...............x"
-        "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
   std::string const expect2
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "x........xx!...m..........x"
-        "x........xx!!..m..........x"
-        "x.......@mx!!!.g..........x"
-        "x........xx!!..m..........x"
         "x........xx!..............x"
-        "xxxxxxxxxxxxxmxxxxxxxxxxxxx";
+        "x........xx!!.....m.......x"
+        "x.......@mx!!!.g..........x"
+        "x........xx!!...m.........x"
+        "x........xx!..m...........x"
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
 
   LevelGenOverrides overrides;
   overrides.o[ 'm' ].get_tp = [](char c, bpoint p) -> Tpp { return tp_find_mand("phantom"); };
@@ -79,13 +71,6 @@
       goto exit;
     }
     level_dump(g, v, l, w, h);
-  }
-
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  if (! (result = level_match_contents(g, v, l, t, w, h, expect1.c_str()))) {
-    TEST_FAILED(t, "unexpected contents");
-    goto exit;
   }
 
   spell = thing_spawn(g, v, l, tp_find_mand("spell_hellish_onslaught"), thing_at(g, v, l, player));

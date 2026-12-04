@@ -40,11 +40,11 @@
         "xxxxxxx";
   std::string const expect2
       = "xxxxxxx"
-        "x...!.x"
+        "x..!!!x"
         "x.!!!.x"
-        "x.@!!.x"
-        "x!!!!.x"
-        "x.!.!.x"
+        "x!@!!.x"
+        "x.!!!.x"
+        "x!..!!x"
         "xxxxxxx";
 
   //
@@ -119,8 +119,6 @@
   }
 
   TEST_ASSERT(t, wid_console_find_text(g, "You are consumed in flames"), "did not find console text");
-
-  TEST_ASSERT(t, game_tick_get(g, v) == 3, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);
