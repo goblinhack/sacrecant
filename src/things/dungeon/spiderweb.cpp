@@ -46,7 +46,6 @@ static void tp_spiderweb_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_flag_set(tp, is_biome_bogland);
   tp_flag_set(tp, is_biome_dungeon);
   tp_flag_set(tp, is_biome_nethervoid);
-  tp_flag_set(tp, is_one_per_tile);
   tp_flag_set(tp, is_blit_centered);
   tp_flag_set(tp, is_blit_hit_outline_w_invis_inside);
   tp_flag_set(tp, is_blit_shown_in_chasms);
@@ -56,6 +55,7 @@ static void tp_spiderweb_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_flag_set(tp, is_flammable);
   tp_flag_set(tp, is_flesh_eater);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_one_per_tile);
   tp_flag_set(tp, is_physics_explosion);
   tp_flag_set(tp, is_physics_temperature);
   tp_flag_set(tp, is_removable_when_dead_on_err);

@@ -181,9 +181,9 @@ void wid_dead_select(Gamep g, const std::string &reason)
       //
       text.resize(grave_text_width);
     }
-    int const pad = grave_text_width - static_cast< int >(text.size());
-    int               lhs_pad = pad / 2;
-    int               rhs_pad = pad - lhs_pad;
+    int const pad     = grave_text_width - static_cast< int >(text.size());
+    int       lhs_pad = pad / 2;
+    int       rhs_pad = pad - lhs_pad;
 
     std::string grave_name = "|";
     while ((lhs_pad--) > 0) {

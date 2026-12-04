@@ -403,7 +403,7 @@
       list_macro(is_blocker_teleport, "is_blocker_teleport"),                               /* newline */                                       \
       list_macro(is_blocker_movement, "is_blocker_movement"),                               /* newline */                                       \
       list_macro(is_effect_holding, "is_effect_holding"),                                   /* newline */                                       \
-      list_macro(is_one_per_tile, "is_one_per_tile"),                             /* newline */                                       \
+      list_macro(is_one_per_tile, "is_one_per_tile"),                                       /* newline */                                       \
       list_macro(is_able_to_collect_spell_stones, "is_able_to_collect_spell_stones"),       /* newline */                                       \
       list_macro(is_temple, "is_temple"),                                                   /* newline */                                       \
       list_macro(is_spell_stone, "is_spell_stone"),                                         /* newline */                                       \
