@@ -37,6 +37,10 @@ static void wid_thing_info_stats_att_mouse_over_begin(Gamep g, Widp w, int /*rel
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   int tlx = 0;
   int tly = 0;
   int brx = 0;
@@ -71,6 +75,10 @@ static void wid_thing_info_stats_def_mouse_over_begin(Gamep g, Widp w, int /*rel
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   int tlx = 0;
   int tly = 0;
   int brx = 0;
@@ -104,6 +112,10 @@ static void wid_thing_info_stats_str_mouse_over_begin(Gamep g, Widp w, int /*rel
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   int tlx = 0;
   int tly = 0;
   int brx = 0;
@@ -133,6 +145,10 @@ static void wid_thing_info_stats_str_mouse_over_begin(Gamep g, Widp w, int /*rel
 static void wid_thing_info_stats_dex_mouse_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
 {
   TRACE();
+
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
 
   int tlx = 0;
   int tly = 0;
@@ -164,6 +180,10 @@ static void wid_thing_info_stats_dmg_mouse_over_begin(Gamep g, Widp w, int /*rel
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   int tlx = 0;
   int tly = 0;
   int brx = 0;
@@ -192,6 +212,10 @@ static void wid_thing_info_stats_dmg_mouse_over_begin(Gamep g, Widp w, int /*rel
 static void wid_thing_info_stats_con_mouse_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
 {
   TRACE();
+
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
 
   int tlx = 0;
   int tly = 0;
@@ -223,6 +247,10 @@ static void wid_thing_info_stats_psi_mouse_over_begin(Gamep g, Widp w, int /*rel
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   int tlx = 0;
   int tly = 0;
   int brx = 0;
@@ -253,6 +281,10 @@ static void wid_thing_info_stats_psi_mouse_over_begin(Gamep g, Widp w, int /*rel
 static void wid_thing_info_stats_lck_mouse_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
 {
   TRACE();
+
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
 
   int tlx = 0;
   int tly = 0;
@@ -289,6 +321,10 @@ static void wid_thing_info_stats_lck_mouse_over_begin(Gamep g, Widp w, int /*rel
 static void wid_thing_info_stats_spell_mouse_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
 {
   TRACE();
+
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
 
   int tlx = 0;
   int tly = 0;
@@ -334,6 +370,10 @@ static void wid_thing_info_stats_health_mouse_over_begin(Gamep g, Widp w, int /*
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   int tlx = 0;
   int tly = 0;
   int brx = 0;
@@ -366,6 +406,10 @@ static void wid_thing_info_stats_mana_mouse_over_begin(Gamep g, Widp w, int /*re
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   int tlx = 0;
   int tly = 0;
   int brx = 0;
@@ -396,6 +440,10 @@ static void wid_thing_info_stats_mana_mouse_over_begin(Gamep g, Widp w, int /*re
 static void wid_thing_info_stats_stealth_mouse_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
 {
   TRACE();
+
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
 
   int tlx = 0;
   int tly = 0;
@@ -432,6 +480,10 @@ static void wid_thing_info_stats_stamina_mouse_over_begin(Gamep g, Widp w, int /
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   int tlx = 0;
   int tly = 0;
   int brx = 0;
@@ -463,6 +515,10 @@ static void wid_thing_info_stats_stamina_mouse_over_begin(Gamep g, Widp w, int /
 static void wid_thing_info_stats_score_mouse_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
 {
   TRACE();
+
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
 
   int tlx = 0;
   int tly = 0;
@@ -506,6 +562,10 @@ static void wid_thing_info_thing_mouse_over_begin(Gamep g, Widp w, int /*relx*/,
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return;
+  }
+
   auto *v = game_levels_get(g);
   if (v == nullptr) [[unlikely]] {
     return;
@@ -543,6 +603,10 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
 {
   TRACE();
 
+  if (game_state(g) != STATE_PLAYING) {
+    return true;
+  }
+
   auto *v = game_levels_get(g);
   if (v == nullptr) [[unlikely]] {
     return false;
@@ -551,10 +615,6 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
   auto *t = wid_get_thing_context(g, v, w, 0);
   if (t == nullptr) {
     return false;
-  }
-
-  if (game_state(g) != STATE_PLAYING) {
-    return true;
   }
 
   wid_item_menu_select(g, v, t, false /* not from inventory */);
