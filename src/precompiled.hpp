@@ -129,6 +129,5 @@
 #include "my_wid_keyboard.hpp"
 #include "my_wid_popup.hpp"
 #include "my_wid_text_box.hpp"
-#include "my_wid_tiles.hpp"
 #include "my_wid_warning.hpp"
 #include "my_wids.hpp"

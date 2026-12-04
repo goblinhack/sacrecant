@@ -22,7 +22,6 @@
 #include "my_tp.hpp"
 #include "my_types.hpp"
 #include "my_wid.hpp"
-#include "my_wid_tiles.hpp"
 #include "my_wids.hpp"
 
 #include <cmath>
@@ -82,7 +81,6 @@ void cleanup()
   command_fini();
   font_fini();
   tex_fini();
-  wid_tiles_fini();
   tile_fini();
   blit_fini();
   color_fini();

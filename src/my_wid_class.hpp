@@ -19,7 +19,6 @@
 #include "my_size.hpp"
 #include "my_sound.hpp"
 #include "my_sprintf.hpp"
-#include "my_wid_tiles.hpp"
 #include "my_wids.hpp"
 
 class WidOptionsMenu
@@ -143,11 +142,6 @@ public:
   //
   wid_key_map_int tree5_tick_wids;
   wid_key_map_int tree6_pre_tick_wids;
-
-  //
-  // Tiles widget
-  //
-  wid_tilesp wid_tiles {};
 
   uint8_t hidden {};
   uint8_t debug {};

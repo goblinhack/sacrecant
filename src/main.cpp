@@ -27,7 +27,6 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 #include "my_wid.hpp"
-#include "my_wid_tiles.hpp"
 #include "my_wids.hpp"
 
 #include <SDL_events.h>
@@ -625,15 +624,6 @@ static void parse_args(int argc, char *argv[])
     IF_DEBUG { con("Original program name: %s", g_program_name.c_str()); }
     else { log("INIT: original program name: %s", g_program_name.c_str()); }
     wid_console_flush(g);
-  }
-
-  if (! g_skip_audio_and_gfx) {
-    TRACE_DEBUG();
-    IF_DEBUG { con("Load tiles"); }
-    else { log("INIT: load tiles"); }
-    if (! wid_tiles_init()) {
-      ERR("widget tiles init");
-    }
   }
 
   if (! g_skip_audio_and_gfx) {
