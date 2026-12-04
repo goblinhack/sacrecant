@@ -49,6 +49,9 @@ void wid_rightbar_create_minimap_level(Gamep g)
 {
   int wid_thing_info_count {};
 
+  //
+  // Show alive things first
+  //
   for (auto n = 0; std::cmp_less(n, v->describe_count); n++) {
     auto *t = thing_find_optional(g, v, v->describe[ n ]);
     if (t == nullptr) {
@@ -59,11 +62,7 @@ void wid_rightbar_create_minimap_level(Gamep g)
       continue;
     }
 
-    //
-    // Mirror wid_rightbar_thing_info_add, which shows live things first and then the dead ones. This
-    // loop was a copy of the live loop, so live things were counted twice and the dead never.
-    //
-    if (! thing_is_dead(t)) {
+    if (thing_is_dead(t)) {
       continue;
     }
 
@@ -74,6 +73,9 @@ void wid_rightbar_create_minimap_level(Gamep g)
     wid_thing_info_count++;
   }
 
+  //
+  // Show dead things last
+  //
   for (auto n = 0; std::cmp_less(n, v->describe_count); n++) {
     auto *t = thing_find_optional(g, v, v->describe[ n ]);
     if (t == nullptr) {
@@ -84,10 +86,6 @@ void wid_rightbar_create_minimap_level(Gamep g)
       continue;
     }
 
-    //
-    // Mirror wid_rightbar_thing_info_add, which shows live things first and then the dead ones. This
-    // loop was a copy of the live loop, so live things were counted twice and the dead never.
-    //
     if (! thing_is_dead(t)) {
       continue;
     }
@@ -110,6 +108,8 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
     case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
     case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
     case STATE_SPELL_LEARN_MENU :    [[fallthrough]];
+    case STATE_DEAD_MENU :           [[fallthrough]];
+    case STATE_STATISTICS_MENU :     [[fallthrough]];
     case STATE_SPELLBOOK_MENU :      [[fallthrough]];
     case STATE_THROW_MENU :          [[fallthrough]];
     case STATE_ITEM_MENU :           [[fallthrough]];
@@ -126,6 +126,9 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
           continue;
         }
 
+        //
+        // Show alive things first
+        //
         if (thing_is_dead(t)) {
           continue;
         }
@@ -144,18 +147,21 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
           continue;
         }
 
-        if (thing_is_dead(t)) {
-          wid_thing_info(g, v, l, t, wid_rightbar, UI_RIGHTBAR_WIDTH, true /* detail */);
-          got_one = true;
+        //
+        // Show dead things last
+        //
+        if (! thing_is_dead(t)) {
+          continue;
         }
+
+        wid_thing_info(g, v, l, t, wid_rightbar, UI_RIGHTBAR_WIDTH, true /* detail */);
+        got_one = true;
       }
       break;
     case STATE_MAIN_MENU :           [[fallthrough]];
     case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
     case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
     case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
-    case STATE_DEAD_MENU :           [[fallthrough]];
-    case STATE_STATISTICS_MENU :     [[fallthrough]];
     case STATE_GENERATED :           [[fallthrough]];
     case STATE_GENERATING :          [[fallthrough]];
     case STATE_INIT :                [[fallthrough]];
@@ -227,11 +233,11 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
 
   switch (game_state(g)) {
     case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
+    case STATE_DEAD_MENU :           [[fallthrough]];
+    case STATE_STATISTICS_MENU :     [[fallthrough]];
     case STATE_PLAYING :             break;
     case STATE_COLLECT_MENU :        [[fallthrough]];
-    case STATE_DEAD_MENU :           [[fallthrough]];
     case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
-    case STATE_STATISTICS_MENU :     [[fallthrough]];
     case STATE_GENERATED :           [[fallthrough]];
     case STATE_GENERATING :          [[fallthrough]];
     case STATE_INIT :                [[fallthrough]];

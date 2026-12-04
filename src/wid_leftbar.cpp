@@ -40,7 +40,7 @@ static void wid_leftbar_tick(Gamep g, Widp w)
 {
   TRACE();
 
-  if (wid_over == wid_leftbar->wid_popup_container) {
+  if (wid_get_top_parent(wid_over) == wid_leftbar->wid_popup_container) {
     wid_leftbar_last_change_ms = user_visible_time_ms();
     return;
   }
@@ -181,5 +181,12 @@ void wid_leftbar_fini(Gamep g)
 [[nodiscard]] auto wid_leftbar_init(Gamep g) -> bool
 {
   TRACE();
+
+  if (wid_leftbar) {
+    if (wid_get_top_parent(wid_over) == wid_leftbar->wid_popup_container) {
+      return true;
+    }
+  }
+
   return wid_leftbar_create_window(g);
 }

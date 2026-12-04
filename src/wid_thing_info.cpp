@@ -562,10 +562,6 @@ static void wid_thing_info_thing_mouse_over_begin(Gamep g, Widp w, int /*relx*/,
 {
   TRACE();
 
-  if (game_state(g) != STATE_PLAYING) {
-    return;
-  }
-
   auto *v = game_levels_get(g);
   if (v == nullptr) [[unlikely]] {
     return;
@@ -578,7 +574,6 @@ static void wid_thing_info_thing_mouse_over_begin(Gamep g, Widp w, int /*relx*/,
 
   level_cursor_describe_clear(g, v);
   (void) level_cursor_describe_add(g, v, t);
-  (void) wid_rightbar_init(g);
 }
 
 static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
@@ -596,7 +591,6 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
   }
 
   (void) level_cursor_describe_remove(g, v, t);
-  (void) wid_rightbar_init(g);
 }
 
 [[nodiscard]] static auto wid_thing_info_thing_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool

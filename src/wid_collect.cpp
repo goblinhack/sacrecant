@@ -97,9 +97,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
     return;
   }
 
-  if (level_cursor_describe_remove(g, v, item)) {
-    game_request_to_remake_ui_set(g);
-  }
+  (void) level_cursor_describe_remove(g, v, item);
 }
 
 [[nodiscard]] static auto wid_collect_all(Gamep g, Widp w, int x, int y, uint32_t button) -> bool

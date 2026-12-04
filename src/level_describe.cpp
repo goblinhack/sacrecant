@@ -43,6 +43,8 @@ void level_cursor_describe_update(Gamep g, Levelsp v)
       v->describe_count++;
     }
   }
+
+  (void) wid_rightbar_init(g);
 }
 
 //
@@ -71,20 +73,20 @@ void level_cursor_describe_update(Gamep g, Levelsp v)
   // Some states, like casting a spell, we want to keep the spell description visible.
   //
   switch (game_state(g)) {
-    case STATE_CHOOSE_SPELL_TARGET : return false;
     case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
     case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
     case STATE_SPELL_LEARN_MENU :    [[fallthrough]];
     case STATE_SPELLBOOK_MENU :      [[fallthrough]];
+    case STATE_DEAD_MENU :           [[fallthrough]];
+    case STATE_STATISTICS_MENU :     [[fallthrough]];
     case STATE_COLLECT_MENU :        [[fallthrough]];
     case STATE_INVENTORY_MENU :      [[fallthrough]];
     case STATE_ITEM_MENU :           [[fallthrough]];
     case STATE_PLAYING :             break;
     case STATE_MAIN_MENU :           [[fallthrough]];
     case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
+    case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
     case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
-    case STATE_DEAD_MENU :           [[fallthrough]];
-    case STATE_STATISTICS_MENU :     [[fallthrough]];
     case STATE_GENERATED :           [[fallthrough]];
     case STATE_GENERATING :          [[fallthrough]];
     case STATE_INIT :                [[fallthrough]];
@@ -100,6 +102,9 @@ void level_cursor_describe_update(Gamep g, Levelsp v)
     case GAME_STATE_ENUM_MAX :       return false;
   }
 
+  //
+  // If it exists already, do not add it
+  //
   for (uint32_t const i : v->describe) {
     auto *cand = thing_find_optional(g, v, i);
     if (cand == t) {
@@ -107,6 +112,9 @@ void level_cursor_describe_update(Gamep g, Levelsp v)
     }
   }
 
+  //
+  // Try to add in an empty slot
+  //
   for (uint32_t &i : v->describe) {
     auto *cand = thing_find_optional(g, v, i);
     if (cand == nullptr) {
@@ -170,7 +178,6 @@ void level_cursor_describe_clear(Gamep g, Levelsp v)
 
   if (v->describe_count != 0U) {
     memset(v->describe, 0, sizeof(v->describe));
-    game_request_to_remake_ui_set(g);
     level_cursor_describe_update(g, v);
   }
 }
@@ -194,6 +201,13 @@ void level_cursor_describe(Gamep g, Levelsp v, Levelp l)
 
   if (l == nullptr) [[unlikely]] {
     no_level_pointer();
+    return;
+  }
+
+  //
+  // If we are over the left bar and are describing a thing, keep it
+  //
+  if (wid_over) {
     return;
   }
 
@@ -239,9 +253,7 @@ void level_cursor_describe(Gamep g, Levelsp v, Levelp l)
 
     auto one_detail = thing_detail_get(g, v, l, it);
     if (! one_detail.empty()) {
-      if (level_cursor_describe_add(g, v, it)) {
-        game_request_to_remake_ui_set(g);
-      }
+      (void) level_cursor_describe_add(g, v, it);
     }
 
     //

@@ -88,9 +88,7 @@ static void wid_spell_options_mouse_over_end(Gamep g, Widp w)
     return;
   }
 
-  if (level_cursor_describe_remove(g, v, t)) {
-    game_request_to_remake_ui_set(g);
-  }
+  (void) level_cursor_describe_remove(g, v, t);
 }
 
 [[nodiscard]] static auto wid_spell_options_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
