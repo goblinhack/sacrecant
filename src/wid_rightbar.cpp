@@ -254,6 +254,7 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
     case STATE_CHOOSE_SPELL_TARGET :
       wid_rightbar_thing_info_add(g, v, l);
       wid_update(g, wid_rightbar->wid_popup_container);
+      wid_rightbar->compress(g);
       return true;
     case GAME_STATE_ENUM_MAX : break;
   }

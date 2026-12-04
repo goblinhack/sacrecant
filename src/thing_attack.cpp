@@ -139,12 +139,14 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 //
 // We're trying to attack at this tile. What do we hit first?
 //
-static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thingp me, ThingEvent *e_in = nullptr) -> bool
+[[nodiscard]] auto thing_attack_thing(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thingp victim, ThingEvent *e_in) -> bool
 {
   TRACE();
 
-  THING_DBG(g, v, l, attacker, "attack it");
-  THING_DBG(g, v, l, me, "me");
+  THING_DBG(g, v, l, attacker, "attacker");
+  TRACE_INDENT();
+  THING_DBG(g, v, l, victim, "victim");
+  TRACE_INDENT();
 
   auto *source     = attacker;
   auto  event_type = THING_EVENT_MELEE_DAMAGE;
@@ -152,7 +154,7 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
   //
   // Digestion damage
   //
-  if (thing_is_engulfed(me)) {
+  if (thing_is_engulfed(victim)) {
     if (thing_is_able_to_engulf(attacker)) {
       //
       // As we're in the melee path, this can crit too!
@@ -188,7 +190,7 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
     }
   }
 
-  auto victim_at   = thing_at(g, v, l, me);
+  auto victim_at   = thing_at(g, v, l, victim);
   auto attacker_at = thing_at(g, v, l, attacker);
 
   //
@@ -208,7 +210,8 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
     //
     // NOTE: door slam attack and anything else I've not thought of, bypasses this
     //
-    THING_DBG(g, v, l, attacker, "attack");
+    THING_DBG(g, v, l, attacker, "check attack count");
+    TRACE_INDENT();
 
     if (thing_attack_count_per_tick_incr(g, v, l, attacker) > tp_attack_count_max_per_tick_get(thing_tp(attacker))) {
       THING_DBG(g, v, l, attacker, "exceeded max attack count (%d vs %d), ignore", //
@@ -236,29 +239,29 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
   // The attack modifier, say +4 has to beat the defence, say 10
   // We roll d20 and add 4 .
   //
-  auto def = thing_stat(g, v, l, me, THING_STAT_DEF);
+  auto def = thing_stat(g, v, l, victim, THING_STAT_DEF);
 
   //
   // Passing the event here allows for crit attacks
   //
   auto is_hit = thing_stat_success(g, v, l, attacker, THING_STAT_ATT, def, e);
 
-  if (thing_is_always_hit(me)) {
+  if (thing_is_always_hit(victim)) {
     is_hit = true;
   }
 
   if (! is_hit) {
-    if (! thing_on_missing(g, v, l, attacker, me, e)) {
+    if (! thing_on_missing(g, v, l, attacker, victim, e)) {
       return false;
     }
 
     if (thing_is_monst(attacker)) {
       // Misses you
       if (adjacent(attacker_at, victim_at)) {
-        if (thing_is_player(me)) {
-          thing_attack_missed_player(g, v, l, attacker, me, e);
+        if (thing_is_player(victim)) {
+          thing_attack_missed_player(g, v, l, attacker, victim, e);
         } else {
-          thing_attack_missed_other(g, v, l, attacker, me, e);
+          thing_attack_missed_other(g, v, l, attacker, victim, e);
         }
       }
       return false;
@@ -266,7 +269,7 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
 
     if (thing_is_player(attacker)) {
       // You miss
-      thing_attack_player_missed(g, v, l, attacker, me);
+      thing_attack_player_missed(g, v, l, attacker, victim);
       return false;
     }
   }
@@ -275,7 +278,7 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
   // Keep track of who attacked us
   //
   if (thing_is_monst(attacker)) {
-    if (thing_is_player(me)) {
+    if (thing_is_player(victim)) {
       auto *p = thing_player_struct(g);
       if (p != nullptr) {
         p->attacked_by[ tp_id_get(thing_tp(attacker)) ]++;
@@ -283,13 +286,13 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
     }
   }
 
-  THING_DBG(g, v, l, me, "apply damage");
+  THING_DBG(g, v, l, victim, "apply damage");
   TRACE_INDENT();
 
-  thing_damage_apply(g, v, l, me, e);
+  thing_damage_apply(g, v, l, victim, e);
 
-  if (thing_is_dead(me)) {
-    if (! thing_on_killing(g, v, l, attacker, me, e)) {
+  if (thing_is_dead(victim)) {
+    if (! thing_on_killing(g, v, l, attacker, victim, e)) {
       return false;
     }
   }
@@ -298,47 +301,49 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
 }
 
 //
-// We're trying to attack at this tile. What do we hit first?
+// Get a vector of all the things we can attack here
 //
-[[nodiscard]] auto thing_attack_at(Gamep g, Levelsp v, Levelp l, Thingp attacker, const bpoint &attack_at, ThingEvent *e) -> bool
+[[nodiscard]] auto thing_attack_cands_get(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e) -> std::vector< Thingp >
 {
-  THING_DBG(g, v, l, attacker, "attack at @%d,%d", attack_at.x, attack_at.y);
+  std::vector< Thingp > cands;
+
+  THING_DBG(g, v, l, me, "get attack cands at @%d,%d", target.x, target.y);
   TRACE_INDENT();
 
-  auto attacker_at = thing_at(g, v, l, attacker);
+  auto attacker_at = thing_at(g, v, l, me);
 
-  if (attacker_at == attack_at) {
+  if (attacker_at == target) {
     //
     // Needed for engulfing and door slam attacks
     //
-    THING_DBG(g, v, l, attacker, "attack same tile");
-  } else if (thing_is_able_to_fire_weapons(attacker)) {
+    THING_DBG(g, v, l, me, "same tile attack");
+  } else if (thing_is_able_to_fire_weapons(me)) {
     //
     // Check player or monster is able to fire weapons
     //
-    if (thing_is_player(attacker)) {
+    if (thing_is_player(me)) {
       //
       // Melee attack?
       //
       if ((e != nullptr) && (e->event_type == THING_EVENT_MELEE_DAMAGE)) {
-        THING_DBG(g, v, l, attacker, "player melee attack");
-
-        if (! adjacent(attacker_at, attack_at)) {
-          THING_DBG(g, v, l, attacker, "player is not adjacent and cannot melee attack");
-          return false;
+        if (adjacent(attacker_at, target)) {
+          THING_DBG(g, v, l, me, "player melee attack");
+        } else {
+          THING_DBG(g, v, l, me, "player is not adjacent and cannot melee attack");
+          return cands;
         }
       } else {
         //
         // If the player cannot fire, make sure they are adjacent
         //
-        if (thing_worn_get(g, v, l, attacker, WORN_TYPE_WEAPON) != nullptr) {
-          THING_DBG(g, v, l, attacker, "player can fire weapons");
+        if (thing_worn_get(g, v, l, me, WORN_TYPE_WEAPON) != nullptr) {
+          THING_DBG(g, v, l, me, "player can fire weapons");
         } else {
-          THING_DBG(g, v, l, attacker, "player cannot fire weapons");
-
-          if (! adjacent(attacker_at, attack_at)) {
-            THING_DBG(g, v, l, attacker, "player is not adjacent and cannot fire weapons");
-            return false;
+          if (adjacent(attacker_at, target)) {
+            THING_DBG(g, v, l, me, "player melee as adjacent and cannot fire weapons");
+          } else {
+            THING_DBG(g, v, l, me, "player is not adjacent and cannot fire weapons");
+            return cands;
           }
         }
       }
@@ -346,36 +351,60 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
       //
       // Needed for monsters that can fire and do melee.
       //
-      THING_DBG(g, v, l, attacker, "not adjacent but can fire weapons");
+      THING_DBG(g, v, l, me, "not adjacent, but can fire weapons");
     }
-  } else if (! adjacent(attacker_at, attack_at)) {
+  } else if (! adjacent(attacker_at, target)) {
     //
     // Melee only monsters needs to be adjacent.
     //
-    THING_DBG(g, v, l, attacker, "not adjacent");
-    return false;
+    THING_DBG(g, v, l, me, "not adjacent, attack not allowed");
+    return cands;
   } else {
     //
     // Likely melee
     //
-    THING_DBG(g, v, l, attacker, "melee attack adjacent tile");
+    THING_DBG(g, v, l, me, "adjacent, melee attack allowed");
   }
 
-  std::vector< Thingp > cands;
+  TRACE_INDENT();
 
-  auto *leader = thing_follower_leader_get(g, v, l, attacker);
+  auto *leader = thing_follower_leader_get(g, v, l, me);
 
-  FOR_ALL_THINGS_AT_UNSAFE(g, v, l, o, attack_at)
+  FOR_ALL_THINGS_AT_UNSAFE(g, v, l, o, target)
   {
-    if (o == attacker) {
+    if (o == me) {
       continue;
     }
 
-    if (thing_is_monst(attacker) || ((e != nullptr) && (e->source != nullptr) && thing_is_monst(e->source))) {
+    //
+    // Should we ignore this candidate?
+    //
+    if ((e != nullptr) && (e->event_type == THING_EVENT_MELEE_DAMAGE)) {
+      //
+      // Don't melee attack dead things
+      //
+      if (thing_is_dead(o)) {
+        THING_DBG(g, v, l, o, "ignore dead cand");
+        continue;
+      }
+    } else {
+      //
+      // But allow beam weapons to hit corpses.
+      //
+      if (thing_is_dead(o)) {
+        if (! thing_is_blasted_when_dead(o)) {
+          THING_DBG(g, v, l, o, "ignore dead cand");
+          continue;
+        }
+        THING_DBG(g, v, l, o, "hit dead cand");
+      }
+    }
+
+    if (thing_is_monst(me) || ((e != nullptr) && (e->source != nullptr) && thing_is_monst(e->source))) {
       //
       // Attack outside the cult
       //
-      if (thing_is_follower(g, v, l, attacker)) {
+      if (thing_is_follower(g, v, l, me)) {
         if (o == leader) {
           continue;
         }
@@ -396,22 +425,34 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
         }
       } else if (thing_is_attackable_by_monst(o)) {
         cands.push_back(o);
-      } else if (thing_is_flesh_eater(attacker) && thing_is_flesh(o)) {
+      } else if (thing_is_flesh_eater(me) && thing_is_flesh(o)) {
+        //
+        // Don't have monsters eating each other of the same species
+        //
+        if (level_is_same_obj_type_at(g, v, l, target, thing_tp(me))) {
+          //
+          // Unless a cannibal
+          //
+          if (thing_is_cannibal(me)) {
+            THING_DBG(g, v, l, o, "can attack same species");
+          } else {
+            THING_DBG(g, v, l, o, "don't attack same species");
+            continue;
+          }
+        }
+
         THING_DBG(g, v, l, o, "add flesh candidate");
         cands.push_back(o);
       }
-    } else if (thing_is_player(attacker) || ((e != nullptr) && (e->source != nullptr) && thing_is_player(e->source))) {
+    } else if (thing_is_player(me) || ((e != nullptr) && (e->source != nullptr) && thing_is_player(e->source))) {
       if (thing_is_attackable_by_player(o)) {
         cands.push_back(o);
       }
-    } else {
-      continue;
     }
   }
 
   if (cands.empty()) {
-    (void) thing_lunge(g, v, l, attacker, attack_at);
-    return false;
+    return cands;
   }
 
   //
@@ -419,42 +460,40 @@ static auto thing_attack_at_do(Gamep g, Levelsp v, Levelp l, Thingp attacker, Th
   //
   std::ranges::sort(cands, [](Thingp a, Thingp b) -> bool { return thing_priority(a) < thing_priority(b); });
 
-  if (compiler_unused) {
-    for (auto *cand : cands) {
-      THING_DBG(g, v, l, cand, "prio %u", thing_priority(cand));
-    }
+  for (auto *cand : cands) {
+    THING_DBG(g, v, l, cand, "prio %u", thing_priority(cand));
+  }
+
+  return cands;
+}
+
+//
+// We're trying to attack at this tile. What do we hit first?
+//
+[[nodiscard]] auto thing_attack_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e) -> bool
+{
+  THING_DBG(g, v, l, me, "attack at @%d,%d", target.x, target.y);
+  TRACE_INDENT();
+
+  auto cands = thing_attack_cands_get(g, v, l, me, target, e);
+  if (cands.empty()) {
+    (void) thing_lunge(g, v, l, me, target);
+    return false;
   }
 
   for (auto *cand : cands) {
-    //
-    // Should we ignore this candidate?
-    //
-    if ((e != nullptr) && (e->event_type == THING_EVENT_MELEE_DAMAGE)) {
-      //
-      // Don't melee attack dead things
-      //
-      if (thing_is_dead(cand)) {
-        THING_DBG(g, v, l, cand, "ignore dead cand");
-        continue;
-      }
-    } else {
-      //
-      // But allow beam weapons to hit corpses.
-      //
-      if (thing_is_dead(cand)) {
-        if (! thing_is_blasted_when_dead(cand)) {
-          THING_DBG(g, v, l, cand, "ignore dead cand");
-          continue;
-        }
-        THING_DBG(g, v, l, cand, "hit dead cand");
-      }
-    }
+    THING_DBG(g, v, l, me, "attack cand");
+    TRACE_INDENT();
 
-    THING_DBG(g, v, l, attacker, "attack cand");
-    if (thing_attack_at_do(g, v, l, attacker, cand, e)) {
+    if (thing_attack_thing(g, v, l, me, cand, e)) {
+      THING_DBG(g, v, l, me, "monst: attack success");
       return true;
     }
+
+    THING_DBG(g, v, l, me, "monst: attack missed");
   }
+
+  THING_DBG(g, v, l, me, "monst: all attacks missed");
   return false;
 }
 

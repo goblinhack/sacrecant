@@ -908,133 +908,13 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   return false;
 }
 
-[[nodiscard]] static auto thing_monst_attack_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target) -> bool
-{
-  auto at = thing_at(g, v, l, me);
-
-  if (thing_is_able_to_fire_weapons(me)) {
-    // ok
-  } else if (adjacent(at, target)) {
-    // ok
-  } else if ((at == target)) {
-    if (thing_is_able_to_engulf(me)) {
-      //
-      // ok to engulf on the same tile
-      //
-    } else if (level_is_attackable_by_monst_bool(g, v, l, target)) {
-      //
-      // ok to engulf on same tile
-      //
-    } else {
-      return false;
-    }
-  } else {
-    return false;
-  }
-
-  THING_DBG(g, v, l, me, "monst attack at %d,%d", target.x, target.y);
-  TRACE_INDENT();
-
-  if (thing_is_follower(g, v, l, me)) {
-    THING_DBG(g, v, l, me, "monst follower attack at %d,%d", target.x, target.y);
-    TRACE_INDENT();
-
-    auto *leader = thing_follower_leader_get(g, v, l, me);
-    if (leader == nullptr) {
-      thing_err(g, v, l, me, "monst: no leader, but follower is set");
-      return false;
-    }
-
-    if (thing_at(g, v, l, leader) == target) {
-      THING_DBG(g, v, l, me, "monst: do not attack my leader");
-      return false;
-    }
-
-    if (thing_is_player(leader)) {
-      if (thing_is_attackable_by_player(leader)) {
-        THING_DBG(g, v, l, me, "monst: try attack on player attacker");
-        TRACE_INDENT();
-
-        if (thing_attack_at(g, v, l, me, target)) {
-          THING_DBG(g, v, l, me, "monst: attack player attacker success");
-          return true;
-        }
-        THING_DBG(g, v, l, me, "monst: attack player attacker missed");
-        return true; // still success of a sort
-      }
-    } else {
-      if (thing_is_attackable_by_monst(leader)) {
-        THING_DBG(g, v, l, me, "monst: try attack on non follower");
-        TRACE_INDENT();
-
-        if (thing_attack_at(g, v, l, me, target)) {
-          THING_DBG(g, v, l, me, "monst: attack success");
-          return true;
-        }
-        THING_DBG(g, v, l, me, "monst: attack missed");
-        return true; // still success of a sort
-      }
-    }
-  }
-
-  if (thing_is_flesh_eater(me)) {
-    if (level_alive_is_flesh(g, v, l, target) != nullptr) {
-      //
-      // Don't have monsters eating each other of the same species
-      //
-      if (level_is_same_obj_type_at(g, v, l, target, thing_tp(me))) {
-        //
-        // Unless a cannibal
-        //
-        if (thing_is_cannibal(me)) {
-          THING_DBG(g, v, l, me, "monst: try cannibal attack on flesh");
-          TRACE_INDENT();
-
-          if (thing_attack_at(g, v, l, me, target)) {
-            THING_DBG(g, v, l, me, "monst: cannibal attack success");
-            return true;
-          }
-          THING_DBG(g, v, l, me, "monst: cannibal attack missed");
-          return true; // still success of a sort
-        }
-      } else {
-        THING_DBG(g, v, l, me, "monst: try attack on flesh");
-        TRACE_INDENT();
-
-        if (thing_attack_at(g, v, l, me, target)) {
-          THING_DBG(g, v, l, me, "monst: attack success");
-          return true;
-        }
-        THING_DBG(g, v, l, me, "monst: attack missed");
-        return true; // still success of a sort
-      }
-    }
-  }
-
-  if (level_is_attackable_by_monst_bool(g, v, l, target)) {
-    THING_DBG(g, v, l, me, "monst: try attack on attackable thing");
-    TRACE_INDENT();
-
-    if (thing_attack_at(g, v, l, me, target)) {
-      THING_DBG(g, v, l, me, "monst: attack success");
-      return true;
-    }
-    THING_DBG(g, v, l, me, "monst: attack missed");
-    return true; // still success of a sort
-  }
-
-  THING_DBG(g, v, l, me, "nothing to attack");
-
-  return false;
-}
-
 [[nodiscard]] static auto thing_monst_attack(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
   THING_DBG(g, v, l, me, "monst attack");
   TRACE_INDENT();
 
   auto target = thing_monst_target(g, v, l, me);
-  return thing_monst_attack_at(g, v, l, me, target);
+  return thing_attack_at(g, v, l, me, target);
 }
 
 //
@@ -1141,7 +1021,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
       THING_DBG(g, v, l, me, "move to next: could not move due to invisible thing");
       TRACE_INDENT();
 
-      if (thing_monst_attack_at(g, v, l, me, nexthop)) {
+      if (thing_attack_at(g, v, l, me, nexthop)) {
         THING_DBG(g, v, l, me, "move to next: could not move due to invisible thing, attacked it");
         TRACE_INDENT();
         thing_monst_target_set(g, v, l, me, nexthop);
@@ -1407,7 +1287,7 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
           //
           // Can we attack here?
           //
-          if (thing_monst_attack_at(g, v, l, me, old_target)) {
+          if (thing_attack_at(g, v, l, me, old_target)) {
             THING_DBG(g, v, l, me, "end of move: attack");
             break;
           }
@@ -1432,7 +1312,7 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
           //
           // Can we attack here?
           //
-          if (thing_monst_attack_at(g, v, l, me, new_target)) {
+          if (thing_attack_at(g, v, l, me, new_target)) {
             THING_DBG(g, v, l, me, "end of move: same target as before, attacked");
             break;
           }

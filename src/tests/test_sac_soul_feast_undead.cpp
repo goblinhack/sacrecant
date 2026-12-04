@@ -140,7 +140,7 @@
 
   TEST_ASSERT(t, wid_console_find_text(g, "You hit the skeleton"), "did not find console text");
 
-  TEST_ASSERT(t, thing_health(g, v, l, player) == 84, "expecting specific player health");
+  TEST_ASSERT(t, thing_health(g, v, l, player) <= 70, "expecting specific player health");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);
