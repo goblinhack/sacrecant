@@ -80,19 +80,19 @@ endif
 
 $(foreach x,$(CPP_SOURCES_THINGS),\
 $(eval $(BUILD_DIR)/$(call obj_name,$x): $x ;\
-  $(CC) $(CFLAGS) -O0 -g1 -c -o $$@ $$<))
+  $(CC) -include $(PRECOMPILED_H) $(CFLAGS) -c -o $$@ $$<))
 
 $(foreach x,$(CPP_SOURCES_TESTS),\
 $(eval $(BUILD_DIR)/$(call obj_name,$x): $x ;\
-  $(CC) $(CFLAGS) -O0 -g1 -c -o $$@ $$<))
+  $(CC) -include $(PRECOMPILED_H) $(CFLAGS) -c -o $$@ $$<))
 
 $(foreach x,$(CPP_3RD_PARTY_SOURCES),\
 $(eval $(BUILD_DIR)/$(call obj_name,$x): $x ;\
-  $(CC) $(CFLAGS) -g0 -c -o $$@ $$<))
+  $(CC) $(CFLAGS) -c -o $$@ $$<))
 
 $(foreach x,$(ASM_SOURCES),\
 $(eval $(BUILD_DIR)/$(call obj_name,$x): $x ;\
-  $(CC) $(CFLAGS) -O0 -g0 -c -o $$@ $$<))
+  $(CC) $(CFLAGS) -c -o $$@ $$<))
 
 # use file list instead of wildcard for link command so we don't accidentally
 # link with old object files for removed source files
