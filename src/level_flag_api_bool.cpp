@@ -393,10 +393,10 @@
   return level_flag_bool(g, v, l, is_lucky, p, me);
 }
 
-[[nodiscard]] auto level_is_flesh_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
+[[nodiscard]] auto level_is_meat_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_bool(g, v, l, is_flesh, p, me);
+  return level_flag_bool(g, v, l, is_meat, p, me);
 }
 
 [[nodiscard]] auto level_is_levitating_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
@@ -1677,12 +1677,6 @@
   return level_flag_bool(g, v, l, is_flying, p, me);
 }
 
-[[nodiscard]] auto level_is_meat_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
-{
-  TRACE_DEBUG();
-  return level_flag_bool(g, v, l, is_meat, p, me);
-}
-
 [[nodiscard]] auto level_is_gas_explosive_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
 {
   TRACE_DEBUG();
@@ -1965,10 +1959,10 @@
   return level_flag_bool(g, v, l, is_able_to_choose_targets, p, me);
 }
 
-[[nodiscard]] auto level_is_flesh_eater_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
+[[nodiscard]] auto level_is_meat_eater_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_bool(g, v, l, is_flesh_eater, p, me);
+  return level_flag_bool(g, v, l, is_meat_eater, p, me);
 }
 
 [[nodiscard]] auto level_is_able_to_move_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool

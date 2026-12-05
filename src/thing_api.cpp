@@ -2248,7 +2248,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_able_to_choose_targets) != 0;
 }
 
-[[nodiscard]] auto thing_is_flesh_eater(Thingp t) -> bool
+[[nodiscard]] auto thing_is_meat_eater(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -2256,7 +2256,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_flesh_eater) != 0;
+  return tp_flag(thing_tp(t), is_meat_eater) != 0;
 }
 
 [[nodiscard]] auto thing_is_spider(Thingp t) -> bool
@@ -3048,17 +3048,6 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     return false;
   }
   return tp_flag(thing_tp(t), is_metal) != 0;
-}
-
-[[nodiscard]] auto thing_is_flesh(Thingp t) -> bool
-{
-  TRACE_DEBUG();
-
-  if (t == nullptr) {
-    no_thing_pointer();
-    return false;
-  }
-  return tp_flag(thing_tp(t), is_flesh) != 0;
 }
 
 [[nodiscard]] auto thing_is_stone(Thingp t) -> bool

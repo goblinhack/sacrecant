@@ -391,10 +391,10 @@
   return tp_flag(tp, is_lucky) != 0;
 }
 
-[[nodiscard]] auto tp_is_flesh(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_meat(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_flesh) != 0;
+  return tp_flag(tp, is_meat) != 0;
 }
 
 [[nodiscard]] auto tp_is_levitating(Tpp tp) -> bool
@@ -1639,12 +1639,6 @@
   return tp_flag(tp, is_flying) != 0;
 }
 
-[[nodiscard]] auto tp_is_meat(Tpp tp) -> bool
-{
-  TRACE_DEBUG();
-  return tp_flag(tp, is_meat) != 0;
-}
-
 [[nodiscard]] auto tp_is_gas_explosive(Tpp tp) -> bool
 {
   TRACE_DEBUG();
@@ -1927,10 +1921,10 @@
   return tp_flag(tp, is_able_to_choose_targets) != 0;
 }
 
-[[nodiscard]] auto tp_is_flesh_eater(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_meat_eater(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_flesh_eater) != 0;
+  return tp_flag(tp, is_meat_eater) != 0;
 }
 
 [[nodiscard]] auto tp_is_able_to_move(Tpp tp) -> bool

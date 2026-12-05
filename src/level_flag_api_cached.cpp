@@ -375,10 +375,10 @@
   return level_flag_cached(g, v, l, is_lucky, p);
 }
 
-[[nodiscard]] auto level_is_flesh_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_meat_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_flesh, p);
+  return level_flag_cached(g, v, l, is_meat, p);
 }
 
 [[nodiscard]] auto level_is_levitating_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
@@ -1653,12 +1653,6 @@
   return level_flag_cached(g, v, l, is_flying, p);
 }
 
-[[nodiscard]] auto level_is_meat_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
-{
-  TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_meat, p);
-}
-
 [[nodiscard]] auto level_is_gas_explosive_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
@@ -1941,10 +1935,10 @@
   return level_flag_cached(g, v, l, is_able_to_choose_targets, p);
 }
 
-[[nodiscard]] auto level_is_flesh_eater_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_meat_eater_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_flesh_eater, p);
+  return level_flag_cached(g, v, l, is_meat_eater, p);
 }
 
 [[nodiscard]] auto level_is_able_to_move_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool

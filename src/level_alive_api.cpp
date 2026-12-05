@@ -374,10 +374,10 @@
   return level_alive(g, v, l, is_lucky, p);
 }
 
-[[nodiscard]] auto level_alive_is_flesh(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_alive_is_meat(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_alive(g, v, l, is_flesh, p);
+  return level_alive(g, v, l, is_meat, p);
 }
 
 [[nodiscard]] auto level_alive_is_levitating(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
@@ -1610,12 +1610,6 @@
   return level_alive(g, v, l, is_flying, p);
 }
 
-[[nodiscard]] auto level_alive_is_meat(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
-{
-  TRACE_DEBUG();
-  return level_alive(g, v, l, is_meat, p);
-}
-
 [[nodiscard]] auto level_alive_is_gas_explosive(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
@@ -1898,10 +1892,10 @@
   return level_alive(g, v, l, is_able_to_choose_targets, p);
 }
 
-[[nodiscard]] auto level_alive_is_flesh_eater(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_alive_is_meat_eater(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_alive(g, v, l, is_flesh_eater, p);
+  return level_alive(g, v, l, is_meat_eater, p);
 }
 
 [[nodiscard]] auto level_alive_is_able_to_move(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp

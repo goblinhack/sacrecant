@@ -56,7 +56,7 @@ static auto tp_glorp_assess_tp(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp me) 
     return THING_ENVIRON_DISLIKES;
   }
 
-  if (tp_is_flesh(tp)) {
+  if (tp_is_meat(tp)) {
     return THING_ENVIRON_LIKES;
   }
 
@@ -87,7 +87,7 @@ static auto tp_glorp_assess_tile(Gamep g, Levelsp v, Levelp l, const bpoint &at,
     return THING_ENVIRON_DISLIKES;
   }
 
-  if (level_is_flesh_cached(g, v, l, at)) {
+  if (level_is_meat_cached(g, v, l, at)) {
     return THING_ENVIRON_LIKES;
   }
 
@@ -167,9 +167,9 @@ static void tp_glorp_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
   tp_flag_set(tp, is_corpse_on_death);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
-  tp_flag_set(tp, is_flesh_eater);
   tp_flag_set(tp, is_light_source, 2);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_meat_eater);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_monst);
   tp_flag_set(tp, is_obs_to_beam);

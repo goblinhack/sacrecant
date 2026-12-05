@@ -60,7 +60,7 @@ static auto tp_spider_giant_assess_tp(Gamep g, Levelsp v, Levelp l, Tpp tp, Thin
     return THING_ENVIRON_HATES;
   }
 
-  if (tp_is_flesh(tp)) {
+  if (tp_is_meat(tp)) {
     return THING_ENVIRON_LIKES;
   }
 
@@ -95,7 +95,7 @@ static auto tp_spider_giant_assess_tile(Gamep g, Levelsp v, Levelp l, const bpoi
     return THING_ENVIRON_HATES;
   }
 
-  if (level_is_flesh_cached(g, v, l, at)) {
+  if (level_is_meat_cached(g, v, l, at)) {
     return THING_ENVIRON_LIKES;
   }
 
@@ -195,9 +195,10 @@ static bool tp_spider_giant_on_missing(Gamep g, Levelsp v, Levelp l, Thingp atta
   tp_flag_set(tp, is_collision_circle_large);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
-  tp_flag_set(tp, is_flesh_eater);
   tp_flag_set(tp, is_insectoid);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_meat_eater);
+  tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_monst);
   tp_flag_set(tp, is_obs_to_beam);

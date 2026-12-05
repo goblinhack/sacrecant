@@ -98,11 +98,11 @@ static bool tp_clown_meat_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   tp_flag_set(tp, is_droppable);
   tp_flag_set(tp, is_edible);
   tp_flag_set(tp, is_flat);
-  tp_flag_set(tp, is_flesh);
   tp_flag_set(tp, is_inventory_item);
   tp_flag_set(tp, is_item_mergeable);
   tp_flag_set(tp, is_item);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_meltable);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_physics_explosion);

@@ -425,7 +425,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         }
       } else if (thing_is_attackable_by_monst(o)) {
         cands.push_back(o);
-      } else if (thing_is_flesh_eater(me) && thing_is_flesh(o)) {
+      } else if (thing_is_meat_eater(me) && thing_is_meat(o)) {
         //
         // Don't have monsters eating each other of the same species
         //
@@ -434,7 +434,12 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
           // Unless a cannibal
           //
           if (thing_is_cannibal(me)) {
-            THING_DBG(g, v, l, o, "can attack same species");
+            if (thing_health(g, v, l, o) <= thing_health(g, v, l, me) / 2) {
+              THING_DBG(g, v, l, o, "can attack same species");
+            } else {
+              THING_DBG(g, v, l, o, "can attack same species but is too strong");
+              continue;
+            }
           } else {
             THING_DBG(g, v, l, o, "don't attack same species");
             continue;

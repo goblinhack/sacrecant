@@ -146,8 +146,8 @@
       list_macro(is_fish, "is_fish"),                                                       /* newline */                                       \
       list_macro(is_flammable, "is_flammable"),                                             /* newline */                                       \
       list_macro(is_flat, "is_flat"),                                                       /* newline */                                       \
-      list_macro(is_flesh_eater, "is_flesh_eater"),                                         /* newline */                                       \
-      list_macro(is_flesh, "is_flesh"),                                                     /* newline */                                       \
+      list_macro(is_meat_eater, "is_meat_eater"),                                           /* newline */                                       \
+      list_macro(is_meat, "is_meat"),                                                       /* newline */                                       \
       list_macro(is_floor, "is_floor"),                                                     /* newline */                                       \
       list_macro(is_foliage, "is_foliage"),                                                 /* newline */                                       \
       list_macro(is_gaseous, "is_gaseous"),                                                 /* newline */                                       \
@@ -301,7 +301,6 @@
       list_macro(is_bat, "is_bat"),                                                         /* newline */                                       \
       list_macro(is_unused13, "is_unused13"),                                               /* newline */                                       \
       list_macro(is_flying, "is_flying"),                                                   /* newline */                                       \
-      list_macro(is_meat, "is_meat"),                                                       /* newline */                                       \
       list_macro(is_gas_explosive, "is_gas_explosive"),                                     /* newline */                                       \
       list_macro(is_fire_spready, "is_fire_spready"),                                       /* newline */                                       \
       list_macro(is_able_to_breathe, "is_able_to_breathe"),                                 /* newline */                                       \
@@ -1053,8 +1052,6 @@ class Tp;
 [[nodiscard]] auto tp_is_fish(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_flammable(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_flat(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_flesh_eater(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_flesh(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_floor(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_flying(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_foliage(Tpp tp) -> bool;
@@ -1100,6 +1097,7 @@ class Tp;
 [[nodiscard]] auto tp_is_loggable(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_lucky(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_magic_wall(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_meat_eater(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_meat(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_meltable(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_memory_ext(Tpp tp) -> bool;

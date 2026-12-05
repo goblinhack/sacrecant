@@ -129,9 +129,9 @@ static bool tp_bat_minion_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attack
   tp_flag_set(tp, is_burnable); // is capable of being burned by fire
   tp_flag_set(tp, is_collision_circle_small);
   tp_flag_set(tp, is_described_cursor);
-  tp_flag_set(tp, is_flesh);
   tp_flag_set(tp, is_flying);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_minion);
   tp_flag_set(tp, is_monst);

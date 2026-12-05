@@ -161,9 +161,9 @@ static bool tp_pirnana_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
   tp_flag_set(tp, is_fish);
-  tp_flag_set(tp, is_flesh_eater);
-  tp_flag_set(tp, is_flesh);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_meat_eater);
+  tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_monst);
   tp_flag_set(tp, is_obs_to_wall_walker);

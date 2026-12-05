@@ -53,8 +53,8 @@ static void tp_spiderweb_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_flag_set(tp, is_combustible); // will continue to burn once on fire
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_flammable);
-  tp_flag_set(tp, is_flesh_eater);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_meat_eater);
   tp_flag_set(tp, is_one_per_tile);
   tp_flag_set(tp, is_physics_explosion);
   tp_flag_set(tp, is_physics_temperature);
