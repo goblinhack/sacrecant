@@ -144,7 +144,7 @@ static const char key_char[ WID_KEYBOARD_DOWN ][ WID_KEYBOARD_ACROSS ] = {
         'z',
         '<',
         '>',
-        'k',
+        '?',
         ',',
         '.',
         ' ',
