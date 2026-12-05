@@ -44,6 +44,7 @@ static void wid_more_destroy()
   return true;
 }
 
+#ifndef WEB_BUILD
 [[nodiscard]] static auto wid_more_hiscores(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
   con("Wid more: hiscores");
@@ -53,6 +54,7 @@ static void wid_more_destroy()
   wid_hiscores_show(g);
   return true;
 }
+#endif
 
 [[nodiscard]] static auto wid_more_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
@@ -89,11 +91,16 @@ static void wid_more_destroy()
                 (void) sound_play(g, "keypress");
                 (void) wid_more_credits(g, nullptr, 0, 0, 0);
                 return true;
+#ifndef WEB_BUILD
+              //
+              // There is no hiscores button in the web build, so do not allow the shortcut either.
+              //
               case 'h' :
               case 'H' :
                 (void) sound_play(g, "keypress");
                 (void) wid_more_hiscores(g, nullptr, 0, 0, 0);
                 return true;
+#endif
               case 'b' :
               case 'B' :
               case SDLK_ESCAPE :
