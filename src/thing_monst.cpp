@@ -541,7 +541,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
 
     bool got_cand = {};
 
-    for (auto it : thing_attack_cands_get(g, v, l, me, target)) {
+    for (auto *it : thing_attack_cands_get(g, v, l, me, target)) {
       THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
 
       got_cand = true;
@@ -698,7 +698,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     //
     score += 100 - static_cast< int >(distance(target, at));
 
-    for (auto it : thing_attack_cands_get(g, v, l, me, target)) {
+    for (auto *it : thing_attack_cands_get(g, v, l, me, target)) {
       THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
 
       score -= 200;
@@ -1250,9 +1250,8 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
         TRACE_INDENT();
         if (thing_monst_attack(g, v, l, me)) {
           return;
-        } else {
-          THING_DBG(g, v, l, me, "nothing to attack");
         }
+        THING_DBG(g, v, l, me, "nothing to attack");
 
         TRACE_INDENT();
         THING_DBG(g, v, l, me, "choose a target");

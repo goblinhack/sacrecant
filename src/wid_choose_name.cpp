@@ -28,7 +28,7 @@ static void selected(Gamep g, Widp w, const std::string &text)
   wid_options_menu_select(g);
 }
 
-static void cancelled(Gamep g, Widp w, const std::string &text)
+static void cancelled(Gamep g, Widp w, const std::string & /*text*/)
 {
   TRACE();
 

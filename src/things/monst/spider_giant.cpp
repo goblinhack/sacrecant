@@ -173,6 +173,7 @@ static bool tp_spider_giant_on_missing(Gamep g, Levelsp v, Levelp l, Thingp atta
   tp_damage_set(tp, THING_EVENT_MELEE_DAMAGE, "2d6");
   tp_distance_jump_set(tp, 3);
   tp_distance_vision_set(tp, 12);
+  tp_flag_set(tp, is_able_to_be_a_leader);
   tp_flag_set(tp, is_able_to_be_buffed);
   tp_flag_set(tp, is_able_to_be_invisible);
   tp_flag_set(tp, is_able_to_be_levitated);
@@ -219,6 +220,7 @@ static bool tp_spider_giant_on_missing(Gamep g, Levelsp v, Levelp l, Thingp atta
   tp_flag_set(tp, is_submergible); // is seen submerged when in water
   tp_flag_set(tp, is_tickable);
   tp_flag_set(tp, is_vision_360_degrees);
+  tp_follower_count_max_set(tp, THING_FOLLOWER_MAX / 2);
   tp_health_set(tp, "2d8");
   tp_hearing_threshold_set(tp, 2); // smaller values => better hearing
   tp_name_a_or_an_set(tp, "a giant spider");
@@ -232,8 +234,6 @@ static bool tp_spider_giant_on_missing(Gamep g, Levelsp v, Levelp l, Thingp atta
   tp_speed_set(tp, 25);
   tp_stat_set(tp, THING_STAT_ATT, "1d8+10");
   tp_stat_set(tp, THING_STAT_DEF, "8");
-  tp_follower_count_max_set(tp, THING_FOLLOWER_MAX / 2);
-  tp_flag_set(tp, is_able_to_be_a_leader);
   tp_temperature_burns_at_set(tp, 50);  // celsius
   tp_temperature_damage_at_set(tp, 35); // celsius
   tp_temperature_initial_set(tp, 20);   // celsius

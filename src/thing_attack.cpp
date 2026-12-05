@@ -375,7 +375,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 {
   std::vector< Thingp > cands;
 
-  auto attacker = me;
+  auto *attacker = me;
 
   if ((e != nullptr) && (e->source != nullptr)) {
     attacker = e->source;
@@ -432,7 +432,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         // If the same leader as me, do not attack fellow followers
         //
         auto *o_leader = thing_follower_leader_get(g, v, l, o);
-        if (leader && (leader == o_leader)) {
+        if ((leader != nullptr) && (leader == o_leader)) {
           //
           // I am a follower and o has the same leader, do not attack it
           //
@@ -446,7 +446,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
           continue;
         }
 
-        if (leader && thing_is_player(leader)) {
+        if ((leader != nullptr) && thing_is_player(leader)) {
           //
           // I am a follower and my leader is the player. If the player would attack this thing, I can attack it.
           //
@@ -466,7 +466,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         // If the same leader as me, do not attack fellow followers
         //
         auto *o_leader = thing_follower_leader_get(g, v, l, o);
-        if (leader && (leader == o_leader)) {
+        if ((leader != nullptr) && (leader == o_leader)) {
           //
           // I am a leader and o has the same leader, do not attack it
           //
@@ -480,7 +480,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
           continue;
         }
 
-        if (leader && thing_is_player(leader)) {
+        if ((leader != nullptr) && thing_is_player(leader)) {
           //
           // I am a leader and my own leader is the player. If the player would attack this thing, I can attack it.
           //

@@ -822,7 +822,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_assess_landing_spot(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
 [[nodiscard]] auto thing_at_no_owner(Gamep g, Levelsp v, Levelp l, Thingp me) -> bpoint;
 [[nodiscard]] auto thing_at(Gamep g, Levelsp v, Levelp l, Thingp me) -> bpoint;
-[[nodiscard]] auto thing_attack_at(Gamep g, Levelsp v, Levelp l, Thingp attacker, const bpoint &attack_at, ThingEvent *e = nullptr) -> bool;
+[[nodiscard]] auto thing_attack_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr) -> bool;
 [[nodiscard]] auto thing_attack_count_per_tick_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val = 1) -> int;
 [[nodiscard]] auto thing_attack_count_per_tick_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val = 1) -> int;
 [[nodiscard]] auto thing_attack_count_per_tick_set(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int;
@@ -1642,7 +1642,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_monst_ai_solve(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at, const bpoint &target)
     -> std::vector< bpoint >;
 
-[[nodiscard]] auto thing_attack_cands_get(Gamep g, Levelsp v, Levelp l, Thingp attacker, const bpoint &attack_at, ThingEvent *e = nullptr)
+[[nodiscard]] auto thing_attack_cands_get(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr)
     -> std::vector< Thingp >;
 
 [[nodiscard]] auto thing_attack_proximity_check(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr) -> bool;

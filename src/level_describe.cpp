@@ -13,6 +13,7 @@
 #include "my_thing_inlines.hpp" // NOLINT
 #include "my_types.hpp"
 #include "my_ui.hpp"
+#include "my_wid.hpp"
 #include "my_wids.hpp"
 
 #include <cstdint>
@@ -235,7 +236,7 @@ void level_cursor_describe(Gamep g, Levelsp v, Levelp l)
   //
   // If we are over the left bar and are describing a thing, keep it
   //
-  if (wid_over) {
+  if (wid_over != nullptr) {
     return;
   }
 

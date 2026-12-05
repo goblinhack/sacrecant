@@ -35,7 +35,7 @@ void wid_rightbar_create_minimap_level(Gamep g)
   spoint const br(TERM_WIDTH - 1, TERM_HEIGHT - 1);
 
   wid_minimap = wid_new_window(g, "level map");
-  if (! wid_minimap) {
+  if (wid_minimap == nullptr) {
     return;
   }
 

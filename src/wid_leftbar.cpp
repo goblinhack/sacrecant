@@ -182,7 +182,7 @@ void wid_leftbar_fini(Gamep g)
 {
   TRACE();
 
-  if (wid_leftbar) {
+  if (wid_leftbar != nullptr) {
     if (wid_get_top_parent(wid_over) == wid_leftbar->wid_popup_container) {
       return true;
     }

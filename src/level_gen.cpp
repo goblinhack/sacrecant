@@ -5209,8 +5209,8 @@ static void level_gen_add_doors_do(class LevelGen *lg)
               case CHARMAP_JOIN :
                 needed_door = true;
 
-                auto *adj_room = lg->data[ x + d.x * 2 ][ y + d.y * 2 ].room;
-                if (adj_room) {
+                auto *adj_room = lg->data[ x + (d.x * 2) ][ y + (d.y * 2) ].room;
+                if (adj_room != nullptr) {
                   if (adj_room != this_room) {
                     lg->data[ x + d.x ][ y + d.y ].c = CHARMAP_DOOR_UNLOCKED;
                     got_door                         = true;

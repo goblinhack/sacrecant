@@ -7,7 +7,7 @@
 #include "my_callstack.hpp"
 #include "my_dmap.hpp"
 #include "my_fov_map_inlines.hpp"
-#include "my_level.hpp"
+#include "my_game_defs.hpp"
 #include "my_level_inlines.hpp"
 #include "my_main.hpp"
 #include "my_random.hpp"
@@ -197,7 +197,7 @@
       bool   got_cand = {};
       Thingp cand     = {};
 
-      for (auto it : thing_attack_cands_get(g, v, l, me, target)) {
+      for (auto *it : thing_attack_cands_get(g, v, l, me, target)) {
         THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
 
         got_cand = true;
