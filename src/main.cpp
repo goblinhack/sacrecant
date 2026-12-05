@@ -73,6 +73,7 @@ static void usage()
   con(" --level name/<number>             -- Start in this level only (levels numbered from 1).");
   con(" --level-select                    -- Start in the level select menu.");
   con(" --player-select                   -- Start in the player select menu.");
+  con(" --game-over-select                -- Start in the game over menu.");
   con(" --quick-start                     -- Quick start inside level.");
   con(" --test <name>                     -- Run test foo only.");
   con(" --tests                           -- Run all tests.");
@@ -173,6 +174,11 @@ static void parse_args(int argc, char *argv[])
 
     if ((strcasecmp(argv[ i ], "--player-select") == 0) || (strcasecmp(argv[ i ], "-player-select") == 0)) {
       g_opt_player_select_menu = true;
+      continue;
+    }
+
+    if ((strcasecmp(argv[ i ], "--game-over-select") == 0) || (strcasecmp(argv[ i ], "-game-over-select") == 0)) {
+      g_opt_game_over_select_menu = true;
       continue;
     }
 

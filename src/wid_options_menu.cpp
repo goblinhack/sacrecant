@@ -34,6 +34,7 @@ void wid_options_menu_destroy(Gamep g)
   wid_options_menu_window = nullptr;
 }
 
+#ifndef WEB_BUILD
 [[nodiscard]] static auto wid_options_menu_display(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
   con("Options menu: display");
@@ -43,6 +44,7 @@ void wid_options_menu_destroy(Gamep g)
   wid_cfg_display_select(g);
   return true;
 }
+#endif
 
 [[nodiscard]] static auto wid_options_menu_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
@@ -124,11 +126,16 @@ void wid_options_menu_destroy(Gamep g)
             TRACE();
             auto c = wid_event_to_char(key);
             switch (c) {
+#ifndef WEB_BUILD
+              //
+              // There is no display button in the web build, so do not allow the shortcut either.
+              //
               case 'd' :
               case 'D' :
                 (void) sound_play(g, "keypress");
                 (void) wid_options_menu_display(g, nullptr, 0, 0, 0);
                 return true;
+#endif
               case 'm' :
               case 'M' :
                 (void) sound_play(g, "keypress");

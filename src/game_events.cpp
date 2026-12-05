@@ -1239,7 +1239,7 @@ static auto game_event_abort(Gamep g) -> bool
     DIE_CLEAN("Quick quit");
   }
 
-  if (g_opt_level_select_menu || g_opt_player_select_menu) {
+  if (g_opt_level_select_menu || g_opt_player_select_menu || g_opt_game_over_select_menu) {
     DIE_CLEAN("Quick quit from level select");
   }
 

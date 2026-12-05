@@ -53,6 +53,12 @@ void wid_console_fini(Gamep g)
   wid_destroy(g, &wid_console_horiz_scroll);
   wid_destroy(g, &wid_console_input_line);
   wid_destroy(g, &wid_console_window);
+
+  //
+  // Any lines still buffered have already been captured by wid_console_serialize() if the caller wants
+  // them, and will be replayed by wid_console_deserialize(). Drop them here so they are not shown twice.
+  //
+  wid_console_lines.clear();
 }
 
 [[nodiscard]] auto wid_console_init(Gamep g) -> bool
@@ -73,7 +79,10 @@ void wid_console_fini(Gamep g)
 
   wid_console_wid_create(g);
 
-  wid_console_lines.clear();
+  //
+  // Do not clear wid_console_lines here. Anything logged before the console existed is buffered there,
+  // and is flushed to the console by the next log. Clearing it would throw all of the early logs away.
+  //
 
   wid_console_exiting = 0;
 

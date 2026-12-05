@@ -66,9 +66,13 @@ static void wid_cfg_sound_destroy()
 [[nodiscard]] static auto wid_cfg_sound_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
   TRACE();
-  wid_cfg_sound_destroy();
-  wid_options_menu_select(g);
-  return true;
+
+  //
+  // Going back without saving is the same as cancel. The back key (and escape) already do this, so
+  // make sure the button does too, else the changed volumes (including the music volume already
+  // applied to the mixer) stay in effect without having been saved.
+  //
+  return wid_cfg_sound_cancel(g, w, x, y, button);
 }
 
 [[nodiscard]] static auto wid_cfg_sound_effects_volume_incr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool

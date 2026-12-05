@@ -232,7 +232,7 @@ static void game_display_flames_change(int w, int h)
   while ((flames--) != 0) {
     auto radius = 3;
     auto xr     = OS_RANDOM_RANGE(radius, 50);
-    auto r      = OS_RANDOM_RANGE(0, radius);
+    auto r      = OS_RANDOM_RANGE(0, 100); // a percentage, matching the thresholds below
     h           = 144;
 
     if (r < 5) {
@@ -262,10 +262,9 @@ static void game_display_flames_change(int w, int h)
 
   flames = 3;
   while ((flames--) != 0) {
-    auto radius = 3;
-    auto xr     = OS_RANDOM_RANGE(90, 157);
-    auto r      = OS_RANDOM_RANGE(0, radius);
-    h           = 144;
+    auto xr = OS_RANDOM_RANGE(90, 157);
+    auto r  = OS_RANDOM_RANGE(0, 100); // a percentage, matching the thresholds below
+    h       = 144;
 
     if (r < 5) {
       bg[ xr - 3 ][ h ] = GRAY10;

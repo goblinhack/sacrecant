@@ -1296,6 +1296,11 @@ void Game::state_change(GameStateType new_state, const std::string &why)
         // Do nothing
         //
         log("GAME: do nothing, level select menu chosen");
+      } else if (g_opt_game_over_select_menu) {
+        //
+        // Do nothing
+        //
+        wid_game_over_select(g);
       } else {
         log("GAME: select the main menu");
         wid_main_menu_select(g);
