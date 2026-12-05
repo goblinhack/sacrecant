@@ -13,42 +13,42 @@
   TRACE();
 
   LevelArrIdx const level_num = 0;
-  auto              w         = 14;
+  auto              w         = 11;
   auto              h         = 14;
 
   //
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
-      = "XXXXXXXXXXXXXX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XxxxxxWWWxxxxX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWW@WWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XXXXXXXXXXXXXX";
+      = "XXXXXXXXXXX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XxxxxxWWWxX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWW@WWWX"
+        "XWWWWWWWWWX"
+        "XXXXXXXXXXX";
   std::string const expect
-      = "XXXXXXXXXXXXXX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XWWWWWWWWmWWWX"
-        "XWWWWmmmmWWWWX"
-        "XxxxxxmmWxxxxX"
-        "XWWWWWmWWWWWWX"
-        "XWWWWWmWWWWWWX"
-        "XWWWWW@WWWWWWX"
-        "XWWWWWWWWWWWWX"
-        "XXXXXXXXXXXXXX";
+      = "XXXXXXXXXXX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWWWWWWX"
+        "XWWWWmWWWWX"
+        "XWWWmmmmmWX"
+        "XxxxxxWWWxX"
+        "XWWWWWmWWWX"
+        "XWWWWWmWWWX"
+        "XWWWWW@WWWX"
+        "XWWWWWWWWWX"
+        "XXXXXXXXXXX";
 
   //
   // Create the level and start playing

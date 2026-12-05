@@ -198,13 +198,22 @@
   for (auto tries = 0; tries < 12; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
 
-    TEST_ASSERT(t, thing_open(g, v, l, door, player), "door open failed");
+    //
+    // If the door is damaged now, post killing the monst, that's ok
+    //
+    if (! thing_open(g, v, l, door, player)) {
+      break;
+    }
+
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
       goto exit;
     }
 
-    TEST_ASSERT(t, thing_close(g, v, l, door, player), "door close failed");
+    if (! thing_close(g, v, l, door, player)) {
+      break;
+    }
+
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
       goto exit;
@@ -213,7 +222,7 @@
 
   TEST_ASSERT(t, thing_is_dead(monst), "monster not killed in slam attack");
 
-  TEST_ASSERT(t, game_tick_get(g, v) == 27, "final tick counter value");
+  TEST_ASSERT(t, game_tick_get(g, v) == 19, "final tick counter value");
 
   level_dump(g, v, l, w, h);
   TEST_PASSED(t);

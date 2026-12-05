@@ -112,6 +112,11 @@ enum {
   THING_NOISE_MAX = 20,
 
   //
+  // How hard to try to find a target
+  //
+  THING_MONST_AI_TRIES = 100,
+
+  //
   // Various sounds
   //
   THING_NOISE_STAFF           = 20,

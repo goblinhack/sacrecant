@@ -109,7 +109,7 @@ void wid_rightbar_create_minimap_level(Gamep g)
   return wid_thing_info_count;
 }
 
-static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
+static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> bool
 {
   bool got_one = {};
 
@@ -216,6 +216,8 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
       got_one = true;
     }
   }
+
+  return got_one;
 }
 
 [[nodiscard]] static auto wid_rightbar_create_window(Gamep g) -> bool
@@ -267,7 +269,10 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> void
     case STATE_GAME_OVER_MENU :      [[fallthrough]];
     case STATE_THROW_MENU :          [[fallthrough]];
     case STATE_CHOOSE_SPELL_TARGET :
-      wid_rightbar_thing_info_add(g, v, l);
+      if (! wid_rightbar_thing_info_add(g, v, l)) {
+        wid_rightbar_fini(g);
+        return true;
+      }
       wid_update(g, wid_rightbar->wid_popup_container);
       wid_rightbar->compress(g);
       return true;

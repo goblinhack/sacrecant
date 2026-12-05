@@ -197,24 +197,7 @@
       bool   got_cand = {};
       Thingp cand     = {};
 
-      FOR_ALL_THINGS_AT(g, v, l, it, target)
-      {
-        if (it == me) {
-          continue;
-        }
-
-        if (thing_is_dead(it)) {
-          continue;
-        }
-
-        if (! thing_is_monst(it) && ! thing_is_player(it)) {
-          continue;
-        }
-
-        if (thing_follower_leader_get(g, v, l, it) == leader) {
-          continue;
-        }
-
+      for (auto it : thing_attack_cands_get(g, v, l, me, target)) {
         THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
 
         got_cand = true;
@@ -301,7 +284,7 @@
   // Keep trying to find a target
   //
   bpoint target;
-  int    tries = 1;
+  int    tries = THING_MONST_AI_TRIES;
 
   while (tries-- > 0) {
     if (! thing_follower_get_leader_dmap_target_cand(g, v, l, me, leader_at, dmap, radius, target)) {

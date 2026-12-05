@@ -162,6 +162,19 @@
       continue;
     }
 
+    bool got_cand = {};
+
+    for (auto it : thing_attack_cands_get(g, v, l, me, target)) {
+      THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
+
+      got_cand = true;
+      break;
+    }
+
+    if (! got_cand) {
+      continue;
+    }
+
     THING_DBG(g, v, l, me, "astar thing_minion_choose_target_near_mob");
     auto p = astar_solve(g, v, l, me, minion_at, target);
     if (p.empty()) {

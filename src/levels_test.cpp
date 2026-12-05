@@ -254,12 +254,16 @@ void levels_test(Gamep g)
     LevelGenOverrides overrides;
 
     overrides.o[ 'M' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("spider_giant"); };
+    overrides.o[ 'm' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("kobalos"); };
+    overrides.o[ '1' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("spider_baby"); };
 
     level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "spider", __FUNCTION__, __LINE__, overrides, 0,
                     /* line */ (const char *) "XXXXXXXXXXXXXX",
-                    /* line */ (const char *) "XxxxxxxxxxxxxX",
-                    /* line */ (const char *) "X.@........M.X",
-                    /* line */ (const char *) "XxxxxxxxxxxxxX",
+                    /* line */ (const char *) "X...x...M..m.X",
+                    /* line */ (const char *) "X...x.1m...m.X",
+                    /* line */ (const char *) "X.@.xm....1..X",
+                    /* line */ (const char *) "X...x1..1.m..X",
+                    /* line */ (const char *) "X...x....m...X",
                     /* line */ (const char *) "XXXXXXXXXXXXXX",
                     /* end */ nullptr);
   }

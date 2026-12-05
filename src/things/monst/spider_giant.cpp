@@ -129,7 +129,10 @@ static bool tp_spider_giant_on_killing(Gamep g, Levelsp v, Levelp l, Thingp atta
   auto target_at = thing_at(g, v, l, target);
 
   if (! level_is_spider_baby_bool(g, v, l, target_at)) {
-    (void) thing_spawn(g, v, l, tp_first(is_spider_baby), target_at);
+    auto child = thing_spawn(g, v, l, tp_first(is_spider_baby), target_at);
+    if (child) {
+      (void) thing_leader_adopt(g, v, l, attacker, child);
+    }
   }
 
   if (! level_is_spiderweb_bool(g, v, l, target_at)) {
@@ -229,6 +232,8 @@ static bool tp_spider_giant_on_missing(Gamep g, Levelsp v, Levelp l, Thingp atta
   tp_speed_set(tp, 25);
   tp_stat_set(tp, THING_STAT_ATT, "1d8+10");
   tp_stat_set(tp, THING_STAT_DEF, "8");
+  tp_follower_count_max_set(tp, THING_FOLLOWER_MAX / 2);
+  tp_flag_set(tp, is_able_to_be_a_leader);
   tp_temperature_burns_at_set(tp, 50);  // celsius
   tp_temperature_damage_at_set(tp, 35); // celsius
   tp_temperature_initial_set(tp, 20);   // celsius

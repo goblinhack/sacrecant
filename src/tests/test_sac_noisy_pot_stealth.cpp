@@ -42,8 +42,8 @@
         "XXXXXXX";
   std::string const expect2
       = "XXXXXXX"
-        "X@```mX"
-        "X`````X"
+        "X@````X"
+        "Xm````X"
         "X`````X"
         "X.....X"
         "X.....X"

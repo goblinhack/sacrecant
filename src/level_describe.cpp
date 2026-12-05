@@ -44,7 +44,35 @@ void level_cursor_describe_update(Gamep g, Levelsp v)
     }
   }
 
-  (void) wid_rightbar_init(g);
+  switch (game_state(g)) {
+    case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
+    case STATE_SPELL_LEARN_MENU :    [[fallthrough]];
+    case STATE_SPELLBOOK_MENU :      [[fallthrough]];
+    case STATE_DEAD_MENU :           [[fallthrough]];
+    case STATE_STATISTICS_MENU :     [[fallthrough]];
+    case STATE_COLLECT_MENU :        [[fallthrough]];
+    case STATE_INVENTORY_MENU :      [[fallthrough]];
+    case STATE_ITEM_MENU :           [[fallthrough]];
+    case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
+    case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
+    case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
+    case STATE_PLAYING :             (void) wid_rightbar_init(g); break;
+    case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
+    case STATE_MAIN_MENU :           [[fallthrough]];
+    case STATE_GENERATED :           [[fallthrough]];
+    case STATE_GENERATING :          [[fallthrough]];
+    case STATE_INIT :                [[fallthrough]];
+    case STATE_KEYBOARD_MENU :       [[fallthrough]];
+    case STATE_LOAD_MENU :           [[fallthrough]];
+    case STATE_LOADED :              [[fallthrough]];
+    case STATE_MOVE_WARNING_MENU :   [[fallthrough]];
+    case STATE_QUIT_MENU :           [[fallthrough]];
+    case STATE_QUITTING :            [[fallthrough]];
+    case STATE_SAVE_MENU :           [[fallthrough]];
+    case STATE_GAME_OVER_MENU :      [[fallthrough]];
+    case STATE_THROW_MENU :          [[fallthrough]];
+    case GAME_STATE_ENUM_MAX :       break;
+  }
 }
 
 //
@@ -227,13 +255,22 @@ void level_cursor_describe(Gamep g, Levelsp v, Levelp l)
   // Only if seen
   //
   auto at = v->cursor_at;
-  if (! thing_vision_can_see_tile(g, v, l, player, at)) {
-    botcon_newline();
-    botcon_newline();
-    if (compiler_unused) {
-      botcon("cannot see here.");
+  IF_DEBUG2
+  {
+    //
+    // Allow to query all tiles in debug mode
+    //
+  }
+  else
+  {
+    if (! thing_vision_can_see_tile(g, v, l, player, at)) {
+      botcon_newline();
+      botcon_newline();
+      if (compiler_unused) {
+        botcon("cannot see here.");
+      }
+      return;
     }
-    return;
   }
 
   std::string all_things_description;

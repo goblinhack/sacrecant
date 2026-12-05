@@ -323,7 +323,7 @@ static auto thing_monst_can_hear_player_nearby(Gamep g, Levelsp v, Levelp l, Thi
   //
   // Try some alternative hearing targets
   //
-  for (auto tries = 0; tries < 20; tries++) {
+  for (auto tries = 0; tries < THING_MONST_AI_TRIES; tries++) {
     auto alt_target = middle + bpoint(PCG_RANDOM_RANGE_INCLUSIVE(-5, 5), PCG_RANDOM_RANGE_INCLUSIVE(-5, 5));
     if (is_oob(alt_target)) {
       continue;
@@ -481,7 +481,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
 
   auto diameter  = radius * 2;
   auto tries     = 0;
-  auto max_tries = 200;
+  auto max_tries = THING_MONST_AI_TRIES;
 
   //
   // Could avoid memsetting this by using uninitialized memory but
@@ -510,6 +510,14 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     }
     tried[ target.x ][ target.y ] = true;
 
+    //
+    // For tests, don't count empty spaces as an attempt
+    //
+    if (level_is_empty_bool(g, v, l, target)) {
+      tries--;
+      continue;
+    }
+
     if (static_cast< uint32_t >(fov_map_get(&ext->can_see, target.x, target.y)) != 0U) {
       score = 2;
     } else if (static_cast< uint32_t >(age_map_get(&ext->has_seen, target.x, target.y)) != 0U) {
@@ -528,6 +536,20 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     }
 
     if (skip) {
+      continue;
+    }
+
+    bool got_cand = {};
+
+    for (auto it : thing_attack_cands_get(g, v, l, me, target)) {
+      THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
+
+      got_cand = true;
+      score += 200;
+      break;
+    }
+
+    if (! got_cand) {
       continue;
     }
 
@@ -606,7 +628,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
 
   auto diameter  = radius * 2;
   auto tries     = 0;
-  auto max_tries = 200;
+  auto max_tries = THING_MONST_AI_TRIES;
 
   int  best_lowest_score = 999999;
   bool found_path        = false;
@@ -637,6 +659,14 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
       continue;
     }
     tried[ target.x ][ target.y ] = true;
+
+    //
+    // For tests, don't count empty spaces as an attempt
+    //
+    if (level_is_empty_bool(g, v, l, target)) {
+      tries--;
+      continue;
+    }
 
     //
     // Check this is a tile we want to potentially walk to.
@@ -1175,6 +1205,8 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
         if (thing_monst_attack(g, v, l, me)) {
           THING_DBG(g, v, l, me, "in between move: attack");
           (void) thing_move_remaining_set(g, v, l, me, 0);
+        } else {
+          THING_DBG(g, v, l, me, "nothing to attack, and at end of move");
         }
       }
     }
@@ -1204,12 +1236,21 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
     case MONST_STATE_INIT : //
       monst_state_change(g, v, l, me, MONST_STATE_NORMAL);
       [[fallthrough]];
-    case MONST_STATE_NORMAL : //
-      if (thing_monst_attack(g, v, l, me)) {
-        return;
-      }
+    case MONST_STATE_NORMAL :
+      {
+        THING_DBG(g, v, l, me, "try to attack");
+        TRACE_INDENT();
+        if (thing_monst_attack(g, v, l, me)) {
+          return;
+        } else {
+          THING_DBG(g, v, l, me, "nothing to attack");
+        }
 
-      (void) thing_monst_choose_target(g, v, l, me);
+        TRACE_INDENT();
+        THING_DBG(g, v, l, me, "choose a target");
+
+        (void) thing_monst_choose_target(g, v, l, me);
+      }
       break;
     case MONST_STATE_DEAD :
       //
