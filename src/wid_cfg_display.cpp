@@ -345,7 +345,11 @@ static auto wid_cfg_display_find_closest_resolution() -> std::string
     pending_mode_set = true;
     pending_mode     = mode;
     con("Display config menu: Pending resolution %s", chosen.c_str());
-    wid_cfg_display_select(g);
+
+    //
+    // Redraw the menu, but remember how we got here, else back/cancel will go to the wrong menu
+    //
+    wid_cfg_display_select(g, menu_was_created_due_to_game_restarting);
   } else {
     (void) sound_play(g, "error");
     con("Display config menu: At maximum resolution (current %s)", current_res.c_str());
@@ -402,7 +406,11 @@ static auto wid_cfg_display_find_closest_resolution() -> std::string
     pending_mode_set = true;
     pending_mode     = mode;
     con("Display config menu: Pending resolution %s", chosen.c_str());
-    wid_cfg_display_select(g);
+
+    //
+    // Redraw the menu, but remember how we got here, else back/cancel will go to the wrong menu
+    //
+    wid_cfg_display_select(g, menu_was_created_due_to_game_restarting);
   } else {
     (void) sound_play(g, "error");
     con("Display config menu: At minimum resolution (current %s)", current_res.c_str());
