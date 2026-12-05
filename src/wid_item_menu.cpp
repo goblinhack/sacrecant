@@ -140,14 +140,27 @@ static Thingp g_item;
     return false;
   }
 
+  //
+  // The drop button is only shown for droppable items, so the keyboard shortcut must not bypass that.
+  //
+  if (! thing_is_droppable(item)) {
+    topcon(UI_WARN_FMT_STR "You can't drop that!" UI_RESET_FMT);
+    (void) sound_play(g, "error");
+    return false;
+  }
+
   ThingEvent e {
       .reason     = "user dropped",             //
       .event_type = THING_EVENT_USER_INITIATED, //
       .source     = player,                     //
   };
 
+  //
+  // As with eat, use etc... leave the menu open if the action failed.
+  //
   if (! thing_drop(g, v, l, player, item, e)) {
     (void) sound_play(g, "error");
+    return false;
   }
 
   (void) wid_item_menu_destroy();
@@ -183,6 +196,15 @@ static Thingp g_item;
 
   if (level_is_level_select(g, v, l)) {
     topcon(UI_WARN_FMT_STR "You can't eat things here!" UI_RESET_FMT);
+    (void) sound_play(g, "error");
+    return false;
+  }
+
+  //
+  // The eat button is only shown for edible items, so the keyboard shortcut must not bypass that.
+  //
+  if (! thing_is_edible(item)) {
+    topcon(UI_WARN_FMT_STR "You can't eat that!" UI_RESET_FMT);
     (void) sound_play(g, "error");
     return false;
   }
@@ -242,6 +264,15 @@ static Thingp g_item;
     return false;
   }
 
+  //
+  // The use button is only shown for usable items, so the keyboard shortcut must not bypass that.
+  //
+  if (! thing_is_usable(item)) {
+    topcon(UI_WARN_FMT_STR "You can't use that!" UI_RESET_FMT);
+    (void) sound_play(g, "error");
+    return false;
+  }
+
   ThingEvent e {
       .reason     = "user used item",           //
       .event_type = THING_EVENT_USER_INITIATED, //
@@ -289,6 +320,15 @@ static Thingp g_item;
 
   if (level_is_level_select(g, v, l)) {
     topcon(UI_WARN_FMT_STR "You can't throw things here!" UI_RESET_FMT);
+    (void) sound_play(g, "error");
+    return false;
+  }
+
+  //
+  // The throw button is only shown for throwable items, so the keyboard shortcut must not bypass that.
+  //
+  if (! thing_is_throwable(item)) {
+    topcon(UI_WARN_FMT_STR "You can't throw that!" UI_RESET_FMT);
     (void) sound_play(g, "error");
     return false;
   }
