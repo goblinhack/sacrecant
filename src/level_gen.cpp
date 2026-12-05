@@ -5185,6 +5185,8 @@ static void level_gen_add_doors_do(class LevelGen *lg)
     }
   }
 
+  const std::initializer_list< bpoint > directions = {bpoint(-1, 0), bpoint(1, 0), bpoint(0, -1), bpoint(0, 1)};
+
   //
   // Look for the tiles for this room.
   //
@@ -5192,25 +5194,43 @@ static void level_gen_add_doors_do(class LevelGen *lg)
   //
   for (auto y = 1; y < lg->map_height - 1; y++) {
     for (auto x = 1; x < lg->map_width - 1; x++) {
-      auto *other_room = lg->data[ x ][ y ].room;
-      if (other_room != r) {
-        continue;
-      }
+      auto *this_room = lg->data[ x ][ y ].room;
+      if (this_room == r) {
+        //
+        // If this tile is traversable and there is a join tile next to it, and there is a different
+        // room on the other end of the join tile, then add an unlocked door
+        //
+        if (level_char_is_traversable(lg->data[ x ][ y ].c)) {
+          bool needed_door = {};
+          bool got_door    = {};
 
-      switch (lg->data[ x ][ y ].c) {
-        case CHARMAP_FLOOR :
-        case CHARMAP_DIRT :
-        case CHARMAP_GRASS :
-        case CHARMAP_FOLIAGE :
-        case CHARMAP_REEDS :
-          for (int dy = -1; dy <= 1; dy++) {
-            for (int dx = -1; dx <= 1; dx++) {
-              switch (lg->data[ x + dx ][ y + dy ].c) {
-                case CHARMAP_JOIN : lg->data[ x + dx ][ y + dy ].c = CHARMAP_DOOR_UNLOCKED; break;
+          for (auto d : directions) {
+            switch (lg->data[ x + d.x ][ y + d.y ].c) {
+              case CHARMAP_JOIN :
+                needed_door = true;
+
+                auto *adj_room = lg->data[ x + d.x * 2 ][ y + d.y * 2 ].room;
+                if (adj_room) {
+                  if (adj_room != this_room) {
+                    lg->data[ x + d.x ][ y + d.y ].c = CHARMAP_DOOR_UNLOCKED;
+                    got_door                         = true;
+                    break;
+                  }
+                }
+            }
+          }
+
+          //
+          // If we needed a door but could not place one, place a chasm instead
+          //
+          if (needed_door && ! got_door) {
+            for (auto d : directions) {
+              switch (lg->data[ x + d.x ][ y + d.y ].c) {
+                case CHARMAP_JOIN : lg->data[ x + d.x ][ y + d.y ].c = CHARMAP_CHASM; break;
               }
             }
           }
-          break;
+        }
       }
     }
   }
@@ -5736,7 +5756,7 @@ static auto level_gen_create_proc_gen_level(Gamep g, class LevelGenAll *lga, Lev
   //
   level_gen_add_doors(lg);
   if (lg->debug) [[unlikely]] {
-    level_gen_dump(lg, "add doors");
+    level_gen_dump(lg, "added doors");
   }
 
   //
