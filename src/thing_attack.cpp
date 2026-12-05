@@ -5,6 +5,7 @@
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_color_defs.hpp"
+#include "my_dice_rolls.hpp"
 #include "my_game_popups.hpp"
 #include "my_level.hpp"
 #include "my_level_inlines.hpp" // NOLINT
@@ -505,11 +506,15 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
           // Unless a cannibal
           //
           if (thing_is_cannibal(attacker)) {
-            if (thing_health(g, v, l, o) <= thing_health(g, v, l, attacker) / 2) {
+            if ((thing_health(g, v, l, o) <= thing_health(g, v, l, attacker) / 2)) {
               THING_DBG(g, v, l, o, "can attack same species");
             } else {
-              THING_DBG(g, v, l, o, "can attack same species but is too strong");
-              continue;
+              if (d100() < 20) {
+                THING_DBG(g, v, l, o, "can attack same species, take a chance");
+              } else {
+                THING_DBG(g, v, l, o, "can attack same species but is too strong");
+                continue;
+              }
             }
           } else {
             THING_DBG(g, v, l, o, "don't attack same species");

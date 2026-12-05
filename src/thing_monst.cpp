@@ -677,6 +677,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     }
 
     THING_DBG(g, v, l, me, "choose target: try viable: (%d,%d)", target.x, target.y);
+    TRACE_INDENT();
 
     //
     // If we get here for a minion, make sure the minion stays close to the mob
@@ -696,6 +697,13 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     // Prefer further away tiles for exploration
     //
     score += 100 - static_cast< int >(distance(target, at));
+
+    for (auto it : thing_attack_cands_get(g, v, l, me, target)) {
+      THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
+
+      score -= 200;
+      break;
+    }
 
     if (score >= best_lowest_score) {
       continue;
@@ -1157,7 +1165,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
 
   THING_DBG(g, v, l, me, "choose target: one we can see?");
   if (thing_monst_choose_something_we_can_wander_to(g, v, l, me)) {
-    THING_DBG(g, v, l, me, "choose target: monst found a target it can see");
+    THING_DBG(g, v, l, me, "choose target: monst found a target it can reach");
     TRACE_INDENT();
     monst_state_change(g, v, l, me, MONST_STATE_WANDER);
     return true;
