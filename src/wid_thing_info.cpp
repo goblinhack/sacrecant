@@ -271,7 +271,7 @@ static void wid_thing_info_stats_psi_mouse_over_begin(Gamep g, Widp w, int /*rel
   wid_over_stats->log(g, UI_HIGHLIGHT_FMT_STR "Psi");
   wid_over_stats->log_empty_line(g);
   wid_over_stats->log(g, UI_INFO1_FMT_STR "Psi rolls aid you domination and the number of creatures you can control.\n", TEXT_FORMAT_LHS);
-  wid_over_stats->log(g, UI_INFO2_FMT_STR "Increased Psi reduces spell expense e.g. a +2 Psi cuts costs by 20%%\n", TEXT_FORMAT_LHS);
+  wid_over_stats->log(g, UI_INFO2_FMT_STR "Increased Psi reduces spell expense e.g. a +2 Psi cuts costs by 20%%%\n", TEXT_FORMAT_LHS);
   wid_over_stats->log_empty_line(g);
   wid_over_stats->compress(g);
 
@@ -354,10 +354,10 @@ static void wid_thing_info_stats_spell_mouse_over_begin(Gamep g, Widp w, int /*r
   wid_over_stats->log(g, UI_INFO1_FMT_STR "Cost modifier table:\n", TEXT_FORMAT_LHS);
   wid_over_stats->log(g, UI_INFO2_FMT_STR " -9 mod increases SP cost by 3\n", TEXT_FORMAT_LHS);
   wid_over_stats->log(g, UI_INFO2_FMT_STR " -6 mod increases SP cost by 2\n", TEXT_FORMAT_LHS);
-  wid_over_stats->log(g, UI_INFO2_FMT_STR " -5 mod incrs Mana cost by 50%%\n", TEXT_FORMAT_LHS);
+  wid_over_stats->log(g, UI_INFO2_FMT_STR " -5 mod doubles Mana cost\n", TEXT_FORMAT_LHS);
   wid_over_stats->log(g, UI_INFO2_FMT_STR " -3 mod increases SP cost by 1\n", TEXT_FORMAT_LHS);
   wid_over_stats->log(g, UI_INFO2_FMT_STR " +3 mod decreases SP cost by 1\n", TEXT_FORMAT_LHS);
-  wid_over_stats->log(g, UI_INFO2_FMT_STR " +5 mod decrs Mana cost by 50%%\n", TEXT_FORMAT_LHS);
+  wid_over_stats->log(g, UI_INFO2_FMT_STR " +5 mod halves Mana cost\n", TEXT_FORMAT_LHS);
   wid_over_stats->log(g, UI_INFO2_FMT_STR " +6 mod decreases SP cost by 2\n", TEXT_FORMAT_LHS);
   wid_over_stats->log(g, UI_INFO2_FMT_STR " +9 mod decreases SP cost by 3\n", TEXT_FORMAT_LHS);
   wid_over_stats->log_empty_line(g);
@@ -1995,11 +1995,17 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
   auto *tp = thing_tp(me);
 
-  {
-    auto *player = thing_player(g);
-    if (player != nullptr) {
-      const float player_speed = thing_speed(g, v, l, player);
+  //
+  // Compare the player speed to the things speed
+  //
+  auto *player = thing_player(g);
+  if (player) {
+    //
+    // Do not divide by zero if the player is currently unable to move.
+    //
+    const float player_speed = thing_speed(g, v, l, player);
 
+    if (player_speed > 0) {
       auto pct = static_cast< int >((thing_speed(g, v, l, me) / player_speed) * 100.0);
 
       if (thing_speed(g, v, l, me) > player_speed) {
@@ -2047,7 +2053,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     out = string_append_with_comma(out, "Gaseous");
   }
   if (thing_is_slime(me)) {
-    out = string_append_with_comma(out, "Slimey");
+    out = string_append_with_comma(out, "Slimy");
   }
   if (thing_is_able_to_collect_items(me)) {
     if (! thing_is_player(me)) {
@@ -2621,11 +2627,17 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
     auto *w = parent->log(g, line);
     if (w != nullptr) {
-      int lifespan_how_much = static_cast< int >((static_cast< float >(thing_lifespan(g, v, l, buff)) / static_cast< float >(lifespan_max))
-                                                 * (static_cast< float > UI_STAT_BAR_STEPS - 1));
-      lifespan_how_much     = std::min(lifespan_how_much, UI_STAT_BAR_STEPS - 1);
-      lifespan_how_much     = std::max(lifespan_how_much, 0);
-      auto icon             = "stat_bar." + std::to_string(lifespan_how_much + 1);
+      //
+      // Things with no initial lifespan are permanent, so show a full bar rather than dividing by zero.
+      //
+      int lifespan_how_much = UI_STAT_BAR_STEPS - 1;
+      if (lifespan_max > 0) {
+        lifespan_how_much = static_cast< int >((static_cast< float >(thing_lifespan(g, v, l, buff)) / static_cast< float >(lifespan_max))
+                                               * (static_cast< float > UI_STAT_BAR_STEPS - 1));
+      }
+      lifespan_how_much = std::min(lifespan_how_much, UI_STAT_BAR_STEPS - 1);
+      lifespan_how_much = std::max(lifespan_how_much, 0);
+      auto icon         = "stat_bar." + std::to_string(lifespan_how_much + 1);
 
       wid_set_shape_square(w);
       wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
@@ -2687,11 +2699,17 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
     auto *w = parent->log(g, line);
     if (w != nullptr) {
-      int lifespan_how_much = static_cast< int >((static_cast< float >(thing_lifespan(g, v, l, buff)) / static_cast< float >(lifespan_max))
-                                                 * (static_cast< float > UI_STAT_BAR_STEPS - 1));
-      lifespan_how_much     = std::min(lifespan_how_much, UI_STAT_BAR_STEPS - 1);
-      lifespan_how_much     = std::max(lifespan_how_much, 0);
-      auto icon             = "debuff_bar." + std::to_string(lifespan_how_much + 1);
+      //
+      // Things with no initial lifespan are permanent, so show a full bar rather than dividing by zero.
+      //
+      int lifespan_how_much = UI_STAT_BAR_STEPS - 1;
+      if (lifespan_max > 0) {
+        lifespan_how_much = static_cast< int >((static_cast< float >(thing_lifespan(g, v, l, buff)) / static_cast< float >(lifespan_max))
+                                               * (static_cast< float > UI_STAT_BAR_STEPS - 1));
+      }
+      lifespan_how_much = std::min(lifespan_how_much, UI_STAT_BAR_STEPS - 1);
+      lifespan_how_much = std::max(lifespan_how_much, 0);
+      auto icon         = "debuff_bar." + std::to_string(lifespan_how_much + 1);
 
       wid_set_shape_square(w);
       wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);

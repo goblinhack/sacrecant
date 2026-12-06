@@ -29,7 +29,14 @@
 
   const int   player_speed = thing_speed(g, v, l, player);
   const float t_speed      = thing_speed(g, v, l, me);
-  const auto  tile_speed   = (t_speed / static_cast< float >(player_speed));
+
+  float tile_speed;
+
+  if (player_speed > 0) {
+    tile_speed = (t_speed / static_cast< float >(player_speed));
+  } else {
+    tile_speed = t_speed;
+  }
 
   auto delta = fpoint(c * dt * tile_speed, s * dt * tile_speed);
   if ((delta.x == 0) && (delta.y == 0)) {
