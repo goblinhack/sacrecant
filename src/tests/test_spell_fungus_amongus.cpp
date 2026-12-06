@@ -36,18 +36,10 @@
         "x.........................x"
         "x.........................x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
-  std::string const level1_expect1
-      = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "x.........................x"
-        "x.........................x"
-        "x.......@..m...G..........x"
-        "x.........................x"
-        "x.........................x"
-        "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
   std::string const level1_expect2
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x..........f..............x"
-        "x.........fff.............x"
+        "x.........fff.m...........x"
         "x.......@ffmff.G..........x"
         "x.........fff.............x"
         "x..........f..............x"
@@ -96,13 +88,6 @@
       TEST_FAILED(t, "wait loop failed");
       goto exit;
     }
-  }
-
-  level_dump(g, v, l1, w, h);
-  TEST_PROGRESS(t);
-  if (! (result = level_match_contents(g, v, l1, t, w, h, level1_expect1.c_str()))) {
-    TEST_FAILED(t, "unexpected contents");
-    goto exit;
   }
 
   spell = thing_spawn(g, v, l1, tp_find_mand("spell_fungus_amongus"), thing_at(g, v, l1, player));

@@ -388,7 +388,10 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 
   FOR_ALL_THINGS_AT_UNSAFE(g, v, l, o, target)
   {
+    THING_DBG(g, v, l, o, "walk");
+
     if (o == attacker) {
+      THING_DBG(g, v, l, o, "ignore self");
       continue;
     }
 
@@ -416,88 +419,112 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
       }
     }
 
+    //
+    // Monster attacking a follower?
+    //
+    if (thing_is_follower(g, v, l, attacker)) {
+      if (leader == o) {
+        //
+        // I am a follower and o is my leader, do not attack it
+        //
+        THING_DBG(g, v, l, o, "ignore, my leader");
+        continue;
+      }
+
+      //
+      // If the same leader as me, do not attack fellow followers
+      //
+      auto *o_leader = thing_follower_leader_get(g, v, l, o);
+      if ((leader != nullptr) && (leader == o_leader)) {
+        //
+        // I am a follower and o has the same leader, do not attack it
+        //
+        THING_DBG(g, v, l, o, "ignore, same leader");
+        continue;
+      }
+
+      if (attacker == o_leader) {
+        //
+        // I am a follower and o is also following me, do not attack it
+        //
+        THING_DBG(g, v, l, o, "follower is following me");
+        continue;
+      }
+
+      if ((leader != nullptr) && thing_is_player(leader)) {
+        //
+        // I am a follower and my leader is the player. If the player would attack this thing, I can attack it.
+        //
+        if (thing_is_attackable_by_player(o)) {
+          cands.push_back(o);
+          continue;
+        } else {
+          THING_DBG(g, v, l, o, "ignore, not attackable by player");
+        }
+      } else {
+        //
+        // I am a follower and my leader is a monster. If my leader would attack this thing, I can attack it.
+        //
+        if (thing_is_attackable_by_monst(o)) {
+          cands.push_back(o);
+          continue;
+        } else {
+          THING_DBG(g, v, l, o, "ignore, not attackable by monst");
+        }
+      }
+    }
+
+    if (thing_is_leader(g, v, l, attacker)) {
+      //
+      // If the same leader as me, do not attack fellow followers
+      //
+      auto *o_leader = thing_follower_leader_get(g, v, l, o);
+      if ((leader != nullptr) && (leader == o_leader)) {
+        //
+        // I am a leader and o has the same leader, do not attack it
+        //
+        THING_DBG(g, v, l, o, "ignore, same leader");
+        continue;
+      }
+
+      if (attacker == o_leader) {
+        //
+        // I am a leader and o is following me, do not attack it
+        //
+        THING_DBG(g, v, l, o, "ignore, my follower");
+        continue;
+      }
+
+      if ((leader != nullptr) && thing_is_player(leader)) {
+        //
+        // I am a leader and my own leader is the player. If the player would attack this thing, I can attack it.
+        //
+        if (thing_is_attackable_by_player(o)) {
+          cands.push_back(o);
+          continue;
+        } else {
+          THING_DBG(g, v, l, o, "ignore, not attackable by player");
+        }
+      } else {
+        //
+        // I am a leader and my own leader is a monster. If my leader would attack this thing, I can attack it.
+        //
+        if (thing_is_attackable_by_monst(o)) {
+          cands.push_back(o);
+          continue;
+        } else {
+          THING_DBG(g, v, l, o, "ignore, not attackable by monst");
+        }
+      }
+    }
+
     if (thing_is_monst(attacker)) {
-      //
-      // Monster attacking a follower?
-      //
-      if (thing_is_follower(g, v, l, o)) {
-        if (leader == o) {
-          //
-          // I am a follower and o is my leader, do not attack it
-          //
-          continue;
-        }
-
-        //
-        // If the same leader as me, do not attack fellow followers
-        //
-        auto *o_leader = thing_follower_leader_get(g, v, l, o);
-        if ((leader != nullptr) && (leader == o_leader)) {
-          //
-          // I am a follower and o has the same leader, do not attack it
-          //
-          continue;
-        }
-
-        if (attacker == o_leader) {
-          //
-          // I am a follower and o is also following me, do not attack it
-          //
-          continue;
-        }
-
-        if ((leader != nullptr) && thing_is_player(leader)) {
-          //
-          // I am a follower and my leader is the player. If the player would attack this thing, I can attack it.
-          //
-          if (thing_is_attackable_by_player(o)) {
-            cands.push_back(o);
-          }
-        } else {
-          //
-          // I am a follower and my leader is a monster. If my leader would attack this thing, I can attack it.
-          //
-          if (thing_is_attackable_by_monst(o)) {
-            cands.push_back(o);
-          }
-        }
-      } else if (thing_is_leader(g, v, l, o)) {
-        //
-        // If the same leader as me, do not attack fellow followers
-        //
-        auto *o_leader = thing_follower_leader_get(g, v, l, o);
-        if ((leader != nullptr) && (leader == o_leader)) {
-          //
-          // I am a leader and o has the same leader, do not attack it
-          //
-          continue;
-        }
-
-        if (attacker == o_leader) {
-          //
-          // I am a leader and o is following me, do not attack it
-          //
-          continue;
-        }
-
-        if ((leader != nullptr) && thing_is_player(leader)) {
-          //
-          // I am a leader and my own leader is the player. If the player would attack this thing, I can attack it.
-          //
-          if (thing_is_attackable_by_player(o)) {
-            cands.push_back(o);
-          }
-        } else {
-          //
-          // I am a leader and my own leader is a monster. If my leader would attack this thing, I can attack it.
-          //
-          if (thing_is_attackable_by_monst(o)) {
-            cands.push_back(o);
-          }
-        }
-      } else if (thing_is_attackable_by_monst(o)) {
+      if (thing_is_attackable_by_monst(o)) {
         cands.push_back(o);
-      } else if (thing_is_meat_eater(attacker) && thing_is_meat(o)) {
+        continue;
+      }
+
+      if (thing_is_meat_eater(attacker) && thing_is_meat(o)) {
         //
         // Don't have monsters eating each other of the same species
         //
@@ -524,6 +551,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 
         THING_DBG(g, v, l, o, "add flesh candidate");
         cands.push_back(o);
+        continue;
       }
     } else if (thing_is_player(attacker)) {
       if (thing_is_attackable_by_player(o)) {

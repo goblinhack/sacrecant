@@ -163,6 +163,7 @@ static void tp_phantom_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   tp_speed_set(tp, 100);
   tp_stat_set(tp, THING_STAT_ATT, "10");
   tp_stat_set(tp, THING_STAT_DEF, "1");
+  tp_stat_set(tp, THING_STAT_PSI, "1d4");
   tp_temperature_initial_set(tp, -10); // celsius
   tp_weight_set(tp, WEIGHT_FEATHER);   // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_FLOATING_MONST);

@@ -189,6 +189,8 @@ static void tp_argusul_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_speed_set(tp, 50);
   tp_stat_set(tp, THING_STAT_ATT, "1d4+14");
   tp_stat_set(tp, THING_STAT_DEF, "6");
+  tp_stat_set(tp, THING_STAT_PSI, "10+1d8");
+  tp_stat_set(tp, THING_STAT_PSI, "1d8");
   tp_temperature_damage_at_set(tp, 200); // celsius
   tp_temperature_initial_set(tp, 20);    // celsius
   tp_weight_set(tp, WEIGHT_HUMAN);       // grams

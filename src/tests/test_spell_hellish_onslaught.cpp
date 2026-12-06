@@ -32,9 +32,9 @@
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x........xx!..............x"
         "x........xx!!.............x"
-        "x.......@mx!!!.g..m.......x"
-        "x........xx!!.mm..........x"
-        "x........xx!...m..........x"
+        "x.......@mx!!!mg..........x"
+        "x........xx!!.............x"
+        "x........xx!...m....m.....x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
 
   LevelGenOverrides overrides;

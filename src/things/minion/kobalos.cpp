@@ -178,6 +178,7 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
   tp_speed_set(tp, 100);
   tp_stat_set(tp, THING_STAT_ATT, "1d4+10");
   tp_stat_set(tp, THING_STAT_DEF, "1d4+8");
+  tp_stat_set(tp, THING_STAT_PSI, "1d4");
   tp_temperature_burns_at_set(tp, 50);  // celsius
   tp_temperature_damage_at_set(tp, 35); // celsius
   tp_temperature_initial_set(tp, 20);   // celsius

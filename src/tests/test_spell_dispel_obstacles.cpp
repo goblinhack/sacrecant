@@ -38,7 +38,7 @@
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
   std::string const level1_expect1
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "x......bmB................x"
+        "x......bGB................x"
         "x.....v.m.t...............x"
         "x.....v.@.T...............x"
         "x.....D...+...............x"

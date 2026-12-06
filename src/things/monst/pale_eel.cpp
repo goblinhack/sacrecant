@@ -213,6 +213,7 @@ static bool tp_pale_eel_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker
   tp_speed_set(tp, 50);
   tp_stat_set(tp, THING_STAT_ATT, "1d2+10");
   tp_stat_set(tp, THING_STAT_DEF, "16");
+  tp_stat_set(tp, THING_STAT_PSI, "1d4");
   tp_temperature_damage_at_set(tp, 35); // celsius
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_HUMAN);      // grams

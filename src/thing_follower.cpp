@@ -156,6 +156,12 @@
   float  best_score = 0;
   float  score      = 0;
 
+  //
+  // Could avoid memsetting this by using uninitialized memory but
+  // it means the tests are not deterministic
+  //
+  bool tried[ MAP_WIDTH ][ MAP_HEIGHT ] = {{0}};
+
   for (auto y = leader_at.y - radius; y <= leader_at.y + radius; y++) {
     for (auto x = leader_at.x - radius; x <= leader_at.x + radius; x++) {
       bpoint const target(x, y);
@@ -163,6 +169,11 @@
       if (is_oob(target)) {
         continue;
       }
+
+      if (tried[ target.x ][ target.y ]) {
+        continue;
+      }
+      tried[ target.x ][ target.y ] = true;
 
       if (target == leader_at) {
         continue;

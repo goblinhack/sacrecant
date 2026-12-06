@@ -270,8 +270,8 @@ static void wid_thing_info_stats_psi_mouse_over_begin(Gamep g, Widp w, int /*rel
   wid_over_stats = new WidPopup(g, "stats", tl, br, nullptr, "", false, false);
   wid_over_stats->log(g, UI_HIGHLIGHT_FMT_STR "Psi");
   wid_over_stats->log_empty_line(g);
-  wid_over_stats->log(g, UI_INFO1_FMT_STR "Psi rolls aid you domination and the number of creatures you can control.\n", TEXT_FORMAT_LHS);
-  wid_over_stats->log(g, UI_INFO2_FMT_STR "Increased Psi reduces spell expense e.g. a +2 Psi cuts costs by 20%%%\n", TEXT_FORMAT_LHS);
+  wid_over_stats->log(g, UI_INFO1_FMT_STR "Psi rolls aid you in your chance of successfully controlling other creatures.\n", TEXT_FORMAT_LHS);
+  wid_over_stats->log(g, UI_INFO1_FMT_STR "Psi bonus modifier increases the number of creatures you can control.\n", TEXT_FORMAT_LHS);
   wid_over_stats->log_empty_line(g);
   wid_over_stats->compress(g);
 
@@ -1126,8 +1126,8 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   {
     auto         out = thing_stat_string(g, v, l, me, THING_STAT_ATT);
     auto        *w   = wid_new_bright_button(g, b, "Att");
-    spoint const tl(6, text->line_count);
-    spoint const br(15, text->line_count + 2);
+    spoint const tl(1, text->line_count);
+    spoint const br(10, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
     wid_set_on_mouse_over_begin(w, wid_thing_info_stats_att_mouse_over_begin);
@@ -1137,11 +1137,22 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   {
     auto         out = thing_stat_string(g, v, l, me, THING_STAT_DEF);
     auto        *w   = wid_new_bright_button(g, b, "Def");
-    spoint const tl(16, text->line_count);
-    spoint const br(25, text->line_count + 2);
+    spoint const tl(11, text->line_count);
+    spoint const br(20, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
     wid_set_on_mouse_over_begin(w, wid_thing_info_stats_def_mouse_over_begin);
+    wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
+  }
+
+  {
+    auto         out = thing_stat_mod_string(g, v, l, me, THING_STAT_PSI);
+    auto        *w   = wid_new_bright_button(g, b, "Psi");
+    spoint const tl(21, text->line_count);
+    spoint const br(30, text->line_count + 2);
+    wid_set_pos(w, tl, br);
+    wid_set_text(w, out);
+    wid_set_on_mouse_over_begin(w, wid_thing_info_stats_psi_mouse_over_begin);
     wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
   }
 
@@ -1168,17 +1179,6 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
     wid_set_on_mouse_over_begin(w, wid_thing_info_stats_con_mouse_over_begin);
-    wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
-  }
-
-  if (compiler_unused) {
-    auto         out = thing_stat_mod_string(g, v, l, me, THING_STAT_PSI);
-    auto        *w   = wid_new_bright_button(g, b, "Psi");
-    spoint const tl(21, text->line_count);
-    spoint const br(30, text->line_count + 2);
-    wid_set_pos(w, tl, br);
-    wid_set_text(w, out);
-    wid_set_on_mouse_over_begin(w, wid_thing_info_stats_psi_mouse_over_begin);
     wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
   }
 
@@ -1291,8 +1291,8 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   {
     auto         out = thing_stat_mod_string(g, v, l, me, THING_STAT_ATT);
     auto        *w   = wid_new_square_button(g, b, "Att");
-    spoint const tl(6, text->line_count);
-    spoint const br(15, text->line_count + 2);
+    spoint const tl(1, text->line_count);
+    spoint const br(10, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
   }
@@ -1300,8 +1300,17 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   {
     auto         out = thing_stat_mod_string(g, v, l, me, THING_STAT_DEF);
     auto        *w   = wid_new_square_button(g, b, "Def");
-    spoint const tl(16, text->line_count);
-    spoint const br(25, text->line_count + 2);
+    spoint const tl(11, text->line_count);
+    spoint const br(20, text->line_count + 2);
+    wid_set_pos(w, tl, br);
+    wid_set_text(w, out);
+  }
+
+  {
+    auto         out = thing_stat_mod_string(g, v, l, me, THING_STAT_PSI);
+    auto        *w   = wid_new_bright_button(g, b, "Psi");
+    spoint const tl(21, text->line_count);
+    spoint const br(30, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
   }
@@ -1317,8 +1326,6 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     spoint const br(10, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
-    wid_set_on_mouse_over_begin(w, wid_thing_info_stats_str_mouse_over_begin);
-    wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
   }
 
   if (compiler_unused) {
@@ -1328,19 +1335,6 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     spoint const br(20, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
-    wid_set_on_mouse_over_begin(w, wid_thing_info_stats_con_mouse_over_begin);
-    wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
-  }
-
-  if (compiler_unused) {
-    auto         out = thing_stat_mod_string(g, v, l, me, THING_STAT_PSI);
-    auto        *w   = wid_new_bright_button(g, b, "Psi");
-    spoint const tl(21, text->line_count);
-    spoint const br(30, text->line_count + 2);
-    wid_set_pos(w, tl, br);
-    wid_set_text(w, out);
-    wid_set_on_mouse_over_begin(w, wid_thing_info_stats_psi_mouse_over_begin);
-    wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
   }
 
   if (compiler_unused) {
@@ -1356,8 +1350,6 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     spoint const br(10, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
-    wid_set_on_mouse_over_begin(w, wid_thing_info_stats_dmg_mouse_over_begin);
-    wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
   }
 
   {
@@ -1367,8 +1359,6 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     spoint const br(20, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
-    wid_set_on_mouse_over_begin(w, wid_thing_info_stats_lck_mouse_over_begin);
-    wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
   }
 
   {
@@ -1378,8 +1368,6 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     spoint const br(30, text->line_count + 2);
     wid_set_pos(w, tl, br);
     wid_set_text(w, out);
-    wid_set_on_mouse_over_begin(w, wid_thing_info_stats_dex_mouse_over_begin);
-    wid_set_on_mouse_over_end(w, wid_thing_info_stats_mouse_over_end);
   }
 
   parent->log_empty_line(g);

@@ -34,66 +34,83 @@ static bool tp_spell_enthrall_monst_on_cast_request(Gamep g, Levelsp v, Levelp l
   return tp_spell_common_on_cast_request(g, v, l, spell, user, e);
 }
 
-static bool tp_spell_enthrall_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, const bpoint &p, ThingEvent &e)
+static bool tp_spell_enthrall_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp attacker, const bpoint &p, ThingEvent &e)
 {
   TRACE();
 
   (void) thing_spawn(g, v, l, tp_first(is_effect_white_explosion), p);
 
-  FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
+  FOR_ALL_THINGS_AT_UNSAFE(g, v, l, victim, p)
   {
-    if (it == user) {
+    if (victim == attacker) {
       continue;
     }
 
-    if (thing_is_dead(it)) {
+    if (thing_is_dead(victim)) {
       continue;
     }
 
-    if (thing_is_player(it)) {
+    if (thing_is_player(victim)) {
       continue;
     }
 
-    if (! thing_is_monst(it)) {
+    if (! thing_is_monst(victim)) {
       continue;
     }
 
-    if (thing_is_boss(it)) {
+    if (thing_is_boss(victim)) {
       continue;
     }
 
-    if (thing_is_enthralled(it)) {
+    if (thing_is_enthralled(victim)) {
       continue;
     }
 
-    if (! thing_is_able_to_be_buffed(it)) {
+    if (! thing_is_able_to_be_buffed(victim)) {
       continue;
     }
 
-    auto *leader = thing_follower_leader_get(g, v, l, it);
-    if (leader == user) {
+    auto *leader = thing_follower_leader_get(g, v, l, victim);
+    if (leader == attacker) {
       continue;
     }
 
-    if (! thing_leader_adopt(g, v, l, user, it)) {
+    if (thing_leader_follower_count_get(g, v, l, attacker) >= thing_follower_count_max(g, v, l, attacker)) {
+      auto the_thing = thing_name_long_the(g, v, l, victim);
+      topcon(UI_WARN_FMT_STR "You fail to possess the %s. Your puny mind is over-stretched!" UI_RESET_FMT, the_thing.c_str());
       continue;
     }
 
-    if (! thing_hook_add(g, v, l, it, tp_find_mand("debuff_enthrall"))) {
+    //
+    // Does the attack succeed?
+    //
+    auto def     = thing_stat(g, v, l, victim, THING_STAT_PSI);
+    auto success = thing_stat_success(g, v, l, attacker, THING_STAT_PSI, def, e);
+    if (! success) {
+      auto the_thing = thing_name_long_the(g, v, l, victim);
+      topcon(UI_WARN_FMT_STR "You fail to possess the %s. It resists your mind!" UI_RESET_FMT, the_thing.c_str());
+      continue;
+    }
+
+    if (! thing_leader_adopt(g, v, l, attacker, victim)) {
+      continue;
+    }
+
+    if (! thing_hook_add(g, v, l, victim, tp_find_mand("debuff_enthrall"))) {
       //
       // Failed to fully enthrall
       //
-      (void) thing_follower_detach_me_from_leader(g, v, l, it);
+      (void) thing_follower_detach_me_from_leader(g, v, l, victim);
 
-      if (thing_is_player(user)) {
-        auto the_thing = thing_name_long_the(g, v, l, it);
+      if (thing_is_player(attacker)) {
+        auto the_thing = thing_name_long_the(g, v, l, victim);
         topcon(UI_WARN_FMT_STR "You fail to possess the %s." UI_RESET_FMT, the_thing.c_str());
       }
       continue;
     }
 
-    if (thing_is_player(user)) {
-      auto the_thing = thing_name_long_the(g, v, l, it);
+    if (thing_is_player(attacker)) {
+      auto the_thing = thing_name_long_the(g, v, l, victim);
       topcon(UI_GOOD_FMT_STR "You possess the %s." UI_RESET_FMT, the_thing.c_str());
     }
   }
