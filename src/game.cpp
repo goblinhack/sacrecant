@@ -1098,7 +1098,7 @@ void Game::start_playing()
 
   auto *v = game_levels_get(g);
   if (v == nullptr) [[unlikely]] {
-    no_game_pointer();
+    no_levels_pointer();
     return;
   }
 
@@ -1107,7 +1107,7 @@ void Game::start_playing()
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    no_game_pointer();
+    no_level_pointer();
     return;
   }
 
@@ -1447,7 +1447,6 @@ void Game::handle_game_request_to_remake_ui()
         (void) wid_leftbar_init(g);
         (void) wid_rightbar_init(g);
         wid_actionbar_fini(g);
-        wid_actionbar_fini(g);
       }
       break;
     case STATE_LEVEL_SELECT_MENU :
@@ -1617,6 +1616,11 @@ void game_tick(Gamep g)
     TRACE();
     game_tick(g);
 
+    //
+    // The levels can be destroyed by the tick e.g. if the game ended. Check the current pointer, as the
+    // one passed in is now stale and must not be used.
+    //
+    v = game_levels_get(g);
     if (v == nullptr) [[unlikely]] {
       return true;
     }
