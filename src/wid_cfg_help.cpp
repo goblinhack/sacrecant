@@ -307,18 +307,12 @@ static void wid_cfg_help_destroy(Gamep g)
 [[nodiscard]] static auto wid_cfg_help_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
   TRACE();
-  wid_cfg_help_destroy(g);
 
-  if (game_levels_get(g) != nullptr) {
-    //
-    // Back to the game
-    //
-    game_state_reset(g, "back to the game");
-  } else {
-    wid_options_menu_select(g);
-  }
-
-  return true;
+  //
+  // Going back without saving is the same as cancel. The back key (and escape) already do this, so
+  // make sure the button does too, else any rebound keys stay in effect without having been saved.
+  //
+  return wid_cfg_help_cancel(g, w, x, y, button);
 }
 
 static SDL_Keysym none = {};
