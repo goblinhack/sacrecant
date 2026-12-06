@@ -1235,7 +1235,15 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
     no_thing_pointer();
     return 0;
   }
-  return t->_damage_this_tick += val;
+
+  //
+  // The accumulator is small, so saturate rather than wrap. A wrapped total would look smaller than the
+  // per tick damage cap and so allow far more damage than intended.
+  //
+  const int max_val = std::numeric_limits< decltype(t->_damage_this_tick) >::max();
+  const int total   = std::clamp(static_cast< int >(t->_damage_this_tick) + val, 0, max_val);
+
+  return t->_damage_this_tick = static_cast< decltype(t->_damage_this_tick) >(total);
 }
 
 [[nodiscard]] auto thing_damage_this_tick_decr(Gamep g, Levelsp v, Levelp l, Thingp t, int val) -> int
