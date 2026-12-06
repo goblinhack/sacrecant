@@ -384,12 +384,10 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   THING_DBG(g, v, l, attacker, "attack cands get at @%d,%d", target.x, target.y);
   TRACE_INDENT();
 
-  auto *leader = thing_follower_leader_get(g, v, l, attacker);
+  auto *leader = thing_follower_top_leader_get(g, v, l, attacker);
 
   FOR_ALL_THINGS_AT_UNSAFE(g, v, l, o, target)
   {
-    THING_DBG(g, v, l, o, "walk");
-
     if (o == attacker) {
       THING_DBG(g, v, l, o, "ignore self");
       continue;
@@ -434,7 +432,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
       //
       // If the same leader as me, do not attack fellow followers
       //
-      auto *o_leader = thing_follower_leader_get(g, v, l, o);
+      auto *o_leader = thing_follower_top_leader_get(g, v, l, o);
       if ((leader != nullptr) && (leader == o_leader)) {
         //
         // I am a follower and o has the same leader, do not attack it
@@ -477,7 +475,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
       //
       // If the same leader as me, do not attack fellow followers
       //
-      auto *o_leader = thing_follower_leader_get(g, v, l, o);
+      auto *o_leader = thing_follower_top_leader_get(g, v, l, o);
       if ((leader != nullptr) && (leader == o_leader)) {
         //
         // I am a leader and o has the same leader, do not attack it

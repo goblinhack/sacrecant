@@ -259,11 +259,16 @@ void levels_test(Gamep g)
 
     level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "spider", __FUNCTION__, __LINE__, overrides, 0,
                     /* line */ (const char *) "XXXXXXXXXXXXXX",
-                    /* line */ (const char *) "X...x..xM..MxX",
-                    /* line */ (const char *) "X...x..x....xX",
-                    /* line */ (const char *) "X.@.x..xxxxxxX",
-                    /* line */ (const char *) "X...x........X",
-                    /* line */ (const char *) "X...x........X",
+                    /* line */ (const char *) "X............X",
+                    /* line */ (const char *) "X............X",
+                    /* line */ (const char *) "X.....x.mmmmmX",
+                    /* line */ (const char *) "X.@...x.mmmmmX",
+                    /* line */ (const char *) "X.....xxxxxxxX",
+                    /* line */ (const char *) "X............X",
+                    /* line */ (const char *) "X............X",
+                    /* line */ (const char *) "X.......M.M..X",
+                    /* line */ (const char *) "X.....x......X",
+                    /* line */ (const char *) "X.....x......X",
                     /* line */ (const char *) "XXXXXXXXXXXXXX",
                     /* end */ nullptr);
   }

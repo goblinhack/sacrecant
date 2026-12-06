@@ -170,8 +170,19 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
     return false;
   }
 
+  //
+  // Avoid being adopted again by the same leader
+  //
   if (thing_follower_leader_get(g, v, l, new_follower) == leader) {
     THING_DBG(g, v, l, leader, "failed to adopt %s (already adopted)", to_string(g, v, l, new_follower).c_str());
+    return true;
+  }
+
+  //
+  // Avoid adoption loops
+  //
+  if (thing_followers_have_same_leader(g, v, l, leader, new_follower)) {
+    THING_DBG(g, v, l, leader, "failed to adopt %s (same leader)", to_string(g, v, l, new_follower).c_str());
     return true;
   }
 

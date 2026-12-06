@@ -43,6 +43,61 @@
 }
 
 //
+// Get the leader of leaders
+//
+[[nodiscard]] auto thing_follower_top_leader_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Thingp
+{
+  Thingp top_leader = {};
+  auto   tmp        = me;
+
+  while (tmp) {
+    //
+    // Get the next leader
+    //
+    tmp = thing_follower_leader_get(g, v, l, tmp);
+    if (! tmp) {
+      break;
+    }
+
+    //
+    // Save the topmost leader
+    //
+    top_leader = tmp;
+
+    //
+    // Check for loops!
+    //
+    if (tmp == me) {
+      break;
+    }
+  }
+
+  return top_leader;
+}
+
+//
+// Is there a shared leader?
+//
+[[nodiscard]] auto thing_followers_have_same_leader(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b) -> Thingp
+{
+  auto top_leader_a = thing_follower_leader_get(g, v, l, a);
+  if (! top_leader_a) {
+    return nullptr;
+  }
+
+  auto top_leader_b = thing_follower_leader_get(g, v, l, b);
+  if (! top_leader_b) {
+    return nullptr;
+  }
+
+  if (top_leader_a == top_leader_b) {
+    return top_leader_a;
+  }
+
+  return nullptr;
+}
+
+//
 // Get the dmap associated with the leader
 //
 [[nodiscard]] auto thing_follower_get_leader_dmap(Gamep g, Levelsp v, Levelp l, Thingp me) -> Dmap *
