@@ -673,6 +673,30 @@ static void wid_keyboard_tick(Gamep g, Widp w)
   int x = 0;
   int y = 0;
 
+  //
+  // Reset widgets
+  //
+  for (x = 0; x < WID_KEYBOARD_ACROSS; x++) {
+    for (y = 0; y < WID_KEYBOARD_DOWN; y++) {
+
+      Widp b = ctx->buttons[ y ][ x ];
+
+      color c;
+      c = WHITE;
+
+      int mode = 0;
+      for (mode = WID_MODE_NORMAL; mode < WID_MODE_LAST; mode++) {
+        wid_set_mode(b, static_cast< wid_mode >(mode));
+        wid_set_color(b, WID_COLOR_TEXT_FG, c);
+      }
+
+      wid_set_mode(w, static_cast< wid_mode >(WID_MODE_NORMAL));
+    }
+  }
+
+  //
+  // Highlight pressed widgets
+  //
   for (x = 0; x < WID_KEYBOARD_ACROSS; x++) {
     for (y = 0; y < WID_KEYBOARD_DOWN; y++) {
 
@@ -686,9 +710,6 @@ static void wid_keyboard_tick(Gamep g, Widp w)
       c   = GREEN;
       c.g = val;
 
-      /*
-       * Make sure the other widgets look plain in all modes.
-       */
       int mode = 0;
       for (mode = WID_MODE_NORMAL; mode < WID_MODE_LAST; mode++) {
         wid_set_mode(b, static_cast< wid_mode >(mode));
