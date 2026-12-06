@@ -295,9 +295,8 @@ static void wid_spellbook_mouse_over_end(Gamep g, Widp w)
   game_spell_mouse_over_currently_set(g, spell);
   game_request_to_remake_ui_set(g);
 
-  auto index = wid_get_int_context(w);
   if (! tp_spell_options_exist(thing_tp(spell))) {
-    (void) game_event_cast_spell_default(g, index);
+    (void) game_event_cast_spell(g, spell);
     return true;
   }
 
@@ -791,7 +790,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
     //
     // Spell shortcut and name
     //
-    if (wid_spell_index > (('z' - 'a') * 2) + 1) {
+    if (wid_spell_index >= ARRAY_SIZE(wid_spell)) {
       break;
     }
 

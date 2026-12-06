@@ -747,8 +747,11 @@ fi
 MAKEFILE=../build/Makefile.template
 
 if [[ $OPT_RELEASE_BUILD != "" ]]; then
-    COMPILER_DEBUG="-fno-standalone-debug -g1"
+    COMPILER_DEBUG="-g"
     echo "COMPILER_FLAGS=$WERROR $CFLAGS -O3 $COMPILER_DEBUG " > $MAKEFILE
+elif [[ $OPT_FAST_BUILD != "" ]]; then
+    COMPILER_DEBUG="-fno-standalone-debug -gline-tables-only"
+    echo "COMPILER_FLAGS=$WERROR $CFLAGS -O0 $COMPILER_DEBUG " > $MAKEFILE
 else
     COMPILER_DEBUG="-g"
     echo "COMPILER_FLAGS=$WERROR $CFLAGS -Og $COMPILER_DEBUG " > $MAKEFILE

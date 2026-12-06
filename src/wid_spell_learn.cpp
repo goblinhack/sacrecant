@@ -1104,7 +1104,7 @@ void wid_spell_learn(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType 
     //
     // Spell shortcut and name
     //
-    if (wid_spell_index > (('z' - 'a') * 2) + 1) {
+    if (wid_spell_index >= ARRAY_SIZE(wid_spell)) {
       break;
     }
 

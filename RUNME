@@ -96,27 +96,44 @@ Build options:
 
 Usage: $0 [options]
 
-  [--rel]    Release build (all optimizations) (DEFAULT)
-  [--dev]    Enable additional debugging
+Compiler options:
+  [--rel]    Release build (DEFAULT)             (-O3, -g) (24 secs on M1 mac)
+  [--fsst]   Fastest build                       (-O0)     (40 secs on M1 mac)
+  [--dev]    Enable additional in game debugging (-Og)     (40 secs on M1 mac)
   [--sanity] Enable additional stack checking
+
+Target platform options:
+  [--web]    Enable emscripten build
+
+Lesser used options:
   [--prof]   Enable gprof
   [--gcc]    Prefer g++ over clang
   [--github] CI/CD build (turns off modification of README)
   [--sdl3]   Build against SDL3 and SDL3_mixer instead of SDL2
-  [--web]    Enable emscripten build
   [--gles]   Enable GLES build
 %%
 }
 
-OPT_RELEASE_BUILD="yes"
+OPT_RELEASE_BUILD=
+OPT_FAST_BUILD=
+OPT_SANITY_BUILD=
 OPT_DEBUG_BUILD=
+
+OPT_RELEASE_BUILD="yes"
+
 OPT_WEB_BUILD=
 OPT_GLES_BUILD=
-OPT_SANITY_BUILD=
 OPT_PROFILE_BUILD=
 OPT_GCC=
 OPT_SDL3=
 OPT_GITHUB_BUILD=
+
+reset_compiler_options() {
+    OPT_RELEASE_BUILD=
+    OPT_FAST_BUILD=
+    OPT_SANITY_BUILD=
+    OPT_DEBUG_BUILD=
+}
 
 read_opts()
 {
@@ -126,24 +143,28 @@ read_opts()
 
         case $option in
             -*sanity)
-                OPT_RELEASE_BUILD=
+                reset_compiler_options
                 OPT_SANITY_BUILD="yes"
                 OPT_DEBUG_BUILD="yes"
                 shift
                 ;;
-            -*dev)
-                OPT_RELEASE_BUILD=
-                OPT_SANITY_BUILD=
+            -*debug)
+                reset_compiler_options
                 OPT_DEBUG_BUILD="yes"
                 shift
                 ;;
+            -*fast)
+                reset_compiler_options
+                OPT_FAST_BUILD="yes"
+                shift
+                ;;
             -*rel)
-                OPT_DEBUG_BUILD=
-                OPT_SANITY_BUILD=
+                reset_compiler_options
                 OPT_RELEASE_BUILD="yes"
                 shift
                 ;;
             -*prof)
+                reset_compiler_options
                 OPT_PROFILE_BUILD="yes"
                 shift
                 ;;
@@ -184,6 +205,7 @@ read_opts()
 
 export OPT_SANITY_BUILD
 export OPT_DEBUG_BUILD
+export OPT_FAST_BUILD
 export OPT_WEB_BUILD
 export OPT_GLES_BUILD
 export OPT_RELEASE_BUILD

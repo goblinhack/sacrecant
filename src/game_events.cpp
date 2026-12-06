@@ -660,7 +660,7 @@
   return true;
 }
 
-[[nodiscard]] auto game_event_cast_spell_default(Gamep g, int index) -> bool
+[[nodiscard]] auto game_event_cast_spell_slot(Gamep g, int index) -> bool
 {
   DBG("cast");
   TRACE_INDENT();
@@ -722,7 +722,7 @@
     return false;
   }
 
-  return game_event_cast_spell(g, spell, "");
+  return game_event_cast_spell(g, spell);
 }
 
 [[nodiscard]] auto game_event_descend(Gamep g) -> bool
@@ -1363,140 +1363,140 @@ static auto game_event_abort(Gamep g) -> bool
 
       if (sdlk_eq(*key, game_key_spell1_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 0);
+        (void) game_event_cast_spell_slot(g, 0);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell2_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 1);
+        (void) game_event_cast_spell_slot(g, 1);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell3_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 2);
+        (void) game_event_cast_spell_slot(g, 2);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell4_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 3);
+        (void) game_event_cast_spell_slot(g, 3);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell5_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 4);
+        (void) game_event_cast_spell_slot(g, 4);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell6_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 5);
+        (void) game_event_cast_spell_slot(g, 5);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell7_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 6);
+        (void) game_event_cast_spell_slot(g, 6);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell8_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 7);
+        (void) game_event_cast_spell_slot(g, 7);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell9_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 8);
+        (void) game_event_cast_spell_slot(g, 8);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell10_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 9);
+        (void) game_event_cast_spell_slot(g, 9);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell11_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 10);
+        (void) game_event_cast_spell_slot(g, 10);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell12_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 11);
+        (void) game_event_cast_spell_slot(g, 11);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell13_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 12);
+        (void) game_event_cast_spell_slot(g, 12);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell14_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 13);
+        (void) game_event_cast_spell_slot(g, 13);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell15_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 14);
+        (void) game_event_cast_spell_slot(g, 14);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell16_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 15);
+        (void) game_event_cast_spell_slot(g, 15);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell17_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 16);
+        (void) game_event_cast_spell_slot(g, 16);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell18_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 17);
+        (void) game_event_cast_spell_slot(g, 17);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell19_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 18);
+        (void) game_event_cast_spell_slot(g, 18);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }
 
       if (sdlk_eq(*key, game_key_spell20_get(g))) {
         DBG("pressed cast key");
-        (void) game_event_cast_spell_default(g, 19);
+        (void) game_event_cast_spell_slot(g, 19);
         (void) sound_play(g, "keypress");
         return false; // To avoid click noise
       }

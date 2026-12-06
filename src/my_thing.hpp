@@ -48,10 +48,11 @@ using ThingIdPacked = union {
 #define THING_DMAP_ID_MAX (LEVEL_ARR_IDX_MAX * THING_DMAP_ID_PER_LEVEL_MAX) // The size of thing_dmap
 
 #define THING_MOVE_PATH_MAX MAP_WIDTH // Player/monster move paths (max size uint8_t)
-#define THING_INVENTORY_MAX 26
-#define THING_SPELLBOOK_MAX 20
-#define THING_MINION_MAX    10
-#define THING_FOLLOWER_MAX  10
+#define THING_INVENTORY_MAX 26        // due to a-z keys
+#define THING_SPELLBOOK_MAX 20        // due to 0-9 and ^0-^9 keys
+
+#define THING_MINION_MAX   10
+#define THING_FOLLOWER_MAX 10
 
 /* begin shell marker1 */
 /* shell printf "#define THING_HOOK_MAX " */
@@ -1527,7 +1528,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_speed(Gamep g, Levelsp v, Levelp l, Thingp me) -> int;
 [[nodiscard]] auto thing_spell_arcana(Gamep g, Levelsp v, Levelp l, Thingp me) -> ThingStatType;
 [[nodiscard]] auto thing_spell_cast_target(Gamep g, Levelsp v, Levelp l, ThingEventp e) -> bool;
-[[nodiscard]] auto thing_spell_cast(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, const std::string &option_name) -> bool;
+[[nodiscard]] auto thing_spell_cast(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user, const std::string &option_name = "") -> bool;
 [[nodiscard]] auto thing_spell_cost_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val = 1) -> int;
 [[nodiscard]] auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user) -> int;
 [[nodiscard]] auto thing_spell_cost_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val = 1) -> int;
