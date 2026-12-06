@@ -911,18 +911,21 @@ static void thing_collision_interpolated_expand_candidates(Gamep g, Levelsp v, L
     // No overlapping weapon blasts from the same player
     //
     if ((fired_by != nullptr) && (thing_missile_fired_by_get(g, v, l, obstacle) == fired_by)) {
-      return;
+      //
+      // Skip just this obstacle. Returning here would drop all the other things on this tile.
+      //
+      continue;
     }
 
     //
     // Check this thing is not on the cand list already
     //
     bool already_cand = false;
-    for (auto a_cand : candidates) {
+    for (const auto &a_cand : candidates) {
       if (a_cand.second.it == obstacle) {
         already_cand = true;
+        break;
       }
-      break;
     }
 
     if (! already_cand) {
