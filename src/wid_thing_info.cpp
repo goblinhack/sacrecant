@@ -1664,6 +1664,10 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
+  if (! thing_spell_cost(g, v, l, me)) {
+    return false;
+  }
+
   if (thing_spell_cost(g, v, l, me) != thing_spell_cost_for(g, v, l, me, player)) {
     //
     // Discount?
@@ -1689,6 +1693,9 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
     parent->log(g, UI_IMPORTANT_FMT_STR + line, TEXT_FORMAT_RHS);
   } else {
+    //
+    // No discount
+    //
     auto space = (width - 4) / 2;
 #ifdef USE_STD_FORMAT
     auto line = std::format(std::runtime_format("- {:<{}}{:{}}"), "Spell cost", space, thing_spell_cost(g, v, l, me), space);
@@ -1698,6 +1705,26 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
                                space, thing_spell_cost(g, v, l, me));
 #endif
     parent->log(g, line, TEXT_FORMAT_RHS);
+  }
+
+  return true;
+}
+
+//
+// Add spell cost
+//
+[[nodiscard]] static auto wid_thing_info_spell_mana_cost(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, int width,
+                                                         bool /*title_allowed*/) -> bool
+{
+  TRACE();
+
+  auto *player = thing_player(g);
+  if (player == nullptr) {
+    return false;
+  }
+
+  if (! thing_spell_mana_cost(g, v, l, me)) {
+    return false;
   }
 
   if (thing_spell_mana_cost(g, v, l, me) != thing_spell_mana_cost_for(g, v, l, me, player)) {
@@ -1723,6 +1750,9 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 #endif
     parent->log(g, UI_IMPORTANT_FMT_STR + line, TEXT_FORMAT_RHS);
   } else {
+    //
+    // No discount
+    //
     auto space = (width - 4) / 2;
 #ifdef USE_STD_FORMAT
     auto line = std::format(std::runtime_format("- {:<{}}{:{}}"), "Mana cost", space, thing_spell_mana_cost(g, v, l, me), space);
@@ -2359,7 +2389,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   }
 
   if (! got_one) {
-    parent->log(g, UI_IMPORTANT_FMT_STR "- May be invulnerable to attack", TEXT_FORMAT_LHS);
+    parent->log(g, UI_IMPORTANT_FMT_STR "- Melee invulnerable only", TEXT_FORMAT_LHS);
     return true;
   }
 
@@ -2829,7 +2859,9 @@ void wid_thing_info(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, i
         parent->log_empty_line(g);
       }
     }
-  } else if (thing_is_monst(me)) {
+  }
+
+  if (thing_is_monst(me)) {
     if (! thing_is_dead(me)) {
       if (wid_thing_info_monst_stats(g, v, l, me, parent, width)) {}
 
@@ -2887,6 +2919,7 @@ void wid_thing_info(Gamep g, Levelsp v, Levelp l, Thingp me, WidPopup *parent, i
     //
   } else if (thing_is_spell(me)) {
     if (wid_thing_info_spell_cost(g, v, l, me, parent, width, true /* title allowed */)) {}
+    if (wid_thing_info_spell_mana_cost(g, v, l, me, parent, width, true /* title allowed */)) {}
     if (wid_thing_info_spell_info(g, v, l, me, parent, width, true /* title allowed */)) {}
 
     //

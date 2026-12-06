@@ -290,7 +290,30 @@
 {
   TRACE();
 
-  auto cost_str = std::format(UI_INFO2_MARKUP "Mana cost " UI_INFO1_MARKUP "{}", tp_spell_cost_get(me));
+  if (! tp_spell_cost_get(me)) {
+    return false;
+  }
+
+  auto cost_str = std::format(UI_INFO2_MARKUP "Spell cost " UI_INFO1_MARKUP "{}", tp_spell_cost_get(me));
+
+  parent->log(g, cost_str, TEXT_FORMAT_LHS);
+
+  return true;
+}
+
+//
+// Add spell mana cost
+//
+[[nodiscard]] auto wid_tp_info_spell_mana_cost(Gamep g, Levelsp v, Levelp l, Tpp me, WidPopup *parent, int /*width*/, bool /*title_allowed*/)
+    -> bool
+{
+  TRACE();
+
+  if (! tp_spell_mana_cost_get(me)) {
+    return false;
+  }
+
+  auto cost_str = std::format(UI_INFO2_MARKUP "Mana cost " UI_INFO1_MARKUP "{}", tp_spell_mana_cost_get(me));
 
   parent->log(g, cost_str, TEXT_FORMAT_LHS);
 
@@ -476,6 +499,10 @@ void wid_tp_info(Gamep g, Levelsp v, Levelp l, Tpp me, WidPopup *parent, int wid
   }
 
   if (wid_tp_info_spell_cost(g, v, l, me, parent, width, true /* title allowed */)) {
+    parent->log_empty_line(g);
+  }
+
+  if (wid_tp_info_spell_mana_cost(g, v, l, me, parent, width, true /* title allowed */)) {
     parent->log_empty_line(g);
   }
 
