@@ -428,6 +428,9 @@ static void thing_collision_handle_dead_thing(Gamep g, Levelsp v, Levelp l, Thin
   }
 
   thing_collision_handle_common(g, v, l, obstacle, me, stop);
+  if (stop) {
+    return;
+  }
 
   //
   // Wait until complete
