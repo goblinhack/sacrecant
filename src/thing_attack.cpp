@@ -458,9 +458,9 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         if (thing_is_attackable_by_player(o)) {
           cands.push_back(o);
           continue;
-        } else {
-          THING_DBG(g, v, l, o, "ignore, not attackable by player");
         }
+        THING_DBG(g, v, l, o, "ignore, not attackable by player");
+
       } else {
         //
         // I am a follower and my leader is a monster. If my leader would attack this thing, I can attack it.
@@ -468,9 +468,8 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         if (thing_is_attackable_by_monst(o)) {
           cands.push_back(o);
           continue;
-        } else {
-          THING_DBG(g, v, l, o, "ignore, not attackable by monst");
         }
+        THING_DBG(g, v, l, o, "ignore, not attackable by monst");
       }
     }
 
@@ -502,9 +501,9 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         if (thing_is_attackable_by_player(o)) {
           cands.push_back(o);
           continue;
-        } else {
-          THING_DBG(g, v, l, o, "ignore, not attackable by player");
         }
+        THING_DBG(g, v, l, o, "ignore, not attackable by player");
+
       } else {
         //
         // I am a leader and my own leader is a monster. If my leader would attack this thing, I can attack it.
@@ -512,9 +511,8 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         if (thing_is_attackable_by_monst(o)) {
           cands.push_back(o);
           continue;
-        } else {
-          THING_DBG(g, v, l, o, "ignore, not attackable by monst");
         }
+        THING_DBG(g, v, l, o, "ignore, not attackable by monst");
       }
     }
 

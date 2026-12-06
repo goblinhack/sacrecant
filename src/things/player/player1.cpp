@@ -77,12 +77,12 @@ auto tp_player1_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
     thing_on_spawned_set(tp, tp_player1_on_spawned);
     tp_difficulty_set(tp, THING_DIFFICULTY_EASY_1);
     tp_health_set(tp, "250");
-    tp_stat_set(tp, THING_STAT_ATT, "10");
-    tp_stat_set(tp, THING_STAT_DEF, "10");
-    tp_stat_set(tp, THING_STAT_PSI, "10");
     tp_mana_set(tp, 100);
     tp_name_long_set(tp, "cowardly wizard");
     tp_sac_points_set(tp, 5);
+    tp_stat_set(tp, THING_STAT_ATT, "10");
+    tp_stat_set(tp, THING_STAT_DEF, "10");
+    tp_stat_set(tp, THING_STAT_PSI, "10");
     // end sort marker1 }
   }
 

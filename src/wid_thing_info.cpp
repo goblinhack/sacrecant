@@ -1652,7 +1652,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
-  if (! thing_spell_cost(g, v, l, me)) {
+  if (thing_spell_cost(g, v, l, me) == 0) {
     return false;
   }
 
@@ -1711,7 +1711,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
-  if (! thing_spell_mana_cost(g, v, l, me)) {
+  if (thing_spell_mana_cost(g, v, l, me) == 0) {
     return false;
   }
 
@@ -2017,7 +2017,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   // Compare the player speed to the things speed
   //
   auto *player = thing_player(g);
-  if (player) {
+  if (player != nullptr) {
     //
     // Do not divide by zero if the player is currently unable to move.
     //

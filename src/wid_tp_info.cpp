@@ -290,7 +290,7 @@
 {
   TRACE();
 
-  if (! tp_spell_cost_get(me)) {
+  if (tp_spell_cost_get(me) == 0) {
     return false;
   }
 
@@ -309,7 +309,7 @@
 {
   TRACE();
 
-  if (! tp_spell_mana_cost_get(me)) {
+  if (tp_spell_mana_cost_get(me) == 0) {
     return false;
   }
 

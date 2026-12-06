@@ -75,8 +75,8 @@ auto tp_player5_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
     tp_sac_points_set(tp, 9);
     tp_stat_set(tp, THING_STAT_ATT, "1d4+10");
     tp_stat_set(tp, THING_STAT_DEF, "12");
-    tp_stat_set(tp, THING_STAT_PSI, "14");
     tp_stat_set(tp, THING_STAT_DMG, "14");
+    tp_stat_set(tp, THING_STAT_PSI, "14");
     // end sort marker1 }
   }
 

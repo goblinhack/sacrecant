@@ -11,6 +11,8 @@
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
+#include <math.h>
+
 #include <cstring>
 
 [[nodiscard]] auto thing_missile_get_delta_from_dt(Gamep g, Levelsp v, Levelp l, Thingp me, float dt) -> fpoint
@@ -30,7 +32,7 @@
   const int   player_speed = thing_speed(g, v, l, player);
   const float t_speed      = thing_speed(g, v, l, me);
 
-  float tile_speed;
+  float tile_speed = {};
 
   if (player_speed > 0) {
     tile_speed = (t_speed / static_cast< float >(player_speed));
