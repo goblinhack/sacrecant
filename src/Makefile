@@ -27,6 +27,7 @@ obj_name = $(addsuffix .o,$(subst /,__,$(subst ../,,$(basename $1))))
 
 # recursively search all src/ subdirectories for cpp source files
 CPP_SOURCES := $(subst ./,,$(shell find $(SRC_DIR) -name \*.cpp -not -path "*3rdparty*"))
+HPP_SOURCES := $(subst ./,,$(shell find $(SRC_DIR) -name \*.hpp -not -path "*3rdparty*"))
 CPP_SOURCES_TESTS := $(subst ./,,$(shell find $(SRC_DIR)/tests -name \*.cpp))
 CPP_SOURCES_THINGS := $(subst ./,,$(shell find $(SRC_DIR)/things -name \*.cpp))
 CPP_SOURCES_CORE := $(wildcard *.cpp)
@@ -57,7 +58,7 @@ PRECOMPILED_H_OBJ := $(PRECOMPILED_H).gch
 #
 # Must use the same flags as normal .cpp files for precompiled
 #
-%.hpp.gch: $(PRECOMPILED_H)
+$(PRECOMPILED_H_OBJ): $(PRECOMPILED_H) $(HPP_SOURCES)
 		$(CC) $(CFLAGS) -c -o $@ $<
 
 #
@@ -73,17 +74,17 @@ $(eval $(BUILD_DIR)/$(call obj_name,$x): $x ;\
 else
 
 $(foreach x,$(CPP_SOURCES_CORE),\
-$(eval $(BUILD_DIR)/$(call obj_name,$x): $x | $(PRECOMPILED_H_OBJ) ;\
+$(eval $(BUILD_DIR)/$(call obj_name,$x): $x $(PRECOMPILED_H_OBJ) ;\
   $(CC) -include $(PRECOMPILED_H) $(CFLAGS) -c -o $$@ $$<))
 
 endif
 
 $(foreach x,$(CPP_SOURCES_THINGS),\
-$(eval $(BUILD_DIR)/$(call obj_name,$x): $x ;\
+$(eval $(BUILD_DIR)/$(call obj_name,$x): $x $(PRECOMPILED_H_OBJ) ;\
   $(CC) -include $(PRECOMPILED_H) $(CFLAGS) -c -o $$@ $$<))
 
 $(foreach x,$(CPP_SOURCES_TESTS),\
-$(eval $(BUILD_DIR)/$(call obj_name,$x): $x ;\
+$(eval $(BUILD_DIR)/$(call obj_name,$x): $x $(PRECOMPILED_H_OBJ) ;\
   $(CC) -include $(PRECOMPILED_H) $(CFLAGS) -c -o $$@ $$<))
 
 $(foreach x,$(CPP_3RD_PARTY_SOURCES),\

@@ -7,14 +7,12 @@
 
 #include "my_bpoint.hpp"
 #include "my_game_defs.hpp"
-#include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_ptrcheck.hpp"
 #include "my_string.hpp"
 #include "my_thing.hpp"
-#include "my_tile.hpp"
-#include "my_types.hpp"
 
+#include <string>
 #include <vector>
 
 class LevelGen;
