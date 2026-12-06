@@ -371,6 +371,19 @@ static void wid_temple_sacrifice_select_sacrifice_via_mouse_over_end(Gamep g, Wi
     return false;
   }
 
+  //
+  // A sacrifice that has already been made cannot be made again. The mouse handler is not attached to
+  // those widgets, but the keyboard shortcuts call this function directly, so check here too.
+  //
+  FOR_ALL_SACRIFICES(g, v, l, player, sacrifice)
+  {
+    if (thing_tp(sacrifice) == thing_tp(t)) {
+      (void) sound_play(g, "error");
+      topcon("You have already made that sacrifice. Sneaky.\n");
+      return true;
+    }
+  }
+
   if (game_cand_sacrifice_find(g, t)) {
     //
     // Removing a sacrifice removes its SPs. Do not allow that if boosts were already paid for with them.
