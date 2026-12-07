@@ -5,6 +5,7 @@
 #include "my_callstack.hpp"
 #include "my_color.hpp"
 #include "my_color_defs.hpp"
+#include "my_font.hpp"
 #include "my_fpoint.hpp"
 #include "my_game.hpp"
 #include "my_gl.hpp"
@@ -857,18 +858,37 @@ void tile_blit(Tilep &tile, const spoint tl, const spoint br, const color &c)
 {
   TRACE_DEBUG();
 
-  auto x1      = tile->x1;
-  auto x2      = tile->x2;
-  auto y1      = tile->y1;
-  auto y2      = tile->y2;
-  auto binding = tile->gl_binding();
+  auto x1 = tile->x1;
+  auto x2 = tile->x2;
+  auto y1 = tile->y1;
+  auto y2 = tile->y2;
 
-  blit(binding, x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
+  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
 }
 
 void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c)
 {
   TRACE_DEBUG();
+
+  if (g_opt_ascii) {
+    if (tile_ascii_is_set(tile)) {
+      auto bg_char = tile_ascii_bg_char(tile);
+      if (bg_char) {
+        auto bg_tile = font_ui->font_get_tile(bg_char);
+        if (bg_tile) {
+          auto col = tile_ascii_bg_color(tile);
+          blit(bg_tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, col);
+          blit(bg_tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, CYAN);
+          return;
+        }
+      }
+
+      auto fg_char = tile_ascii_fg_char(tile);
+      if (fg_char) {
+        tile = font_ui->font_get_tile(fg_char);
+      }
+    }
+  }
 
   blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
 }

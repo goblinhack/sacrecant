@@ -817,21 +817,30 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     return;
   }
 
-  if (g_opt_ascii) {
-    if (tile_ascii_is_set(tile)) {
-      auto ch = tile_ascii_fg_char(tile);
-      if (ch) {
-        tile = font_ui->font_get_tile(ch);
-      }
-    }
-  }
-
   color fg = WHITE;
   float x1 = 0;
   float x2 = 0;
   float y1 = 0;
   float y2 = 0;
+
   tile_coords(tile, &x1, &y1, &x2, &y2);
+
+  if (g_opt_ascii) {
+    if (tile_ascii_is_set(tile)) {
+      auto ch = tile_ascii_fg_char(tile);
+      if (ch) {
+        tile = font_ui->font_get_tile(ch);
+        if (tile) {
+          tile_coords(tile, &x1, &y1, &x2, &y2);
+          if (tile == nullptr) {
+            return;
+          }
+        }
+
+        tile = tile_index_to_tile(tile_index);
+      }
+    }
+  }
 
   if (t_maybe_null != nullptr) {
     //
