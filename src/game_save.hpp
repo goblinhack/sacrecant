@@ -226,6 +226,8 @@ auto operator<<(std::ostream &out, Bits< const Config & > const my) -> std::ostr
     out << bits(tmp);
     tmp = offsetof(Config, key_zoom_toggle);
     out << bits(tmp);
+    tmp = offsetof(Config, key_ascii_toggle);
+    out << bits(tmp);
     tmp = offsetof(Config, zoom);
     out << bits(tmp);
     tmp = offsetof(Config, zoom_default);
@@ -329,6 +331,7 @@ auto operator<<(std::ostream &out, Bits< const Config & > const my) -> std::ostr
   out << bits(my.t.key_descend);
   out << bits(my.t.key_zoom_in);
   out << bits(my.t.key_zoom_toggle);
+  out << bits(my.t.key_ascii_toggle);
 
   WRITE_MAGIC(CONFIG_MAGIC_6);
 

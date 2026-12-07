@@ -1334,6 +1334,13 @@ static auto game_event_abort(Gamep g) -> bool
         return false; // To avoid click noise
       }
 
+      if (sdlk_eq(*key, game_key_ascii_toggle_get(g))) {
+        DBG("Zoom alt");
+        game_map_ascii_toggle(g);
+        (void) sound_play(g, "keypress");
+        return false; // To avoid click noise
+      }
+
       if (sdlk_eq(*key, game_key_wait_get(g))) {
         DBG("pressed wait key");
         (void) game_event_wait(g);

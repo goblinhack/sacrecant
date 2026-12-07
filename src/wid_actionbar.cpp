@@ -37,6 +37,7 @@ static WidPopup *wid_over_ascend {};
 static WidPopup *wid_over_fire {};
 static WidPopup *wid_over_descend {};
 static WidPopup *wid_over_quit {};
+static WidPopup *wid_over_ascii_toggle {};
 static WidPopup *wid_over_zoom_toggle {};
 static WidPopup *wid_over_help {};
 
@@ -648,6 +649,56 @@ static void wid_actionbar_zoom_toggle_over_end(Gamep g, Widp w)
   wid_over_zoom_toggle = nullptr;
 }
 
+[[nodiscard]] static auto wid_actionbar_ascii_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+{
+  log("actionbar ascii_toggle");
+  TRACE();
+
+  (void) sound_play(g, "click");
+  game_map_ascii_toggle(g);
+
+  return true;
+}
+
+static void wid_actionbar_ascii_toggle_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
+{
+  TRACE();
+
+  int tlx = 0;
+  int tly = 0;
+  int brx = 0;
+  int bry = 0;
+  wid_get_abs_coords(w, &tlx, &tly, &brx, &bry);
+
+  int const width  = 32;
+  int const height = 8;
+
+  tlx -= width / 2;
+  brx += width / 2;
+  tly -= height;
+  tly += 2;
+  bry += 2;
+
+  spoint const tl(tlx, tly);
+  spoint const br(brx, bry);
+
+  wid_over_ascii_toggle = new WidPopup(g, "Ascii", tl, br, nullptr, "", false, false);
+  wid_over_ascii_toggle->log(g, UI_HIGHLIGHT_FMT_STR "Ascii");
+  wid_over_ascii_toggle->log_empty_line(g);
+  wid_over_ascii_toggle->log(g, "Select to toggle ascii mode.");
+  wid_over_ascii_toggle->compress(g);
+
+  level_cursor_path_reset(g);
+}
+
+static void wid_actionbar_ascii_toggle_over_end(Gamep g, Widp w)
+{
+  TRACE();
+
+  delete wid_over_ascii_toggle;
+  wid_over_ascii_toggle = nullptr;
+}
+
 [[nodiscard]] static auto wid_actionbar_help(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
 {
   log("actionbar help");
@@ -722,19 +773,20 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
   auto box_style           = UI_WID_STYLE_HORIZ_DARK;
   auto box_highlight_style = UI_WID_STYLE_HORIZ_LIGHT;
 
-  int  option_width    = 13;
-  bool opt_wait        = true;
-  bool opt_inventory   = true;
-  bool opt_learn       = true;
-  bool opt_cast        = true;
-  bool opt_quit        = true;
-  bool opt_zoom_toggle = true;
-  bool opt_help        = true;
-  bool opt_load        = false;
-  bool opt_save        = false;
-  bool opt_descend     = level_is_exit_bool(g, v, l, thing_at(g, v, l, player));
-  bool opt_ascend      = level_is_entrance_bool(g, v, l, thing_at(g, v, l, player));
-  bool opt_fire        = true;
+  int  option_width     = 13;
+  bool opt_wait         = true;
+  bool opt_inventory    = true;
+  bool opt_learn        = true;
+  bool opt_cast         = true;
+  bool opt_quit         = true;
+  bool opt_ascii_toggle = true;
+  bool opt_zoom_toggle  = true;
+  bool opt_help         = true;
+  bool opt_load         = false;
+  bool opt_save         = false;
+  bool opt_descend      = level_is_exit_bool(g, v, l, thing_at(g, v, l, player));
+  bool opt_ascend       = level_is_entrance_bool(g, v, l, thing_at(g, v, l, player));
+  bool opt_fire         = true;
 
 #ifndef WEB_BUILD
   if (DEBUG || level_is_level_select(g, v, l)) {
@@ -752,16 +804,17 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
   }
 
   if (level_is_level_select(g, v, l)) {
-    opt_ascend      = false;
-    opt_descend     = false;
-    opt_fire        = false;
-    opt_help        = false;
-    opt_inventory   = false;
-    opt_learn       = false;
-    opt_cast        = false;
-    opt_quit        = false;
-    opt_wait        = false;
-    opt_zoom_toggle = false;
+    opt_ascend       = false;
+    opt_descend      = false;
+    opt_fire         = false;
+    opt_help         = false;
+    opt_inventory    = false;
+    opt_learn        = false;
+    opt_cast         = false;
+    opt_quit         = false;
+    opt_ascii_toggle = false;
+    opt_wait         = false;
+    opt_zoom_toggle  = false;
   }
 
   //
@@ -782,6 +835,9 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
   }
   if (opt_quit) {
     menu_string += "opt_quit";
+  }
+  if (opt_ascii_toggle) {
+    menu_string += "opt_ascii_toggle";
   }
   if (opt_zoom_toggle) {
     menu_string += "opt_zoom_toggle";
@@ -836,6 +892,9 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
     }
     if (wid_over_quit != nullptr) {
       wid_raise(g, wid_over_quit->wid_popup_container);
+    }
+    if (wid_over_ascii_toggle != nullptr) {
+      wid_raise(g, wid_over_ascii_toggle->wid_popup_container);
     }
     if (wid_over_zoom_toggle != nullptr) {
       wid_raise(g, wid_over_zoom_toggle->wid_popup_container);
@@ -1286,6 +1345,43 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
     }
   }
 
+  if (opt_ascii_toggle) {
+    option_width = 5;
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar ascii_toggle");
+      auto  tl = spoint(x_at, 0);
+      auto  br = spoint(x_at + 4, 2);
+      wid_set_pos(w, tl, br);
+
+      {
+        auto *w2  = wid_new_square_button(g, w, "widget actionbar ascii_toggle");
+        auto  tl2 = spoint(1, 0);
+        auto  br2 = spoint(3, 2);
+        wid_set_pos(w2, tl2, br2);
+        wid_set_on_mouse_down(w2, wid_actionbar_ascii_toggle);
+        wid_set_on_mouse_over_begin(w2, wid_actionbar_ascii_toggle_over_begin);
+        wid_set_on_mouse_over_end(w2, wid_actionbar_ascii_toggle_over_end);
+        wid_set_tilename(TILE_LAYER_BOX_BG, w2, "icon_ascii_toggle");
+        wid_set_style(w2, UI_WID_STYLE_SPARSE_NONE);
+      }
+    }
+    {
+      auto *w  = wid_new_square_button(g, wid_actionbar_container, "widget actionbar ascii_toggle");
+      auto  tl = spoint(x_at, 3);
+      auto  br = spoint(x_at + option_width - 1, 3);
+      wid_set_pos(w, tl, br);
+      wid_set_on_mouse_down(w, wid_actionbar_ascii_toggle);
+      wid_set_on_mouse_over_begin(w, wid_actionbar_ascii_toggle_over_begin);
+      wid_set_on_mouse_over_end(w, wid_actionbar_ascii_toggle_over_end);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_ascii_toggle_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_mode(w, WID_MODE_OVER);
+      wid_set_style(w, box_highlight_style);
+      wid_set_mode(w, WID_MODE_NORMAL);
+      wid_set_style(w, box_style);
+      x_at += option_width + 1;
+    }
+  }
+
   if (opt_quit) {
     option_width = 5;
     {
@@ -1359,6 +1455,8 @@ void wid_actionbar_fini(Gamep g)
   wid_over_descend = nullptr;
   delete wid_over_quit;
   wid_over_quit = nullptr;
+  delete wid_over_ascii_toggle;
+  wid_over_ascii_toggle = nullptr;
   delete wid_over_zoom_toggle;
   wid_over_zoom_toggle = nullptr;
   delete wid_over_help;

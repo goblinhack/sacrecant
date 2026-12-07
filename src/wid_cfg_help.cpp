@@ -74,6 +74,10 @@ static void wid_cfg_check_for_conflicts(Gamep g, SDL_Keysym code)
     con("%%fg=orange$Conflicting keyboard mapping, disabling key for zoom" UI_RESET_FMT);
     game_key_zoom_toggle_set(g, none);
   }
+  if (sdlk_eq(game_key_ascii_toggle_get(g), code)) {
+    con("%%fg=orange$Conflicting keyboard mapping, disabling key for ascii" UI_RESET_FMT);
+    game_key_ascii_toggle_set(g, none);
+  }
   if (sdlk_eq(game_key_quit_get(g), code)) {
     con("%%fg=orange$Conflicting keyboard mapping, disabling key for quit." UI_RESET_FMT);
     game_key_quit_set(g, none);
@@ -787,6 +791,16 @@ static void wid_cfg_key_zoom_toggle_set(Gamep g, SDL_Keysym code)
   wid_cfg_help_select(g);
 }
 
+static void wid_cfg_key_ascii_toggle_set(Gamep g, SDL_Keysym code)
+{
+  TRACE();
+  local_g_config_changed = true;
+  game_key_ascii_toggle_set(g, none);
+  wid_cfg_check_for_conflicts(g, code);
+  game_key_ascii_toggle_set(g, code);
+  wid_cfg_help_select(g);
+}
+
 #ifndef WEB_BUILD
 static void wid_cfg_key_save_set(Gamep g, SDL_Keysym code)
 {
@@ -1338,6 +1352,15 @@ static void grab_key(const std::string &which)
   TRACE();
   grab_key("zoom toggle");
   sdl.on_sdl_key_grab    = wid_cfg_key_zoom_toggle_set;
+  local_g_config_changed = true;
+  return true;
+}
+
+[[nodiscard]] static auto wid_cfg_key_ascii_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+{
+  TRACE();
+  grab_key("ascii toggle");
+  sdl.on_sdl_key_grab    = wid_cfg_key_ascii_toggle_set;
   local_g_config_changed = true;
   return true;
 }
@@ -2657,6 +2680,35 @@ void wid_cfg_help_select(Gamep g)
     wid_set_pos(w, tl, br);
     wid_set_text(w, ::to_string(game_key_zoom_toggle_get(g)));
     wid_set_on_mouse_down(w, wid_cfg_key_zoom_toggle);
+  }
+
+  ///////////////////////////////////////////////////////////////////////
+  // Ascii toggle
+  ///////////////////////////////////////////////////////////////////////
+  y_at++;
+  {
+    TRACE();
+    auto *p = wid_cfg_help_window->wid_text_area->wid_text_area;
+    auto *w = wid_new_bar_button(g, p, "Toggle ascii");
+
+    spoint const tl(0, y_at);
+    spoint const br(rhs_button_right, y_at);
+    wid_set_on_mouse_down(w, wid_cfg_key_ascii_toggle);
+    wid_set_pos(w, tl, br);
+    wid_set_text_lhs(w);
+    wid_set_text(w, "Ascii mode toggle");
+  }
+  {
+    TRACE();
+    auto *p = wid_cfg_help_window->wid_text_area->wid_text_area;
+    auto *w = wid_new_bar_button(g, p, "Toggle ascii");
+
+    spoint const tl(rhs_button_left, y_at);
+    spoint const br(rhs_button_right, y_at);
+    wid_set_text_rhs(w);
+    wid_set_pos(w, tl, br);
+    wid_set_text(w, ::to_string(game_key_ascii_toggle_get(g)));
+    wid_set_on_mouse_down(w, wid_cfg_key_ascii_toggle);
   }
 
   ///////////////////////////////////////////////////////////////////////

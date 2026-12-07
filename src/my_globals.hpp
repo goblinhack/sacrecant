@@ -20,6 +20,7 @@ extern bool g_opt_do_level_gen;          // Test level gen
 extern bool g_opt_do_level_select_gen;   // Test level select gen
 extern bool g_opt_do_room_gen;           // Test room gen
 extern bool g_opt_robot;                 // Auto play robot mode
+extern bool g_opt_ascii;                 // Ascii mode
 extern bool g_opt_level_select_menu;     // Start in the level select menu
 extern bool g_opt_game_over_select_menu; // Start in the game over menu
 extern bool g_opt_player_select_menu;    // Start in the player select menu

@@ -336,6 +336,9 @@ auto               game_key_zoom_in_set(Gamep g, SDL_Keysym key) -> void;
 [[nodiscard]] auto game_key_zoom_toggle_get(Gamep g) -> SDL_Keysym;
 auto               game_key_zoom_toggle_set(Gamep g, SDL_Keysym key) -> void;
 
+[[nodiscard]] auto game_key_ascii_toggle_get(Gamep g) -> SDL_Keysym;
+auto               game_key_ascii_toggle_set(Gamep g, SDL_Keysym key) -> void;
+
 [[nodiscard]] auto game_map_zoom_default_get(Gamep g) -> int;
 void               game_map_zoom_default_set(Gamep g, int val);
 
@@ -469,6 +472,7 @@ auto game_map_zoom_in(Gamep g) -> void;
 auto game_map_zoom_out(Gamep g) -> void;
 auto game_map_zoom_set(Gamep g, int val) -> void;
 auto game_map_zoom_toggle(Gamep g) -> void;
+auto game_map_ascii_toggle(Gamep g) -> void;
 auto game_map_zoom_incr(Gamep g) -> void;
 auto game_save_config(Gamep g) -> void;
 auto game_set_currently_saving_snapshot(Gamep) -> void;

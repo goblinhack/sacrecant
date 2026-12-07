@@ -63,6 +63,7 @@ static void usage()
   con(" ");
   con("Commonly used options:");
   con(" --seed <name/number>              -- Set the random seed.");
+  con(" --ascii                           -- Switch to ascii mode");
   con(" ");
   con("Debugging:");
   con(" --debug                           -- Basic debug.");
@@ -316,6 +317,11 @@ static void parse_args(int argc, char *argv[])
       }
 
       i++;
+      continue;
+    }
+
+    if ((strcasecmp(argv[ i ], "--ascii") == 0) || (strcasecmp(argv[ i ], "-ascii") == 0)) {
+      g_opt_ascii = true;
       continue;
     }
 

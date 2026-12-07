@@ -190,10 +190,8 @@ static void tp_ogrik_on_moved(Gamep g, Levelsp v, Levelp l, Thingp me)
   for (auto frame = 0; frame < 7; frame++) {
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT * 2);
-    if (0) {
-      tile_ascii_fg_char_set(tile, L'I');
-      tile_ascii_fg_color_set(tile, GRAY20);
-    }
+    tile_ascii_fg_char_set(tile, L'I');
+    tile_ascii_fg_color_set(tile, GRAY20);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
@@ -203,10 +201,8 @@ static void tp_ogrik_on_moved(Gamep g, Levelsp v, Levelp l, Thingp me)
   for (auto frame = 5; frame < 7; frame++) {
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT * 2);
-    if (0) {
-      tile_ascii_fg_char_set(tile, L'I');
-      tile_ascii_fg_color_set(tile, ORANGE);
-    }
+    tile_ascii_fg_char_set(tile, L'I');
+    tile_ascii_fg_color_set(tile, ORANGE);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
@@ -214,10 +210,8 @@ static void tp_ogrik_on_moved(Gamep g, Levelsp v, Levelp l, Thingp me)
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT * 2);
-    if (0) {
-      tile_ascii_fg_char_set(tile, L'I');
-      tile_ascii_fg_color_set(tile, RED);
-    }
+    tile_ascii_fg_char_set(tile, L'I');
+    tile_ascii_fg_color_set(tile, RED);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }

@@ -506,6 +506,11 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
       return in;
     }
     in >> bits(tmp);
+    if (tmp != offsetof(Config, key_ascii_toggle)) {
+      game_load_error = "Config structure changed: offsetof(Config, key_ascii_toggle))";
+      return in;
+    }
+    in >> bits(tmp);
     if (tmp != offsetof(Config, zoom)) {
       game_load_error = "Config structure changed: offsetof(Config, zoom))";
       return in;
@@ -616,6 +621,7 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.key_descend);
   in >> bits(my.t.key_zoom_in);
   in >> bits(my.t.key_zoom_toggle);
+  in >> bits(my.t.key_ascii_toggle);
 
   READ_MAGIC("config part 6", (uint32_t) CONFIG_MAGIC_6);
 

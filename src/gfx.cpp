@@ -6560,7 +6560,7 @@ static void gfx_init_tiles_14x14()
       "icon_ascend",
       "icon_zoom_toggle",
       "icon_fire",
-      "",
+      "icon_ascii_toggle",
       "",
       "",
       "",
