@@ -1129,15 +1129,16 @@ static auto player_move_delta(Gamep g, Levelsp v, Levelp l, int dx, int dy) -> b
   //
   // Don't want to melee attack a locked door if we have a key
   //
-  auto can_unlock = (level_alive_is_door_locked(g, v, l, target) != nullptr) && (thing_keys_carried(g, v, l, me) != 0);
+  auto can_unlock    = (level_alive_is_door_locked(g, v, l, target) != nullptr) && (thing_keys_carried(g, v, l, me) != 0);
+  bool cannot_unlock = ! can_unlock;
 
   if (fire_what != nullptr) {
     //
     // Tests usually hit here
     //
-  } else if ((item == nullptr) && ! can_unlock) {
+  } else if ((item == nullptr) && cannot_unlock) {
     //
-    // If no weapon and the mouse is over something we can attack, hit it!
+    // If no weapon and the mouse is over something we can attack (and we cannot unlock it), hit it!
     //
     THING_DBG(g, v, l, me, "player fire @%d,%d, no try melee", target.x, target.y);
 
@@ -1169,14 +1170,18 @@ static auto player_move_delta(Gamep g, Levelsp v, Levelp l, int dx, int dy) -> b
     return false;
   } else {
     //
+    // We can get here with no weapon if there is a locked door at the target and we have a key. Check
+    // that we have a weapon before asking it to fire, rather than after.
+    //
+    if (item == nullptr) {
+      topcon(UI_IMPORTANT_FMT_STR "You have no weapon to use." UI_RESET_FMT);
+      return false;
+    }
+
+    //
     // Fire!
     //
     fire_what = thing_on_use_weapon_request(g, v, l, item, me);
-    if (item == nullptr) {
-      auto the_thing = thing_name_long_the(g, v, l, item);
-      topcon(UI_IMPORTANT_FMT_STR "You fail to use %s." UI_RESET_FMT, the_thing.c_str());
-      return false;
-    }
   }
 
   auto *ext = thing_ext_struct(g, v, me);
