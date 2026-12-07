@@ -23,9 +23,11 @@
     return false;
   }
 
-  FOR_ALL_INVENTORY_ITEMS(g, v, l, owner, item)
+  FOR_ALL_INVENTORY_ITEMS(g, v, l, owner, an_item)
   {
-    if (item != nullptr) {}
+    if (an_item != nullptr) {
+      // Have at least one item
+    }
     return false;
   }
 
@@ -77,13 +79,13 @@
   //
   // Look for a matching item first.
   //
-  FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, item)
+  FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, an_item)
   {
-    if (item == nullptr) {
+    if (an_item == nullptr) {
       continue;
     }
 
-    if (! thing_inventory_item_mergeable(g, v, l, item, new_item)) {
+    if (! thing_inventory_item_mergeable(g, v, l, an_item, new_item)) {
       continue;
     }
 
@@ -106,9 +108,9 @@
   //
   // Look for a free slot
   //
-  FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, item)
+  FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, an_item)
   {
-    if (item != nullptr) {
+    if (an_item != nullptr) {
       continue;
     }
 
@@ -197,7 +199,7 @@
   //
   FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, an_item)
   {
-    if (item == nullptr) {
+    if (an_item == nullptr) {
       continue;
     }
 
@@ -225,9 +227,9 @@
     return 0;
   }
 
-  FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, item)
+  FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, an_item)
   {
-    if (item == nullptr) {
+    if (an_item == nullptr) {
       continue;
     }
 
@@ -256,14 +258,14 @@ void thing_inventory_dump(Gamep g, Levelsp v, Levelp l, Thingp owner)
     return;
   }
 
-  FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, item)
+  FOR_ALL_INVENTORY_SLOTS_NO_BREAK(g, v, l, owner, slot, an_item)
   {
-    if (item == nullptr) {
+    if (an_item == nullptr) {
       IF_DEBUG2 { THING_DBG(g, v, l, owner, "slot %d: -", _n_); }
       continue;
     }
 
-    auto s = to_string(g, v, l, item);
+    auto s = to_string(g, v, l, an_item);
     THING_DBG(g, v, l, owner, "slot %d: %s, count %d", _n_, s.c_str(), slot->count);
   }
 }

@@ -200,6 +200,13 @@ static auto thing_carry_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp c
       //
       if (force) {
         THING_DBG(g, v, l, owner, "drop-try: %s (failed, force drop request)", s.c_str());
+
+        //
+        // We are going to drop it regardless, so it must no longer be flagged as carried. We restored the
+        // old value above for the failure case, which would leave a dropped item looking like it is still
+        // carried, and so impossible to pick up again.
+        //
+        item->_is_carried = val;
       } else {
         return false;
       }
