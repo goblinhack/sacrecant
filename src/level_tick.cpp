@@ -597,9 +597,13 @@ static void level_tick_worklist(Gamep g, Levelsp v)
   }
 
   //
-  // How many monsters to process per loop
+  // How many monsters to process per loop to avoid a choppy frame rate
   //
-  auto how_much_to_process = std::max(10, sz);
+  auto how_much_to_process = std::min(4, sz);
+
+  if (g_opt_tests) {
+    how_much_to_process = sz;
+  }
 
   for (auto w = 0; w < how_much_to_process; w++) {
     auto id = worklist.back();
