@@ -663,15 +663,12 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
     return false;
   }
 
-  bool const out = tp_flag(thing_tp(me), is_able_to_jump_attack) != 0;
-
-  if (out) {
-    if (d100() < thing_jump_attack_pct_chance(me)) {
-      return false;
-    }
-  }
-
-  return out;
+  //
+  // This is a query, so it must not roll any dice. The chance of actually making a jump attack is rolled by
+  // the caller; rolling here as well applied the chance twice, once inverted, and could randomly veto a
+  // jump that the caller had already decided to make.
+  //
+  return tp_flag(thing_tp(me), is_able_to_jump_attack) != 0;
 }
 
 [[nodiscard]] auto thing_jump_attack_pct_chance(Thingp me) -> int
