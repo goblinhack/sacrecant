@@ -65,42 +65,40 @@ auto tp_player3_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
 
   tp_load_player_common(tp);
 
-  if (! g_opt_tests) {
-    // begin sort marker1 {
-    thing_detail_set(tp, tp_player3_detail_get);
-    thing_on_spawned_set(tp, tp_player3_on_spawned);
-    tp_chance_set(tp, THING_CHANCE_CONTINUE_TO_BURN, "1d20"); // fumble => intensify / keep burning / crit => stop burning
-    tp_chance_set(tp, THING_CHANCE_START_BURNING, "1d1000");  // fumble => flames spread to you
-    tp_difficulty_set(tp, THING_DIFFICULTY_3);
-    tp_health_set(tp, "150");
-    tp_is_resistant_to_add(tp, THING_EVENT_FIRE_DAMAGE);
-    tp_mana_set(tp, 100);
-    tp_name_long_set(tp, "firestarter wizard");
-    tp_sac_points_set(tp, 7);
-    tp_stat_set(tp, THING_STAT_ATT, "1d4+10");
-    tp_stat_set(tp, THING_STAT_DEF, "12");
-    tp_stat_set(tp, THING_STAT_PSI, "12");
-    // end sort marker1 }
+  // begin sort marker1 {
+  thing_detail_set(tp, tp_player3_detail_get);
+  thing_on_spawned_set(tp, tp_player3_on_spawned);
+  tp_chance_set(tp, THING_CHANCE_CONTINUE_TO_BURN, "1d20"); // fumble => intensify / keep burning / crit => stop burning
+  tp_chance_set(tp, THING_CHANCE_START_BURNING, "1d1000");  // fumble => flames spread to you
+  tp_difficulty_set(tp, THING_DIFFICULTY_3);
+  tp_health_set(tp, "150");
+  tp_is_resistant_to_add(tp, THING_EVENT_FIRE_DAMAGE);
+  tp_mana_set(tp, 100);
+  tp_name_long_set(tp, "firestarter wizard");
+  tp_sac_points_set(tp, 7);
+  tp_stat_set(tp, THING_STAT_ATT, "1d4+10");
+  tp_stat_set(tp, THING_STAT_DEF, "12");
+  tp_stat_set(tp, THING_STAT_PSI, "12");
+  // end sort marker1 }
 
-    auto delay = 1000;
+  auto delay = 1000;
 
-    for (auto frame = 0; frame < 2; frame++) {
-      auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
-      tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
-      tile_delay_ms_set(tile, delay);
-      tile_ascii_fg_char_set(tile, L'@');
-      tile_ascii_fg_color_set(tile, ORANGE);
-      tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-    }
+  for (auto frame = 0; frame < 2; frame++) {
+    auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
+    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+    tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'@');
+    tile_ascii_fg_color_set(tile, ORANGE);
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+  }
 
-    for (auto frame = 0; frame < 1; frame++) {
-      auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
-      tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
-      tile_delay_ms_set(tile, delay);
-      tile_ascii_fg_char_set(tile, L'@');
-      tile_ascii_fg_color_set(tile, RED);
-      tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
-    }
+  for (auto frame = 0; frame < 1; frame++) {
+    auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
+    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+    tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'@');
+    tile_ascii_fg_color_set(tile, RED);
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 
   return true;

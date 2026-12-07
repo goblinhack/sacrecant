@@ -65,42 +65,40 @@ auto tp_player4_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
 
   tp_load_player_common(tp);
 
-  if (! g_opt_tests) {
-    // begin sort marker1 {
-    thing_detail_set(tp, tp_player4_detail_get);
-    thing_on_spawned_set(tp, tp_player4_on_spawned);
-    tp_difficulty_set(tp, THING_DIFFICULTY_4);
-    tp_distance_jump_set(tp, 5);
-    tp_health_set(tp, "125");
-    tp_mana_set(tp, 100);
-    tp_name_long_set(tp, "speed demon wizard");
-    tp_sac_points_set(tp, 8);
-    tp_speed_set(tp, 200);
-    tp_stamina_set(tp, "200");
-    tp_stat_set(tp, THING_STAT_DEF, "8");
-    tp_stat_set(tp, THING_STAT_LUCK, "1d6+10");
-    tp_stat_set(tp, THING_STAT_PSI, "8");
-    // end sort marker1 }
+  // begin sort marker1 {
+  thing_detail_set(tp, tp_player4_detail_get);
+  thing_on_spawned_set(tp, tp_player4_on_spawned);
+  tp_difficulty_set(tp, THING_DIFFICULTY_4);
+  tp_distance_jump_set(tp, 5);
+  tp_health_set(tp, "125");
+  tp_mana_set(tp, 100);
+  tp_name_long_set(tp, "speed demon wizard");
+  tp_sac_points_set(tp, 8);
+  tp_speed_set(tp, 200);
+  tp_stamina_set(tp, "200");
+  tp_stat_set(tp, THING_STAT_DEF, "8");
+  tp_stat_set(tp, THING_STAT_LUCK, "1d6+10");
+  tp_stat_set(tp, THING_STAT_PSI, "8");
+  // end sort marker1 }
 
-    auto delay = 1000;
+  auto delay = 1000;
 
-    for (auto frame = 0; frame < 2; frame++) {
-      auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
-      tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
-      tile_delay_ms_set(tile, delay);
-      tile_ascii_fg_char_set(tile, L'@');
-      tile_ascii_fg_color_set(tile, LIME);
-      tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-    }
+  for (auto frame = 0; frame < 2; frame++) {
+    auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
+    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+    tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'@');
+    tile_ascii_fg_color_set(tile, LIME);
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+  }
 
-    for (auto frame = 0; frame < 1; frame++) {
-      auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
-      tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
-      tile_delay_ms_set(tile, delay);
-      tile_ascii_fg_char_set(tile, L'@');
-      tile_ascii_fg_color_set(tile, RED);
-      tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
-    }
+  for (auto frame = 0; frame < 1; frame++) {
+    auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
+    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+    tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'@');
+    tile_ascii_fg_color_set(tile, RED);
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 
   return true;
