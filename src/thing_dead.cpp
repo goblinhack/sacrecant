@@ -197,7 +197,16 @@ static void thing_killed_by_player(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
     p->defeated[ tp_id_get(thing_tp(me)) ]++;
   }
 
-  auto *player = e.source;
+  //
+  // The source may be a projectile or a weapon rather than the player. Use the player for what can be seen,
+  // as a projectile has no view of the world and so no message would ever be shown for missile kills.
+  //
+  auto *attacker = e.source;
+  if (attacker == nullptr) [[unlikely]] {
+    return;
+  }
+
+  auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
     return;
   }
@@ -232,15 +241,15 @@ static void thing_killed_by_player(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   auto the_thing = string_capitalize_first(thing_name_long_the(g, v, l, me));
 
   std::string by_player;
-  auto       *fired_by = thing_missile_fired_by_get(g, v, l, player);
+  auto       *fired_by = thing_missile_fired_by_get(g, v, l, attacker);
   if (fired_by != nullptr) {
     if (fired_by == player) {
-      by_player = "your " + thing_name_long(g, v, l, player);
+      by_player = "your " + thing_name_long(g, v, l, attacker);
     } else {
-      by_player = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, player);
+      by_player = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, attacker);
     }
   } else {
-    by_player = thing_name_long(g, v, l, player);
+    by_player = thing_name_long(g, v, l, attacker);
   }
 
   switch (e.event_type) {
@@ -357,7 +366,7 @@ static void thing_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
 
     switch (e.event_type) {
       case THING_EVENT_THROWN : //
-        topcon("%s is thrown and killer by %s.", the_thing.c_str(), by_attacker.c_str());
+        topcon("%s is thrown and killed by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_SHOVED : //
         topcon("%s is knocked over and killed by %s.", the_thing.c_str(), by_attacker.c_str());
@@ -423,7 +432,7 @@ static void thing_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
         topcon("%s is crushed to death.", the_thing.c_str());
         break;
       case THING_EVENT_ENGULF_DAMAGE : //
-        topcon("%s is engulfed killed.", the_thing.c_str());
+        topcon("%s is engulfed and killed.", the_thing.c_str());
         break;
       case THING_EVENT_POISON_DAMAGE : //
         topcon("%s is killed by poison.", the_thing.c_str());
