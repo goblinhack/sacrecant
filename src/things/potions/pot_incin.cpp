@@ -167,7 +167,7 @@ static void tp_pot_incin_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
   tp_flag_set(tp, is_able_to_fall_sound);
   tp_flag_set(tp, is_able_to_fall);
   tp_flag_set(tp, is_animated);
-  tp_flag_set(tp, is_blit_centered);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_burnable); // is capable of being burned by fire

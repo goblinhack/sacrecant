@@ -71,6 +71,7 @@ extern color PURPLE2;
 extern color PURPLE3;
 extern color PURPLE4;
 extern color RED;
+extern color DARKRED;
 extern color RED1;
 extern color RED2;
 extern color RED3;

@@ -59,7 +59,7 @@ static bool tp_boots_fire_on_use(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp
   tp_flag_set(tp, is_active_when_worn);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_auto_wear);
-  tp_flag_set(tp, is_blit_centered);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_boots);

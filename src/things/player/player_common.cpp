@@ -541,7 +541,7 @@ void tp_load_player_common(Tpp tp)
   tp_flag_set(tp, is_animated_can_hflip);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_attackable_by_monst);
-  tp_flag_set(tp, is_blit_centered);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_hit_outline_w_invis_inside);
   tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_shown_in_chasms);
@@ -586,22 +586,4 @@ void tp_load_player_common(Tpp tp)
   tp_weight_set(tp, WEIGHT_HUMAN);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_PLAYER);
   // end sort marker1 }
-
-  auto delay = 1000;
-
-  auto name = tp_name(tp);
-
-  for (auto frame = 0; frame < 2; frame++) {
-    auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
-    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
-    tile_delay_ms_set(tile, delay);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-  }
-
-  for (auto frame = 0; frame < 1; frame++) {
-    auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
-    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
-    tile_delay_ms_set(tile, delay);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
-  }
 }

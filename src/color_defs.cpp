@@ -69,6 +69,7 @@ color PURPLE2;
 color PURPLE3;
 color PURPLE4;
 color RED;
+color DARKRED;
 color RED1;
 color RED2;
 color RED3;
@@ -157,6 +158,7 @@ void color_init()
   color_set("purple3", &PURPLE3, 125, 38, 205, 255);
   color_set("purple4", &PURPLE4, 85, 26, 139, 255);
   color_set("red", &RED, 204, 42, 96, 255);
+  color_set("darkred", &DARKRED, 139, 0, 0, 255);
   color_set("red1", &RED1, 255, 0, 0, 255);
   color_set("red2", &RED2, 238, 0, 0, 255);
   color_set("red3", &RED3, 205, 0, 0, 255);

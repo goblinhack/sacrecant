@@ -634,7 +634,7 @@ static void ascii_blit(Gamep g)
     tile_x = 0;
     for (x = 0; x < TERM_WIDTH; x++) {
 
-      const AsciiCell *cell = &(*cells)[ x ][ y ];
+      AsciiCell *cell = &(*cells)[ x ][ y ];
 
       spoint tile_tl = {};
       spoint tile_br = {};
@@ -693,7 +693,7 @@ static void ascii_blit(Gamep g)
     tile_x = 0;
     for (x = 0; x < TERM_WIDTH; x++) {
 
-      const AsciiCell *cell = &(*cells)[ x ][ y ];
+      AsciiCell *cell = &(*cells)[ x ][ y ];
 
       spoint tile_tl = {};
       spoint tile_br = {};
@@ -743,7 +743,7 @@ static void ascii_blit(Gamep g)
   for (y = 0; y < TERM_HEIGHT; y++) {
     tile_x = 0;
     for (x = 0; x < TERM_WIDTH; x++) {
-      const AsciiCell *cell = &(*cells)[ x ][ y ];
+      AsciiCell *cell = &(*cells)[ x ][ y ];
 
       spoint tile_tl = {};
       spoint tile_br = {};

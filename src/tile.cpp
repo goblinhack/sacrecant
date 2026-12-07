@@ -6,6 +6,7 @@
 #include "my_color.hpp"
 #include "my_color_defs.hpp"
 #include "my_fpoint.hpp"
+#include "my_game.hpp"
 #include "my_gl.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
@@ -82,6 +83,15 @@ public:
   uint8_t pix[ TILE_WIDTH_MAX ][ TILE_HEIGHT_MAX ] {};
 
   //
+  // Ascii graphics
+  //
+  wchar_t ascii_fg_char {};
+  wchar_t ascii_bg_char {};
+  color   ascii_fg_color {};
+  color   ascii_bg_color {};
+  bool    ascii_set {};
+
+  //
   // Delay in ms between frames.
   //
   uint32_t delay_ms {};
@@ -89,11 +99,9 @@ public:
   uint8_t frame {};
   uint8_t dir {};
 
-  bool internal_has_dir_anim     : 1 {};
   bool is_alive_on_end_of_anim   : 1 {};
   bool is_cleanup_on_end_of_anim : 1 {};
   bool is_end_of_anim            : 1 {};
-  bool is_outline                : 1 {};
   bool is_loggable               : 1 {};
 
 private:
@@ -718,6 +726,64 @@ void tile_is_alive_on_end_of_anim_set(Tilep t)
   t->is_alive_on_end_of_anim = true;
 }
 
+[[nodiscard]] auto tile_ascii_fg_char(Tilep t) -> wchar_t
+{
+  TRACE();
+  return t->ascii_fg_char;
+}
+
+void tile_ascii_fg_char_set(Tilep t, wchar_t val)
+{
+  TRACE();
+  t->ascii_fg_char = val;
+  t->ascii_set     = true;
+}
+
+[[nodiscard]] auto tile_ascii_bg_char(Tilep t) -> wchar_t
+{
+  TRACE();
+  return t->ascii_bg_char;
+}
+
+void tile_ascii_bg_char_set(Tilep t, wchar_t val)
+{
+  TRACE();
+  t->ascii_bg_char = val;
+  t->ascii_set     = true;
+}
+
+[[nodiscard]] auto tile_ascii_fg_color(Tilep t) -> color
+{
+  TRACE();
+  return t->ascii_fg_color;
+}
+
+void tile_ascii_fg_color_set(Tilep t, color val)
+{
+  TRACE();
+  t->ascii_fg_color = val;
+  t->ascii_set      = true;
+}
+
+[[nodiscard]] auto tile_ascii_bg_color(Tilep t) -> color
+{
+  TRACE();
+  return t->ascii_bg_color;
+}
+
+void tile_ascii_bg_color_set(Tilep t, color val)
+{
+  TRACE();
+  t->ascii_bg_color = val;
+  t->ascii_set      = true;
+}
+
+[[nodiscard]] auto tile_ascii_is_set(Tilep t) -> bool
+{
+  TRACE();
+  return t->ascii_set;
+}
+
 [[nodiscard]] auto Tile::gl_binding() const -> int
 {
   TRACE();
@@ -787,7 +853,7 @@ void Tile::set_gl_binding_outline_w_invis_inside(int v)
   _gl_binding_outline_w_invis_inside = v;
 }
 
-void tile_blit(const Tilep &tile, const spoint tl, const spoint br, const color &c)
+void tile_blit(Tilep &tile, const spoint tl, const spoint br, const color &c)
 {
   TRACE_DEBUG();
 
@@ -800,15 +866,14 @@ void tile_blit(const Tilep &tile, const spoint tl, const spoint br, const color 
   blit(binding, x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
 }
 
-void tile_blit(const Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c)
+void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c)
 {
   TRACE_DEBUG();
 
   blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
 }
 
-void tile_blit(const Tilep &tile, spoint tl, spoint br, const color &color_tl, const color &color_tr, const color &color_bl,
-               const color &color_br)
+void tile_blit(Tilep &tile, spoint tl, spoint br, const color &color_tl, const color &color_tr, const color &color_bl, const color &color_br)
 {
   TRACE_DEBUG();
 
@@ -820,7 +885,7 @@ void tile_blit(const Tilep &tile, spoint tl, spoint br, const color &color_tl, c
   blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, color_tl, color_tr, color_bl, color_br);
 }
 
-void tile_blit_section(const Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br, const color &color_tl,
+void tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br, const color &color_tl,
                        const color &color_tr, const color &color_bl, const color &color_br)
 {
   TRACE_DEBUG();
@@ -839,8 +904,7 @@ void tile_blit_section(const Tilep &tile, const fpoint &tile_tl, const fpoint &t
 //
 // Outline with solid black interior
 //
-void tile_blit_outline_w_black_inside(const Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br,
-                                      const color &c)
+void tile_blit_outline_w_black_inside(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c)
 {
   TRACE_DEBUG();
 
@@ -850,8 +914,7 @@ void tile_blit_outline_w_black_inside(const Tilep &tile, float x1, float x2, flo
 //
 // Outline with solid empty interior
 //
-void tile_blit_outline_w_invis_inside(const Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br,
-                                      const color &c)
+void tile_blit_outline_w_invis_inside(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c)
 {
   TRACE_DEBUG();
 
@@ -861,7 +924,7 @@ void tile_blit_outline_w_invis_inside(const Tilep &tile, float x1, float x2, flo
 //
 // Add a black outline
 //
-void tile_blit_outlined(const Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c,
+void tile_blit_outlined(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c,
                         const color &outline, int single_pix_size, bool square)
 {
   TRACE_DEBUG();
@@ -898,7 +961,7 @@ void tile_blit_outlined(const Tilep &tile, float x1, float x2, float y1, float y
 //
 // Blit as a solid white mask
 //
-void tile_blit_white_mask(const Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br)
+void tile_blit_white_mask(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br)
 {
   TRACE_DEBUG();
 
@@ -917,82 +980,48 @@ void tile_blit_apply_submerge_pct(Gamep g, spoint &tl, spoint &br, Tilep tile, f
   TRACE_DEBUG();
 
   //
-  //    centered       centered      on_ground     on_ground
-  // ..............     (same)        (same)     ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ....14x14.....  ...12x12....  ...12x12....  ....14x14.....
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  .............. <---- ground level
-  // ..............
+  // This is the height of the water tile in pixels
   //
-  // changes to
-  //
-  //    centered       centered      on_ground     on_ground
-  // ..............     (same)        (same)     ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ..............  ............  ............  ..............
-  // ....14x14.....  ...12x12....  ...12x12....  ....14x14.....
-  // ..............  ............  ............  ..............
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //
-  float const pix_height = br.y - tl.y;
+  auto        one_pix_height                   = game_map_single_pix_size_get(g);
+  float const water_tile_full_height_in_pixels = one_pix_height * TILE_HEIGHT;
 
   //
-  // This is to prevent ogriks looking too short in deep water.
-  // There is an off pixel somewhere, but looks ok for now.
+  // This is how deep the water is in pixels
   //
-  percent *= static_cast< float > OUTLINE_TILE_HEIGHT / tile_height(tile);
-
-  auto pc             = percent / 100.0F;
-  auto pix_removed    = static_cast< int >(pc * pix_height);
-  auto one_pix_height = static_cast< int >(pix_height / tile_height(tile));
+  auto pc                    = percent / 100.0F;
+  auto water_depth_in_pixels = static_cast< int >(pc * water_tile_full_height_in_pixels);
 
   //
-  // Round the pixel removed amount to the nearest whole pixel
+  // Round the depth to the nearest whole pixel
   //
-  pix_removed -= pix_removed % one_pix_height;
+  water_depth_in_pixels -= water_depth_in_pixels % one_pix_height;
 
   //
-  // The actual removed percentage based on the number of pixels
-  // removed and not the original percentage which might have
-  // been on an uneven pixel boundary
+  // The object is submerged based on the depth of the water e.g. 24% submerged.
   //
-  pc = pix_removed / pix_height;
+  auto obj_pct_submerged = (water_depth_in_pixels / water_tile_full_height_in_pixels);
 
   //
-  // Now we know how many pixels are being removed, we can apply
-  // the percentage to the texture
+  // Therefore if the object is taller than the water, we need to scale the pct down.
+  // e.g. if the thing is 2 tiles tall, then the 24% becomes 12% submerged.
+  // This way short and tall things are submerged only by the depth of the hole they stand in.
   //
-  auto tex_height  = y2 - y1;
-  auto tex_removed = pc * tex_height;
+  obj_pct_submerged *= (water_tile_full_height_in_pixels / (br.y - tl.y));
 
   //
-  // Remove the submerged part of the tile
+  // Remove the submerged part of the tile from the co-ordinates
   //
-  br.y -= pix_removed;
-  y2 -= tex_removed;
+  auto removed = (int) ((br.y - tl.y) * obj_pct_submerged);
+  br.y -= removed;
 
   //
-  // Now shift the tile down so it looks as if it is on the waterline
-  // Move if down by the amount removed
+  // Do the same for the texture.
   //
-  // Additionally (the pix_removed / 2), put submerged tiles more centralized as it
-  // looks better when in a single tile
+  y2 -= (y2 - y1) * obj_pct_submerged;
+
   //
-  auto submerged_depth
-      = static_cast< int >(ceilf((static_cast< float >(pix_removed) / 2) / static_cast< float >(one_pix_height)) * one_pix_height);
-  tl.y += submerged_depth;
-  br.y += submerged_depth;
+  // Now shift the tile down so it looks as if it is on the waterline.
+  //
+  tl.y += removed;
+  br.y += removed;
 }

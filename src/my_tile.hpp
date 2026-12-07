@@ -75,6 +75,17 @@ ENUM_DEF_H(TILE_LAYER_ENUM, TileLayerEnum);
 [[nodiscard]] auto tile_global_index(Tilep t) -> TileIndex;
 [[nodiscard]] auto tile_tex_index(Tilep tile) -> TileTexIndex;
 
+[[nodiscard]] auto tile_ascii_fg_char(Tilep t) -> wchar_t;
+[[nodiscard]] auto tile_ascii_bg_char(Tilep t) -> wchar_t;
+[[nodiscard]] auto tile_ascii_fg_color(Tilep t) -> color;
+[[nodiscard]] auto tile_ascii_bg_color(Tilep t) -> color;
+[[nodiscard]] auto tile_ascii_is_set(Tilep t) -> bool;
+
+void tile_ascii_fg_char_set(Tilep t, wchar_t val);
+void tile_ascii_bg_char_set(Tilep t, wchar_t val);
+void tile_ascii_fg_color_set(Tilep t, color val);
+void tile_ascii_bg_color_set(Tilep t, color val);
+
 auto tile_coords(Tilep tile, float *x1, float *y1, float *x2, float *y2) -> void;
 auto tile_size_set(Tilep t, uint32_t w, uint32_t h) -> void;
 auto tile_delay_ms_set(Tilep t, uint32_t val) -> void;
@@ -91,16 +102,16 @@ auto tile_blit_apply_submerge_pct(Gamep g, spoint &tl, spoint &br, Tilep tile, f
 void tile_load_arr_sprites(const char *file, const char *alias, uint32_t tile_width, uint32_t tile_height, int nargs, const char *arr[],
                            int gl_mode = GL_NEAREST);
 
-auto tile_blit(const Tilep &tile, spoint tl, spoint br, const color &c) -> void;
-auto tile_blit(const Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;
-void tile_blit(const Tilep &tile, spoint tl, spoint br, const color &color_tl, const color &color_tr, const color &color_bl,
+auto tile_blit(Tilep &tile, spoint tl, spoint br, const color &c) -> void;
+auto tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;
+void tile_blit(Tilep &tile, spoint tl, spoint br, const color &color_tl, const color &color_tr, const color &color_bl,
                const color &color_br);
-void tile_blit_section(const Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, spoint tl, spoint br, const color &color_tl,
+void tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, spoint tl, spoint br, const color &color_tl,
                        const color &color_tr, const color &color_bl, const color &color_br);
-void tile_blit_outlined(const Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c, const color &outline,
+void tile_blit_outlined(Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c, const color &outline,
                         int single_pix_size, bool square);
-void tile_blit_white_mask(const Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br);
-auto tile_blit_outline_w_black_inside(const Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;
-auto tile_blit_outline_w_invis_inside(const Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;
+void tile_blit_white_mask(Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br);
+auto tile_blit_outline_w_black_inside(Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;
+auto tile_blit_outline_w_invis_inside(Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;
 
 #endif

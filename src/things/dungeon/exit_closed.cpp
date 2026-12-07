@@ -36,7 +36,7 @@ static auto tp_exit_closed_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -
   thing_description_set(tp, tp_exit_closed_description_get);
   thing_detail_set(tp, tp_exit_closed_detail_get);
   tp_flag_set(tp, is_animated);
-  tp_flag_set(tp, is_blit_centered);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_critical_to_dungeon_design);

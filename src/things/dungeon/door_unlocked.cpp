@@ -200,7 +200,7 @@ static void tp_door_unlocked_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, T
   tp_damage_set(tp, THING_EVENT_MELEE_DAMAGE, "1d4");
   tp_distance_light_penetration_pixels_set(tp, TILE_WIDTH / 2);
   tp_flag_set(tp, is_animated);
-  tp_flag_set(tp, is_blit_centered);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_burnable); // is capable of being burned by fire
@@ -246,20 +246,20 @@ static void tp_door_unlocked_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, T
 
   for (auto frame = 0; frame < 2; frame++) {
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
-    tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   auto *tile = tile_find_mand("door_unlocked.open.0");
-  tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+  tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_OPEN, tile);
 
   door_unlocked_idle_damaged = tile_find_mand("door_unlocked.idle.damaged");
-  tile_size_set(door_unlocked_idle_damaged, TILE_WIDTH, TILE_HEIGHT);
+  tile_size_set(door_unlocked_idle_damaged, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
 
   door_unlocked_open_damaged = tile_find_mand("door_unlocked.open.damaged");
-  tile_size_set(door_unlocked_open_damaged, TILE_WIDTH, TILE_HEIGHT);
+  tile_size_set(door_unlocked_open_damaged, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
 
   return true;
 }

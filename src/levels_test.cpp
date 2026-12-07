@@ -276,6 +276,23 @@ void levels_test(Gamep g)
   {
     LevelGenOverrides overrides;
 
+    overrides.o[ 'm' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("ogrik"); };
+
+    level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "ogrik", __FUNCTION__, __LINE__, overrides, 0,
+                    /* line */ (const char *) "XXXXXXXXXXXXXX",
+                    /* line */ (const char *) "X..~WWW~.....X",
+                    /* line */ (const char *) "X..~WWW~.....X",
+                    /* line */ (const char *) "X.@~WWW~..m..X",
+                    /* line */ (const char *) "X..~WWW~.....X",
+                    /* line */ (const char *) "X..~WWW~.....X",
+                    /* line */ (const char *) "X..~WWW~.....X",
+                    /* line */ (const char *) "XXXXXXXXXXXXXX",
+                    /* end */ nullptr);
+  }
+
+  {
+    LevelGenOverrides overrides;
+
     overrides.o[ 'm' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("kobalos"); };
     overrides.o[ '$' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("pot_levit"); };
 

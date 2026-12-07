@@ -5,6 +5,7 @@
 #include "my_callstack.hpp"
 #include "my_color.hpp"
 #include "my_color_defs.hpp"
+#include "my_font.hpp"
 #include "my_game.hpp"
 #include "my_game_defs.hpp"
 #include "my_game_inlines.hpp"
@@ -816,6 +817,13 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     return;
   }
 
+  if (tile_ascii_is_set(tile)) {
+    auto ch = tile_ascii_fg_char(tile);
+    if (ch) {
+      tile = font_ui->font_get_tile(ch);
+    }
+  }
+
   color fg = WHITE;
   float x1 = 0;
   float x2 = 0;
@@ -846,7 +854,7 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
         if (thing_is_reeds(t_maybe_null)) {
           thing_display_it(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
         } else {
-          tile_blit_apply_submerge_pct(g, tl, br, tile, x1, x2, y1, y2, thing_submerged_pct(t_maybe_null));
+          tile_blit_apply_submerge_pct(g, tl, br, tile, x1, x2, y1, y2, submerged_pct);
           thing_display_it(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
         }
 
