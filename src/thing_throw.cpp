@@ -261,6 +261,9 @@ static auto thing_throw_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thing
   //
   auto how_far_i_can_throw = thing_distance_throw(g, v, l, thrower);
   if (how_far_i_can_throw == 0) {
+    //
+    // If stamina is 0 we can hit here
+    //
     if (thing_is_player(thrower)) {
       topcon(UI_IMPORTANT_FMT_STR "You are too tired to throw items." UI_RESET_FMT);
     }
@@ -382,11 +385,20 @@ static auto thing_throw_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thing
   auto stamina     = thing_stamina(g, v, l, me);
   auto stamina_max = thing_stamina_max(g, v, l, me);
 
+  //
+  // Penalize for low stamina
+  //
   if (stamina < stamina_max / 4) {
     d /= 2;
   }
 
+  //
+  // If we have some stamina, allow us to throw at least one tile
+  //
   if (stamina != 0) {
+    //
+    // At least one tile
+    //
     if (d == 0) {
       d = 1;
     }
