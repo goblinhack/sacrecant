@@ -29,6 +29,10 @@
     case 12 :                         return BIOME_DUNGEON;
     case 13 :                         return BIOME_DUNGEON;
     case 14 :                         return BIOME_DUNGEON;
+    //
+    // Each biome has 16 levels (15 plus a boss): 0-15, 16-31, 32-47, 48-63 and 64-79. The level straight
+    // after a boss is the first level of the next biome.
+    //
     case LEVEL_ARR_IDX_BOSS_1 :       return BIOME_DUNGEON;
     case 16 :                         return BIOME_BOGLAND;
     case 17 :                         return BIOME_BOGLAND;
@@ -46,7 +50,7 @@
     case 29 :                         return BIOME_BOGLAND;
     case 30 :                         return BIOME_BOGLAND;
     case LEVEL_ARR_IDX_BOSS_2 :       return BIOME_BOGLAND;
-    case 32 :                         return BIOME_BOGLAND;
+    case 32 :                         return BIOME_NETHERVOID;
     case 33 :                         return BIOME_NETHERVOID;
     case 34 :                         return BIOME_NETHERVOID;
     case 35 :                         return BIOME_NETHERVOID;
@@ -62,7 +66,7 @@
     case 45 :                         return BIOME_NETHERVOID;
     case 46 :                         return BIOME_NETHERVOID;
     case LEVEL_ARR_IDX_BOSS_3 :       return BIOME_NETHERVOID;
-    case 48 :                         return BIOME_NETHERVOID;
+    case 48 :                         return BIOME_GRAVEYARD;
     case 49 :                         return BIOME_GRAVEYARD;
     case 50 :                         return BIOME_GRAVEYARD;
     case 51 :                         return BIOME_GRAVEYARD;
@@ -78,7 +82,7 @@
     case 61 :                         return BIOME_GRAVEYARD;
     case 62 :                         return BIOME_GRAVEYARD;
     case LEVEL_ARR_IDX_BOSS_4 :       return BIOME_GRAVEYARD;
-    case 64 :                         return BIOME_GRAVEYARD;
+    case 64 :                         return BIOME_UNDERHELL;
     case 65 :                         return BIOME_UNDERHELL;
     case 66 :                         return BIOME_UNDERHELL;
     case 67 :                         return BIOME_UNDERHELL;
