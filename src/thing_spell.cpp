@@ -329,7 +329,11 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
     return ok;
   }
 
-  auto cost  = thing_spell_mana_cost(g, v, l, spell);
+  //
+  // Use the cost for this caster, which includes their arcana modifier. This is the cost shown to the
+  // player in the spellbook and used for the mana check there, so it must be what we charge.
+  //
+  auto cost  = thing_spell_mana_cost_for(g, v, l, spell, user);
   auto avail = thing_mana(g, v, l, user);
   auto name  = thing_name_long(g, v, l, spell);
 
