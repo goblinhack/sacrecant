@@ -143,6 +143,7 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   tp_flag_set(tp, is_dead_on_shoving);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_extinguished_on_death);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_light_flicker);
   tp_flag_set(tp, is_light_source, 4);
   tp_flag_set(tp, is_loggable);
@@ -175,7 +176,6 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   tp_temperature_initial_set(tp, 200);  // celsius
   tp_weight_set(tp, WEIGHT_MEDIUM);     // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   auto delay = 200;

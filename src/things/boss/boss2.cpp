@@ -280,13 +280,12 @@ static void tp_boss2_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_flag_set(tp, is_corpse_on_death);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_mob_kill_all_on_death);
-tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_mob);
-tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_monst_overlap_allowed);
   tp_flag_set(tp, is_monst);
   tp_flag_set(tp, is_multi_tile);

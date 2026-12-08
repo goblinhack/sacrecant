@@ -10,6 +10,7 @@
 #include "my_game_defs.hpp"
 #include "my_game_inlines.hpp"
 #include "my_gl.hpp" // NOLINT
+#include "my_globals.hpp"
 #include "my_level.hpp"
 #include "my_level_inlines.hpp" // NOLINT
 #include "my_main.hpp"
@@ -22,6 +23,8 @@
 #include "my_time.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+
+#include <math.h>
 
 #include <algorithm>
 #include <cmath>
@@ -782,11 +785,11 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     //
     // No hiding of objects
     //
-  } else if (tp && g_opt_ascii && tp_is_ascii_floor_tile(tp)) {
+  } else if ((tp != nullptr) && g_opt_ascii && tp_is_ascii_floor_tile(tp)) {
     //
     // In ascii mode, floor tiles are shown, only if nothing else is there
     //
-    if (level_is_hide_ascii_floor_tile(g, v, l, p)) {
+    if (level_is_hide_ascii_floor_tile_bool(g, v, l, p)) {
       return;
     }
   } else {
@@ -838,19 +841,19 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
   }
 
   color fg = WHITE;
-  float x1;
-  float x2;
-  float y1;
-  float y2;
+  float x1 = {};
+  float x2 = {};
+  float y1 = {};
+  float y2 = {};
 
   tile_coords(tile, &x1, &y1, &x2, &y2);
 
   if (g_opt_ascii) {
     if (tile_ascii_is_set(tile)) {
       auto ch = tile_ascii_fg_char(tile);
-      if (ch) {
+      if (ch != 0) {
         tile = font_ui->font_get_tile(ch);
-        if (tile) {
+        if (tile != nullptr) {
           tile_coords(tile, &x1, &y1, &x2, &y2);
           if (tile == nullptr) {
             return;

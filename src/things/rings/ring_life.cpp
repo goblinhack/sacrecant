@@ -109,6 +109,7 @@ static bool tp_ring_life_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_droppable);
   tp_flag_set(tp, is_gold);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_inventory_item);
   tp_flag_set(tp, is_item);
   tp_flag_set(tp, is_light_source, 2);
@@ -140,7 +141,6 @@ static bool tp_ring_life_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   tp_temperature_initial_set(tp, 20);     // celsius
   tp_weight_set(tp, WEIGHT_VLIGHT);       // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   auto delay = 1000;

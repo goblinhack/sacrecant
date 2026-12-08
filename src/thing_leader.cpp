@@ -181,7 +181,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
   //
   // Avoid adoption loops
   //
-  if (thing_followers_have_same_leader(g, v, l, leader, new_follower)) {
+  if (thing_followers_have_same_leader(g, v, l, leader, new_follower) != nullptr) {
     THING_DBG(g, v, l, leader, "failed to adopt %s (same leader)", to_string(g, v, l, new_follower).c_str());
     return true;
   }

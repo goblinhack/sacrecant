@@ -11,7 +11,7 @@
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
-#include <math.h>
+#include <cmath>
 
 #include <cstring>
 

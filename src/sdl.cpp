@@ -2,18 +2,14 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_ascii.hpp"
 #include "my_callstack.hpp"
 #include "my_command.hpp" // NOLINT
-#include "my_font.hpp"
 #include "my_game.hpp"
-#include "my_game_defs.hpp"
 #include "my_gl.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
-#include "my_tile.hpp"
 #include "my_time.hpp"
 #include "my_types.hpp"
 #include "my_ui.hpp"

@@ -48,6 +48,7 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_flat);
   tp_flag_set(tp, is_grass);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_one_per_tile);
   tp_flag_set(tp, is_physics_explosion);
   tp_flag_set(tp, is_physics_temperature);
@@ -68,7 +69,6 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_FEATHER);    // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_GRASS);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   for (auto frame = 0; frame < 14; frame++) {

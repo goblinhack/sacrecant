@@ -19,6 +19,8 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
+#include <math.h>
+
 #include <cmath>
 
 #include <cstdint>
@@ -873,30 +875,30 @@ void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint
 
   if (g_opt_ascii) {
     if (tile_ascii_is_set(tile)) {
-      float tex_width   = br.x - tl.x;
-      float font_aspect = (float) UI_FONT_WIDTH / (float) UI_FONT_HEIGHT;
-      float diff        = tex_width - (tex_width * font_aspect);
+      float const tex_width   = br.x - tl.x;
+      float const font_aspect = static_cast< float >(UI_FONT_WIDTH) / static_cast< float >(UI_FONT_HEIGHT);
+      float       diff        = tex_width - (tex_width * font_aspect);
 
       spoint ntl = tl;
       spoint nbr = br;
 
       diff /= 2;
-      ntl.x += (int) diff;
-      nbr.x -= (int) diff;
+      ntl.x += static_cast< int >(diff);
+      nbr.x -= static_cast< int >(diff);
 
       const auto bg_char = tile_ascii_bg_char(tile);
-      if (bg_char) {
-        auto bg_tile = font_ui->font_get_tile(bg_char);
-        if (bg_tile) {
-          const auto col = tile_ascii_bg_color(tile);
-          float      bg_x1;
-          float      bg_x2;
-          float      bg_y1;
-          float      bg_y2;
+      if (bg_char != 0) {
+        auto *bg_tile = font_ui->font_get_tile(bg_char);
+        if (bg_tile != nullptr) {
+          const auto col   = tile_ascii_bg_color(tile);
+          float      bg_x1 = {};
+          float      bg_x2 = {};
+          float      bg_y1 = {};
+          float      bg_y2 = {};
 
           tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
 
-          if (0) {
+          if (compiler_unused) {
             if (color_eq(col, BLACK)) {
               blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, ntl.x, nbr.y, nbr.x, ntl.y, col);
             } else {
@@ -911,7 +913,7 @@ void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint
       {
         const auto col     = tile_ascii_fg_color(tile);
         const auto fg_char = tile_ascii_fg_char(tile);
-        if (fg_char) {
+        if (fg_char != 0) {
           tile = font_ui->font_get_tile(fg_char);
         }
 
@@ -1029,7 +1031,7 @@ void tile_blit_white_mask(Tilep &tile, float x1, float x2, float y1, float y2, c
 // Shift the coordinates of a tile by a given percentage, so the bottom is
 // trimmed and looks submerged.
 //
-void tile_blit_apply_submerge_pct(Gamep g, spoint &tl, spoint &br, Tilep tile, float & /*x1*/, float & /*x2*/, float &y1, float &y2,
+void tile_blit_apply_submerge_pct(Gamep g, spoint &tl, spoint &br, Tilep /*tile*/, float & /*x1*/, float & /*x2*/, float &y1, float &y2,
                                   float percent)
 {
   TRACE_DEBUG();
@@ -1066,7 +1068,7 @@ void tile_blit_apply_submerge_pct(Gamep g, spoint &tl, spoint &br, Tilep tile, f
   //
   // Remove the submerged part of the tile from the co-ordinates
   //
-  auto removed = (int) ((br.y - tl.y) * obj_pct_submerged);
+  auto removed = static_cast< int >((br.y - tl.y) * obj_pct_submerged);
   br.y -= removed;
 
   //

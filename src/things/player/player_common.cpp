@@ -568,7 +568,6 @@ void tp_load_player_common(Tpp tp)
   tp_flag_set(tp, is_physics_temperature);
   tp_flag_set(tp, is_physics_trap);
   tp_flag_set(tp, is_player);
-tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_shown_health);
   tp_flag_set(tp, is_shown_noise);
   tp_flag_set(tp, is_shown_stamina);
@@ -588,5 +587,6 @@ tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_HUMAN);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_PLAYER);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 }

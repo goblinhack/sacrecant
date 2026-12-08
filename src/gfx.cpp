@@ -12,14 +12,15 @@
 #include "my_gl.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
-#include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_tile.hpp"
-#include "my_time.hpp"
 #include "my_types.hpp"
 #include "my_ui.hpp"
-#include "my_wid.hpp"
-#include "my_wids.hpp"
+#include <SDL_video.h>
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstdlib>
 
 void gfx_update(Gamep g)
 {

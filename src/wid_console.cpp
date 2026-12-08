@@ -6,6 +6,7 @@
 #include "my_callstack.hpp"
 #include "my_color_defs.hpp"
 #include "my_command.hpp"
+#include "my_gfx.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_sdl_proto.hpp"
@@ -68,10 +69,10 @@ void wid_console_fini(Gamep g)
   if (wid_console_commands_inited == 0) {
     command_add(g, config_debug_set, "set debug [012]", "set debug level");
     command_add(g, config_fps_counter_set, "set fps [01]", "enable frames per sec counter");
-    command_add(g, gfx_vsync_enable, "set vsync [01]", "enable vertical sync enable");
     command_add(g, config_errored_clear, "clear errored", "used to clear a previous error");
     command_add(g, show_error, "show error", "show last error");
     command_add(g, sdl_user_exit, "quit", "exit game");
+    command_add(g, gfx_vsync_enable, "set vsync [01]", "enable vertical sync enable");
     wid_console_commands_inited = 1;
   }
 

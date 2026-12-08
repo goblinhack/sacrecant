@@ -48,14 +48,14 @@
 [[nodiscard]] auto thing_follower_top_leader_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Thingp
 {
   Thingp top_leader = {};
-  auto   tmp        = me;
+  auto  *tmp        = me;
 
-  while (tmp) {
+  while (tmp != nullptr) {
     //
     // Get the next leader
     //
     tmp = thing_follower_leader_get(g, v, l, tmp);
-    if (! tmp) {
+    if (tmp == nullptr) {
       break;
     }
 
@@ -80,13 +80,13 @@
 //
 [[nodiscard]] auto thing_followers_have_same_leader(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b) -> Thingp
 {
-  auto top_leader_a = thing_follower_leader_get(g, v, l, a);
-  if (! top_leader_a) {
+  auto *top_leader_a = thing_follower_leader_get(g, v, l, a);
+  if (top_leader_a == nullptr) {
     return nullptr;
   }
 
-  auto top_leader_b = thing_follower_leader_get(g, v, l, b);
-  if (! top_leader_b) {
+  auto *top_leader_b = thing_follower_leader_get(g, v, l, b);
+  if (top_leader_b == nullptr) {
     return nullptr;
   }
 

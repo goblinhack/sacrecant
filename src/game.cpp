@@ -19,7 +19,6 @@
 #include "my_ptrcheck.hpp"
 #include "my_random.hpp"
 #include "my_random_name.hpp"
-#include "my_sdl_proto.hpp"
 #include "my_spoint.hpp"
 #include "my_test.hpp"
 #include "my_thing.hpp"

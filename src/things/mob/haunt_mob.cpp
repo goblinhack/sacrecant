@@ -86,9 +86,7 @@ static void tp_haunt_mob_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_mob_kill_all_on_death);
-tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_mob);
-tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_obs_to_beam);
   tp_flag_set(tp, is_obs_to_jumping_onto);
   tp_flag_set(tp, is_obs_to_movement);
@@ -119,6 +117,7 @@ tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_temperature_initial_set(tp, 0);    // celsius
   tp_weight_set(tp, WEIGHT_HEAVY);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   auto delay = 1000;
