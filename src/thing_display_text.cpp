@@ -99,10 +99,10 @@ void thing_blit_text(Gamep g, Levelsp v, Levelp l, spoint tl, spoint br, std::st
     }
 
     if (outline) {
-      float x1 = 0;
-      float x2 = 0;
-      float y1 = 0;
-      float y2 = 0;
+      float x1;
+      float x2;
+      float y1;
+      float y2;
       tile_coords(tile, &x1, &y1, &x2, &y2);
       if (single_pix_size > 1) {
         tile_blit_outlined(tile, x1, x2, y1, y2, tl, br, fg, BLACK, single_pix_size, true);

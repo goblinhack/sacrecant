@@ -92,11 +92,10 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
 
     if (variant <= WALL_TILED_VARIANTS) {
       auto *tile = tile_find_mand(name + ".IS_JOIN_BL");
-      tile_ascii_fg_char_set(tile, L'_');
+      tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, GRAY30);
       tile_ascii_bg_char_set(tile, FONT_CHAR_CURSOR);
-      tile_ascii_bg_char_set(tile, L'x');
-      tile_ascii_bg_color_set(tile, RED);
+      tile_ascii_bg_color_set(tile, BLUE);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BL, tile);
 

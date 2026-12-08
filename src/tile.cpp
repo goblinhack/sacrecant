@@ -876,10 +876,14 @@ void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint
       if (bg_char) {
         auto bg_tile = font_ui->font_get_tile(bg_char);
         if (bg_tile) {
-          auto col = tile_ascii_bg_color(tile);
-          blit(bg_tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, col);
-          blit(bg_tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, CYAN);
-          return;
+          auto  col = tile_ascii_bg_color(tile);
+          float bg_x1;
+          float bg_x2;
+          float bg_y1;
+          float bg_y2;
+
+          tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
+          blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, tl.x, br.y, br.x, tl.y, col);
         }
       }
 

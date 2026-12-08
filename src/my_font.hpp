@@ -10,13 +10,22 @@
 
 extern Fontp font_ui;
 
-#define FONT_CHAR_MAX    ((int) ((int) '~' + 8))
-#define FONT_CHAR_MIN    ((int) ' ')
-#define FONT_CHAR_CURSOR ((int) ((int) '~' + 1))
-#define FONT_CHAR_SHIFT  ((int) ((int) '~' + 2))
+#define FONT_CHAR_MIN ((int) ' ')
 
-#define FONT_TILENAME_UNKNOWN_STR "1.99"
-#define FONT_TILENAME_BLOCK_STR   "1.97"
+//
+// Extra characters beyond the ascii range
+//
+#define FONT_CHAR_SHIFT   ((int) ((int) '~' + 1))
+#define FONT_CHAR_UNKNOWN ((int) ((int) '~' + 2))
+#define FONT_CHAR_BLOCK   ((int) ((int) '~' + 3))
+#define FONT_CHAR_CURSOR  ((int) ((int) '~' + 4))
+#define FONT_CHAR_POINTER ((int) ((int) '~' + 5))
+#define FONT_CHAR_MAX     ((int) ((int) '~' + 8))
+
+#define FONT_TILENAME_SHIFT_STR   "1.96"
+#define FONT_TILENAME_UNKNOWN_STR "1.97"
+#define FONT_TILENAME_BLOCK_STR   "1.98"
+#define FONT_TILENAME_CURSOR_STR  "1.99"
 #define FONT_TILENAME_POINTER_STR "1.100"
 
 auto               font_fini() -> void;

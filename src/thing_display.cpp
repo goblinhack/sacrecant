@@ -818,10 +818,10 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
   }
 
   color fg = WHITE;
-  float x1 = 0;
-  float x2 = 0;
-  float y1 = 0;
-  float y2 = 0;
+  float x1;
+  float x2;
+  float y1;
+  float y2;
 
   tile_coords(tile, &x1, &y1, &x2, &y2);
 
