@@ -464,7 +464,7 @@ static void gfx_init_font_ui3()
       "",
   };
 
-  tile_load_arr_sprites("data/fonts/ascii.tga", "font3", UI_FONT_3_WIDTH, UI_FONT_3_HEIGHT, ARRAY_SIZE(tiles), tiles);
+  tile_load_arr_sprites("data/fonts/Ascii.tga", "font3", UI_FONT_3_WIDTH, UI_FONT_3_HEIGHT, ARRAY_SIZE(tiles), tiles);
 }
 
 static void gfx_ui_init_0()
