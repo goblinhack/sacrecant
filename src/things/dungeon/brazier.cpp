@@ -3,8 +3,11 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_level.hpp"
 #include "../../my_main.hpp"
+#include "../../my_random.hpp"
 #include "../../my_thing.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
@@ -12,6 +15,7 @@
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
+#include "../../my_ui.hpp"
 
 static auto tp_brazier_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
 {
@@ -178,6 +182,17 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   for (auto frame = 0; frame < 31; frame++) {
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+
+    //
+    // Flicker
+    //
+    tile_ascii_fg_char_set(tile, L'B');
+    color col = ORANGE;
+    col.r -= OS_RANDOM_RANGE(0, 50);
+    tile_ascii_fg_color_set(tile, col);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, BLACK);
+
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
@@ -185,6 +200,10 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+    tile_ascii_fg_char_set(tile, L'B');
+    tile_ascii_fg_color_set(tile, GRAY20);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, BLACK);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }

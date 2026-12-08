@@ -14,6 +14,9 @@
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
 #include "../../my_tile.hpp"
+#include "../../my_font.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -86,6 +89,8 @@ auto tp_player5_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
     tile_delay_ms_set(tile, delay);
     tile_ascii_fg_char_set(tile, L'@');
     tile_ascii_fg_color_set(tile, DARKRED);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
@@ -95,6 +100,8 @@ auto tp_player5_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
     tile_delay_ms_set(tile, delay);
     tile_ascii_fg_char_set(tile, L'@');
     tile_ascii_fg_color_set(tile, RED);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 

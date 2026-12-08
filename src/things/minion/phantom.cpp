@@ -3,9 +3,14 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_level.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_tile.hpp"
+#include "../../my_font.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -185,6 +190,8 @@ static void tp_phantom_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'p');
+    tile_ascii_fg_color_set(tile, WHITE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
@@ -194,6 +201,8 @@ static void tp_phantom_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'p');
+    tile_ascii_fg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
 
     if (frame == 2) {

@@ -126,9 +126,12 @@ static void wid_cfg_display_destroy()
 
   if (game_config_font_get(g) == UI_FONT_1) {
     game_config_font_set(g, UI_FONT_2);
+  } else if (game_config_font_get(g) == UI_FONT_2) {
+    game_config_font_set(g, UI_FONT_3);
   } else {
     game_config_font_set(g, UI_FONT_1);
   }
+
   config_gfx_vsync_update(g);
 
   (void) wid_cfg_display_save(g, 0, 0);
@@ -886,8 +889,10 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
 
     if (game_config_font_get(g) == UI_FONT_1) {
       wid_set_text(w, "PressStart");
-    } else {
+    } else if (game_config_font_get(g) == UI_FONT_2) {
       wid_set_text(w, "Pixel");
+    } else {
+      wid_set_text(w, "Ascii");
     }
   }
 

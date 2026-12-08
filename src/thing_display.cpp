@@ -207,9 +207,11 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
     //
     // Flippable?
     //
-    if (tp_is_animated_can_hflip(tp_maybe_null)) {
-      if (thing_is_dir_left(t_maybe_null) || thing_is_dir_tl(t_maybe_null) || thing_is_dir_bl(t_maybe_null)) {
-        std::swap(tl.x, br.x);
+    if (! g_opt_ascii) {
+      if (tp_is_animated_can_hflip(tp_maybe_null)) {
+        if (thing_is_dir_left(t_maybe_null) || thing_is_dir_tl(t_maybe_null) || thing_is_dir_bl(t_maybe_null)) {
+          std::swap(tl.x, br.x);
+        }
       }
     }
 

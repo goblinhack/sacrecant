@@ -3,6 +3,8 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_globals.hpp"
 #include "../../my_main.hpp"
 #include "../../my_thing.hpp"
@@ -192,6 +194,10 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'k');
+    tile_ascii_fg_color_set(tile, GREEN);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
@@ -199,6 +205,10 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'k');
+    tile_ascii_fg_color_set(tile, DARKRED);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 

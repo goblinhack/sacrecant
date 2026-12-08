@@ -17,6 +17,7 @@
 #include "my_tex.hpp"
 #include "my_tile.hpp"
 #include "my_types.hpp"
+#include "my_ui.hpp"
 
 #include <cmath>
 
@@ -872,24 +873,50 @@ void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint
 
   if (g_opt_ascii) {
     if (tile_ascii_is_set(tile)) {
-      auto bg_char = tile_ascii_bg_char(tile);
+      float tex_width   = br.x - tl.x;
+      float font_aspect = (float) UI_FONT_WIDTH / (float) UI_FONT_HEIGHT;
+      float diff        = tex_width - (tex_width * font_aspect);
+
+      spoint ntl = tl;
+      spoint nbr = br;
+
+      diff /= 2;
+      ntl.x += (int) diff;
+      nbr.x -= (int) diff;
+
+      const auto bg_char = tile_ascii_bg_char(tile);
       if (bg_char) {
         auto bg_tile = font_ui->font_get_tile(bg_char);
         if (bg_tile) {
-          auto  col = tile_ascii_bg_color(tile);
-          float bg_x1;
-          float bg_x2;
-          float bg_y1;
-          float bg_y2;
+          const auto col = tile_ascii_bg_color(tile);
+          float      bg_x1;
+          float      bg_x2;
+          float      bg_y1;
+          float      bg_y2;
 
           tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
-          blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, tl.x, br.y, br.x, tl.y, col);
+
+          if (color_eq(col, BLACK)) {
+            blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, ntl.x, nbr.y, nbr.x, ntl.y, col);
+          } else {
+            blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, tl.x, br.y, br.x, tl.y, col);
+          }
         }
       }
 
-      auto fg_char = tile_ascii_fg_char(tile);
-      if (fg_char) {
-        tile = font_ui->font_get_tile(fg_char);
+      {
+        const auto col     = tile_ascii_fg_color(tile);
+        const auto fg_char = tile_ascii_fg_char(tile);
+        if (fg_char) {
+          tile = font_ui->font_get_tile(fg_char);
+        }
+
+        if (color_eq(c, WHITE)) {
+          blit(tile->gl_binding(), x1, y2, x2, y1, ntl.x, nbr.y, nbr.x, ntl.y, col);
+        } else {
+          blit(tile->gl_binding(), x1, y2, x2, y1, ntl.x, nbr.y, nbr.x, ntl.y, c);
+        }
+        return;
       }
     }
   }

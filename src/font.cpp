@@ -145,20 +145,26 @@ static auto font_load(const std::string &name) -> Fontp
 {
   TRACE();
 
-  auto *font_ui1       = font_load("font1");
-  font_ui1->tile_index = 1;
+  auto *font_ui1 = font_load("font1");
+  auto *font_ui2 = font_load("font2");
+  auto *font_ui3 = font_load("font3");
 
-  auto *font_ui2       = font_load("font2");
+  font_ui1->tile_index = 1;
   font_ui2->tile_index = 2;
+  font_ui3->tile_index = 3;
 
   if (game_config_font_get(g) == UI_FONT_1) {
     font_ui        = font_ui1;
     UI_FONT_WIDTH  = UI_FONT_1_WIDTH;
     UI_FONT_HEIGHT = UI_FONT_1_HEIGHT;
-  } else {
+  } else if (game_config_font_get(g) == UI_FONT_2) {
     font_ui        = font_ui2;
     UI_FONT_WIDTH  = UI_FONT_2_WIDTH;
     UI_FONT_HEIGHT = UI_FONT_2_HEIGHT;
+  } else {
+    font_ui        = font_ui3;
+    UI_FONT_WIDTH  = UI_FONT_3_WIDTH;
+    UI_FONT_HEIGHT = UI_FONT_3_HEIGHT;
   }
 
   return true;
