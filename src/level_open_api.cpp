@@ -1334,16 +1334,16 @@
   return level_open(g, v, l, is_unused82, p);
 }
 
-[[nodiscard]] auto level_open_is_unused83(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_open_is_hide_ascii_floor_tile(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_open(g, v, l, is_unused83, p);
+  return level_open(g, v, l, is_hide_ascii_floor_tile, p);
 }
 
-[[nodiscard]] auto level_open_is_unused84(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_open_is_ascii_floor_tile(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_open(g, v, l, is_unused84, p);
+  return level_open(g, v, l, is_ascii_floor_tile, p);
 }
 
 [[nodiscard]] auto level_open_is_enthralled(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp

@@ -3,16 +3,15 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
 #include "../../my_dice_rolls.hpp"
+#include "../../my_font.hpp"
 #include "../../my_level.hpp"
 #include "../../my_level_inlines.hpp"
 #include "../../my_main.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -71,6 +70,7 @@ static void tp_spell_stone_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_flag_set(tp, is_critical_to_dungeon_design);
   tp_flag_set(tp, is_critical_to_gameplay);
   tp_flag_set(tp, is_described_cursor);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_indestructible);
   tp_flag_set(tp, is_light_flicker);
   tp_flag_set(tp, is_light_source, 4);

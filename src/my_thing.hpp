@@ -829,9 +829,12 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_attack_count_per_tick_set(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int;
 [[nodiscard]] auto thing_attack_count_per_tick(Gamep g, Levelsp v, Levelp l, Thingp me) -> int;
 [[nodiscard]] auto thing_attack_poison(Gamep g, Levelsp v, Levelp l, Thingp it) -> bool;
+[[nodiscard]] auto thing_attack_proximity_check(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr) -> bool;
 [[nodiscard]] auto thing_attack_thing(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thingp victim, ThingEvent *e_in = nullptr) -> bool;
 [[nodiscard]] auto thing_attacked_at(Gamep g, Levelsp v, Levelp l, Thingp me) -> bpoint;
 [[nodiscard]] auto thing_auto_wear_try(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp item, ThingEvent &e) -> bool;
+[[nodiscard]] auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, bpoint target, fpoint offset = {}) -> bool;
+[[nodiscard]] auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, fpoint target, fpoint offset = {}) -> bool;
 [[nodiscard]] auto thing_can_move_to_ai(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
 [[nodiscard]] auto thing_can_move_to_attempt_by_engulfing(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
 [[nodiscard]] auto thing_can_move_to_attempt_by_opening(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
@@ -917,6 +920,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_follower_get_mob_dmap(Gamep g, Levelsp v, Levelp l, Thingp me) -> Dmap *;
 [[nodiscard]] auto thing_follower_leader_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Thingp;
 [[nodiscard]] auto thing_follower_mob_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Thingp;
+[[nodiscard]] auto thing_follower_top_leader_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Thingp;
+[[nodiscard]] auto thing_followers_have_same_leader(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b) -> Thingp;
 [[nodiscard]] auto thing_fumble_roll(Gamep g, Levelsp v, Levelp l, Thingp me) -> int;
 [[nodiscard]] auto thing_get_at_safe(Gamep g, Levelsp v, Levelp l, const bpoint &p, int slot) -> Thingp;
 [[nodiscard]] auto thing_get_attacker(Gamep g, Levelsp v, Levelp l, ThingEvent &e) -> Thingp;
@@ -1001,6 +1006,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_animated_sync_first(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_argusul(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_ascii_floor_tile(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_attackable_by_monst(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_attackable_by_player(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_auto_wear(Thingp t) -> bool;
@@ -1144,6 +1150,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_grass(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_grouped_thing(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_haunt(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_hide_ascii_floor_tile(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_hit_decr(Gamep g, Levelsp v, Levelp l, Thingp t, int val = 1) -> int;
 [[nodiscard]] auto thing_is_hit_incr(Gamep g, Levelsp v, Levelp l, Thingp t, int val = 1) -> int;
 [[nodiscard]] auto thing_is_hook(Thingp t) -> bool;
@@ -1363,8 +1370,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused80(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused81(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused82(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused84(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
@@ -1496,6 +1501,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_pop(Gamep g, Levelsp v, Thingp t) -> bool;
 [[nodiscard]] auto thing_priority_set(Gamep g, Levelsp v, Levelp l, Thingp t, ThingPriorityType val) -> ThingPriorityType;
 [[nodiscard]] auto thing_priority(Thingp t) -> ThingPriorityType;
+[[nodiscard]] auto thing_proj_launch_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, bpoint target, fpoint offset = {}) -> bool;
+[[nodiscard]] auto thing_proj_launch_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, fpoint target, fpoint offset = {}) -> bool;
 [[nodiscard]] auto thing_push_additional(Gamep g, Levelsp v, Levelp l, Thingp t, bpoint at) -> bool;
 [[nodiscard]] auto thing_push(Gamep g, Levelsp v, Levelp l, Thingp t) -> bool;
 [[nodiscard]] auto thing_real_at(Gamep g, Levelsp v, Levelp l, Thingp me) -> fpoint;
@@ -1636,13 +1643,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto wid_tp_info_spell_mana_cost(Gamep g, Levelsp v, Levelp l, Tpp me, WidPopup *parent, int width, bool title_allowed) -> bool;
 [[nodiscard]] auto wid_tp_info_spell_options(Gamep g, Levelsp v, Levelp l, Tpp me, WidPopup *parent, int width, bool title_allowed) -> bool;
 [[nodiscard]] auto wid_tp_info_spell_upgrades(Gamep g, Levelsp v, Levelp l, Tpp me, WidPopup *parent, int width, bool title_allowed) -> bool;
-[[nodiscard]] auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, bpoint target, fpoint offset = {}) -> bool;
-[[nodiscard]] auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, fpoint target, fpoint offset = {}) -> bool;
-[[nodiscard]] auto thing_proj_launch_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, bpoint target, fpoint offset = {}) -> bool;
-[[nodiscard]] auto thing_proj_launch_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, fpoint target, fpoint offset = {}) -> bool;
-[[nodiscard]] auto thing_follower_top_leader_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Thingp;
-[[nodiscard]] auto thing_attack_proximity_check(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr) -> bool;
-[[nodiscard]] auto thing_followers_have_same_leader(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b) -> Thingp;
 // end sort marker1 }
 
 [[nodiscard]] auto thing_is_carried_set(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp owner, ThingEvent & /*e*/, bool val, bool force)

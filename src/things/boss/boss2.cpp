@@ -3,8 +3,10 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
 #include "../../my_cpp_template.hpp"
 #include "../../my_dice_rolls.hpp"
+#include "../../my_font.hpp"
 #include "../../my_level_inlines.hpp"
 #include "../../my_random.hpp"
 #include "../../my_sound.hpp"
@@ -12,9 +14,6 @@
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -285,7 +284,9 @@ static void tp_boss2_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_mob_kill_all_on_death);
+tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_mob);
+tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_monst_overlap_allowed);
   tp_flag_set(tp, is_monst);
   tp_flag_set(tp, is_multi_tile);
@@ -322,6 +323,7 @@ static void tp_boss2_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_temperature_melts_at_set(tp, 250);  // celsius
   tp_weight_set(tp, WEIGHT_VVHEAVY);     // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_FLOATING_MONST);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   tp_special_attack_add(tp,

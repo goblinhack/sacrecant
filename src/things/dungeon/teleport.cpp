@@ -3,11 +3,10 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -38,8 +37,8 @@ static auto tp_teleport_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> s
   thing_description_set(tp, tp_teleport_description_get);
   thing_detail_set(tp, tp_teleport_detail_get);
   tp_flag_set(tp, is_animated);
-  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_if_has_seen);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_collision_square);
   tp_flag_set(tp, is_described_cursor);

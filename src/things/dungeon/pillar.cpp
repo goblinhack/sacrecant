@@ -3,14 +3,14 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
+#include "../../my_ui.hpp"
 
 static auto tp_pillar_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
 {
@@ -66,6 +66,7 @@ static auto tp_pillar_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -
   tp_priority_set(tp, THING_PRIORITY_WALL);
   tp_weight_set(tp, WEIGHT_VVVHEAVY); // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   for (auto frame = 0; frame < 16; frame++) {

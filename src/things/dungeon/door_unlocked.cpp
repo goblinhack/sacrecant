@@ -3,18 +3,18 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_main.hpp"
 #include "../../my_sound.hpp"
 #include "../../my_thing.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
+#include "../../my_ui.hpp"
 
 static Tilep door_unlocked_idle_damaged;
 static Tilep door_unlocked_open_damaged;
@@ -203,8 +203,8 @@ static void tp_door_unlocked_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, T
   tp_damage_set(tp, THING_EVENT_MELEE_DAMAGE, "1d4");
   tp_distance_light_penetration_pixels_set(tp, TILE_WIDTH / 2);
   tp_flag_set(tp, is_animated);
-  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_if_has_seen);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_burnable); // is capable of being burned by fire
   tp_flag_set(tp, is_collision_square);

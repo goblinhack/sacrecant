@@ -3,15 +3,15 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
+#include "../../my_ui.hpp"
 
 static auto tp_reeds_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
 {
@@ -59,6 +59,7 @@ static auto tp_reeds_z_depth_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Map
   tp_flag_set(tp, is_physics_temperature);
   tp_flag_set(tp, is_plant);
   tp_flag_set(tp, is_reeds);
+tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_removable_when_dead_on_err);
   tp_flag_set(tp, is_submergible);
   tp_flag_set(tp, is_tickable);

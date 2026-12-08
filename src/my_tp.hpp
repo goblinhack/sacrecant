@@ -391,8 +391,8 @@
       list_macro(is_unused80, "is_unused80"),                                               /* newline */                                       \
       list_macro(is_unused81, "is_unused81"),                                               /* newline */                                       \
       list_macro(is_unused82, "is_unused82"),                                               /* newline */                                       \
-      list_macro(is_unused83, "is_unused83"),                                               /* newline */                                       \
-      list_macro(is_unused84, "is_unused84"),                                               /* newline */                                       \
+      list_macro(is_hide_ascii_floor_tile, "is_hide_ascii_floor_tile"),                     /* newline */                                       \
+      list_macro(is_ascii_floor_tile, "is_ascii_floor_tile"),                               /* newline */                                       \
       list_macro(is_enthralled, "is_enthralled"),                                           /* newline */                                       \
       list_macro(is_effect_enthrall, "is_effect_enthrall"),                                 /* newline */                                       \
       list_macro(is_cannibal, "is_cannibal"),                                               /* newline */                                       \
@@ -937,6 +937,7 @@ class Tp;
 [[nodiscard]] auto tp_is_animated_sync_first(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_animated(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_argusul(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_ascii_floor_tile(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_attackable_by_monst(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_attackable_by_player(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_auto_wear(Tpp tp) -> bool;
@@ -1067,6 +1068,7 @@ class Tp;
 [[nodiscard]] auto tp_is_grass(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_grouped_thing(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_haunt(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_hide_ascii_floor_tile(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_hook(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_immune_to(Tpp tp, ThingEventType val) -> bool;
 [[nodiscard]] auto tp_is_indestructible(Tpp tp) -> bool;
@@ -1276,8 +1278,6 @@ class Tp;
 [[nodiscard]] auto tp_is_unused80(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused81(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused82(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_unused83(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_unused84(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused9(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_usable(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_vault(Tpp tp) -> bool;

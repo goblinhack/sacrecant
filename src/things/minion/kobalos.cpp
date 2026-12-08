@@ -141,9 +141,9 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
   tp_flag_set(tp, is_attackable_by_player);
   tp_flag_set(tp, is_biome_bogland);
   tp_flag_set(tp, is_biome_dungeon);
-  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_hit_outline_w_invis_inside);
   tp_flag_set(tp, is_blit_hit_solid_white);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_burnable); // is capable of being burned by fire
   tp_flag_set(tp, is_collision_circle_large);
@@ -186,6 +186,7 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_HUMAN);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_MONST);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   auto delay = 1000;
@@ -196,8 +197,6 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
     tile_delay_ms_set(tile, delay);
     tile_ascii_fg_char_set(tile, L'k');
     tile_ascii_fg_color_set(tile, GREEN);
-    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
@@ -207,8 +206,6 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
     tile_delay_ms_set(tile, delay);
     tile_ascii_fg_char_set(tile, L'k');
     tile_ascii_fg_color_set(tile, DARKRED);
-    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 

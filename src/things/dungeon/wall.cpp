@@ -8,12 +8,10 @@
 #include "../../my_main.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
+#include "../../my_ui.hpp"
 
 static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
 {

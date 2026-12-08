@@ -3,16 +3,15 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
 #include "../../my_dice_rolls.hpp"
+#include "../../my_font.hpp"
 #include "../../my_globals.hpp"
 #include "../../my_main.hpp"
 #include "../../my_thing.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -211,6 +210,7 @@ static void tp_skullferno_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_temperature_initial_set(tp, 200); // celsius
   tp_weight_set(tp, WEIGHT_HUMAN);     // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_FLOATING_MONST);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   tp_special_attack_add(tp,

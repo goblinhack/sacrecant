@@ -3,7 +3,9 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
 #include "../../my_dice_rolls.hpp"
+#include "../../my_font.hpp"
 #include "../../my_game_popups.hpp"
 #include "../../my_level.hpp"
 #include "../../my_level_inlines.hpp"
@@ -15,9 +17,6 @@
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -544,9 +543,9 @@ void tp_load_player_common(Tpp tp)
   tp_flag_set(tp, is_animated_can_hflip);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_attackable_by_monst);
-  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_hit_outline_w_invis_inside);
   tp_flag_set(tp, is_blit_if_has_seen);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_blit_when_obscured_outline);
   tp_flag_set(tp, is_burnable); // is capable of being burned by fire
@@ -569,6 +568,7 @@ void tp_load_player_common(Tpp tp)
   tp_flag_set(tp, is_physics_temperature);
   tp_flag_set(tp, is_physics_trap);
   tp_flag_set(tp, is_player);
+tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_shown_health);
   tp_flag_set(tp, is_shown_noise);
   tp_flag_set(tp, is_shown_stamina);

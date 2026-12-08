@@ -133,8 +133,8 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   tp_flag_set(tp, is_able_to_fall_sound);
   tp_flag_set(tp, is_able_to_fall);
   tp_flag_set(tp, is_animated);
-  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_hit_outline_w_invis_inside);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_brazier);
   tp_flag_set(tp, is_collision_circle_large);
@@ -175,6 +175,7 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   tp_temperature_initial_set(tp, 200);  // celsius
   tp_weight_set(tp, WEIGHT_MEDIUM);     // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   auto delay = 200;
@@ -190,8 +191,6 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
     color col = ORANGE;
     col.r -= OS_RANDOM_RANGE(0, 50);
     tile_ascii_fg_color_set(tile, col);
-    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, BLACK);
 
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
@@ -202,8 +201,6 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_ascii_fg_char_set(tile, L'B');
     tile_ascii_fg_color_set(tile, GRAY20);
-    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, BLACK);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }

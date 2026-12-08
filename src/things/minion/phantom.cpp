@@ -8,9 +8,6 @@
 #include "../../my_level.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -172,6 +169,7 @@ static void tp_phantom_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   tp_temperature_initial_set(tp, -10); // celsius
   tp_weight_set(tp, WEIGHT_FEATHER);   // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_FLOATING_MONST);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   tp_special_attack_add(tp,

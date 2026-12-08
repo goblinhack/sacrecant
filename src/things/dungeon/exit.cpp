@@ -3,11 +3,10 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -39,8 +38,8 @@ static auto tp_exit_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::
   thing_description_set(tp, tp_exit_description_get);
   thing_detail_set(tp, tp_exit_detail_get);
   tp_flag_set(tp, is_animated);
-  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_if_has_seen);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_critical_to_dungeon_design);
   tp_flag_set(tp, is_critical_to_gameplay);
@@ -64,6 +63,10 @@ static auto tp_exit_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::
     const auto delay = 1000; /* ms */
     auto      *tile  = tile_find_mand("exit." + std::to_string(frame));
     tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'v');
+    tile_ascii_fg_color_set(tile, WHITE);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
   }

@@ -3,12 +3,11 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_color_defs.hpp"
+#include "../../my_font.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
 #include "../../my_tile.hpp"
-#include "../../my_font.hpp"
-#include "../../my_color_defs.hpp"
-#include "../../my_ui.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
 #include "../../my_types.hpp"
@@ -97,6 +96,7 @@ static bool tp_fungus_death_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, T
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_flammable); // easily catches fire
   tp_flag_set(tp, is_fungus);
+tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_obs_to_movement); // will continue to burn once on fire
   tp_flag_set(tp, is_obs_to_vision);

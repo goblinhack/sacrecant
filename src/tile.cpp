@@ -896,11 +896,15 @@ void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint
 
           tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
 
-          if (color_eq(col, BLACK)) {
-            blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, ntl.x, nbr.y, nbr.x, ntl.y, col);
-          } else {
-            blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, tl.x, br.y, br.x, tl.y, col);
+          if (0) {
+            if (color_eq(col, BLACK)) {
+              blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, ntl.x, nbr.y, nbr.x, ntl.y, col);
+            } else {
+              blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, tl.x, br.y, br.x, tl.y, col);
+            }
           }
+
+          blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, tl.x, br.y, br.x, tl.y, col);
         }
       }
 

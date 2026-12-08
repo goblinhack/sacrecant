@@ -153,6 +153,11 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
   auto pix_height = tile_height(tile) * zoom;
   auto pix_width  = tile_width(tile) * zoom;
 
+  if (g_opt_ascii) {
+    pix_width  = TILE_WIDTH * zoom;
+    pix_height = TILE_HEIGHT * zoom;
+  }
+
   //
   //    centered       centered      on_ground     on_ground
   // ..............     (same)        (same)     ..............
@@ -418,12 +423,18 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_ma
     default : break;
   }
 
+  //
+  // If invisible, nothing to see
+  //
   if (t_maybe_null != nullptr) {
     if (thing_is_invisible(g, v, l, t_maybe_null)) {
       return;
     }
   }
 
+  //
+  // Outline it?
+  //
   if (tp_is_blit_outlined(tp) || tp_is_blit_square_outlined(tp)) {
     thing_display_outlined_blit(g, tp, tl, br, tile, x1, x2, y1, y2, fg, BLACK);
     return;
@@ -771,6 +782,13 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     //
     // No hiding of objects
     //
+  } else if (tp && g_opt_ascii && tp_is_ascii_floor_tile(tp)) {
+    //
+    // In ascii mode, floor tiles are shown, only if nothing else is there
+    //
+    if (level_is_hide_ascii_floor_tile(g, v, l, p)) {
+      return;
+    }
   } else {
     //
     // What level is the player on?

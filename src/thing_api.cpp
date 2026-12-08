@@ -1401,7 +1401,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_unused82) != 0;
 }
 
-[[nodiscard]] auto thing_is_unused83(Thingp t) -> bool
+[[nodiscard]] auto thing_is_hide_ascii_floor_tile(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -1409,10 +1409,10 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_unused83) != 0;
+  return tp_flag(thing_tp(t), is_hide_ascii_floor_tile) != 0;
 }
 
-[[nodiscard]] auto thing_is_unused84(Thingp t) -> bool
+[[nodiscard]] auto thing_is_ascii_floor_tile(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -1420,7 +1420,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_unused84) != 0;
+  return tp_flag(thing_tp(t), is_ascii_floor_tile) != 0;
 }
 
 [[nodiscard]] auto thing_is_enthralled(Thingp t) -> bool

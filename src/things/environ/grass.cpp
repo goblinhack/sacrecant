@@ -36,9 +36,9 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
   tp_chance_set(tp, THING_CHANCE_CONTINUE_TO_BURN, "1d2"); // fumble => intensify / keep burning / crit => stop burning
   tp_chance_set(tp, THING_CHANCE_START_BURNING, "1d100");  // fumble => flames spread to you
   tp_flag_set(tp, is_able_to_fall);
-  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);
   tp_flag_set(tp, is_blit_if_has_seen);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_burnable); // is capable of being burned by fire
   tp_flag_set(tp, is_collision_circle_large);
@@ -68,6 +68,7 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_FEATHER);    // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_GRASS);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   for (auto frame = 0; frame < 14; frame++) {
@@ -75,8 +76,6 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_ascii_fg_char_set(tile, L'"');
     tile_ascii_fg_color_set(tile, DARKGREEN);
-    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
@@ -85,8 +84,6 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_ascii_fg_char_set(tile, L'_');
     tile_ascii_fg_color_set(tile, DARKGREEN);
-    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 
@@ -95,8 +92,6 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_ascii_fg_char_set(tile, L'_');
     tile_ascii_fg_color_set(tile, BROWN);
-    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, BLACK);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_BURNT, tile);
   }
 
