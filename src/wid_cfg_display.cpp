@@ -6,6 +6,7 @@
 #include "my_callstack.hpp"
 #include "my_cpp_template.hpp"
 #include "my_game.hpp"
+#include "my_gfx.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp" // NOLINT
 #include "my_sdl_event.hpp"
@@ -108,12 +109,12 @@ static void wid_cfg_display_destroy()
   con("Display config menu: vsync toggle");
   TRACE_INDENT();
 
-  if (game_gfx_vsync_enable_get(g)) {
-    game_gfx_vsync_enable_unset(g);
+  if (gfx_vsync_enable_get(g)) {
+    gfx_vsync_enable_unset(g);
   } else {
-    game_gfx_vsync_enable_set(g);
+    gfx_vsync_enable_set(g);
   }
-  config_gfx_vsync_update(g);
+  gfx_vsync_update(g);
 
   (void) wid_cfg_display_save(g, 0, 0);
   return true;
@@ -132,7 +133,7 @@ static void wid_cfg_display_destroy()
     game_config_font_set(g, UI_FONT_1);
   }
 
-  config_gfx_vsync_update(g);
+  gfx_update(g);
 
   (void) wid_cfg_display_save(g, 0, 0);
   return true;
@@ -854,7 +855,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     wid_set_pos(w, tl, br);
     wid_set_on_mouse_down(w, wid_cfg_display_vsync_enable_toggle);
 
-    if (game_gfx_vsync_enable_get(g)) {
+    if (gfx_vsync_enable_get(g)) {
       wid_set_text(w, "True");
     } else {
       wid_set_text(w, "False");

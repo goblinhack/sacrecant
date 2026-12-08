@@ -30,7 +30,6 @@
 [[nodiscard]] auto show_error(Gamep g, class Tokens *tokens, void *context) -> uint8_t;
 [[nodiscard]] auto config_fps_counter_set(Gamep g, class Tokens *tokens, void *context) -> uint8_t;
 [[nodiscard]] auto config_debug_set(Gamep g, class Tokens *tokens, void *context) -> uint8_t;
-[[nodiscard]] auto config_gfx_vsync_enable(Gamep g, class Tokens *tokens, void *context) -> uint8_t;
 [[nodiscard]] auto sdl_init() -> bool;
 
 class Tokens;
@@ -38,8 +37,6 @@ class Tokens;
 
 [[nodiscard]] auto sdl_display_init(Gamep g) -> bool;
 
-auto config_game_gfx_update(Gamep g) -> void;
-auto config_gfx_vsync_update(Gamep g) -> void;
 auto sdl_display(Gamep g) -> void;
 auto sdl_display_reset(Gamep g) -> void;
 auto sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event) -> void;

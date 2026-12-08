@@ -62,7 +62,7 @@ void sdl_display(Gamep g)
   // With vsync on, the swap already paces us, so an extra sleep only adds latency (and on some
   // platforms a 1ms sleep can last far longer). Only yield the cpu when vsync is off.
   //
-  if (! game_gfx_vsync_enable_get(g)) {
+  if (! gfx_vsync_enable_get(g)) {
     SDL_Delay(game_sdl_delay_get(g));
   }
 
@@ -105,7 +105,7 @@ void sdl_display_reset(Gamep g)
   auto old_console = wid_console_serialize();
 
   wid_console_fini(g);
-  config_game_gfx_update(g);
+  gfx_update(g);
 
   (void) wid_console_init(g);
   wid_hide(g, wid_console_window);

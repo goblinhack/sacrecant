@@ -106,9 +106,9 @@ auto               game_gfx_fullscreen_unset(Gamep g) -> void;
 auto               game_gfx_fullscreen_desktop_set(Gamep g) -> void;
 auto               game_gfx_fullscreen_desktop_unset(Gamep g) -> void;
 
-[[nodiscard]] auto game_gfx_vsync_enable_get(Gamep g) -> bool;
-auto               game_gfx_vsync_enable_set(Gamep g) -> void;
-auto               game_gfx_vsync_enable_unset(Gamep g) -> void;
+[[nodiscard]] auto gfx_vsync_enable_get(Gamep g) -> bool;
+auto               gfx_vsync_enable_set(Gamep g) -> void;
+auto               gfx_vsync_enable_unset(Gamep g) -> void;
 
 [[nodiscard]] auto game_mouse_wheel_lr_negated_get(Gamep g) -> bool;
 auto               game_mouse_wheel_lr_negated_set(Gamep g) -> void;

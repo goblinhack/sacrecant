@@ -10,6 +10,7 @@
 #include "my_game_defs.hpp"
 #include "my_game_inlines.hpp"
 #include "my_game_popups.hpp"
+#include "my_gfx.hpp"
 #include "my_globals.hpp"
 #include "my_hiscore.hpp"
 #include "my_level.hpp"
@@ -2113,7 +2114,7 @@ void game_gfx_fullscreen_desktop_unset(Gamep g)
   g->config.gfx_fullscreen_desktop = false;
 }
 
-[[nodiscard]] auto game_gfx_vsync_enable_get(Gamep g) -> bool
+[[nodiscard]] auto gfx_vsync_enable_get(Gamep g) -> bool
 {
   TRACE();
 
@@ -2123,7 +2124,7 @@ void game_gfx_fullscreen_desktop_unset(Gamep g)
   }
   return g->config.gfx_vsync_enable;
 }
-void game_gfx_vsync_enable_set(Gamep g)
+void gfx_vsync_enable_set(Gamep g)
 {
   TRACE();
   if (g == nullptr) [[unlikely]] {
@@ -2132,7 +2133,7 @@ void game_gfx_vsync_enable_set(Gamep g)
   }
   g->config.gfx_vsync_enable = true;
 }
-void game_gfx_vsync_enable_unset(Gamep g)
+void gfx_vsync_enable_unset(Gamep g)
 {
   TRACE();
   if (g == nullptr) [[unlikely]] {
@@ -3779,7 +3780,7 @@ static void game_map_zoom_update(Gamep g)
   //
   // Need to resize the map buffers and re-center
   //
-  config_game_gfx_update(g);
+  gfx_update(g);
 
   //
   // If following the player already, then no need to re-center
@@ -3919,7 +3920,7 @@ void game_map_zoom_best_find(Gamep g)
 
     game_map_zoom_incr(g);
 
-    config_game_gfx_update(g);
+    gfx_update(g);
     if (tries-- <= 0) {
       break;
     }
@@ -3953,6 +3954,29 @@ void game_map_ascii_toggle(Gamep g)
   TRACE_INDENT();
 
   g_opt_ascii = ! g_opt_ascii;
+
+  if (game_config_font_get(g) == UI_FONT_1) {
+    game_config_font_set(g, UI_FONT_3);
+  } else if (game_config_font_get(g) == UI_FONT_2) {
+    game_config_font_set(g, UI_FONT_3);
+  } else {
+    game_config_font_set(g, UI_FONT_1);
+  }
+
+  gfx_update(g);
+
+  wid_leftbar_fini(g);
+  wid_rightbar_fini(g);
+  wid_actionbar_fini(g);
+  wid_topcon_fini(g);
+  wid_botcon_fini(g);
+
+  (void) wid_leftbar_init(g);
+  (void) wid_rightbar_init(g);
+  (void) wid_topcon_init(g);
+  (void) wid_actionbar_init(g);
+  (void) wid_topcon_init(g);
+  (void) wid_botcon_init(g);
 }
 
 [[nodiscard]] auto game_cand_player_get(Gamep g) -> Tpp
