@@ -225,7 +225,11 @@ static auto thing_wear_item_do(Gamep g, Levelsp v, Levelp l, Thingp owner, Thing
 
     if (thing_is_player(owner)) {
       auto the_thing = thing_name_long_the(g, v, l, item);
-      topcon(UI_IMPORTANT_FMT_STR "You fail to remove %s." UI_RESET_FMT, the_thing.c_str());
+      if (thing_is_weapon(item)) {
+        topcon(UI_IMPORTANT_FMT_STR "You fail to wield %s." UI_RESET_FMT, the_thing.c_str());
+      } else {
+        topcon(UI_IMPORTANT_FMT_STR "You fail to wear %s." UI_RESET_FMT, the_thing.c_str());
+      }
     }
     return false;
   }
