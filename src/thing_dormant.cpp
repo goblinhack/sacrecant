@@ -43,7 +43,10 @@
     return ext->_dormant = 0;
   }
 
-  thing_anim_init(g, v, l, me, THING_ANIM_TYPE_DORMANT);
+  //
+  // Setting dormant to zero means no longer dormant, so use the idle animation, as thing_dormant_decr does.
+  //
+  thing_anim_init(g, v, l, me, (val > 0) ? THING_ANIM_TYPE_DORMANT : THING_ANIM_TYPE_IDLE);
 
   return ext->_dormant = val;
 }
