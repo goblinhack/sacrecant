@@ -2,6 +2,9 @@
 // Copyright goblinhack@gmail.com
 //
 
+#ifndef MY_BOSS_COMMON_HPP
+#define MY_BOSS_COMMON_HPP
+
 #include "../../my_callstack.hpp"
 #include "../../my_color_defs.hpp"
 #include "../../my_cpp_template.hpp"
@@ -18,3 +21,5 @@
 
 void tp_boss_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e);
 void tp_boss_on_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me);
+
+#endif // MY_BOSS_COMMON_HPP

@@ -4,6 +4,9 @@
 #ifndef MY_SOURCE_LOC_HPP
 #define MY_SOURCE_LOC_HPP
 
+// The feature test macro is only defined once <version> has been included
+#include <version>
+
 #if defined(__cpp_lib_source_location) && (__cpp_lib_source_location >= 201907L)
 // Feature test macros https://en.cppreference.com/w/cpp/feature_test
 #include <source_location>

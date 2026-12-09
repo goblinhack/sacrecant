@@ -6,6 +6,7 @@
 #define MY_COMMAND_HISTORY_HPP
 
 #include <array>
+#include <cstdint>
 #include <string>
 
 //
