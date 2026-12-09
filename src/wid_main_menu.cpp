@@ -28,7 +28,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <numbers>
 
 static WidPopup *wid_main_menu_window;
 
@@ -345,44 +344,6 @@ static void game_display_title_fg(Gamep g)
   blit_init();
   tile_blit(tile, tl, br, fg);
   blit_flush();
-}
-
-static auto clamp(float v) -> uint8_t // define a function to bound and round the input float value to 0-255
-{
-  TRACE();
-
-  if (v < 0) {
-    return 0;
-  }
-  if (v > 255) {
-    return 255;
-  }
-  return static_cast< uint8_t >(v);
-}
-
-// https://stackoverflow.com/questions/8507885/shift-hue-of-an-rgb-color#8509802
-[[nodiscard]] auto color_change_hue(const color &in, const float fHue) -> color
-{
-  TRACE();
-
-  color       out;
-  const float cosA = cos(fHue * std::numbers::pi_v< float > / 180); // convert degrees to radians
-  const float sinA = sin(fHue * std::numbers::pi_v< float > / 180); // convert degrees to radians
-  // calculate the rotation matrix, only depends on Hue
-  float const matrix[ 3 ][ 3 ] = {{cosA + ((1.0F - cosA) / 3.0F), (1.0F / 3.0F * (1.0F - cosA)) - (sqrtf(1.0F / 3.0F) * sinA),
-                                   (1.0F / 3.0F * (1.0F - cosA)) + (sqrtf(1.0F / 3.0F) * sinA)},
-                                  {(1.0F / 3.0F * (1.0F - cosA)) + (sqrtf(1.0F / 3.0F) * sinA), cosA + (1.0F / 3.0F * (1.0F - cosA)),
-                                   (1.0F / 3.0F * (1.0F - cosA)) - (sqrtf(1.0F / 3.0F) * sinA)},
-                                  {(1.0F / 3.0F * (1.0F - cosA)) - (sqrtf(1.0F / 3.0F) * sinA),
-                                   (1.0F / 3.0F * (1.0F - cosA)) + (sqrtf(1.0F / 3.0F) * sinA), cosA + (1.0F / 3.0F * (1.0F - cosA))}};
-  // Use the rotation matrix to convert the RGB directly
-  out.r = clamp(((static_cast< float >(in.r)) * matrix[ 0 ][ 0 ]) + ((static_cast< float >(in.g)) * matrix[ 0 ][ 1 ])
-                + ((static_cast< float >(in.b)) * matrix[ 0 ][ 2 ]));
-  out.g = clamp(((static_cast< float >(in.r)) * matrix[ 1 ][ 0 ]) + ((static_cast< float >(in.g)) * matrix[ 1 ][ 1 ])
-                + ((static_cast< float >(in.b)) * matrix[ 1 ][ 2 ]));
-  out.b = clamp(((static_cast< float >(in.r)) * matrix[ 2 ][ 0 ]) + ((static_cast< float >(in.g)) * matrix[ 2 ][ 1 ])
-                + ((static_cast< float >(in.b)) * matrix[ 2 ][ 2 ]));
-  return out;
 }
 
 static void wid_main_menu_tick(Gamep g, Widp w)

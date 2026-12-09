@@ -187,9 +187,16 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
     //
     // Flicker
     //
-    tile_ascii_fg_char_set(tile, L'B');
-    color col = ORANGE;
-    col.r -= OS_RANDOM_RANGE(0, 50);
+    color col    = ORANGE;
+    auto  darken = OS_RANDOM_RANGE(0, 50);
+    if (col.g > darken) {
+      col.g -= darken;
+    }
+    if (col.b > darken) {
+      col.b -= darken;
+    }
+
+    tile_ascii_fg_char_set(tile, FONT_CHAR_ESZETT);
     tile_ascii_fg_color_set(tile, col);
 
     tile_delay_ms_set(tile, delay);
@@ -199,7 +206,7 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
-    tile_ascii_fg_char_set(tile, L'B');
+    tile_ascii_fg_char_set(tile, FONT_CHAR_ESZETT);
     tile_ascii_fg_color_set(tile, GRAY20);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);

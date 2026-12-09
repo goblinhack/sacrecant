@@ -96,7 +96,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BL, tile);
 
@@ -104,7 +105,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BL2, tile);
 
@@ -112,7 +114,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BLOCK, tile);
 
@@ -120,7 +123,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BR, tile);
 
@@ -128,7 +132,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BR2, tile);
 
@@ -136,7 +141,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_HORIZ, tile);
 
@@ -144,7 +150,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_LEFT, tile);
 
@@ -152,7 +159,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_NODE, tile);
 
@@ -160,7 +168,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_RIGHT, tile);
 
@@ -168,7 +177,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T_1, tile);
 
@@ -176,7 +186,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T_2, tile);
 
@@ -184,7 +195,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T_3, tile);
 
@@ -192,7 +204,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T, tile);
 
@@ -200,7 +213,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T180_1, tile);
 
@@ -208,7 +222,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T180_2, tile);
 
@@ -216,7 +231,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY10);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T180_3, tile);
 
@@ -224,7 +240,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T180, tile);
 
@@ -232,7 +249,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T270_1, tile);
 
@@ -240,7 +258,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T270_2, tile);
 
@@ -248,7 +267,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T270_3, tile);
 
@@ -256,7 +276,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T270, tile);
 
@@ -264,7 +285,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T90_1, tile);
 
@@ -272,7 +294,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T90_2, tile);
 
@@ -280,7 +303,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T90_3, tile);
 
@@ -288,7 +312,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T90, tile);
 
@@ -296,7 +321,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TL, tile);
 
@@ -304,7 +330,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TL2, tile);
 
@@ -312,7 +339,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TOP, tile);
 
@@ -320,7 +348,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BOT, tile);
 
@@ -328,7 +357,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TR, tile);
 
@@ -336,7 +366,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TR2, tile);
 
@@ -344,7 +375,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_VERT, tile);
 
@@ -352,7 +384,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X, tile);
 
@@ -360,7 +393,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X1_180, tile);
 
@@ -368,7 +402,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X1_270, tile);
 
@@ -376,7 +411,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X1_90, tile);
 
@@ -384,7 +420,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X1, tile);
 
@@ -392,7 +429,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X2_180, tile);
 
@@ -400,7 +438,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X2_270, tile);
 
@@ -408,7 +447,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X2_90, tile);
 
@@ -416,7 +456,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X2, tile);
 
@@ -424,7 +465,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X3_180, tile);
 
@@ -432,7 +474,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X3, tile);
 
@@ -440,7 +483,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4_180, tile);
 
@@ -448,7 +492,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY60);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4_270, tile);
 
@@ -456,7 +501,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4_90, tile);
 
@@ -464,7 +510,8 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_char_set(tile, L'#');
       tile_ascii_fg_color_set(tile, BLACK);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-      tile_ascii_bg_color_set(tile, GRAY40);
+      tile_ascii_bg_color_set(tile, PINK);
+      tile_ascii_bg_color_darken_set(tile, true);
       tile_size_set(tile, tile_width, tile_height);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4, tile);
     } else {
@@ -473,7 +520,7 @@ static void tp_wall_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
         tile_ascii_fg_char_set(tile, L'#');
         tile_ascii_fg_color_set(tile, BLACK);
         tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-        tile_ascii_bg_color_set(tile, GRAY60);
+        tile_ascii_bg_color_set(tile, PINK);
         tile_size_set(tile, tile_width, tile_height);
         tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
         tp_distance_light_penetration_pixels_set(tp, tile_width / 2);

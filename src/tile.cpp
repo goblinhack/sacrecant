@@ -12,6 +12,7 @@
 #include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_ptrcheck.hpp"
+#include "my_random.hpp"
 #include "my_size.hpp"
 #include "my_spoint.hpp"
 #include "my_tex.hpp"
@@ -94,6 +95,7 @@ public:
   color   ascii_fg_color {};
   color   ascii_bg_color {};
   bool    ascii_set {};
+  bool    ascii_bg_color_darken {};
 
   //
   // Delay in ms between frames.
@@ -782,6 +784,18 @@ void tile_ascii_bg_color_set(Tilep t, color val)
   t->ascii_set      = true;
 }
 
+[[nodiscard]] auto tile_ascii_bg_color_darken(Tilep t) -> bool
+{
+  TRACE();
+  return t->ascii_bg_color_darken;
+}
+
+void tile_ascii_bg_color_darken_set(Tilep t, bool val)
+{
+  TRACE();
+  t->ascii_bg_color_darken = val;
+}
+
 [[nodiscard]] auto tile_ascii_is_set(Tilep t) -> bool
 {
   TRACE();
@@ -873,6 +887,14 @@ void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint
 {
   TRACE_DEBUG();
 
+  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
+}
+
+void tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl,
+               const spoint br, const color &c)
+{
+  TRACE_DEBUG();
+
   if (g_opt_ascii) {
     if (tile_ascii_is_set(tile)) {
       float const tex_width   = br.x - tl.x;
@@ -890,19 +912,38 @@ void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint
       if (bg_char != 0) {
         auto *bg_tile = font_ui->font_get_tile(bg_char);
         if (bg_tile != nullptr) {
-          const auto col   = tile_ascii_bg_color(tile);
-          float      bg_x1 = {};
-          float      bg_x2 = {};
-          float      bg_y1 = {};
-          float      bg_y2 = {};
+          auto col = tile_ascii_bg_color(tile);
+
+          float bg_x1 = {};
+          float bg_x2 = {};
+          float bg_y1 = {};
+          float bg_y2 = {};
 
           tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
 
-          if (compiler_unused) {
-            if (color_eq(col, BLACK)) {
-              blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, ntl.x, nbr.y, nbr.x, ntl.y, col);
-            } else {
-              blit(bg_tile->gl_binding(), bg_x1, bg_y2, bg_x2, bg_y1, tl.x, br.y, br.x, tl.y, col);
+          //
+          // Some tiles like walls, we want to darken the colors to add interest
+          //
+          if (tile_ascii_bg_color_darken(tile)) {
+            col   = color_change_hue(col, 20);
+            col.a = 255;
+
+            const int  max_color_darken_idx = 1000;
+            static int color_darken_value[ max_color_darken_idx ];
+            auto       idx = (p.x + p.y) % max_color_darken_idx;
+            if (! color_darken_value[ idx ]) {
+              color_darken_value[ idx ] = OS_RANDOM_RANGE(0, 100);
+            }
+
+            auto color_darken = color_darken_value[ idx ];
+            if (col.r > color_darken) {
+              col.r -= color_darken;
+            }
+            if (col.g > color_darken) {
+              col.g -= color_darken;
+            }
+            if (col.b > color_darken) {
+              col.b -= color_darken;
             }
           }
 

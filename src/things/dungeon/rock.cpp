@@ -91,6 +91,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BL, tile);
     tile = tile_find_mand(name + ".IS_JOIN_BL2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -98,6 +99,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BL2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_BLOCK");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -105,6 +107,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BLOCK, tile);
     tile = tile_find_mand(name + ".IS_JOIN_BR");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -112,6 +115,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BR, tile);
     tile = tile_find_mand(name + ".IS_JOIN_BR2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -119,6 +123,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BR2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_HORIZ");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -126,6 +131,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_HORIZ, tile);
     tile = tile_find_mand(name + ".IS_JOIN_LEFT");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -133,6 +139,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_LEFT, tile);
     tile = tile_find_mand(name + ".IS_JOIN_NODE");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -140,6 +147,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_NODE, tile);
     tile = tile_find_mand(name + ".IS_JOIN_RIGHT");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -147,6 +155,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_RIGHT, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T_1");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -154,6 +163,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T_1, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T_2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -161,6 +171,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T_2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T_3");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -168,6 +179,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T_3, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -175,6 +187,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T180_1");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -182,6 +195,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T180_1, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T180_2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -189,6 +203,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T180_2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T180_3");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -196,6 +211,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T180_3, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T180");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -203,6 +219,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T180, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T270_1");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -210,6 +227,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T270_1, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T270_2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -217,6 +235,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T270_2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T270_3");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -224,6 +243,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T270_3, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T270");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -231,6 +251,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T270, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T90_1");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -238,6 +259,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T90_1, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T90_2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -245,6 +267,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T90_2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T90_3");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -252,6 +275,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T90_3, tile);
     tile = tile_find_mand(name + ".IS_JOIN_T90");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -259,6 +283,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_T90, tile);
     tile = tile_find_mand(name + ".IS_JOIN_TL");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -266,6 +291,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TL, tile);
     tile = tile_find_mand(name + ".IS_JOIN_TL2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -273,6 +299,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TL2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_TOP");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -280,6 +307,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TOP, tile);
     tile = tile_find_mand(name + ".IS_JOIN_BOT");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -287,6 +315,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BOT, tile);
     tile = tile_find_mand(name + ".IS_JOIN_TR");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -294,6 +323,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TR, tile);
     tile = tile_find_mand(name + ".IS_JOIN_TR2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -301,6 +331,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_TR2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_VERT");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -308,6 +339,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_VERT, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -315,6 +347,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X1_180");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -322,6 +355,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X1_180, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X1_270");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -329,6 +363,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X1_270, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X1_90");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -336,6 +371,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X1_90, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X1");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -343,6 +379,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X1, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X2_180");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -350,6 +387,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X2_180, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X2_270");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -357,6 +395,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X2_270, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X2_90");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -364,6 +403,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X2_90, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X2");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -371,6 +411,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X2, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X3_180");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -378,6 +419,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X3_180, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X3");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -385,6 +427,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X3, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X4_180");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -392,6 +435,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4_180, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X4_270");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -399,6 +443,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4_270, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X4_90");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -406,6 +451,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4_90, tile);
     tile = tile_find_mand(name + ".IS_JOIN_X4");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
@@ -413,6 +459,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, TAN);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4, tile);
   }
 

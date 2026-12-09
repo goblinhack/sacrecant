@@ -80,7 +80,9 @@ ENUM_DEF_H(TILE_LAYER_ENUM, TileLayerEnum);
 [[nodiscard]] auto tile_ascii_fg_color(Tilep t) -> color;
 [[nodiscard]] auto tile_ascii_bg_color(Tilep t) -> color;
 [[nodiscard]] auto tile_ascii_is_set(Tilep t) -> bool;
+[[nodiscard]] auto tile_ascii_bg_color_darken(Tilep t) -> bool;
 
+void tile_ascii_bg_color_darken_set(Tilep t, bool val);
 void tile_ascii_fg_char_set(Tilep t, wchar_t val);
 void tile_ascii_bg_char_set(Tilep t, wchar_t val);
 void tile_ascii_fg_color_set(Tilep t, color val);
@@ -101,6 +103,9 @@ auto tile_blit_apply_submerge_pct(Gamep g, spoint &tl, spoint &br, Tilep tile, f
     -> void;
 void tile_load_arr_sprites(const char *file, const char *alias, uint32_t tile_width, uint32_t tile_height, int nargs, const char *arr[],
                            int gl_mode = GL_NEAREST);
+
+auto tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br,
+               const color &c) -> void;
 
 auto tile_blit(Tilep &tile, spoint tl, spoint br, const color &c) -> void;
 auto tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;

@@ -24,11 +24,10 @@
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
-#include <math.h>
-
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <math.h>
 #include <numbers>
 
 #include "my_bpoint.hpp"
@@ -285,8 +284,8 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
 //
 // Show an outline if obscured? e.g. foliage and the player hiding in it
 //
-[[nodiscard]] static auto thing_display_invisible(Gamep g, Levelsp v, Levelp l, Thingp t_maybe_null, spoint tl, spoint br, Tilep tile, float x1,
-                                                  float x2, float y1, float y2, color fg) -> bool
+[[nodiscard]] static auto thing_display_invisible(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp t_maybe_null, spoint tl, spoint br,
+                                                  Tilep tile, float x1, float x2, float y1, float y2, color fg) -> bool
 {
   TRACE_DEBUG();
 
@@ -308,7 +307,7 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
     return true;
   }
 
-  tile_blit(tile, x1, x2, y1, y2, tl, br, fg);
+  tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fg);
   color const c = BLUE;
   tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, c);
 
@@ -318,8 +317,8 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
 //
 // Show an outline if obscured? e.g. foliage and the player hiding in it
 //
-[[nodiscard]] static auto thing_display_hidden(Gamep g, Levelsp v, Levelp l, Thingp t_maybe_null, spoint tl, spoint br, Tilep tile, float x1,
-                                               float x2, float y1, float y2, color fg) -> bool
+[[nodiscard]] static auto thing_display_hidden(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp t_maybe_null, spoint tl, spoint br,
+                                               Tilep tile, float x1, float x2, float y1, float y2, color fg) -> bool
 {
   TRACE_DEBUG();
 
@@ -337,7 +336,7 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
 
   if (thing_is_blit_when_obscured_faded(t_maybe_null)) {
     fg.a = h;
-    tile_blit(tile, x1, x2, y1, y2, tl, br, fg);
+    tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fg);
   } else if (thing_is_blit_when_obscured_outline(t_maybe_null)) {
     color c = WHITE;
     c.a     = h;
@@ -349,8 +348,8 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
   return true;
 }
 
-static void thing_display_blit(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_maybe_null, spoint tl, spoint br, Tilep tile, float x1, float x2,
-                               float y1, float y2, FboEnum fbo, color fg)
+static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp t_maybe_null, spoint tl, spoint br, Tilep tile,
+                               float x1, float x2, float y1, float y2, FboEnum fbo, color fg)
 {
   TRACE_DEBUG();
 
@@ -375,11 +374,11 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_ma
       //
       // Hidden things need to be shown on top of walls or foliage
       //
-      if (thing_display_invisible(g, v, l, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fg)) {
+      if (thing_display_invisible(g, v, l, p, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fg)) {
         return;
       }
 
-      if (thing_display_hidden(g, v, l, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fg)) {
+      if (thing_display_hidden(g, v, l, p, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fg)) {
         return;
       }
 
@@ -484,14 +483,14 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_ma
     }
   }
 
-  tile_blit(tile, x1, x2, y1, y2, tl, br, fg);
+  tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fg);
 }
 
 //
 // Display a spinning falling thing
 //
-static void thing_display_falling(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t, spoint tl, spoint br, Tilep tile, float x1, float x2, float y1,
-                                  float y2, FboEnum fbo, color fg)
+static void thing_display_falling(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp t, spoint tl, spoint br, Tilep tile, float x1,
+                                  float x2, float y1, float y2, FboEnum fbo, color fg)
 {
   TRACE_DEBUG();
 
@@ -505,7 +504,7 @@ static void thing_display_falling(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t
   float const ang = dh * 10;
   gl_matrix_rotate(ang, 0.0F, 0.0F, 1.0F);
   gl_matrix_translate(-mid.x, -mid.y, 0);
-  thing_display_blit(g, v, l, tp, t, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+  thing_display_blit(g, v, l, p, tp, t, tl, br, tile, x1, x2, y1, y2, fbo, fg);
   blit_flush();
   gl_matrix_pop();
 }
@@ -513,8 +512,8 @@ static void thing_display_falling(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t
 //
 // Display a spinning thing
 //
-static void thing_display_rotated(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t, spoint tl, spoint br, Tilep tile, float x1, float x2, float y1,
-                                  float y2, FboEnum fbo, color fg)
+static void thing_display_rotated(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp t, spoint tl, spoint br, Tilep tile, float x1,
+                                  float x2, float y1, float y2, FboEnum fbo, color fg)
 {
   TRACE_DEBUG();
 
@@ -525,7 +524,7 @@ static void thing_display_rotated(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t
   float const ang = t->angle * (180.0F / std::numbers::pi_v< float >);
   gl_matrix_rotate(ang, 0.0F, 0.0F, 1.0F);
   gl_matrix_translate(-mid.x, -mid.y, 0);
-  thing_display_blit(g, v, l, tp, t, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+  thing_display_blit(g, v, l, p, tp, t, tl, br, tile, x1, x2, y1, y2, fbo, fg);
   blit_flush();
   gl_matrix_pop();
 }
@@ -566,7 +565,8 @@ static void thing_low_health(spoint tl, spoint br, Tilep tile, float x1, float x
   tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, c);
 }
 
-static void thing_levitating_shadow(spoint tl, spoint br, Tilep tile, float x1, float x2, float y1, float y2)
+static void thing_levitating_shadow(Gamep g, Levelsp v, Levelp l, const bpoint &p, spoint tl, spoint br, Tilep tile, float x1, float x2,
+                                    float y1, float y2)
 {
   TRACE_DEBUG();
 
@@ -588,7 +588,7 @@ static void thing_levitating_shadow(spoint tl, spoint br, Tilep tile, float x1, 
   color fg = BLACK;
   fg.a     = 150;
 
-  tile_blit(tile, x1, x2, y1, y2, tl, br, fg);
+  tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fg);
 }
 
 static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
@@ -614,8 +614,8 @@ static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
 //
 // Handle all the various lighting modes to display a thing
 //
-static void thing_display_it(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_maybe_null, spoint tl, spoint br, Tilep tile, float x1, float x2,
-                             float y1, float y2, FboEnum fbo, color fg)
+static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp t_maybe_null, spoint tl, spoint br, Tilep tile,
+                             float x1, float x2, float y1, float y2, FboEnum fbo, color fg)
 {
   TRACE_DEBUG();
 
@@ -630,7 +630,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_mayb
     //
     // Probably the cursor
     //
-    thing_display_blit(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+    thing_display_blit(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
     return;
   }
 
@@ -638,7 +638,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_mayb
   // Rotate when falling
   //
   if (t_maybe_null->angle != 0.0) {
-    thing_display_rotated(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+    thing_display_rotated(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
     return;
   }
 
@@ -650,7 +650,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_mayb
       if (! thing_is_dead(t_maybe_null)) {
         if (! thing_is_boss(t_maybe_null)) {
           if (fbo == FBO_MAP_FG) {
-            thing_levitating_shadow(tl, br, tile, x1, x2, y1, y2);
+            thing_levitating_shadow(g, v, l, p, tl, br, tile, x1, x2, y1, y2);
           }
           thing_levitating_bounce(tl, br, tile);
         }
@@ -662,7 +662,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_mayb
   // If we have alpha values in the texture, the end of one triangle line and the start of another creates
   // a visible strip
   //
-  thing_display_blit(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+  thing_display_blit(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
 
   //
   // Low health visual
@@ -725,7 +725,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_mayb
     fg.g               = is_hit.g;
     fg.b               = is_hit.b;
     fg.a               = static_cast< uint8_t >(a);
-    thing_display_blit(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+    thing_display_blit(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
     return;
   }
 
@@ -739,7 +739,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, Tpp tp, Thingp t_mayb
       fg.g            = hot.g;
       fg.b            = hot.b;
       fg.a            = thing_is_hot(t_maybe_null);
-      thing_display_blit(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+      thing_display_blit(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
 
       if (thing_is_blit_hit_outline_w_invis_inside(t_maybe_null)) {
         tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, fg);
@@ -870,7 +870,7 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     // Handle various effects
     //
     if (is_falling) {
-      thing_display_falling(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+      thing_display_falling(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
       return;
     }
 
@@ -886,10 +886,10 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
       //
       if (submerged_pct != 0) {
         if (thing_is_reeds(t_maybe_null)) {
-          thing_display_it(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+          thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
         } else {
           tile_blit_apply_submerge_pct(g, tl, br, tile, x1, x2, y1, y2, submerged_pct);
-          thing_display_it(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+          thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
         }
 
         //
@@ -926,7 +926,7 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
       last_flicker = game_time_ms_cached();
     }
 
-    thing_display_it(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1 + tex_y_offset, y2 + tex_y_offset, fbo, fg);
+    thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1 + tex_y_offset, y2 + tex_y_offset, fbo, fg);
     blit_flush();
 
     //
@@ -935,7 +935,7 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     blit_init();
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
   } else {
-    thing_display_it(g, v, l, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
+    thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
   }
 }
 
