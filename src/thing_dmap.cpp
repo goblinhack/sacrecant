@@ -68,8 +68,12 @@ void thing_dmap(Gamep g, Levelsp v, Levelp l, Thingp me, bool reverse)
 
   memset(&dmap->dmap.val, DMAP_IS_PASSABLE, sizeof(dmap->dmap));
 
-  for (auto y = miny; y < maxy; y++) {
-    for (auto x = minx; x < maxx; x++) {
+  //
+  // maxx/maxy are the last valid map indices, so the loops must include them. Else the
+  // last row and column are never checked and are always treated as passable.
+  //
+  for (auto y = miny; y <= maxy; y++) {
+    for (auto x = minx; x <= maxx; x++) {
       bpoint const p(x, y);
 
       if (! thing_can_move_to_ai(g, v, l, me, p)) {
