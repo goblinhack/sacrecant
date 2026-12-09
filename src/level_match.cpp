@@ -13,6 +13,7 @@
 #include "my_thing_inlines.hpp" // NOLINT
 #include "my_types.hpp"
 
+#include <cstring>
 #include <string>
 
 //
@@ -26,6 +27,18 @@
   TRACE_INDENT();
 
   std::string found = level_string(g, v, l, w, h);
+
+  //
+  // Do not read past the end of either string if a test passes the wrong dimensions or a short string.
+  //
+  auto const area = static_cast< size_t >(w) * static_cast< size_t >(h);
+  if ((found.size() < area) || (strlen(expected) < area)) {
+    if (! quiet) {
+      level_err(g, v, l, "Level match: string size mismatch for %dx%d", w, h);
+      TEST_CON(t, "Level match: string size mismatch");
+    }
+    return false;
+  }
 
   for (int y = 0; y < h; y++) {
     std::string const line;
