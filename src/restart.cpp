@@ -46,6 +46,9 @@ void restart(Gamep g, const std::string &restart_arg)
   // Copy arguments and append any we need
   //
   for (i = 1; i < g_argc; i++) {
+    if (argc >= (static_cast< int >(MAXSHORTSTR) - 2)) {
+      break; // leave room for the restart arg and the terminating null
+    }
     if (strstr(g_argv[ i ], "-restart") != nullptr) {
       continue;
     }
@@ -88,7 +91,10 @@ void restart(Gamep g, const std::string &restart_arg)
 
   if (use_system) {
     char tmp_cmd[ PATH_MAX ];
-    snprintf(tmp_cmd, SIZEOF(tmp_cmd), "%s &", argument_line.c_str());
+    //
+    // argument_line holds only the arguments, so the command must start with the executable.
+    //
+    snprintf(tmp_cmd, SIZEOF(tmp_cmd), "\"%s\"%s &", executable, argument_line.c_str());
     con("system(%s)", tmp_cmd);
     int const ret = system(tmp_cmd);
     exit(ret);
@@ -96,7 +102,10 @@ void restart(Gamep g, const std::string &restart_arg)
 
   argv[ 0 ] = executable;
   con("execve(%s%s)", executable, argument_line.c_str());
-  execve(executable, (char *const *) argv, nullptr);
+  //
+  // Use execv so the environment (DISPLAY, HOME, etc) is inherited, rather than passing an empty one.
+  //
+  execv(executable, (char *const *) argv);
 
   CROAK("failed to restart");
 }
