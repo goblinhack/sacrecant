@@ -12,17 +12,15 @@
 #ifdef __APPLE__
 #define SINCOS(x, s, c)  __sincos(x, s, c)
 #define SINCOSF(x, s, c) __sincosf(x, s, c)
-#define SINCOS(x, s, c)  __sincos(x, s, c)
 #else
 #define SINCOS(x, s, c)  sincos(x, s, c)
 #define SINCOSF(x, s, c) sincosf(x, s, c)
-#define SINCOS(x, s, c)  sincos(x, s, c)
 #endif
 
 #undef SQUARED
 #define SQUARED(x) ((x) * (x))
 
-#define ROUNDUP(x, r) ((r) * floor(((x) + (r)) / (r)))
+#define ROUNDUP(x, r) ((r) * ceil((double) (x) / (double) (r)))
 
 //
 // If distance is only needed for sorting
