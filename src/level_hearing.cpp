@@ -48,8 +48,12 @@ void level_hearing_gen(Gamep g, Levelsp v, Levelp l)
   dmap_end.x   = std::min(static_cast< int8_t >(MAP_WIDTH - 1), dmap_end.x);
   dmap_end.y   = std::min(static_cast< int8_t >(MAP_HEIGHT - 1), dmap_end.y);
 
-  for (auto x = dmap_start.x; x < dmap_end.x; x++) {
-    for (auto y = dmap_start.y; y < dmap_end.y; y++) {
+  //
+  // dmap_process_reverse treats the end point as inclusive, so do the same here.
+  // The end is already clamped to the map, so this cannot index out of bounds.
+  //
+  for (auto x = dmap_start.x; x <= dmap_end.x; x++) {
+    for (auto y = dmap_start.y; y <= dmap_end.y; y++) {
       bpoint const p(x, y);
       if (! level_is_obs_to_hearing_bool(g, v, l, p)) {
         dmap->val[ x ][ y ] = DMAP_IS_PASSABLE;
