@@ -46,6 +46,7 @@ static auto tp_rubble_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -
   tp_flag_set(tp, is_obs_to_paths);
   tp_flag_set(tp, is_obs_to_spawning);
   tp_flag_set(tp, is_one_per_tile);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_physics_explosion);
   tp_flag_set(tp, is_rubble);
   tp_flag_set(tp, is_stone);
@@ -69,6 +70,8 @@ static auto tp_rubble_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -
     const auto delay = 1000; /* ms */
     auto      *tile  = tile_find_mand("rubble." + std::to_string(frame));
     tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, '&');
+    tile_ascii_fg_color_set(tile, GRAY30);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
   }

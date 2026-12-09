@@ -1,12 +1,9 @@
 bugs
 ----
-hiscore saves font but not ascii mode
 possess spider
-check incrs
 is_cannibal test
 followers across levels
 chance of possession failing with psi
-ascii_fg_char="@", ascii_fg_col_name="pink", ascii_bg_col_name="",
 
 todo
 ----

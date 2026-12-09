@@ -216,6 +216,8 @@ static bool tp_mantisman_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacke
     for (auto frame = 0; frame < 4; frame++) {
       auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
       tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+      tile_ascii_fg_char_set(tile, L'm');
+      tile_ascii_fg_color_set(tile, GREEN);
       tile_delay_ms_set(tile, delay);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
     }
@@ -225,12 +227,16 @@ static bool tp_mantisman_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacke
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'm');
+    tile_ascii_fg_color_set(tile, GREEN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+    tile_ascii_fg_char_set(tile, L'_');
+    tile_ascii_fg_color_set(tile, DARKRED);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }

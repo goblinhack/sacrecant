@@ -81,18 +81,24 @@ static auto tp_reeds_z_depth_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Map
   for (auto frame = 0; frame < 14; frame++) {
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+    tile_ascii_fg_char_set(tile, FONT_CHAR_FLIPPED_V);
+    tile_ascii_fg_color_set(tile, TAN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+    tile_ascii_fg_char_set(tile, L'_');
+    tile_ascii_fg_color_set(tile, TAN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".burnt.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+    tile_ascii_fg_char_set(tile, L'_');
+    tile_ascii_fg_color_set(tile, BROWN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_BURNT, tile);
   }
 
