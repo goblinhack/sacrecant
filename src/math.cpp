@@ -7,6 +7,10 @@
 
 [[nodiscard]] auto nextpoweroftwo(uint32_t val) -> uint32_t
 {
+  if (val == 0) {
+    return 1;
+  }
+
   val--;
   val = (val >> 1) | val;
   val = (val >> 2) | val;

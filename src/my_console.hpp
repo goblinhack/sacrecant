@@ -2,8 +2,8 @@
 // Copyright goblinhack@gmail.com
 //
 
-#ifndef MY_TERM_HPP
-#define MY_TERM_HPP
+#ifndef MY_CONSOLE_HPP
+#define MY_CONSOLE_HPP
 
 #include "my_color.hpp"
 
