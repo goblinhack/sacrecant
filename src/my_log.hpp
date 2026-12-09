@@ -5,6 +5,7 @@
 #ifndef MY_LOG_HPP
 #define MY_LOG_HPP
 
+#include <stdarg.h>
 #include <stdio.h>
 
 auto putf(FILE *fp, const char *s) -> void;

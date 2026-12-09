@@ -5,6 +5,7 @@
 #ifndef MY_BACKTRACE_HPP
 #define MY_BACKTRACE_HPP
 
+#include <stdio.h>
 #include <string>
 
 auto               backtrace_dump() -> void;
