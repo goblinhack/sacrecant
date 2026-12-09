@@ -96,6 +96,7 @@ static bool tp_fungus_death_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, T
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_flammable); // easily catches fire
   tp_flag_set(tp, is_fungus);
+  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_obs_to_movement); // will continue to burn once on fire
   tp_flag_set(tp, is_obs_to_vision);
@@ -120,7 +121,6 @@ static bool tp_fungus_death_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, T
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_LIGHT);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_FOLIAGE);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   // end sort marker1 }
 
   for (auto frame = 0; frame < 5; frame++) {
