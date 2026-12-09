@@ -2,6 +2,7 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <utility>

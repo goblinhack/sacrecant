@@ -27,7 +27,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <math.h>
 #include <numbers>
 
 #include "my_bpoint.hpp"

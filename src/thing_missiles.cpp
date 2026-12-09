@@ -11,8 +11,6 @@
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
-#include <cmath>
-
 #include <cstring>
 
 [[nodiscard]] auto thing_missile_get_delta_from_dt(Gamep g, Levelsp v, Levelp l, Thingp me, float dt) -> fpoint

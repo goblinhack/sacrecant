@@ -44,8 +44,8 @@ static auto tp_entrance_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> s
   tp_flag_set(tp, is_critical_to_gameplay);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_entrance);
-  tp_flag_set(tp, is_indestructible);
   tp_flag_set(tp, is_hide_ascii_floor_tile);
+  tp_flag_set(tp, is_indestructible);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_one_per_tile);
   tp_flag_set(tp, is_stone);

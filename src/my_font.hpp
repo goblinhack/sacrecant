@@ -16,7 +16,7 @@ extern Fontp font_ui;
 // Extra characters beyond the ascii range
 //
 enum {
-  FONT_CHAR_CURSOR = (int) ((int) '~' + 1),
+  FONT_CHAR_CURSOR = (static_cast< int >('~') + 1),
   FONT_CHAR_SHIFT,
   FONT_CHAR_UNKNOWN,
   FONT_CHAR_BLOCK,

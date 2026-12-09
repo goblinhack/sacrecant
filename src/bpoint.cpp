@@ -43,7 +43,7 @@ auto bpoint::length() const -> float { return (static_cast< float >(sqrt((x * x)
 
 void bpoint::unit()
 {
-  int8_t const len = static_cast< int8_t >(sqrt((x * x) + (y * y)));
+  auto const len = static_cast< int8_t >(sqrt((x * x) + (y * y)));
   if (len == 0) {
     return; // avoid divide by zero for the zero vector
   }

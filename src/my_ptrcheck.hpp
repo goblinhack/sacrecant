@@ -21,7 +21,7 @@ auto MYFREE_(void *ptr, const char *file, const char *func, int line) -> void;
 
 auto ptrcheck_alloc(int mtype, const void *ptr, const char *what, int size, const char *func, const char *file, int line) -> void *;
 auto ptrcheck_verify(int mtype, const void *ptr, const char *func, const char *file, int line) -> int;
-auto ptrcheck_free(int mtype, void *ptr, const char *func, const char *file, int line) -> int;
+auto ptrcheck_free(int mtype, void *ptr, const char *file, const char *func, int line) -> int;
 auto ptrcheck_leak_print(int mtype) -> void;
 auto ptrcheck_leak_print() -> void;
 

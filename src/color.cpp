@@ -10,7 +10,6 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
-#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstring>

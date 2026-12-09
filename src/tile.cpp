@@ -2,6 +2,7 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_color.hpp"
 #include "my_color_defs.hpp"
@@ -20,7 +21,7 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
-#include <math.h>
+#include <cmath>
 
 #include <cmath>
 
@@ -928,10 +929,11 @@ void tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tilep &tile, float
             col   = color_change_hue(col, 20);
             col.a = 255;
 
-            const int  max_color_darken_idx = 1000;
-            static int color_darken_value[ max_color_darken_idx ];
-            auto       idx = (p.x + p.y) % max_color_darken_idx;
-            if (! color_darken_value[ idx ]) {
+            const int      max_color_darken_idx = 1000;
+            static uint8_t color_darken_value[ max_color_darken_idx ];
+
+            auto idx = (p.x + p.y) % max_color_darken_idx;
+            if (color_darken_value[ idx ] == 0) {
               color_darken_value[ idx ] = OS_RANDOM_RANGE(0, 100);
             }
 

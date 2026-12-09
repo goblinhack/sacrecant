@@ -3,11 +3,13 @@
 //
 
 #include "my_callstack.hpp"
+#include "my_game_defs.hpp"
 #include "my_level.hpp"
 #include "my_main.hpp"
 #include "my_thing.hpp"
 #include "my_types.hpp"
 #include <cinttypes>
+#include <cstdint>
 
 //
 // Slower version, packed with extra warnings
@@ -20,7 +22,7 @@
   id_packed.a.val         = id;
   auto arr_index          = id_packed.c.arr_index;
 
-  if (static_cast< uint32_t >(arr_index) >= THING_ID_MAX) [[unlikely]] {
+  if (arr_index >= THING_ID_MAX) [[unlikely]] {
     CROAK("thing id %08" PRIX32 " has an out of range array index %" PRIu32, static_cast< uint32_t >(id), static_cast< uint32_t >(arr_index));
   }
 
