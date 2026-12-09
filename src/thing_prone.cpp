@@ -12,6 +12,11 @@
 {
   TRACE();
 
+  if (me == nullptr) {
+    no_thing_pointer();
+    return false;
+  }
+
   auto *tp = thing_tp(me);
 
   FOR_ALL_HOOKS(g, v, l, me, hook)
