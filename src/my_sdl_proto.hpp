@@ -21,8 +21,8 @@
 [[nodiscard]] auto sdlk_normalize(SDL_Keysym k) -> SDL_Keysym;
 [[nodiscard]] auto sdlk_to_scancode(const SDL_Keysym &k) -> SDL_Scancode;
 
-[[nodiscard]] auto to_string(const SDL_Keysym &k) -> std::string;
-[[nodiscard]] auto to_string_ignoring_mods(const SDL_Keysym &k) -> std::string;
+[[nodiscard]] auto to_plain_text_string(const SDL_Keysym &k) -> std::string;
+[[nodiscard]] auto to_fmt_text_string(const SDL_Keysym &k) -> std::string;
 
 [[nodiscard]] auto sdl_fbo_save(Gamep g, FboEnum fbo) -> std::vector< uint8_t >;
 

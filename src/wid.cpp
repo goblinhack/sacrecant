@@ -1261,7 +1261,7 @@ static auto wid_get_text_with_cursor(Widp w) -> std::string
   }
 
   std::string const t = w->text;
-  std::string o       = t.substr(0, w->cursor) + static_cast< char > FONT_CHAR_CURSOR + t.substr(w->cursor);
+  std::string       o = t.substr(0, w->cursor) + static_cast< char >(FONT_CHAR_CURSOR) + t.substr(w->cursor);
 
   return o;
 }
@@ -4081,7 +4081,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
       //
       // Console is always present until errors are cleared
       //
-      auto console_key = ::to_string(game_key_console_get(g));
+      auto console_key = ::to_fmt_text_string(game_key_console_get(g));
       con("To continue, 'clear errored' and then press <%s>", console_key.c_str());
 
       wid_console_raise(g);

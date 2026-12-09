@@ -47,7 +47,7 @@ void wid_level_select_destroy()
     return false;
   }
 
-  auto s = to_string(*key);
+  auto s = to_plain_text_string(*key);
 
   if (s == "<Ret>" || s == "<Spc>" || s == "<Esc>" || s == "n" || s == "N") {
     TRACE();

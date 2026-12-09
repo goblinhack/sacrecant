@@ -177,7 +177,7 @@ void wid_main_menu_hide(Gamep g)
     return false;
   }
 
-  auto s = to_string(*key);
+  auto s = to_plain_text_string(*key);
 
   if (s == "<Spc>" || s == "<Ret>") {
     TRACE();

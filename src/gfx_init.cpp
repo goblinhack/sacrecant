@@ -148,15 +148,15 @@ static void gfx_init_font_ui1()
       "1.94",
       "1.95",
       //////////////////////////////////////////////////////////////////
-      // shift block unknown pointer
+      // shift-key unknown block pointer dot four-dots aries
       //////////////////////////////////////////////////////////////////
       "1.96",
       "1.97",
       "1.98",
       "1.99",
-      "",
-      "",
-      "",
+      "1.100",
+      "1.101",
+      "1.102",
       "nothing",
   };
 
@@ -300,16 +300,16 @@ static void gfx_init_font_ui2()
       "2.94",
       "2.95",
       //////////////////////////////////////////////////////////////////
-      // square block newline unknown pointer
+      // shift-key unknown block pointer dot four-dots aries
       //////////////////////////////////////////////////////////////////
       "2.96",
       "2.97",
       "2.98",
       "2.99",
       "2.100",
-      "",
-      "",
-      "",
+      "2.101",
+      "2.102",
+      "2.103",
   };
 
   tile_load_arr_sprites("data/fonts/PixelLarge.tga", "font2", UI_FONT_2_WIDTH, UI_FONT_2_HEIGHT, ARRAY_SIZE(tiles), tiles);
@@ -452,19 +452,19 @@ static void gfx_init_font_ui3()
       "3.94",
       "3.95",
       //////////////////////////////////////////////////////////////////
-      // square block newline unknown pointer
+      // shift-key unknown block pointer dot four-dots aries
       //////////////////////////////////////////////////////////////////
       "3.96",
       "3.97",
       "3.98",
       "3.99",
       "3.100",
-      "",
-      "",
-      "",
+      "3.101",
+      "3.102",
+      "3.103",
   };
 
-  tile_load_arr_sprites("data/fonts/Ascii.tga", "font3", UI_FONT_3_WIDTH, UI_FONT_3_HEIGHT, ARRAY_SIZE(tiles), tiles);
+  tile_load_arr_sprites("data/fonts/Ascii.tga", "font3", UI_FONT_ASCII_WIDTH, UI_FONT_ASCII_HEIGHT, ARRAY_SIZE(tiles), tiles);
 }
 
 static void gfx_ui_init_0()

@@ -161,6 +161,11 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
       return in;
     }
     in >> bits(tmp);
+    if (tmp != offsetof(Config, config_ascii_mode)) {
+      game_load_error = "Config structure changed: offsetof(Config, config_ascii_mode))";
+      return in;
+    }
+    in >> bits(tmp);
     if (tmp != offsetof(Config, config_font)) {
       game_load_error = "Config structure changed: offsetof(Config, config_font))";
       return in;
@@ -547,6 +552,7 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
 
   READ_MAGIC("config part 2", (uint32_t) CONFIG_MAGIC_2);
 
+  in >> bits(my.t.config_ascii_mode);
   in >> bits(my.t.config_font);
   in >> bits(my.t.config_font_height);
   in >> bits(my.t.config_font_width);
@@ -634,23 +640,6 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.music_volume);
   in >> bits(my.t.sdl_delay);
   in >> bits(my.t.sound_volume);
-
-  log("GAME: read config: config_font            = %d", my.t.config_font);
-  log("GAME: read config: config_font_height     = %d", my.t.config_font_height);
-  log("GAME: read config: config_font_width      = %d", my.t.config_font_width);
-  log("GAME: read config: config_pix_height      = %d", my.t.config_pix_height);
-  log("GAME: read config: config_pix_width       = %d", my.t.config_pix_width);
-  log("GAME: read config: debug_mode             = %d", static_cast< int >(my.t.debug_mode));
-  log("GAME: read config: fps_counter            = %d", static_cast< int >(my.t.fps_counter));
-  log("GAME: read config: gfx_borderless         = %d", static_cast< int >(my.t.gfx_borderless));
-  log("GAME: read config: gfx_fullscreen         = %d", static_cast< int >(my.t.gfx_fullscreen));
-  log("GAME: read config: gfx_fullscreen_desktop = %d", static_cast< int >(my.t.gfx_fullscreen_desktop));
-  log("GAME: read config: gfx_vsync_enable       = %d", static_cast< int >(my.t.gfx_vsync_enable));
-  log("GAME: read config: mouse_wheel_lr_negated = %d", static_cast< int >(my.t.mouse_wheel_lr_negated));
-  log("GAME: read config: mouse_wheel_ud_negated = %d", static_cast< int >(my.t.mouse_wheel_ud_negated));
-  log("GAME: read config: music_volume           = %d", my.t.music_volume);
-  log("GAME: read config: sdl_delay              = %d", my.t.sdl_delay);
-  log("GAME: read config: sound_volume           = %d", my.t.sound_volume);
 
   if (! g_opt_override_debug_level) {
     if (my.t.debug_mode) {
@@ -1425,15 +1414,20 @@ auto game_load(Gamep g, const std::string &file_to_load) -> bool
 
 auto Game::load_config() const -> std::string
 {
-  TRACE();
+  log("GAME: load config");
+  TRACE_INDENT();
 
   game_load_error = "";
 
   auto          filename = saved_dir + "config";
   std::ifstream in(filename);
   if (in.is_open()) {
+    con("Loading config from '%s'", filename.c_str());
     in >> bits(*(&game->config));
+    con("Loaded config from '%s'", filename.c_str());
   }
+
+  log("GAME: load config done");
 
   return game_load_error;
 }
@@ -1497,10 +1491,11 @@ auto Game::load_snapshot() -> bool
 
   auto this_save_file = saved_dir + "saved-snapshot";
 
-  log("GAME: loading: %s", this_save_file.c_str());
+  con("Loading snapshot from '%s'", this_save_file.c_str());
   g_loading = true;
   load(this_save_file, *this);
   g_loading = false;
+  con("Loaded snapshot from '%s'", this_save_file.c_str());
 
   state_change(STATE_PLAYING, "loaded snapshot");
 
@@ -1716,12 +1711,13 @@ void wid_load_select(Gamep g) { g->load_select(); }
 
 auto game_load_last_config(const char *appdata) -> bool
 {
-  log("GAME: load config");
+  log("GAME: load last config");
   TRACE_INDENT();
 
   game = new Game(std::string(appdata));
   NEWPTR(MTYPE_GAME, game, "game");
 
+  log("GAME: load the config");
   auto config_error = game->load_config();
 
   std::string const version = "" MYVER "";
@@ -1756,6 +1752,9 @@ auto game_load_last_config(const char *appdata) -> bool
     game_save_config(game);
     g_errored_thread_id = -1;
   }
+
+  game_config_dump(game);
+  log("GAME: done");
 
   return game_load_error.empty();
 }

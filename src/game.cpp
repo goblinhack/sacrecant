@@ -19,6 +19,7 @@
 #include "my_ptrcheck.hpp"
 #include "my_random.hpp"
 #include "my_random_name.hpp"
+#include "my_sdl_proto.hpp"
 #include "my_spoint.hpp"
 #include "my_test.hpp"
 #include "my_thing.hpp"
@@ -95,6 +96,8 @@ public:
 
   bool mouse_wheel_lr_negated = {};
   bool mouse_wheel_ud_negated = {};
+
+  bool config_ascii_mode = {};
 
   int config_font        = {};
   int config_font_height = {};
@@ -197,6 +200,7 @@ public:
 
   static void fini();
   void        reset();
+  void        dump();
 };
 
 class Game
@@ -459,9 +463,15 @@ void Config::reset()
   log("GAME: reset");
   TRACE_INDENT();
 
+  config_ascii_mode = g_opt_ascii;
+
   config_font        = UI_FONT_1;
   config_font_height = 8;
   config_font_width  = 8;
+
+  if (config_ascii_mode) {
+    config_font = UI_FONT_ASCII;
+  }
 
   config_pix_height      = {};
   config_pix_width       = {};
@@ -542,29 +552,147 @@ void Config::reset()
   music_volume = {MIX_MAX_VOLUME / 4};
   sdl_delay    = 1;
   sound_volume = {MIX_MAX_VOLUME / 2};
+
+  IF_DEBUG { dump(); }
 }
 
 void game_config_reset(Gamep g) { g->config.reset(); }
 
+void Config::dump()
+{
+  log("GAME: dump");
+  TRACE_INDENT();
+
+  log("Global flags:");
+  TRACE_INDENT();
+  {
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_debug1", g_opt_debug1).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_debug2", g_opt_debug2).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_debug3", g_opt_debug3).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_do_level_gen", g_opt_do_level_gen).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_do_level_select_gen", g_opt_do_level_select_gen).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_do_room_gen", g_opt_do_room_gen).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_robot", g_opt_robot).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_ascii", g_opt_ascii).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_level_select_menu", g_opt_level_select_menu).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_game_over_select_menu", g_opt_game_over_select_menu).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_player_select_menu", g_opt_player_select_menu).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_no_slow_log_flush", g_opt_no_slow_log_flush).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_override_debug_level", g_opt_override_debug_level).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_quick_start", g_opt_quick_start).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_restarted_in_gfx_menu", g_opt_restarted_in_gfx_menu).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_restarted", g_opt_restarted).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_tests", g_opt_tests).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_test_repeat", g_opt_test_repeat).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_seed_name", g_opt_seed_name).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_seed_name_weekly", g_opt_seed_name_weekly).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_seed_name_daily", g_opt_seed_name_daily).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_seed_name_previous", g_opt_seed_name_previous).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_test_current", g_opt_test_current).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "g_opt_test_name_filter", g_opt_test_name_filter).c_str());
+  }
+
+  log("Config flags:");
+  TRACE_INDENT();
+  {
+    log("%s", std::format("GAME: {:40} = {}", "config_ascii_mode", config_ascii_mode).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "config_font", config_font).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "config_font_height", config_font_height).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "config_font_width", config_font_width).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "config_pix_height", config_pix_height).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "config_pix_width", config_pix_width).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "debug_mode", debug_mode).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "fps_counter", fps_counter).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "map_fbo_height", map_fbo_height).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "map_fbo_width", map_fbo_width).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "gfx_borderless", gfx_borderless).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "gfx_fullscreen_desktop", gfx_fullscreen_desktop).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "gfx_fullscreen", gfx_fullscreen).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "gfx_vsync_enable", gfx_vsync_enable).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "mouse_wheel_lr_negated", mouse_wheel_lr_negated).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "mouse_wheel_ud_negated", mouse_wheel_ud_negated).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "ui_term_height", ui_term_height).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "ui_term_width", ui_term_width).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "version", version).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "aspect_ratio", aspect_ratio).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "window_pix_height", window_pix_height).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "window_pix_width", window_pix_width).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "tiles_visible_across", tiles_visible_across).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "tiles_visible_down", tiles_visible_down).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_ascend", to_plain_text_string(key_ascend)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_console", to_plain_text_string(key_console)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_descend", to_plain_text_string(key_descend)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_help", to_plain_text_string(key_help)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_inventory", to_plain_text_string(key_inventory)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_learn", to_plain_text_string(key_learn)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_cast", to_plain_text_string(key_cast)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_fire", to_plain_text_string(key_fire)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_jump", to_plain_text_string(key_jump)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_throw", to_plain_text_string(key_throw)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_abort", to_plain_text_string(key_abort)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_load", to_plain_text_string(key_load)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_move_down", to_plain_text_string(key_move_down)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_move_left", to_plain_text_string(key_move_left)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_move_right", to_plain_text_string(key_move_right)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_move_up", to_plain_text_string(key_move_up)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_quit", to_plain_text_string(key_quit)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_save", to_plain_text_string(key_save)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_screenshot", to_plain_text_string(key_screenshot)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_wait", to_plain_text_string(key_wait)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_zoom_in", to_plain_text_string(key_zoom_in)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_zoom_toggle", to_plain_text_string(key_zoom_toggle)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_ascii_toggle", to_plain_text_string(key_ascii_toggle)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell1", to_plain_text_string(key_spell1)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell2", to_plain_text_string(key_spell2)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell3", to_plain_text_string(key_spell3)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell4", to_plain_text_string(key_spell4)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell5", to_plain_text_string(key_spell5)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell6", to_plain_text_string(key_spell6)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell7", to_plain_text_string(key_spell7)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell8", to_plain_text_string(key_spell8)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell9", to_plain_text_string(key_spell9)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell10", to_plain_text_string(key_spell10)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell11", to_plain_text_string(key_spell11)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell12", to_plain_text_string(key_spell12)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell13", to_plain_text_string(key_spell13)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell14", to_plain_text_string(key_spell14)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell15", to_plain_text_string(key_spell15)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell16", to_plain_text_string(key_spell16)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell17", to_plain_text_string(key_spell17)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell18", to_plain_text_string(key_spell18)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell19", to_plain_text_string(key_spell19)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "key_spell20", to_plain_text_string(key_spell20)).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "music_volume", music_volume).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "sdl_delay", sdl_delay).c_str());
+    log("%s", std::format("GAME: {:40} = {}", "sound_volume", sound_volume).c_str());
+  }
+}
+
+void game_config_dump(Gamep g) { g->config.dump(); }
+
 Game::Game(const std::string &vappdata) : save_slot(1)
 {
-  log("GAME: load %s", vappdata.c_str());
+  log("GAME: load appdata='%s'", vappdata.c_str());
   TRACE_INDENT();
 
   auto *g = this;
 
+  log("GAME: init config");
   config.reset();
 
   g->appdata = vappdata;
 
   saved_dir = appdata + DIR_SEP + "sacrecant" + DIR_SEP;
+  log("GAME: saved_dir='%s'", saved_dir.c_str());
 
   if (! config.seed_name.empty()) {
     save_meta = "seed " + config.seed_name + ", ";
   }
   save_meta += string_timestamp();
+  log("GAME: save_meta='%s'", save_meta.c_str());
 
   save_file = saved_dir + "saved-slot-" + std::to_string(save_slot);
+  log("GAME: save_file='%s'", save_file.c_str());
 }
 
 void Game::init()
@@ -2201,6 +2329,27 @@ void game_mouse_wheel_ud_negated_unset(Gamep g)
     return;
   }
   g->config.mouse_wheel_ud_negated = false;
+}
+
+[[nodiscard]] auto game_config_ascii_mode_get(Gamep g) -> bool
+{
+  TRACE();
+
+  if (g == nullptr) [[unlikely]] {
+    no_game_pointer();
+    return 0;
+  }
+  return g->config.config_ascii_mode;
+}
+void game_config_ascii_mode_set(Gamep g, bool val)
+{
+  TRACE();
+
+  if (g == nullptr) [[unlikely]] {
+    no_game_pointer();
+    return;
+  }
+  g->config.config_ascii_mode = val;
 }
 
 [[nodiscard]] auto game_config_font_get(Gamep g) -> int
@@ -3953,11 +4102,12 @@ void game_map_ascii_toggle(Gamep g)
   TRACE_INDENT();
 
   g_opt_ascii = ! g_opt_ascii;
+  game_config_ascii_mode_set(g, g_opt_ascii);
 
   if (game_config_font_get(g) == UI_FONT_1) {
-    game_config_font_set(g, UI_FONT_3);
+    game_config_font_set(g, UI_FONT_ASCII);
   } else if (game_config_font_get(g) == UI_FONT_2) {
-    game_config_font_set(g, UI_FONT_3);
+    game_config_font_set(g, UI_FONT_ASCII);
   } else {
     game_config_font_set(g, UI_FONT_1);
   }
@@ -3976,6 +4126,8 @@ void game_map_ascii_toggle(Gamep g)
   (void) wid_actionbar_init(g);
   (void) wid_topcon_init(g);
   (void) wid_botcon_init(g);
+
+  game_save_config(g);
 }
 
 [[nodiscard]] auto game_cand_player_get(Gamep g) -> Tpp

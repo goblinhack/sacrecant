@@ -156,26 +156,26 @@ static void wid_player_update_spell_selections(Gamep g, Levelsp v, Levelp l, Thi
     // Add spell shortcut
     //
     switch (index) {
-      case 0 :  s += ::to_string(game_key_spell1_get(g)); break;
-      case 1 :  s += ::to_string(game_key_spell2_get(g)); break;
-      case 2 :  s += ::to_string(game_key_spell3_get(g)); break;
-      case 3 :  s += ::to_string(game_key_spell4_get(g)); break;
-      case 4 :  s += ::to_string(game_key_spell5_get(g)); break;
-      case 5 :  s += ::to_string(game_key_spell6_get(g)); break;
-      case 6 :  s += ::to_string(game_key_spell7_get(g)); break;
-      case 7 :  s += ::to_string(game_key_spell8_get(g)); break;
-      case 8 :  s += ::to_string(game_key_spell9_get(g)); break;
-      case 9 :  s += ::to_string(game_key_spell10_get(g)); break;
-      case 10 : s += ::to_string(game_key_spell11_get(g)); break;
-      case 11 : s += ::to_string(game_key_spell12_get(g)); break;
-      case 12 : s += ::to_string(game_key_spell13_get(g)); break;
-      case 13 : s += ::to_string(game_key_spell14_get(g)); break;
-      case 14 : s += ::to_string(game_key_spell15_get(g)); break;
-      case 15 : s += ::to_string(game_key_spell16_get(g)); break;
-      case 16 : s += ::to_string(game_key_spell17_get(g)); break;
-      case 17 : s += ::to_string(game_key_spell18_get(g)); break;
-      case 18 : s += ::to_string(game_key_spell19_get(g)); break;
-      case 19 : s += ::to_string(game_key_spell20_get(g)); break;
+      case 0 :  s += ::to_fmt_text_string(game_key_spell1_get(g)); break;
+      case 1 :  s += ::to_fmt_text_string(game_key_spell2_get(g)); break;
+      case 2 :  s += ::to_fmt_text_string(game_key_spell3_get(g)); break;
+      case 3 :  s += ::to_fmt_text_string(game_key_spell4_get(g)); break;
+      case 4 :  s += ::to_fmt_text_string(game_key_spell5_get(g)); break;
+      case 5 :  s += ::to_fmt_text_string(game_key_spell6_get(g)); break;
+      case 6 :  s += ::to_fmt_text_string(game_key_spell7_get(g)); break;
+      case 7 :  s += ::to_fmt_text_string(game_key_spell8_get(g)); break;
+      case 8 :  s += ::to_fmt_text_string(game_key_spell9_get(g)); break;
+      case 9 :  s += ::to_fmt_text_string(game_key_spell10_get(g)); break;
+      case 10 : s += ::to_fmt_text_string(game_key_spell11_get(g)); break;
+      case 11 : s += ::to_fmt_text_string(game_key_spell12_get(g)); break;
+      case 12 : s += ::to_fmt_text_string(game_key_spell13_get(g)); break;
+      case 13 : s += ::to_fmt_text_string(game_key_spell14_get(g)); break;
+      case 14 : s += ::to_fmt_text_string(game_key_spell15_get(g)); break;
+      case 15 : s += ::to_fmt_text_string(game_key_spell16_get(g)); break;
+      case 16 : s += ::to_fmt_text_string(game_key_spell17_get(g)); break;
+      case 17 : s += ::to_fmt_text_string(game_key_spell18_get(g)); break;
+      case 18 : s += ::to_fmt_text_string(game_key_spell19_get(g)); break;
+      case 19 : s += ::to_fmt_text_string(game_key_spell20_get(g)); break;
     }
 
     s += ") ";

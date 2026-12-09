@@ -118,6 +118,9 @@ auto               game_mouse_wheel_lr_negated_unset(Gamep g) -> void;
 auto               game_mouse_wheel_ud_negated_set(Gamep g) -> void;
 auto               game_mouse_wheel_ud_negated_unset(Gamep g) -> void;
 
+[[nodiscard]] auto game_config_ascii_mode_get(Gamep g) -> bool;
+auto               game_config_ascii_mode_set(Gamep g, bool val) -> void;
+
 [[nodiscard]] auto game_config_font_get(Gamep g) -> int;
 auto               game_config_font_set(Gamep g, int val) -> void;
 
@@ -462,6 +465,7 @@ void               game_spell_tmp_while_targeting_clear(Gamep g);
 
 auto game_cleanup(Gamep g) -> void;
 auto game_config_reset(Gamep g) -> void;
+auto game_config_dump(Gamep g) -> void;
 auto game_create_levels(Gamep g) -> void;
 auto game_destroy_levels(Gamep g) -> void;
 auto game_display(Gamep g) -> void;

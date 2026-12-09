@@ -535,7 +535,7 @@ void sdl_prepare_to_exit(Gamep g)
 
   if (AN_ERROR_OCCURRED()) {
     con("Last error: %s", g_error_last.c_str());
-    auto key = ::to_string(game_key_console_get(g));
+    auto key = ::to_fmt_text_string(game_key_console_get(g));
     con("To continue playing at your own risk, 'clear errored' and then press <%s>", key.c_str());
     wid_console_raise(g);
   } else {

@@ -277,7 +277,7 @@ static void __attribute__((noinline)) sdl_event_keydown(Gamep g, SDL_Keysym *key
 
   sdl.event_count++;
 
-  DBG("SDL: Keyboard: Key pressed keycode 0x%08" PRIX32 " = %s %d", key->sym, to_string(*key).c_str(), key->mod);
+  DBG("SDL: Keyboard: Key pressed keycode 0x%08" PRIX32 " = %s %d", key->sym, to_plain_text_string(*key).c_str(), key->mod);
 
   //
   // SDL2 has no auto repeat.
@@ -300,7 +300,7 @@ static void __attribute__((noinline)) sdl_event_keyup(Gamep g, SDL_Keysym *key)
 
   sdl.event_count++;
   if (g_grab_next_key) {
-    DBG("SDL: Keyboard: Grabbed 0x%08" PRIX32 " = %s / %s", key->sym, to_string(*key).c_str(), SDL_GetScancodeName(key->scancode));
+    DBG("SDL: Keyboard: Grabbed 0x%08" PRIX32 " = %s / %s", key->sym, to_plain_text_string(*key).c_str(), SDL_GetScancodeName(key->scancode));
 
     g_grab_next_key = false;
     sdl.grabbed_key = sdlk_normalize(*key);
@@ -316,7 +316,7 @@ static void __attribute__((noinline)) sdl_event_keyup(Gamep g, SDL_Keysym *key)
 
   memset(&last_key_pressed, 0, SIZEOF(last_key_pressed));
 
-  DBG("SDL: Keyboard: Key released keycode 0x%08" PRIX32 " = %s", key->sym, to_string(*key).c_str());
+  DBG("SDL: Keyboard: Key released keycode 0x%08" PRIX32 " = %s", key->sym, to_plain_text_string(*key).c_str());
 
   wid_key_up(g, key, sdl.mouse_x, sdl.mouse_y);
 

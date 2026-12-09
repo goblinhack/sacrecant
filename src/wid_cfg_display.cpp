@@ -128,7 +128,7 @@ static void wid_cfg_display_destroy()
   if (game_config_font_get(g) == UI_FONT_1) {
     game_config_font_set(g, UI_FONT_2);
   } else if (game_config_font_get(g) == UI_FONT_2) {
-    game_config_font_set(g, UI_FONT_3);
+    game_config_font_set(g, UI_FONT_ASCII);
   } else {
     game_config_font_set(g, UI_FONT_1);
   }

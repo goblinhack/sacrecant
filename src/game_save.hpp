@@ -88,6 +88,8 @@ auto operator<<(std::ostream &out, Bits< const Config & > const my) -> std::ostr
     out << bits(tmp);
     tmp = offsetof(Config, mouse_wheel_ud_negated);
     out << bits(tmp);
+    tmp = offsetof(Config, config_ascii_mode);
+    out << bits(tmp);
     tmp = offsetof(Config, config_font);
     out << bits(tmp);
     tmp = offsetof(Config, config_font_height);
@@ -258,6 +260,7 @@ auto operator<<(std::ostream &out, Bits< const Config & > const my) -> std::ostr
 
   WRITE_MAGIC(CONFIG_MAGIC_2);
 
+  out << bits(my.t.config_ascii_mode);
   out << bits(my.t.config_font);
   out << bits(my.t.config_font_height);
   out << bits(my.t.config_font_width);
@@ -837,7 +840,10 @@ auto Game::save_snapshot() -> bool
 
 auto Game::save_config() -> bool
 {
-  TRACE();
+  log("GAME: save config");
+  TRACE_INDENT();
+
+  game_config_dump(game);
 
   //
   // Stops clang tidy adding const for this function
@@ -849,10 +855,12 @@ auto Game::save_config() -> bool
 
   if (out) {
     log("GAME: opened '%s' for writing", filename.c_str());
+
+    con("Saving config to '%s'", filename.c_str());
     const Config &c = game->config;
     out << bits(c);
     out << std::flush;
-    log("Saved config to '%s'", filename.c_str());
+    con("Saved config to '%s'", filename.c_str());
     return true;
   }
 
@@ -865,11 +873,13 @@ auto Game::save_config() -> bool
   }
 
   log("GAME: opened fallback of '%s' for writing", filename_fallback);
+
+  con("Saving config to fallback '%s'", filename.c_str());
   const Config &c = game->config;
   out << bits(c);
   out << std::flush;
+  con("Saved config to fallback '%s'", filename.c_str());
 
-  log("Saved to fallback '%s'", filename.c_str());
   return true;
 }
 

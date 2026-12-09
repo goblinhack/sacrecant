@@ -15,12 +15,17 @@ extern Fontp font_ui;
 //
 // Extra characters beyond the ascii range
 //
-#define FONT_CHAR_CURSOR  ((int) ((int) '~' + 1))
-#define FONT_CHAR_SHIFT   ((int) ((int) '~' + 2))
-#define FONT_CHAR_UNKNOWN ((int) ((int) '~' + 3))
-#define FONT_CHAR_BLOCK   ((int) ((int) '~' + 4))
-#define FONT_CHAR_POINTER ((int) ((int) '~' + 6))
-#define FONT_CHAR_MAX     ((int) ((int) '~' + 7))
+enum {
+  FONT_CHAR_CURSOR = (int) ((int) '~' + 1),
+  FONT_CHAR_SHIFT,
+  FONT_CHAR_UNKNOWN,
+  FONT_CHAR_BLOCK,
+  FONT_CHAR_POINTER,
+  FONT_CHAR_DOT,
+  FONT_CHAR_FOUR_DOTS,
+  FONT_CHAR_ARIES,
+  FONT_CHAR_MAX,
+};
 
 #define FONT_TILENAME_CURSOR_STR  "1.95"
 #define FONT_TILENAME_SHIFT_STR   "1.96"

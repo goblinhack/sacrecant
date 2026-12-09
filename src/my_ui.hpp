@@ -7,11 +7,11 @@
 
 #include "my_ascii.hpp"
 
-enum { UI_FONT_1 = 1, UI_FONT_2 = 2, UI_FONT_3 = 3 };
+enum { UI_FONT_1 = 1, UI_FONT_2 = 2, UI_FONT_ASCII = 3 };
 
 enum { UI_FONT_1_WIDTH = 64, UI_FONT_1_HEIGHT = 80 };
 enum { UI_FONT_2_WIDTH = 60, UI_FONT_2_HEIGHT = 80 };
-enum { UI_FONT_3_WIDTH = 128, UI_FONT_3_HEIGHT = 188 };
+enum { UI_FONT_ASCII_WIDTH = 128, UI_FONT_ASCII_HEIGHT = 188 };
 
 //
 // Console size

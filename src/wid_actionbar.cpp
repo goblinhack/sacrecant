@@ -963,7 +963,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_held(w, wid_actionbar_repeat_fire);
       wid_set_on_mouse_over_begin(w, wid_actionbar_fire_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_fire_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_fire_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_fire_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1000,7 +1000,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_descend);
       wid_set_on_mouse_over_begin(w, wid_actionbar_descend_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_descend_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_descend_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_descend_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1037,7 +1037,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_ascend);
       wid_set_on_mouse_over_begin(w, wid_actionbar_ascend_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_ascend_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_ascend_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_ascend_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1077,7 +1077,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_held(w, wid_actionbar_repeat_wait);
       wid_set_on_mouse_over_begin(w, wid_actionbar_wait_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_wait_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_wait_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_wait_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1114,7 +1114,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_learn);
       wid_set_on_mouse_over_begin(w, wid_actionbar_learn_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_learn_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_learn_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_learn_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1151,7 +1151,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_cast);
       wid_set_on_mouse_over_begin(w, wid_actionbar_cast_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_cast_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_cast_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_cast_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1188,7 +1188,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_inventory);
       wid_set_on_mouse_over_begin(w, wid_actionbar_inventory_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_inventory_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_inventory_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_inventory_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1225,7 +1225,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_load);
       wid_set_on_mouse_over_begin(w, wid_actionbar_load_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_load_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_load_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_load_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1262,7 +1262,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_save);
       wid_set_on_mouse_over_begin(w, wid_actionbar_save_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_save_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_save_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_save_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1299,7 +1299,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_zoom_toggle);
       wid_set_on_mouse_over_begin(w, wid_actionbar_zoom_toggle_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_zoom_toggle_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_zoom_toggle_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_zoom_toggle_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1336,7 +1336,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_help);
       wid_set_on_mouse_over_begin(w, wid_actionbar_help_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_help_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_help_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_help_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1373,7 +1373,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_ascii_toggle);
       wid_set_on_mouse_over_begin(w, wid_actionbar_ascii_toggle_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_ascii_toggle_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_ascii_toggle_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_ascii_toggle_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);
@@ -1410,7 +1410,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
       wid_set_on_mouse_down(w, wid_actionbar_quit);
       wid_set_on_mouse_over_begin(w, wid_actionbar_quit_over_begin);
       wid_set_on_mouse_over_end(w, wid_actionbar_quit_over_end);
-      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_string(game_key_quit_get(g)) + UI_HIGHLIGHT_FMT_STR);
+      wid_set_text(w, UI_SHORTCUT_FMT_STR "" + ::to_fmt_text_string(game_key_quit_get(g)) + UI_HIGHLIGHT_FMT_STR);
       wid_set_mode(w, WID_MODE_OVER);
       wid_set_style(w, box_highlight_style);
       wid_set_mode(w, WID_MODE_NORMAL);

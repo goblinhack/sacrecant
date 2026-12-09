@@ -35,7 +35,7 @@
     for (auto i = 1; i <= 16; i++) {
       auto *tile = tile_find_mand(name + "." + std::to_string(i));
       tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
-      tile_ascii_fg_char_set(tile, L'.');
+      tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
       tile_ascii_fg_color_set(tile, GRAY50);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
       tile_ascii_bg_color_set(tile, BLACK);

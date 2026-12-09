@@ -11,7 +11,7 @@
 #include <SDL_scancode.h>
 #include <string>
 
-[[nodiscard]] auto to_string_ignoring_mods(const SDL_Keysym &k) -> std::string
+[[nodiscard]] static auto to_string_ignoring_mods(const SDL_Keysym &k) -> std::string
 {
   if (k.sym == SDLK_AMPERSAND) {
     return "&";
@@ -835,12 +835,116 @@
   return "";
 }
 
-[[nodiscard]] auto to_string(const SDL_Keysym &k) -> std::string
+//
+// Like to_plain_text_string but can print symbols for shift
+//
+[[nodiscard]] auto to_fmt_text_string(const SDL_Keysym &k) -> std::string
 {
   std::string out;
 
   if (k.mod == KMOD_SHIFT) {
     out += static_cast< unsigned char >(FONT_CHAR_SHIFT);
+  } else {
+    if ((k.mod & KMOD_LSHIFT) != 0) {
+      out += "<L-shift> ";
+    }
+    if ((k.mod & KMOD_RSHIFT) != 0) {
+      out += "<R-shift> ";
+    }
+  }
+
+  if (k.mod == KMOD_CTRL) {
+    out += "<Ctrl> ";
+  } else {
+    if ((k.mod & KMOD_LCTRL) != 0) {
+      out += "<L-ctrl> ";
+    }
+    if ((k.mod & KMOD_RCTRL) != 0) {
+      out += "<R-ctrl> ";
+    }
+  }
+
+  if (k.mod == KMOD_ALT) {
+    out += "<Alt> ";
+  } else {
+    if ((k.mod & KMOD_LALT) != 0) {
+      out += "<L-alt> ";
+    }
+    if ((k.mod & KMOD_RALT) != 0) {
+      out += "<R-alt> ";
+    }
+  }
+
+  if (k.mod == KMOD_GUI) {
+    out += "<Gui> ";
+  } else {
+    if ((k.mod & KMOD_LGUI) != 0) {
+      out += "<L-gui> ";
+    }
+    if ((k.mod & KMOD_RGUI) != 0) {
+      out += "<R-gui> ";
+    }
+  }
+
+  if (k.mod == KMOD_NUM) {
+    out += "<Numpad> ";
+  }
+  if (k.mod == KMOD_CAPS) {
+    out += "<Caps> ";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_LALT) || (k.sym == SDLK_LALT)) {
+    out = "<L-Alt>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_LCTRL) || (k.sym == SDLK_LCTRL)) {
+    out = "<L-Ctrl>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_LEFT) || (k.sym == SDLK_LEFT)) {
+    out = "<Left>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_LGUI) || (k.sym == SDLK_LGUI)) {
+    out = "<L-GUI>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_LSHIFT) || (k.sym == SDLK_LSHIFT)) {
+    out = "<L-Shift>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_RALT) || (k.sym == SDLK_RALT)) {
+    out = "<R-Alt>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_RCTRL) || (k.sym == SDLK_RCTRL)) {
+    out = "<R-Ctrl>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_RGUI) || (k.sym == SDLK_RGUI)) {
+    out = "<R-GUI>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_RIGHT) || (k.sym == SDLK_RIGHT)) {
+    out = "<Right>";
+  }
+
+  if ((k.scancode == SDL_SCANCODE_RSHIFT) || (k.sym == SDLK_RSHIFT)) {
+    out = "<R-Shift>";
+  }
+
+  return out + to_string_ignoring_mods(k);
+}
+
+//
+// Like to_fmt_text_string but plain text output only
+//
+[[nodiscard]] auto to_plain_text_string(const SDL_Keysym &k) -> std::string
+{
+  std::string out;
+
+  if (k.mod == KMOD_SHIFT) {
+    out += "<Shift>";
   } else {
     if ((k.mod & KMOD_LSHIFT) != 0) {
       out += "<L-shift> ";
@@ -1034,7 +1138,7 @@
   auto k2 = sdlk_normalize(b);
 
   if (compiler_unused) {
-    topcon("%s %s %d A [%s] B [%s]\n", __FILE__, __FUNCTION__, __LINE__, to_string(a).c_str(), to_string(b).c_str());
+    topcon("%s %s %d A [%s] B [%s]\n", __FILE__, __FUNCTION__, __LINE__, to_plain_text_string(a).c_str(), to_plain_text_string(b).c_str());
   }
 
   //

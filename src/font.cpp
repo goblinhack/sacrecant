@@ -147,26 +147,41 @@ static auto font_load(const std::string &name) -> Fontp
 
 auto font_reset(Gamep g) -> void
 {
+  log("FONT: reset");
   TRACE();
 
+  if (g_opt_ascii) {
+    log("FONT: use ascii font");
+    font_ui        = font_ui3;
+    UI_FONT_WIDTH  = UI_FONT_ASCII_WIDTH;
+    UI_FONT_HEIGHT = UI_FONT_ASCII_HEIGHT;
+    return;
+  }
+
   if (game_config_font_get(g) == UI_FONT_1) {
+    log("FONT: use font1");
     font_ui        = font_ui1;
     UI_FONT_WIDTH  = UI_FONT_1_WIDTH;
     UI_FONT_HEIGHT = UI_FONT_1_HEIGHT;
   } else if (game_config_font_get(g) == UI_FONT_2) {
+    log("FONT: use font2");
     font_ui        = font_ui2;
     UI_FONT_WIDTH  = UI_FONT_2_WIDTH;
     UI_FONT_HEIGHT = UI_FONT_2_HEIGHT;
   } else {
+    log("FONT: use font3 (ascii)");
     font_ui        = font_ui3;
-    UI_FONT_WIDTH  = UI_FONT_3_WIDTH;
-    UI_FONT_HEIGHT = UI_FONT_3_HEIGHT;
+    UI_FONT_WIDTH  = UI_FONT_ASCII_WIDTH;
+    UI_FONT_HEIGHT = UI_FONT_ASCII_HEIGHT;
+
+    g_opt_ascii = true;
   }
 }
 
 [[nodiscard]] auto font_init(Gamep g) -> bool
 {
-  TRACE();
+  log("FONT: init");
+  TRACE_INDENT();
 
   font_ui1 = font_load("font1");
   font_ui2 = font_load("font2");

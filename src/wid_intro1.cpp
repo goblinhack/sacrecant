@@ -43,7 +43,7 @@ static void wid_intro1_destroy(Gamep g)
     return false;
   }
 
-  auto s = to_string(*key);
+  auto s = to_plain_text_string(*key);
 
   if (s == "<Spc>" || s == "<Ret>" || s == "n" || s == "N") {
     TRACE();
