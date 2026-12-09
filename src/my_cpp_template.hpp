@@ -49,7 +49,7 @@ template < class T, template < typename ELEM, typename ALLOC = std::allocator< E
 
   size_t const sz = eo - so;
   if (! sz) {
-    return *so;
+    return T {}; // do not dereference end() of an empty container
   }
 
   return *(so + (PCG_RAND() % sz));
@@ -62,7 +62,7 @@ template < class T, template < typename ELEM, typename ALLOC = std::allocator< E
 
   size_t const sz = eo - so;
   if (! sz) {
-    return *so;
+    return T {}; // do not dereference end() of an empty container
   }
 
   return *(so + (rand() % sz));

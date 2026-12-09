@@ -592,7 +592,7 @@ auto ptrcheck_alloc(int mtype, const void *ptr, const char *what, int size, cons
 // Check a pointer is valid and if so add it to the ring buffer. If not,
 // return false and avert the MYFREE(), just in case.
 //
-static auto ptrcheck_free_(int mtype, void *ptr, const char *func, const char *file, int line) -> int
+static auto ptrcheck_free_(int mtype, void *ptr, const char *file, const char *func, int line) -> int
 {
   Ptrcheck *pc = nullptr;
 
@@ -607,7 +607,10 @@ static auto ptrcheck_free_(int mtype, void *ptr, const char *func, const char *f
     return 0;
   }
 
-  pc = ptrcheck_verify_pointer(mtype, ptr, file, func, line, 1 /* don't store */);
+  //
+  // The public ptrcheck_free() hands us (file, func), but ptrcheck_verify_pointer() takes (func, file).
+  //
+  pc = ptrcheck_verify_pointer(mtype, ptr, func, file, line, 1 /* don't store */);
   if (pc == nullptr) {
     CROAK("failed to save pointer history");
     return 0;
@@ -650,11 +653,11 @@ static auto ptrcheck_free_(int mtype, void *ptr, const char *func, const char *f
   return 1;
 }
 
-auto ptrcheck_free(int mtype, void *ptr, const char *func, const char *file, int line) -> int
+auto ptrcheck_free(int mtype, void *ptr, const char *file, const char *func, int line) -> int
 {
   ptrcheck_mutex.lock();
   TRACE();
-  auto ret = ptrcheck_free_(mtype, ptr, func, file, line);
+  auto ret = ptrcheck_free_(mtype, ptr, file, func, line);
   ptrcheck_mutex.unlock();
 
   return ret;

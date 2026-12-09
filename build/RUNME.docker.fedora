@@ -33,10 +33,13 @@ docker build \
     -t $DOCKER_IMAGE \
     --file $DOCKER_FILE .
 
-# remove intermediate images with SSH info
-if [[ $? -ne 0 ]]; then
-    docker rmi -f $(docker images -q --filter label=stage=intermediate)
+BUILD_STATUS=$?
 
+# remove intermediate images with SSH info, whether or not the build worked
+docker rmi -f $(docker images -q --filter label=stage=intermediate)
+
+# only run the image if it was built successfully
+if [[ $BUILD_STATUS -eq 0 ]]; then
     # NOTE: needs docker > 19 for --gpus and doesn't seem to work (on macos)
     docker run \
         --rm \

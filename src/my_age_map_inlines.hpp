@@ -13,7 +13,11 @@ static inline void age_map_incr(AgeMap *age, const uint8_t x, const uint8_t y, c
   TRACE_DEBUG();
 
   if (val != 0U) {
-    age->val[ x ][ y ] += val;
+    //
+    // Saturate rather than wrap, else a tile seen 256 times is treated as never seen.
+    //
+    const unsigned int sum = static_cast< unsigned int >(age->val[ x ][ y ]) + val;
+    age->val[ x ][ y ]     = static_cast< uint8_t >(sum > 255U ? 255U : sum);
   } else {
     age->val[ x ][ y ] = val;
   }

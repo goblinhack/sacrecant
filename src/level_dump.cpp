@@ -22,8 +22,11 @@ void level_dump(Gamep g, Levelsp v, Levelp l, int w, int h, const std::string &s
     std::string line;
 
     for (int x = 0; x < w; x++) {
-      auto offset = (w * y) + x;
-      auto c      = s[ offset ];
+      auto offset = static_cast< size_t >((w * y) + x);
+      if (offset >= s.size()) {
+        break;
+      }
+      auto c = s[ offset ];
       if (c != 0) {
         line += c;
       }

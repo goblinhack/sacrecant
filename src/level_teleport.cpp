@@ -11,7 +11,7 @@
 #include "my_types.hpp"
 
 //
-// Handle things interacting with chasms
+// Handle things interacting with teleports
 //
 // This is needed for special cases that do not normally do collision detection e.g.
 // - fire spawned on top of a teleport

@@ -11,7 +11,7 @@ export PATH
 
 PRE=$(mktemp) || exit 1
 PAYLOAD=$(mktemp) || exit 1
-SHELL=$(mktemp) || exit 1
+SHELLTMP=$(mktemp) || exit 1
 POST=$(mktemp) || exit 1
 OUT=$(mktemp) || exit 1
 
@@ -32,10 +32,10 @@ do
 
       sed "1,/begin shell marker${WHICH}/!d" $IN | head -n -1 - > $PRE
       sed "/begin shell marker${WHICH}/,/end shell marker${WHICH}/!d" $IN | grep "\* shell" | sed -e 's/\/\* shell //g' -e 's/\*\/$//g' > $PAYLOAD
-      sed "/begin shell marker${WHICH}/,/end shell marker${WHICH}/!d" $IN | grep "shell" | grep -v "end shell marker${WHICH}" > $SHELL
+      sed "/begin shell marker${WHICH}/,/end shell marker${WHICH}/!d" $IN | grep "shell" | grep -v "end shell marker${WHICH}" > $SHELLTMP
       sed "/end shell marker${WHICH}/,\$!d" $IN | tail -n +2 - > $POST
       cat $PRE > $OUT
-      cat $SHELL >> $OUT
+      cat $SHELLTMP >> $OUT
       sh $PAYLOAD >> $OUT
       echo "  /* end shell marker${WHICH} */" >> $OUT
       cat $POST >> $OUT

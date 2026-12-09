@@ -38,9 +38,15 @@ void thing_is_game_over_set(Gamep g, Levelsp v, Levelp l, Thingp player, bool va
   }
   player->_is_game_over = val;
 
-  if (val) {
-    THING_DBG(g, v, l, player, "reached the final exit");
+  //
+  // Only the transition to game over has side effects. Unsetting must not
+  // award points, kill the player or end the game.
+  //
+  if (! val) {
+    return;
   }
+
+  THING_DBG(g, v, l, player, "reached the final exit");
 
   ThingEvent e {
       .reason     = "escaped the dungeon", //
@@ -49,7 +55,6 @@ void thing_is_game_over_set(Gamep g, Levelsp v, Levelp l, Thingp player, bool va
 
   (void) thing_score_incr(g, v, l, player, 10000);
 
-  thing_is_game_over_set(g, v, l, player);
   thing_dead(g, v, l, player, e);
   thing_anim_init(g, v, l, player, THING_ANIM_TYPE_IDLE);
 

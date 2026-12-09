@@ -19,11 +19,11 @@
 
 #define BITS_PER_SLOT(_array_) (sizeof((_array_)[ 0 ]) * 8)
 
-#define BIT_SET(bit, _array_) ((_array_)[ (bit) / BITS_PER_SLOT(_array_) ] |= ((unsigned) 1 << ((bit) % BITS_PER_SLOT(_array_))))
+#define BIT_SET(bit, _array_) ((_array_)[ (bit) / BITS_PER_SLOT(_array_) ] |= ((uint64_t) 1 << ((bit) % BITS_PER_SLOT(_array_))))
 
-#define BIT_CLR(bit, _array_) ((_array_)[ (bit) / BITS_PER_SLOT(_array_) ] &= ~((unsigned) 1 << ((bit) % BITS_PER_SLOT(_array_))))
+#define BIT_CLR(bit, _array_) ((_array_)[ (bit) / BITS_PER_SLOT(_array_) ] &= ~((uint64_t) 1 << ((bit) % BITS_PER_SLOT(_array_))))
 
-#define BIT_ISSET(bit, _array_) ((_array_)[ (bit) / BITS_PER_SLOT(_array_) ] & ((unsigned) 1 << ((bit) % BITS_PER_SLOT(_array_))))
+#define BIT_ISSET(bit, _array_) ((_array_)[ (bit) / BITS_PER_SLOT(_array_) ] & ((uint64_t) 1 << ((bit) % BITS_PER_SLOT(_array_))))
 
 #define FIRST_BIT_IN_4BIT(_bitarr_)                                                                                                             \
   (((_bitarr_) & 0x0F) ? (((_bitarr_) & 0x03) ? (((_bitarr_) & 0x01) ? 0 : 1) : (((_bitarr_) & 0x04) ? 2 : 3)) : 4)
@@ -60,7 +60,7 @@
   (w) = (0x00ff00ffLU & (w)) + (0x00ff00ffLU & ((w) >> 8));                                                                                     \
   (w) = (0x0000ffffLU & (w)) + (0x0000ffffLU & ((w) >> 16));
 
-static inline auto bitcount(int w) -> int
+static inline auto bitcount(unsigned int w) -> int
 {
   w = (0x55555555LU & w) + (0x55555555LU & (w >> 1));
   w = (0x33333333LU & w) + (0x33333333LU & (w >> 2));

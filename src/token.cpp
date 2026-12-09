@@ -74,9 +74,20 @@ static auto tokens_parse(const char *input, class Tokens *tokens) -> class Token
 
       for (; /*ever*/;) {
         i = *(in++);
+        if (i == '\0') {
+          //
+          // Unterminated quoted string. Stop here, else we would read past the end of the input.
+          //
+          *out++ = i;
+          return tokens;
+        }
         switch (i) {
           case '\\' :
             i = *(in++);
+            if (i == '\0') {
+              *out++ = i; // trailing backslash at the end of the input
+              return tokens;
+            }
             switch (i) {
               case '\"' : i = '\"'; break;
               case '\n' : i = '\n'; break;

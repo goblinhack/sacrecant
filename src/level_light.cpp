@@ -17,12 +17,12 @@ void level_light_calculate_all(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
-  auto *player = thing_player(g);
-  if (player == nullptr) [[unlikely]] {
+  if ((g == nullptr) || (v == nullptr) || (l == nullptr)) [[unlikely]] {
     return;
   }
 
-  if ((g == nullptr) || (v == nullptr) || (l == nullptr)) [[unlikely]] {
+  auto *player = thing_player(g);
+  if (player == nullptr) [[unlikely]] {
     return;
   }
 

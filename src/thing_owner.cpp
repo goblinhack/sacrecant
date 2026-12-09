@@ -42,10 +42,10 @@ void thing_owner_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
     return;
   }
 
-  auto *owner = thing_owner(g, v, l, me);
-  if (owner != nullptr) {
-    ext->owner_id = 0;
-  }
+  //
+  // Clear unconditionally, so a stale id (owner already freed) does not linger.
+  //
+  ext->owner_id = 0;
 }
 
 void thing_owner_set(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp owner)

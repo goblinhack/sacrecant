@@ -80,6 +80,7 @@ void reset_globals()
   g_opt_restarted             = false;
   g_opt_restarted_in_gfx_menu = false;
   g_opt_debug1                = false;
+  g_opt_debug2                = false;
   g_opt_debug3                = false;
   g_opt_tests                 = false;
 

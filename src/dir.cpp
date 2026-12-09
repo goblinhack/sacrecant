@@ -47,7 +47,13 @@
 
   static char buf[ MAXPATHLEN ];
 
-  (void) dospath2unix(getcwd(buf, SIZEOF(buf)));
+  if (getcwd(buf, SIZEOF(buf)) == nullptr) {
+    buf[ 0 ] = '.'; // getcwd failed, so fall back to the relative current dir
+    buf[ 1 ] = '\0';
+    return buf;
+  }
+
+  (void) dospath2unix(buf);
 
   return buf;
 }

@@ -41,7 +41,10 @@ auto spoint::length() const -> float { return (static_cast< float >(sqrt((x * x)
 
 void spoint::unit()
 {
-  short const len = static_cast< int >(sqrt((x * x) + (y * y)));
+  short const len = static_cast< short >(sqrt((x * x) + (y * y)));
+  if (len == 0) {
+    return; // avoid divide by zero for the zero vector
+  }
   x /= len;
   y /= len;
 }

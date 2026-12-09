@@ -124,5 +124,9 @@ auto level_is_boss_final_level_set(Gamep g, Levelsp v, Levelp l, bool val) -> vo
       {false, false, true, false, false}, //
   };
 
+  if ((x < 0) || (y < 0) || (x >= LEVEL_GRID_ACROSS) || (y >= LEVEL_GRID_DOWN)) {
+    return false; // do not index outside the grid
+  }
+
   return valid[ y ][ x ];
 }

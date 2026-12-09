@@ -113,7 +113,11 @@ auto HiScores::place_str(uint32_t score) -> const char *
 
   while (h != hiscores.end()) {
     if (score > h->score) {
-      return which[ h - hiscores.begin() ];
+      auto const index = h - hiscores.begin();
+      if (index >= HiScore::max_displayed) {
+        return ""; // a loaded table can be longer than the number of names we have
+      }
+      return which[ index ];
     }
     h++;
   }
@@ -183,6 +187,11 @@ auto operator>>(std::istream &in, Bits< HiScores & > my) -> std::istream &
   TRACE();
   my.t.hiscores.resize(0);
   in >> bits(my.t.hiscores);
+
+  //
+  // A short or over-long saved table must not leave us with the wrong number of entries.
+  //
+  my.t.hiscores.resize(HiScore::max, HiScore("AAA", "", "", 0, 0));
 
   return in;
 }

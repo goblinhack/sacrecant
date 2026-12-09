@@ -12,6 +12,11 @@
 {
   TRACE();
 
+  if (me == nullptr) {
+    no_thing_pointer();
+    return false;
+  }
+
   auto *tp = thing_tp(me);
 
   FOR_ALL_HOOKS(g, v, l, me, hook)
@@ -34,6 +39,11 @@
 [[nodiscard]] auto thing_is_resistant_to(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEventType val) -> bool
 {
   TRACE();
+
+  if (me == nullptr) {
+    no_thing_pointer();
+    return false;
+  }
 
   auto *tp = thing_tp(me);
 
