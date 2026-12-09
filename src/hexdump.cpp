@@ -33,6 +33,19 @@ void hexdump(const uint8_t *addr, size_t len)
   size_t   i  = 0;
   uint32_t x  = 0;
 
+  //
+  // Restore the stream formatting on every return path, else std::hex and the '0' fill leak into other output.
+  //
+  struct StreamRestore {
+    std::ios_base::fmtflags flags = std::cout.flags();
+    char                    fill  = std::cout.fill();
+    ~StreamRestore()
+    {
+      std::cout.flags(flags);
+      std::cout.fill(fill);
+    }
+  } const stream_restore;
+
   std::cout << std::dec << len << " bytes:" << '\n';
 
   if (! static_cast< bool >(len)) {
@@ -50,7 +63,8 @@ void hexdump(const uint8_t *addr, size_t len)
       /*
        * Skip blank blocks.
        */
-      if (memcmp(pc + i, empty, SIZEOF(empty)) == 0) {
+      // Only compare a whole block, else memcmp reads past the end of the buffer.
+      if (((i + HEX_DUMP_WIDTH) <= len) && (memcmp(pc + i, empty, SIZEOF(empty)) == 0)) {
         i += HEX_DUMP_WIDTH - 1;
         skipping_blanks = 1;
         buf[ 0 ]        = '\0';
