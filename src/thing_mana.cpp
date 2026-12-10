@@ -208,7 +208,12 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
     case -8 : [[fallthrough]];
     case -7 : [[fallthrough]];
     case -6 : [[fallthrough]];
-    case -5 : cost *= 2; break;
+    case -5 :
+      //
+      // Increase by 50%
+      //
+      cost += cost / 2;
+      break;
     case -4 : break;
     case -3 : break;
     case -2 : break;
@@ -222,7 +227,12 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
     case 6 :  [[fallthrough]];
     case 7 :  [[fallthrough]];
     case 8 :  [[fallthrough]];
-    case 9 :  cost /= 2; break;
+    case 9 :
+      //
+      // Decrease by 50%
+      //
+      cost -= cost / 2;
+      break;
   }
 
   if (cost <= 0) {
