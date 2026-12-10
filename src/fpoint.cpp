@@ -44,6 +44,9 @@ auto fpoint::length() const -> float { return (sqrtf((x * x) + (y * y))); }
 void fpoint::unit()
 {
   float const len = sqrtf((x * x) + (y * y));
+  if (len == 0.0F) {
+    return; // the zero vector has no direction. Avoid producing NaNs.
+  }
   x /= len;
   y /= len;
 }
@@ -102,12 +105,18 @@ auto rotate_radians(const fpoint &p, float angle) -> fpoint
 auto normal(const fpoint &p) -> fpoint
 {
   float const length = sqrtf((p.x * p.x) + (p.y * p.y));
+  if (length == 0.0F) {
+    return p;
+  }
   return fpoint(p.x / length, p.y / length);
 }
 
 auto unit(const fpoint &p) -> fpoint
 {
   float const length = sqrtf((p.x * p.x) + (p.y * p.y));
+  if (length == 0.0F) {
+    return p;
+  }
   return fpoint(p.x / length, p.y / length);
 }
 
@@ -211,6 +220,17 @@ auto distance_to_line(fpoint P0, fpoint L0, fpoint L1, float *dist, fpoint *inte
   // Can get the squared distance to avoid this.
   //
   mag = distance(L1, L0);
+
+  if (mag == 0.0F) {
+    //
+    // The "line" is a single point. Avoid dividing by zero.
+    //
+    *dist = distance(P0, L0);
+    if (intersect_out != nullptr) {
+      *intersect_out = L0;
+    }
+    return 0;
+  }
 
   //
   // Project point P onto the line and then calc the dot product.

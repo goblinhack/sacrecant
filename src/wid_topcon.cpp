@@ -155,6 +155,10 @@ static void wid_topcon_log_(std::string s)
 
 void wid_topcon_flush(Gamep g)
 {
+  if (wid_topcon_input_line == nullptr) {
+    return; // nowhere to flush to yet. Keep the lines buffered, rather than scrolling into a null widget.
+  }
+
   TRACE();
   auto iter = wid_topcon_lines.begin();
 
@@ -190,7 +194,9 @@ void wid_topcon_log(const std::string &s)
   }
 
   if (s.empty()) {
-    wid_topcon_scroll(wid_topcon_input_line, "");
+    if (wid_topcon_input_line != nullptr) {
+      wid_topcon_scroll(wid_topcon_input_line, "");
+    }
     return;
   }
 

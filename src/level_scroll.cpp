@@ -166,13 +166,18 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
     max_pixel_scroll_outer = 10 * MAP_SCROLL_EDGE_OUTER_PIXEL;
   }
 
+  //
+  // The outer edge scrolls faster. This used to double max_pixel_scroll_outer in place, so each axis
+  // that hit an outer edge doubled it again and y could end up with a 4x limit when x was also at an edge.
+  //
+  const int max_pixel_scroll_outer_fast = max_pixel_scroll_outer * 2;
+
   if (compiler_unused) {
     topcon("%f..%f..%f..%f", scroll_outer, scroll_inner, 1.0 - scroll_inner, 1.0 - scroll_outer);
   }
   if (x > 1.0 - scroll_outer) {
-    max_pixel_scroll_outer *= 2;
     dx = static_cast< int >((x - (1.0 - scroll_outer)) * v->scroll_speed * 2);
-    dx = std::min(dx, max_pixel_scroll_outer);
+    dx = std::min(dx, max_pixel_scroll_outer_fast);
     dx = std::max(dx, max_pixel_scroll_inner * 2);
     v->pixel_map_at.x += dx;
   } else if (x > 1.0 - scroll_inner) {
@@ -182,9 +187,8 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
   }
 
   if (x < scroll_outer) {
-    max_pixel_scroll_outer *= 2;
     dx = static_cast< int >((scroll_outer - x) * v->scroll_speed * 2);
-    dx = std::min(dx, max_pixel_scroll_outer);
+    dx = std::min(dx, max_pixel_scroll_outer_fast);
     dx = std::max(dx, max_pixel_scroll_inner * 2);
     v->pixel_map_at.x -= dx;
   } else if (x < scroll_inner) {
@@ -194,9 +198,8 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
   }
 
   if (y > 1.0 - scroll_outer) {
-    max_pixel_scroll_outer *= 2;
     dy = static_cast< int >((y - (1.0 - scroll_outer)) * v->scroll_speed * 2);
-    dy = std::min(dy, max_pixel_scroll_outer);
+    dy = std::min(dy, max_pixel_scroll_outer_fast);
     dy = std::max(dy, max_pixel_scroll_inner * 2);
     v->pixel_map_at.y += dy;
   } else if (y > 1.0 - scroll_inner) {
@@ -206,9 +209,8 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
   }
 
   if (y < scroll_outer) {
-    max_pixel_scroll_outer *= 2;
     dy = static_cast< int >((scroll_outer - y) * v->scroll_speed * 2);
-    dy = std::min(dy, max_pixel_scroll_outer);
+    dy = std::min(dy, max_pixel_scroll_outer_fast);
     dy = std::max(dy, max_pixel_scroll_inner * 2);
     v->pixel_map_at.y -= dy;
   } else if (y < scroll_inner) {

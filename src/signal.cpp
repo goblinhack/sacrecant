@@ -58,6 +58,11 @@ static void debug_crash_handler(int sig)
     return;
   }
 
+  //
+  // readlink() does not nul terminate
+  //
+  prog_name[ ret ] = '\0';
+
   if ((size_t) ret >= max_path) {
     ERR("debug_crash_handler: symlink too long");
     return;

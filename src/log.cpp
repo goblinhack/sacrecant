@@ -302,7 +302,7 @@ static void topcon_(const char *fmt, va_list args)
   char ts[ MAXLONGSTR / 2 ];
   int  len = 0;
 
-  get_timestamp(ts, MAXLONGSTR);
+  get_timestamp(ts, SIZEOF(ts)); // the buffer is only MAXLONGSTR / 2
   snprintf(buf, SIZEOF(buf) - 1, "%s", ts);
   len = static_cast< int >(strlen(buf));
   if (fmt != nullptr) {

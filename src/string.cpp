@@ -43,7 +43,11 @@ void string_remove_trailing_chars(std::string &str, const char charToRemove)
 void string_remove_leading_chars(std::string &str, const char charToRemove)
 {
   TRACE();
-  str.erase(0, std::min(str.find_first_not_of(charToRemove), str.size() - 1));
+  //
+  // find_first_not_of returns npos if the string is empty or only has the char, in which case erase removes it all.
+  // The old min(..., size() - 1) left one character behind and underflowed for an empty string.
+  //
+  str.erase(0, str.find_first_not_of(charToRemove));
 }
 
 [[nodiscard]] auto string_is_regexp(std::string_view in) -> bool
@@ -269,8 +273,8 @@ void string_copy(std::span< char > dst, std::string_view src)
   bool        word_start = true;
   while (c < e) {
     if (word_start) {
-      if (islower(*c) != 0) {
-        *c = toupper(*c);
+      if (islower(static_cast< unsigned char >(*c)) != 0) {
+        *c = static_cast< char >(toupper(static_cast< unsigned char >(*c)));
       }
       word_start = false;
     } else if (*c == ' ') {
@@ -297,8 +301,8 @@ void string_copy(std::span< char > dst, std::string_view src)
   bool        word_start = true;
   while (c < e) {
     if (word_start) {
-      if (islower(*c) != 0) {
-        *c = toupper(*c);
+      if (islower(static_cast< unsigned char >(*c)) != 0) {
+        *c = static_cast< char >(toupper(static_cast< unsigned char >(*c)));
       }
       word_start = false;
     }
@@ -342,8 +346,11 @@ void string_replace(std::string &input, const std::string &pattern, const std::s
     *t++ = *c++;
   }
 
-  if (c == eo_tmp) {
-    ERR("thing template name %s is too long", tmp);
+  if (t >= eo_tmp) {
+    //
+    // The name filled the buffer. There is no room for the terminating nul, so do not write it.
+    //
+    ERR("thing template name is too long");
     return nullptr;
   }
 

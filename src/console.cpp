@@ -30,6 +30,7 @@ static inline void term_puts_fg(uint8_t a)
 
   if (a >= ARRAY_SIZE(data)) {
     ERR("terminal overflow");
+    return; // do not index past the end of the table
   }
 
   fputs(data[ a ], stdout);

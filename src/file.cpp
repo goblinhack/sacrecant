@@ -202,7 +202,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
   FILE   *file = nullptr;
   uint8_t rc   = 0;
 
-  file = fopen(filename, "w");
+  file = fopen(filename, "wb"); // binary, else Windows translates newlines in the data
   if (file == nullptr) {
     ERR("failed to open file \"%s\" for writing: %s\n", filename, strerror(errno));
     return -1;

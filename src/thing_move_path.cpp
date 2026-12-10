@@ -129,11 +129,11 @@ void thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me)
     return false;
   }
 
+  //
+  // Peek must not modify the path. It used to shift the points down without shrinking the size, which dropped
+  // the first step of the path and duplicated the last.
+  //
   out = ext->move_path.points[ 0 ];
-
-  for (int index = 0; index < ext->move_path.size - 1; index++) {
-    ext->move_path.points[ index ] = ext->move_path.points[ index + 1 ];
-  }
 
   move_confirmed = ext->move_path.confirmed;
 

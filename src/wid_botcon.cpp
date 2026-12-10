@@ -146,6 +146,10 @@ static void wid_botcon_log_(const std::string &s)
 
 void wid_botcon_flush(Gamep g)
 {
+  if (wid_botcon_input_line == nullptr) {
+    return; // nowhere to flush to yet. Keep the lines buffered, rather than scrolling into a null widget.
+  }
+
   TRACE();
   auto iter = wid_botcon_lines.begin();
 
@@ -181,7 +185,9 @@ void wid_botcon_log(const std::string &s)
   }
 
   if (s.empty()) {
-    wid_botcon_scroll(wid_botcon_input_line, "");
+    if (wid_botcon_input_line != nullptr) {
+      wid_botcon_scroll(wid_botcon_input_line, "");
+    }
     return;
   }
 

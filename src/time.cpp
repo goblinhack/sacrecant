@@ -150,7 +150,7 @@ void get_timestamp(char *buf, int len)
 {
 #ifdef ENABLE_LOG_TIMESTAMPS
   char tmp[ MAXSTR ];
-  string_timestamp(tmp, len);
+  string_timestamp(tmp, SIZEOF(tmp)); // not len, which can be larger than tmp
   snprintf(buf, len, "%s %s", timestamp().c_str(), tmp);
 #else
   (void) timestamp(buf, len);
