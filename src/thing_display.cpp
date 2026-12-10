@@ -206,19 +206,6 @@ static void thing_display_apply_submerged_pct(Gamep g, spoint &tl, spoint &br, T
   // Do the same for the texture.
   //
   y2 -= (y2 - y1) * obj_pct_submerged;
-
-  //
-  // Now shift the tile down so it looks as if it is on the waterline.
-  //
-  tl.y += removed;
-  br.y += removed;
-
-  //
-  // Move the thing into the middle of the water, else in a single water tile, the player is at
-  // the bottom of the water tile and looks odd.
-  //
-  tl.y -= removed / 2;
-  br.y -= removed / 2;
 }
 
 void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp_maybe_null, Thingp t_maybe_null, spoint &tl, spoint &br,

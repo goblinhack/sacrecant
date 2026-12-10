@@ -22,9 +22,6 @@
 #include "my_ui.hpp"
 
 #include <cmath>
-
-#include <cmath>
-
 #include <cstdint>
 #include <cstring>
 #include <string>
