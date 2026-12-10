@@ -61,8 +61,5 @@ void MYFREE_(void *ptr, const char *file, const char *func, int line)
     (void) ptrcheck_free(MTYPE_MISC, ptr, file, func, line);
   }
 
-  // callstack_dump();
-  g_memory_allocated++;
-
   free(ptr);
 }
