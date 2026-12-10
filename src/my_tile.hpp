@@ -99,13 +99,10 @@ auto tile_load(const char *, uint32_t width, uint32_t height, int nargs, ...) ->
 auto tile_from_fbo(Gamep g, FboEnum fbo) -> void;
 auto tile_load_arr(const char *file, const char *alias, uint32_t w, uint32_t h, int nargs, const char *arr[]) -> void;
 
-auto tile_blit_apply_submerge_pct(Gamep g, spoint &tl, spoint &br, Tilep tile, float &x1, float &x2, float &y1, float &y2, float percent)
-    -> void;
 void tile_load_arr_sprites(const char *file, const char *alias, uint32_t tile_width, uint32_t tile_height, int nargs, const char *arr[],
                            int gl_mode = GL_NEAREST);
 
-auto tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br,
-               const color &c) -> void;
+auto tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;
 
 auto tile_blit(Tilep &tile, spoint tl, spoint br, const color &c) -> void;
 auto tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, spoint tl, spoint br, const color &c) -> void;

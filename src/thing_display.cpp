@@ -23,6 +23,7 @@
 #include "my_time.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+#include "my_ui.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -46,6 +47,151 @@ void tp_display_init(Tpp tp)
   } else {
     //    tp_err(tp, "neither blit on_ground or centered are set");
   }
+}
+
+void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl,
+                             const spoint br, FboEnum fbo, const color &c)
+{
+  TRACE_DEBUG();
+
+  if (g_opt_ascii) {
+    if (tile_ascii_is_set(tile)) {
+      float const tex_width   = br.x - tl.x;
+      float const font_aspect = static_cast< float >(UI_FONT_WIDTH) / static_cast< float >(UI_FONT_HEIGHT);
+      float       diff        = tex_width - (tex_width * font_aspect);
+
+      spoint ntl = tl;
+      spoint nbr = br;
+
+      diff /= 2;
+      ntl.x += static_cast< int >(diff);
+      nbr.x -= static_cast< int >(diff);
+
+      const auto bg_char = tile_ascii_bg_char(tile);
+      if (bg_char != 0) {
+        auto *bg_tile = font_ui->font_get_tile(bg_char);
+        if (bg_tile != nullptr) {
+          auto col = tile_ascii_bg_color(tile);
+
+          float bg_x1 = {};
+          float bg_x2 = {};
+          float bg_y1 = {};
+          float bg_y2 = {};
+
+          tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
+
+          //
+          // Some tiles like walls, we want to darken the colors to add interest
+          //
+          if (tile_ascii_bg_color_darken(tile)) {
+            col   = color_change_hue(col, 20);
+            col.a = 255;
+
+            const int      max_color_darken_idx = 1000;
+            static uint8_t color_darken_value[ max_color_darken_idx ];
+
+            auto idx = (p.x + p.y) % max_color_darken_idx;
+            if (color_darken_value[ idx ] == 0) {
+              color_darken_value[ idx ] = OS_RANDOM_RANGE(0, 100);
+            }
+
+            auto color_darken = color_darken_value[ idx ];
+            if (col.r > color_darken) {
+              col.r -= color_darken;
+            }
+            if (col.g > color_darken) {
+              col.g -= color_darken;
+            }
+            if (col.b > color_darken) {
+              col.b -= color_darken;
+            }
+          }
+
+          tile_blit(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, col);
+        }
+      }
+
+      {
+        const auto col     = tile_ascii_fg_color(tile);
+        const auto fg_char = tile_ascii_fg_char(tile);
+        if (fg_char != 0) {
+          tile = font_ui->font_get_tile(fg_char);
+        }
+
+        if (color_eq(c, WHITE)) {
+          tile_blit(tile, x1, x2, y1, y2, ntl, nbr, col);
+        } else {
+          tile_blit(tile, x1, x2, y1, y2, ntl, nbr, c);
+        }
+        return;
+      }
+    }
+  }
+
+  tile_blit(tile, x1, x2, y1, y2, tl, br, c);
+}
+
+//
+// Shift the coordinates of a tile by a given percentage, so the bottom is
+// trimmed and looks submerged.
+//
+static void thing_display_apply_submerged_pct(Gamep g, spoint &tl, spoint &br, Tilep /*tile*/, float & /*x1*/, float & /*x2*/, float &y1,
+                                              float &y2, float percent)
+{
+  TRACE_DEBUG();
+
+  //
+  // This is the height of the water tile in pixels
+  //
+  auto        one_pix_height                   = game_map_single_pix_size_get(g);
+  float const water_tile_full_height_in_pixels = one_pix_height * TILE_HEIGHT;
+
+  //
+  // This is how deep the water is in pixels
+  //
+  auto pc                    = percent / 100.0F;
+  auto water_depth_in_pixels = static_cast< int >(pc * water_tile_full_height_in_pixels);
+
+  //
+  // Round the depth to the nearest whole pixel
+  //
+  water_depth_in_pixels -= water_depth_in_pixels % one_pix_height;
+
+  //
+  // The object is submerged based on the depth of the water e.g. 24% submerged.
+  //
+  auto obj_pct_submerged = (water_depth_in_pixels / water_tile_full_height_in_pixels);
+
+  //
+  // Therefore if the object is taller than the water, we need to scale the pct down.
+  // e.g. if the thing is 2 tiles tall, then the 24% becomes 12% submerged.
+  // This way short and tall things are submerged only by the depth of the hole they stand in.
+  //
+  obj_pct_submerged *= (water_tile_full_height_in_pixels / (br.y - tl.y));
+
+  //
+  // Remove the submerged part of the tile from the co-ordinates
+  //
+  auto removed = static_cast< int >((br.y - tl.y) * obj_pct_submerged);
+  br.y -= removed;
+
+  //
+  // Do the same for the texture.
+  //
+  y2 -= (y2 - y1) * obj_pct_submerged;
+
+  //
+  // Now shift the tile down so it looks as if it is on the waterline.
+  //
+  tl.y += removed;
+  br.y += removed;
+
+  //
+  // Move the thing into the middle of the water, else in a single water tile, the player is at
+  // the bottom of the water tile and looks odd.
+  //
+  tl.y -= removed / 2;
+  br.y -= removed / 2;
 }
 
 void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp_maybe_null, Thingp t_maybe_null, spoint &tl, spoint &br,
@@ -284,7 +430,7 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
 // Show an outline if obscured? e.g. foliage and the player hiding in it
 //
 [[nodiscard]] static auto thing_display_invisible(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp t_maybe_null, spoint tl, spoint br,
-                                                  Tilep tile, float x1, float x2, float y1, float y2, color fg) -> bool
+                                                  Tilep tile, float x1, float x2, float y1, float y2, FboEnum fbo, color fg) -> bool
 {
   TRACE_DEBUG();
 
@@ -306,7 +452,7 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
     return true;
   }
 
-  tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fg);
+  thing_display_tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
   color const c = BLUE;
   tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, c);
 
@@ -317,7 +463,7 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
 // Show an outline if obscured? e.g. foliage and the player hiding in it
 //
 [[nodiscard]] static auto thing_display_hidden(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp t_maybe_null, spoint tl, spoint br,
-                                               Tilep tile, float x1, float x2, float y1, float y2, color fg) -> bool
+                                               Tilep tile, float x1, float x2, float y1, float y2, FboEnum fbo, color fg) -> bool
 {
   TRACE_DEBUG();
 
@@ -335,7 +481,7 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
 
   if (thing_is_blit_when_obscured_faded(t_maybe_null)) {
     fg.a = h;
-    tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fg);
+    thing_display_tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
   } else if (thing_is_blit_when_obscured_outline(t_maybe_null)) {
     color c = WHITE;
     c.a     = h;
@@ -373,11 +519,11 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tp
       //
       // Hidden things need to be shown on top of walls or foliage
       //
-      if (thing_display_invisible(g, v, l, p, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fg)) {
+      if (thing_display_invisible(g, v, l, p, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg)) {
         return;
       }
 
-      if (thing_display_hidden(g, v, l, p, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fg)) {
+      if (thing_display_hidden(g, v, l, p, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg)) {
         return;
       }
 
@@ -482,7 +628,7 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tp
     }
   }
 
-  tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fg);
+  thing_display_tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
 }
 
 //
@@ -565,7 +711,7 @@ static void thing_low_health(spoint tl, spoint br, Tilep tile, float x1, float x
 }
 
 static void thing_levitating_shadow(Gamep g, Levelsp v, Levelp l, const bpoint &p, spoint tl, spoint br, Tilep tile, float x1, float x2,
-                                    float y1, float y2)
+                                    float y1, float y2, FboEnum fbo)
 {
   TRACE_DEBUG();
 
@@ -587,7 +733,7 @@ static void thing_levitating_shadow(Gamep g, Levelsp v, Levelp l, const bpoint &
   color fg = BLACK;
   fg.a     = 150;
 
-  tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fg);
+  thing_display_tile_blit(g, v, l, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
 }
 
 static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
@@ -649,7 +795,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
       if (! thing_is_dead(t_maybe_null)) {
         if (! thing_is_boss(t_maybe_null)) {
           if (fbo == FBO_MAP_FG) {
-            thing_levitating_shadow(g, v, l, p, tl, br, tile, x1, x2, y1, y2);
+            thing_levitating_shadow(g, v, l, p, tl, br, tile, x1, x2, y1, y2, fbo);
           }
           thing_levitating_bounce(tl, br, tile);
         }
@@ -887,7 +1033,7 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
         if (thing_is_reeds(t_maybe_null)) {
           thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
         } else {
-          tile_blit_apply_submerge_pct(g, tl, br, tile, x1, x2, y1, y2, submerged_pct);
+          thing_display_apply_submerged_pct(g, tl, br, tile, x1, x2, y1, y2, submerged_pct);
           thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
         }
 
