@@ -652,7 +652,7 @@ static void level_display_fbo(Gamep g, Levelsp v, Levelp level_above, Levelp l, 
     //
     // Blit the cursor if needed
     //
-    if (fbo == FBO_MAP_FG_OVERLAY) {
+    if ((fbo == FBO_MAP_ASCII_BG) || (fbo == FBO_MAP_FG_OVERLAY)) {
       if (wid_over == nullptr) {
         switch (game_state(g)) {
           case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
@@ -717,20 +717,22 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
     // sdl_fbo_dump(g, FBO_MAP_BG_PREVIOUSLY_SEEN_TILES, "FBO_MAP_BG_PREVIOUSLY_SEEN_TILES");
   }
 
-  level_display_fbo(g, v, level_above, l, FBO_MAP_BG_FLOOR_WATER_LAVA);
-  // sdl_fbo_dump(g, FBO_MAP_BG_FLOOR_WATER_LAVA, "FBO_MAP_BG_FLOOR_WATER_LAVA");
+  if (g_opt_ascii) {
+    level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_BG);
+    // sdl_fbo_dump(g, FBO_MAP_ASCII_BG, "FBO_MAP_ASCII_BG");
+    //
+    level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_FG);
+    // sdl_fbo_dump(g, FBO_MAP_ASCII_FG, "FBO_MAP_ASCII_FG");
+  } else {
+    level_display_fbo(g, v, level_above, l, FBO_MAP_BG_FLOOR_WATER_LAVA);
+    // sdl_fbo_dump(g, FBO_MAP_BG_FLOOR_WATER_LAVA, "FBO_MAP_BG_FLOOR_WATER_LAVA");
 
-  level_display_fbo(g, v, level_above, l, FBO_MAP_LAVA_OVERLAY);
-  // sdl_fbo_dump(g, FBO_MAP_LAVA_OVERLAY, "FBO_MAP_LAVA_OVERLAY");
+    level_display_fbo(g, v, level_above, l, FBO_MAP_LAVA_OVERLAY);
+    // sdl_fbo_dump(g, FBO_MAP_LAVA_OVERLAY, "FBO_MAP_LAVA_OVERLAY");
 
-  level_display_fbo(g, v, level_above, l, FBO_MAP_FG);
-  // sdl_fbo_dump(g, FBO_MAP_FG, "FBO_MAP_FG");
-
-  level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_BG);
-  // sdl_fbo_dump(g, FBO_MAP_ASCII_BG, "FBO_MAP_ASCII_BG");
-  //
-  level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_FG);
-  // sdl_fbo_dump(g, FBO_MAP_ASCII_FG, "FBO_MAP_ASCII_FG");
+    level_display_fbo(g, v, level_above, l, FBO_MAP_FG);
+    // sdl_fbo_dump(g, FBO_MAP_FG, "FBO_MAP_FG");
+  }
 
   if (level_above == nullptr) {
     level_display_fbo(g, v, level_above, l, FBO_MAP_FG_OVERLAY);
@@ -980,12 +982,18 @@ void level_display(Gamep g, Levelsp v, Levelp l)
     //
     level_anim(g, v, l);
   } else {
-    //
-    // Get the next level for falling into and displaying under chasms.
-    //
-    auto *level_below = level_select_get_next_level_down(g, v, l);
-    if (level_below != nullptr) {
-      level_display_fbos(g, v, l, level_below);
+    if (g_opt_ascii) {
+      //
+      // Showing the level below is too hard to see
+      //
+    } else {
+      //
+      // Get the next level for falling into and displaying under chasms.
+      //
+      auto *level_below = level_select_get_next_level_down(g, v, l);
+      if (level_below != nullptr) {
+        level_display_fbos(g, v, l, level_below);
+      }
     }
   }
 
