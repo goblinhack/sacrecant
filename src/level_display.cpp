@@ -399,9 +399,8 @@ static void level_display_thing(Gamep g, Levelsp v, Levelp l, const bpoint &p, T
       }
       break;
 
-    case FBO_MAP_ASCII_BG :
+    case FBO_MAP_ASCII_BG :   break;
     case FBO_MAP_ASCII_FG :   break;
-
     case FBO_MAP_FG_OVERLAY : break;
     default :                 break;
   }

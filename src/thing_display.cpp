@@ -126,27 +126,27 @@ void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tile
         const auto fg_char = tile_ascii_fg_char(tile);
         if (fg_char != 0) {
           tile = font_ui->font_get_tile(fg_char);
-        }
 
-        if (game_request_to_display_dry_run_get(g)) {
-          //
-          // Save the topmost fg tile
-          //
-          thing_tile_map[ tl ] = tile;
-          return;
-        } else {
-          //
-          // Only show the top fg tile
-          //
-          if (thing_tile_map[ tl ] != tile) {
+          if (game_request_to_display_dry_run_get(g)) {
+            //
+            // Save the topmost fg tile
+            //
+            thing_tile_map[ tl ] = tile;
             return;
+          } else {
+            //
+            // Only show the top fg tile
+            //
+            if (thing_tile_map[ tl ] != tile) {
+              return;
+            }
           }
-        }
 
-        if (color_eq(c, WHITE)) {
-          tile_blit(tile, x1, x2, y1, y2, ntl, nbr, col);
-        } else {
-          tile_blit(tile, x1, x2, y1, y2, ntl, nbr, c);
+          if (color_eq(c, WHITE)) {
+            tile_blit(tile, x1, x2, y1, y2, ntl, nbr, col);
+          } else {
+            tile_blit(tile, x1, x2, y1, y2, ntl, nbr, c);
+          }
         }
         return;
       }
