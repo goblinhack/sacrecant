@@ -25,7 +25,7 @@
   //  log("to_string: thing id %08" PRIX32 "", me->id);
 
   auto *tp = thing_tp(me);
-  if (me == nullptr) {
+  if (tp == nullptr) {
     no_tp_pointer();
     return "<no tp>";
   }
@@ -159,7 +159,7 @@
     s += "'";
   }
 
-  if (e.damage != THING_EVENT_NONE) {
+  if (e.event_type != THING_EVENT_NONE) {
     s += " e:";
     s += ThingEventType_to_string(e.event_type);
   }
@@ -254,10 +254,10 @@
       s += "levitated";
       break;
     case THING_EVENT_EATEN : //
-      s += "used";
+      s += "eaten";
       break;
     case THING_EVENT_USED : //
-      s += "eaten";
+      s += "used";
       break;
     case THING_EVENT_THROWN : //
       s += "thrown";

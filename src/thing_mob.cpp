@@ -441,7 +441,7 @@ void thing_mob_warp_minions_to(Gamep g, Levelsp v, Levelp old_level, Levelp new_
     auto offset  = thing_at(g, v, old_level, minion) - from;
     auto warp_to = to + offset;
 
-    if (is_oob(warp_to) || ! thing_warp_to(g, v, new_level, minion, to)) {
+    if (is_oob(warp_to) || ! thing_warp_to(g, v, new_level, minion, warp_to)) { // keep the minion's offset from the mob
       ThingEvent e {
           .reason     = "by warping",                 //
           .event_type = THING_EVENT_LIFESPAN_EXPIRED, //

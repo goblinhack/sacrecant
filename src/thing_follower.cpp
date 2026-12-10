@@ -152,8 +152,9 @@
   //
   // Look at tiles surrounding the leader for somewhere to wander to
   //
-  target.x = dmap_goal.x - radius + PCG_RANDOM_RANGE(0, radius * 2);
-  target.y = dmap_goal.y - radius + PCG_RANDOM_RANGE(0, radius * 2);
+  // Inclusive, so the candidates are symmetric about the goal (-radius .. +radius).
+  target.x = dmap_goal.x - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2);
+  target.y = dmap_goal.y - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2);
 
   if (is_oob_or_border(target)) [[unlikely]] {
     return false;

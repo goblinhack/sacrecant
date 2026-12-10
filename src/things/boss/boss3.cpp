@@ -128,7 +128,6 @@ static bool tp_boss3_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         // Get a stinger
         //
         auto which_stinger  = PCG_RANDOM_RANGE(0, stingers.size());
-        auto stinger_offset = stingers[ which_stinger ];
 
         //
         // Check it has not fired already
@@ -158,8 +157,9 @@ static bool tp_boss3_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Swap the position if the boss is facing a different direction
         //
+        auto stinger_offset = stingers[ which_stinger ]; // after the loop above, so a re-rolled stinger is used
         if (thing_is_dir_left(attacker) || thing_is_dir_tl(attacker) || thing_is_dir_bl(attacker)) {
-          std::swap(stinger_offset.x, stinger_offset.x);
+          stinger_offset.x = -stinger_offset.x; // mirror. This was a swap of x with itself, which did nothing
         }
 
         THING_DBG(g, v, l, attacker, "stinger #%d fire", beam);

@@ -107,8 +107,7 @@ static bool tp_boss1_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Get an eyestalk
         //
-        auto which_eyestalk  = PCG_RANDOM_RANGE(0, eyestalks.size());
-        auto eyestalk_offset = eyestalks[ which_eyestalk ];
+        auto which_eyestalk = PCG_RANDOM_RANGE(0, eyestalks.size());
 
         //
         // Check it has not fired already
@@ -138,8 +137,13 @@ static bool tp_boss1_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Swap the position if the boss is facing a different direction
         //
+        //
+        // Pick the offset only now, after avoiding an eyestalk that already fired. It used to be read before
+        // that loop, so a re-rolled eyestalk was ignored and both beams could come from the same one.
+        //
+        auto eyestalk_offset = eyestalks[ which_eyestalk ];
         if (thing_is_dir_left(attacker) || thing_is_dir_tl(attacker) || thing_is_dir_bl(attacker)) {
-          std::swap(eyestalk_offset.x, eyestalk_offset.x);
+          eyestalk_offset.x = -eyestalk_offset.x; // mirror. This was a swap of x with itself, which did nothing
         }
 
         THING_DBG(g, v, l, attacker, "eyestalk #%d fire", beam);

@@ -183,7 +183,7 @@ static bool tp_boss5_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         // Swap the position if the boss is facing a different direction
         //
         if (thing_is_dir_left(attacker) || thing_is_dir_tl(attacker) || thing_is_dir_bl(attacker)) {
-          std::swap(source_offset.x, source_offset.x);
+          source_offset.x = -source_offset.x; // mirror. This was a swap of x with itself, which did nothing
         }
 
         THING_DBG(g, v, l, attacker, "source #%d fire", beam);

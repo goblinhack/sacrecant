@@ -93,7 +93,7 @@ void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tile
             // Some tiles like walls, we want to darken the colors to add interest
             //
             if (tile_ascii_bg_color_darken(tile)) {
-              col   = color_change_hue(col, 4);
+              col   = color_change_hue(col, 10);
               col.a = 255;
 
               const int      max_color_darken_idx = MAP_WIDTH * MAP_HEIGHT;
@@ -101,7 +101,7 @@ void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tile
 
               auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_darken_idx;
               if (color_darken_value[ idx ] == 0) {
-                color_darken_value[ idx ] = OS_RANDOM_RANGE(0, 20);
+                color_darken_value[ idx ] = OS_RANDOM_RANGE(0, 40);
               }
 
               auto color_darken = color_darken_value[ idx ];

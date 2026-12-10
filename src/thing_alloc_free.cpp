@@ -258,11 +258,15 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
   //
   // Create the final ID with some rando entropy
   //
-  thing_id_entropy++;
-  if (thing_id_entropy == 0U) {
+  //
+  // Step the entropy once, skipping zero as seen by the id's (narrower) entropy field. Stepping it twice per
+  // allocation meant only every other value was ever used, and zero could still be produced.
+  //
+  do {
     thing_id_entropy++;
-  }
-  id.c.entropy = ++thing_id_entropy;
+  } while ((thing_id_entropy & ((1U << THING_ENTROPY_BITS) - 1U)) == 0U);
+
+  id.c.entropy = thing_id_entropy;
 
   //
   // The thing has the full ID, including entropy

@@ -512,7 +512,7 @@ void thing_leader_warp_followers_to(Gamep g, Levelsp v, Levelp old_level, Levelp
     auto offset  = thing_at(g, v, old_level, follower) - from;
     auto warp_to = to + offset;
 
-    if (is_oob(warp_to) || ! thing_warp_to(g, v, new_level, follower, to)) {
+    if (is_oob(warp_to) || ! thing_warp_to(g, v, new_level, follower, warp_to)) { // keep the follower's offset from the leader
       ThingEvent e {
           .reason     = "by warping",                 //
           .event_type = THING_EVENT_LIFESPAN_EXPIRED, //
