@@ -61,37 +61,29 @@ static auto tp_cursor_path_display_get_tile_info(Gamep g, Levelsp v, Levelp l, c
 
   auto *tile = tile_find_mand("cursor_path.nopath");
   {
-    color c = GRAY20;
-    c.a     = 200;
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, GRAY20);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_NOPATH, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_path.normal");
-    color c = GRAY70;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_path.normal");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, GRAY30);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_NORMAL, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_path.warning");
-    color c = ORANGE;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_path.warning");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, ORANGE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_WARNING, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_path.hazard");
-    color c = RED;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_path.hazard");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_HAZARD, tile);
   }
 

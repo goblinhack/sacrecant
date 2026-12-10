@@ -133,64 +133,50 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
 
   auto *tile = tile_find_mand("cursor_at.nopath");
   {
-    color c = GRAY;
-    c.a     = 200;
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, GRAY30);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_NOPATH, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_at.normal");
-    color c = GREEN;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_at.normal");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, GREEN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_NORMAL, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_at.warning");
-    color c = ORANGE;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_at.warning");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, ORANGE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_WARNING, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_at.hazard");
-    color c = RED;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_at.hazard");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_HAZARD, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_at.target");
-    color c = GREEN;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_at.target");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, GREEN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_TARGET, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_at.target_cannot_see");
-    color c = GRAY;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_at.target_cannot_see");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, GRAY20);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_TARGET_CANNOT_SEE, tile);
   }
 
   {
-    tile    = tile_find_mand("cursor_at.target_out_of_range");
-    color c = RED;
-    c.a     = 200;
+    tile = tile_find_mand("cursor_at.target_out_of_range");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_TARGET_OUT_OF_RANGE, tile);
   }
 
