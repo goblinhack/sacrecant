@@ -1006,7 +1006,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_animated_sync_first(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_argusul(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_ascii_floor_tile(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_unused82(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_attackable_by_monst(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_attackable_by_player(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_auto_wear(Thingp t) -> bool;
@@ -1150,7 +1150,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_grass(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_grouped_thing(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_haunt(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_hide_ascii_floor_tile(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_hit_decr(Gamep g, Levelsp v, Levelp l, Thingp t, int val = 1) -> int;
 [[nodiscard]] auto thing_is_hit_incr(Gamep g, Levelsp v, Levelp l, Thingp t, int val = 1) -> int;
 [[nodiscard]] auto thing_is_hook(Thingp t) -> bool;
@@ -1790,6 +1790,7 @@ auto thing_vision_reset(Gamep g, Levelsp v, Levelp l, Thingp t) -> void;
 auto thing_water_handle(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto tp_collision_init(Tpp tp) -> void;
 auto tp_display_init(Tpp tp) -> void;
+void thing_display_reset(Gamep g, Levelsp v, Levelp l);
 auto tp_temperature_init(Tpp tp) -> void;
 auto wid_set_thing_context(Gamep g, Levelsp v, Widp w, Thingp t) -> void;
 auto wid_set_tp_context(Gamep g, Widp w, Tpp t) -> void;

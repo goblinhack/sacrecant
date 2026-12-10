@@ -313,7 +313,6 @@ static void tp_boss4_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
   tp_flag_set(tp, is_ethereal);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_levitating);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_memory_ext);

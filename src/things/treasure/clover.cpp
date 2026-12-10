@@ -56,7 +56,6 @@ static auto tp_clover_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_droppable);
   tp_flag_set(tp, is_flat);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_inventory_item);
   tp_flag_set(tp, is_item_mergeable);
   tp_flag_set(tp, is_item);

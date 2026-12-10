@@ -85,7 +85,6 @@ static bool tp_minotorte_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
   tp_flag_set(tp, is_droppable);
   tp_flag_set(tp, is_edible);
   tp_flag_set(tp, is_flat);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_inventory_item);
   tp_flag_set(tp, is_item_mergeable);
   tp_flag_set(tp, is_item);

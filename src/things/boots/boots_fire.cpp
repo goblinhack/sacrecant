@@ -69,7 +69,6 @@ static bool tp_boots_fire_on_use(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp
   tp_flag_set(tp, is_collision_circle_large);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_droppable);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_inventory_item);
   tp_flag_set(tp, is_item);
   tp_flag_set(tp, is_leather);

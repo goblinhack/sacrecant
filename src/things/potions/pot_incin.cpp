@@ -180,7 +180,6 @@ static void tp_pot_incin_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
   tp_flag_set(tp, is_droppable);
   tp_flag_set(tp, is_flammable); // easily catches fire
   tp_flag_set(tp, is_glass);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_inventory_item);
   tp_flag_set(tp, is_item_mergeable);
   tp_flag_set(tp, is_item);

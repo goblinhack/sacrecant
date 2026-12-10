@@ -720,7 +720,20 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
   if (g_opt_ascii) {
     level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_BG);
     // sdl_fbo_dump(g, FBO_MAP_ASCII_BG, "FBO_MAP_ASCII_BG");
+
     //
+    // Prepare for drawing all things into the fbo
+    //
+    thing_display_reset(g, v, l);
+
+    //
+    // Used for ascii mode as we need to draw the level twice, once to see what tiles we
+    // need and then again for the actual tile display.
+    //
+    game_request_to_display_dry_run_set(g);
+    level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_FG);
+    game_request_to_display_dry_run_unset(g);
+
     level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_FG);
     // sdl_fbo_dump(g, FBO_MAP_ASCII_FG, "FBO_MAP_ASCII_FG");
   } else {

@@ -98,7 +98,6 @@ static auto tp_wand_fire_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
   tp_flag_set(tp, is_dead_when_discharged);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_droppable);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_inventory_item);
   tp_flag_set(tp, is_item);
   tp_flag_set(tp, is_light_flicker);

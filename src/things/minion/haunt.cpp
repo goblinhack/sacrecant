@@ -130,7 +130,6 @@ static void tp_haunt_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
   tp_flag_set(tp, is_dumb_ai);
   tp_flag_set(tp, is_ethereal);
   tp_flag_set(tp, is_haunt);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_levitating);
   tp_flag_set(tp, is_light_source, 2);
   tp_flag_set(tp, is_loggable);

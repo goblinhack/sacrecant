@@ -52,7 +52,6 @@ static auto tp_reeds_z_depth_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> Map
   tp_flag_set(tp, is_collision_circle_large);
   tp_flag_set(tp, is_corpse_on_death);
   tp_flag_set(tp, is_described_cursor);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_obs_to_vision);
   tp_flag_set(tp, is_one_per_tile);

@@ -140,7 +140,6 @@ static bool tp_copious_chest_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, 
   tp_flag_set(tp, is_collectable); // for engulfers
   tp_flag_set(tp, is_collision_circle_large);
   tp_flag_set(tp, is_described_cursor);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_item); // for engulfers
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_memory_ext);

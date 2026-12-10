@@ -32,6 +32,8 @@
 
 #include "my_bpoint.hpp"
 
+static std::map< spoint, Tilep > thing_tile_map;
+
 void tp_display_init(Tpp tp)
 {
   TRACE();
@@ -47,6 +49,12 @@ void tp_display_init(Tpp tp)
   } else {
     //    tp_err(tp, "neither blit on_ground or centered are set");
   }
+}
+
+void thing_display_reset(Gamep g, Levelsp v, Levelp l)
+{
+  TRACE();
+  thing_tile_map.clear();
 }
 
 void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl,
@@ -118,6 +126,21 @@ void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tile
         const auto fg_char = tile_ascii_fg_char(tile);
         if (fg_char != 0) {
           tile = font_ui->font_get_tile(fg_char);
+        }
+
+        if (game_request_to_display_dry_run_get(g)) {
+          //
+          // Save the topmost fg tile
+          //
+          thing_tile_map[ tl ] = tile;
+          return;
+        } else {
+          //
+          // Only show the top fg tile
+          //
+          if (thing_tile_map[ tl ] != tile) {
+            return;
+          }
         }
 
         if (color_eq(c, WHITE)) {
@@ -934,13 +957,6 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     //
     // No hiding of objects
     //
-  } else if ((tp != nullptr) && g_opt_ascii && tp_is_ascii_floor_tile(tp)) {
-    //
-    // In ascii mode, floor tiles are shown, only if nothing else is there
-    //
-    if (level_is_hide_ascii_floor_tile_bool(g, v, l, p)) {
-      return;
-    }
   } else {
     //
     // What level is the player on?

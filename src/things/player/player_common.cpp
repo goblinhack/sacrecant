@@ -555,7 +555,6 @@ void tp_load_player_common(Tpp tp)
   tp_flag_set(tp, is_damage_capped);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_dmap);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_light_flicker);
   tp_flag_set(tp, is_light_source, vision_distance);
   tp_flag_set(tp, is_loggable);

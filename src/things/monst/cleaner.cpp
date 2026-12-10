@@ -195,7 +195,6 @@ static void tp_cleaner_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
   tp_flag_set(tp, is_described_when_killed);
   tp_flag_set(tp, is_flammable);
   tp_flag_set(tp, is_gelatinous);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_light_source, 2);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_memory_ext);

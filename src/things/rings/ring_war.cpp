@@ -65,7 +65,6 @@ static auto tp_ring_war_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> s
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_droppable);
   tp_flag_set(tp, is_gold);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_inventory_item);
   tp_flag_set(tp, is_item);
   tp_flag_set(tp, is_light_source, 2);

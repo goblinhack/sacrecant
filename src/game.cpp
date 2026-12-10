@@ -310,6 +310,12 @@ public:
   std::string request_to_end_game_reason;
 
   //
+  // Used for ascii mode as we need to draw the level twice, once to see what tiles we
+  // need and then again for the actual tile display.
+  //
+  bool request_to_display_dry_run {};
+
+  //
   // Temporary. Global states
   //
   GameStateType state {STATE_INIT};
@@ -4964,6 +4970,38 @@ void game_request_to_end_game_unset(Gamep g)
     return;
   }
   g->request_to_end_game = false;
+}
+
+[[nodiscard]] auto game_request_to_display_dry_run_get(Gamep g) -> bool
+{
+  TRACE();
+
+  if (g == nullptr) [[unlikely]] {
+    no_game_pointer();
+    return true;
+  }
+
+  return g->request_to_display_dry_run;
+}
+void game_request_to_display_dry_run_set(Gamep g)
+{
+  TRACE();
+
+  if (g == nullptr) [[unlikely]] {
+    no_game_pointer();
+    return;
+  }
+  g->request_to_display_dry_run = true;
+}
+void game_request_to_display_dry_run_unset(Gamep g)
+{
+  TRACE();
+
+  if (g == nullptr) [[unlikely]] {
+    no_game_pointer();
+    return;
+  }
+  g->request_to_display_dry_run = false;
 }
 
 [[nodiscard]] auto game_request_to_end_game_reason_get(Gamep g) -> std::string

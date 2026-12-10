@@ -128,7 +128,6 @@ static bool tp_bat_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thi
   tp_flag_set(tp, is_collision_circle_small);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_flying);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);

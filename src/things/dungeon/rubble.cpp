@@ -37,7 +37,6 @@ static auto tp_rubble_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -
   tp_flag_set(tp, is_cursor_path_jump_over);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_flat);
-  tp_flag_set(tp, is_hide_ascii_floor_tile);
   tp_flag_set(tp, is_obs_to_cursor_path);
   tp_flag_set(tp, is_obs_to_falling_onto);
   tp_flag_set(tp, is_obs_to_fire);

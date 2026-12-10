@@ -1357,16 +1357,10 @@
   return tp_flag(tp, is_unused82) != 0;
 }
 
-[[nodiscard]] auto tp_is_hide_ascii_floor_tile(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_unused83(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_hide_ascii_floor_tile) != 0;
-}
-
-[[nodiscard]] auto tp_is_ascii_floor_tile(Tpp tp) -> bool
-{
-  TRACE_DEBUG();
-  return tp_flag(tp, is_ascii_floor_tile) != 0;
+  return tp_flag(tp, is_unused83) != 0;
 }
 
 [[nodiscard]] auto tp_is_enthralled(Tpp tp) -> bool

@@ -347,6 +347,10 @@ void               game_map_zoom_default_set(Gamep g, int val);
 
 void game_map_zoom_best_find(Gamep g);
 
+[[nodiscard]] auto game_request_to_display_dry_run_get(Gamep g) -> bool;
+auto               game_request_to_display_dry_run_set(Gamep g) -> void;
+auto               game_request_to_display_dry_run_unset(Gamep g) -> void;
+
 [[nodiscard]] auto game_request_to_remake_ui_get(Gamep g) -> bool;
 auto               game_request_to_remake_ui_set(Gamep g) -> void;
 auto               game_request_to_remake_ui_unset(Gamep g) -> void;
