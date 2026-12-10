@@ -1125,6 +1125,10 @@ void tile_blit_apply_submerge_pct(Gamep g, spoint &tl, spoint &br, Tilep /*tile*
   tl.y += removed;
   br.y += removed;
 
+  //
+  // Move the thing into the middle of the water, else in a single water tile, the player is at
+  // the bottom of the water tile and looks odd.
+  //
   tl.y -= removed / 2;
   br.y -= removed / 2;
 }
