@@ -267,6 +267,8 @@ void gfx_update(Gamep g)
 
   gl_init_fbo(g, FBO_MAP_BG_FLOOR_WATER_LAVA);
   gl_init_fbo(g, FBO_MAP_FG);
+  gl_init_fbo(g, FBO_MAP_ASCII_BG);
+  gl_init_fbo(g, FBO_MAP_ASCII_FG);
   gl_init_fbo(g, FBO_MAP_FG_OVERLAY);
   gl_init_fbo(g, FBO_MAP_BG_PREVIOUSLY_SEEN_TILES);
   gl_init_fbo(g, FBO_MAP_LAVA_OVERLAY);

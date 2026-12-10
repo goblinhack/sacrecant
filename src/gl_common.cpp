@@ -180,6 +180,8 @@ void fbo_get_size(Gamep g, FboEnum fbo, int &w, int &h)
     case FBO_MAP_BG_PREVIOUSLY_SEEN_TILES :
     case FBO_MAP_BG_FLOOR_WATER_LAVA :
     case FBO_MAP_FG :
+    case FBO_MAP_ASCII_BG :
+    case FBO_MAP_ASCII_FG :
     case FBO_MAP_FG_OVERLAY :
     case FBO_MAP_LAVA_OVERLAY :
       w = game_map_fbo_width_get(g);

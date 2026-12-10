@@ -123,6 +123,8 @@
       list_macro(FBO_MAP_BG_FLOOR_WATER_LAVA, "FBO_MAP_BG_FLOOR_WATER_LAVA"),                     /* newline */                                 \
       list_macro(FBO_MAP_LAVA_OVERLAY, "FBO_MAP_LAVA_OVERLAY"),                                   /* newline */                                 \
       list_macro(FBO_MAP_FG, "FBO_MAP_FG"),                                                       /* newline */                                 \
+      list_macro(FBO_MAP_ASCII_BG, "FBO_MAP_ASCII_BG"),                                           /* newline */                                 \
+      list_macro(FBO_MAP_ASCII_FG, "FBO_MAP_ASCII_FG"),                                           /* newline */                                 \
       list_macro(FBO_MAP_FG_OVERLAY, "FBO_MAP_FG_OVERLAY"),                                       /* newline */                                 \
       list_macro(FBO_MAP_LIGHT, "FBO_MAP_LIGHT"),                                                 /* newline */                                 \
       list_macro(FBO_MAP_LIGHT_MASK, "FBO_MAP_LIGHT_MASK"),                                       /* newline */                                 \

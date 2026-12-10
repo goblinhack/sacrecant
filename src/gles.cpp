@@ -265,6 +265,8 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
     case FBO_MAP_BG_PREVIOUSLY_SEEN_TILES :
     case FBO_MAP_BG_FLOOR_WATER_LAVA :
     case FBO_MAP_FG :
+    case FBO_MAP_ASCII_BG :
+    case FBO_MAP_ASCII_FG :
     case FBO_MAP_FG_OVERLAY :
     case FBO_MAP_LIGHT :
     case FBO_MAP_LIGHT_MASK :

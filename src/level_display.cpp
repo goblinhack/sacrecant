@@ -399,6 +399,9 @@ static void level_display_thing(Gamep g, Levelsp v, Levelp l, const bpoint &p, T
       }
       break;
 
+    case FBO_MAP_ASCII_BG :
+    case FBO_MAP_ASCII_FG :   break;
+
     case FBO_MAP_FG_OVERLAY : break;
     default :                 break;
   }
@@ -447,6 +450,8 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
       break;
 
     case FBO_MAP_FG :
+    case FBO_MAP_ASCII_BG :
+    case FBO_MAP_ASCII_FG :
       if (thing_vision_can_see_tile(g, v, player_level, player, p)) {
         //
         // Can see currently
@@ -721,6 +726,12 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
   level_display_fbo(g, v, level_above, l, FBO_MAP_FG);
   // sdl_fbo_dump(g, FBO_MAP_FG, "FBO_MAP_FG");
 
+  level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_BG);
+  // sdl_fbo_dump(g, FBO_MAP_ASCII_BG, "FBO_MAP_ASCII_BG");
+  //
+  level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_FG);
+  // sdl_fbo_dump(g, FBO_MAP_ASCII_FG, "FBO_MAP_ASCII_FG");
+
   if (level_above == nullptr) {
     level_display_fbo(g, v, level_above, l, FBO_MAP_FG_OVERLAY);
     // sdl_fbo_dump(g, FBO_MAP_FG_OVERLAY, "FBO_MAP_FG_OVERLAY");
@@ -759,7 +770,13 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
       // Blit all other tiles, walls, objects
       //
       glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-      blit_fbo(g, FBO_MAP_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+
+      if (g_opt_ascii) {
+        blit_fbo(g, FBO_MAP_ASCII_BG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        blit_fbo(g, FBO_MAP_ASCII_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+      } else {
+        blit_fbo(g, FBO_MAP_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+      }
 
       //
       // Note, no light masking
@@ -805,7 +822,13 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
         // Blit all other tiles, walls, objects
         //
         glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-        blit_fbo(g, FBO_MAP_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+
+        if (g_opt_ascii) {
+          blit_fbo(g, FBO_MAP_ASCII_BG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+          blit_fbo(g, FBO_MAP_ASCII_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        } else {
+          blit_fbo(g, FBO_MAP_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        }
 
         //
         // Blit the fuzzy white light

@@ -67,51 +67,53 @@ void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tile
       ntl.x += static_cast< int >(diff);
       nbr.x -= static_cast< int >(diff);
 
-      const auto bg_char = tile_ascii_bg_char(tile);
-      if (bg_char != 0) {
-        auto *bg_tile = font_ui->font_get_tile(bg_char);
-        if (bg_tile != nullptr) {
-          auto col = tile_ascii_bg_color(tile);
+      if (fbo == FBO_MAP_ASCII_BG) {
+        const auto bg_char = tile_ascii_bg_char(tile);
+        if (bg_char != 0) {
+          auto *bg_tile = font_ui->font_get_tile(bg_char);
+          if (bg_tile != nullptr) {
+            auto col = tile_ascii_bg_color(tile);
 
-          float bg_x1 = {};
-          float bg_x2 = {};
-          float bg_y1 = {};
-          float bg_y2 = {};
+            float bg_x1 = {};
+            float bg_x2 = {};
+            float bg_y1 = {};
+            float bg_y2 = {};
 
-          tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
+            tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
 
-          //
-          // Some tiles like walls, we want to darken the colors to add interest
-          //
-          if (tile_ascii_bg_color_darken(tile)) {
-            col   = color_change_hue(col, 20);
-            col.a = 255;
+            //
+            // Some tiles like walls, we want to darken the colors to add interest
+            //
+            if (tile_ascii_bg_color_darken(tile)) {
+              col   = color_change_hue(col, 4);
+              col.a = 255;
 
-            const int      max_color_darken_idx = 1000;
-            static uint8_t color_darken_value[ max_color_darken_idx ];
+              const int      max_color_darken_idx = MAP_WIDTH * MAP_HEIGHT;
+              static uint8_t color_darken_value[ max_color_darken_idx ];
 
-            auto idx = (p.x + p.y) % max_color_darken_idx;
-            if (color_darken_value[ idx ] == 0) {
-              color_darken_value[ idx ] = OS_RANDOM_RANGE(0, 100);
+              auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_darken_idx;
+              if (color_darken_value[ idx ] == 0) {
+                color_darken_value[ idx ] = OS_RANDOM_RANGE(0, 20);
+              }
+
+              auto color_darken = color_darken_value[ idx ];
+              if (col.r > color_darken) {
+                col.r -= color_darken;
+              }
+              if (col.g > color_darken) {
+                col.g -= color_darken;
+              }
+              if (col.b > color_darken) {
+                col.b -= color_darken;
+              }
             }
 
-            auto color_darken = color_darken_value[ idx ];
-            if (col.r > color_darken) {
-              col.r -= color_darken;
-            }
-            if (col.g > color_darken) {
-              col.g -= color_darken;
-            }
-            if (col.b > color_darken) {
-              col.b -= color_darken;
-            }
+            tile_blit(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, col);
           }
-
-          tile_blit(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, col);
         }
       }
 
-      {
+      if (fbo == FBO_MAP_ASCII_FG) {
         const auto col     = tile_ascii_fg_color(tile);
         const auto fg_char = tile_ascii_fg_char(tile);
         if (fg_char != 0) {
@@ -125,6 +127,8 @@ void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tile
         }
         return;
       }
+
+      return;
     }
   }
 
