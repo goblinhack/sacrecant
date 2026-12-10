@@ -75,7 +75,7 @@ void level_recoil_precalculate(Gamep g)
       auto c = recoil_map[ (MAP_WIDTH * y) + x ];
       if (c == 'x') {
         if (recoil_amount[ y ] == 0) {
-          recoil_amount[ y ] = 0.5F * (static_cast< float >(y) / static_cast< float >(MAP_HEIGHT));
+          recoil_amount[ y ] = 0.5F * (static_cast< float >(x) / static_cast< float >(MAP_WIDTH));
         }
       }
     }
