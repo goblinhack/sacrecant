@@ -254,11 +254,11 @@ void err(const char *fmt, ...)
 {
   TRACE();
 
-  static thread_local bool croaked;
-  if (croaked) {
+  static thread_local bool nested_error;
+  if (nested_error) {
     return;
   }
-  croaked = true;
+  nested_error = true;
 
   if (g_err_count++ > ENABLE_MAX_ERR_COUNT) {
     CROAK("Too many errors: %d, max %d", g_err_count, ENABLE_MAX_ERR_COUNT);
@@ -272,6 +272,8 @@ void err(const char *fmt, ...)
   va_start(args, fmt);
   err_handle(g, fmt, args);
   va_end(args);
+
+  nested_error = false;
 }
 
 void putf(FILE *fp, const char *s)
