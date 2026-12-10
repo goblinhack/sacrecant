@@ -24,7 +24,6 @@ const std::initializer_list< bpoint > multi_tile_tiles = {
     bpoint(0, -2), bpoint(1, -2),                                           //
     bpoint(0, -1), bpoint(1, -1),                                           //
     bpoint(0, 0),  bpoint(1, 0),                                            //
-    bpoint(-2, 1), bpoint(-1, 1), bpoint(0, 1), bpoint(1, 1),               //
     bpoint(-2, 1), bpoint(-1, 1), bpoint(0, 1), bpoint(1, 1), bpoint(2, 1), //
     bpoint(-2, 2), bpoint(-1, 2), bpoint(0, 2), bpoint(1, 2), bpoint(2, 2), //
 };
@@ -127,7 +126,7 @@ static bool tp_boss3_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Get a stinger
         //
-        auto which_stinger  = PCG_RANDOM_RANGE(0, stingers.size());
+        auto which_stinger = PCG_RANDOM_RANGE(0, stingers.size());
 
         //
         // Check it has not fired already
