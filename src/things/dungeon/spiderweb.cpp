@@ -75,6 +75,7 @@ static void tp_spiderweb_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_FEATHER);    // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_ENGULFING_MONST);
+  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   for (auto frame = 0; frame < 1; frame++) {

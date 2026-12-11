@@ -308,6 +308,7 @@ static void tp_door_locked_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_temperature_initial_set(tp, 20);    // celsius
   tp_weight_set(tp, WEIGHT_HEAVY);       // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
+  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   auto delay = 500;

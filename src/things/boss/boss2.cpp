@@ -321,6 +321,7 @@ static void tp_boss2_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_temperature_melts_at_set(tp, 250);  // celsius
   tp_weight_set(tp, WEIGHT_VVHEAVY);     // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_FLOATING_MONST);
+  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   tp_special_attack_add(tp,

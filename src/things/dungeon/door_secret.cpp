@@ -100,6 +100,7 @@ static auto tp_door_secret_description_get(Gamep g, Levelsp v, Levelp l, Thingp 
     tp_variant_set(tp, variant);
     tp_weight_set(tp, WEIGHT_VHEAVY); // grams
     tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
+    tp_flag_set(tp, is_blit_if_has_seen);
     // end sort marker1 }
 
     auto *tile = tile_find_mand(name + ".idle.0");

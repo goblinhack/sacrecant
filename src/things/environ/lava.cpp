@@ -63,6 +63,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
   tp_temperature_initial_set(tp, 1000); // celsius
   tp_weight_set(tp, WEIGHT_VVVHEAVY);   // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_LAVA);
+  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   auto delay = 1200;

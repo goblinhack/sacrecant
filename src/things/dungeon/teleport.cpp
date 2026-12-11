@@ -60,6 +60,7 @@ static auto tp_teleport_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> s
   tp_priority_set(tp, THING_PRIORITY_TELEPORT);
   tp_weight_set(tp, WEIGHT_VVHEAVY); // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
+  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   auto delay = 100;

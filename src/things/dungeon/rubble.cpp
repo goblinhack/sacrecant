@@ -62,6 +62,7 @@ static auto tp_rubble_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -
   tp_priority_set(tp, THING_PRIORITY_WALL);
   tp_weight_set(tp, WEIGHT_VHEAVY); // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
+  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   for (auto frame = 0; frame < 1; frame++) {
