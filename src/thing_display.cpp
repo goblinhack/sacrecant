@@ -58,8 +58,19 @@ void thing_display_reset(Gamep g, Levelsp v, Levelp l)
   thing_tile_map.clear();
 }
 
-static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl,
-                                    const spoint br, FboEnum fbo, const color &c)
+typedef struct ThingBlitOptions_ {
+public:
+  bool  outlined {};
+  bool  outline_w_invis_inside {};
+  bool  outline_w_black_inside {};
+  int   outline_size {};
+  bool  outline_square {};
+  color outline_color {};
+  bool  white_mask {};
+} ThingBlitOptions;
+
+static void thing_display_tile_blit(Gamep g, Thingp t_maybe_null, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2,
+                                    const spoint tl, const spoint br, FboEnum fbo, const color &c, ThingBlitOptions *opt = nullptr)
 {
   TRACE_DEBUG();
 
@@ -117,7 +128,21 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, float
               }
             }
 
-            tile_blit(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, col);
+            if (opt) {
+              if (opt->outlined) {
+                tile_blit_outlined(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, col, opt->outline_color, opt->outline_size, opt->outline_square);
+              } else if (opt->outline_w_invis_inside) {
+                tile_blit_outline_w_invis_inside(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, opt->outline_color);
+              } else if (opt->outline_w_black_inside) {
+                tile_blit_outline_w_black_inside(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, opt->outline_color);
+              } else if (opt->white_mask) {
+                tile_blit_white_mask(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br);
+              } else {
+                err("no blit option set");
+              }
+            } else {
+              tile_blit(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, col);
+            }
           }
         }
       }
@@ -134,17 +159,33 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, float
             //
             thing_tile_map[ tl ] = tile;
             return;
-          } //
+          }
+
+          //
           // Only show the top fg tile
           //
           if (thing_tile_map[ tl ] != tile) {
             return;
           }
 
-          if (color_eq(c, WHITE)) {
-            tile_blit(tile, x1, x2, y1, y2, ntl, nbr, col);
+          if (opt) {
+            if (opt->outlined) {
+              tile_blit_outlined(tile, x1, x2, y1, y2, ntl, nbr, col, opt->outline_color, opt->outline_size, opt->outline_square);
+            } else if (opt->outline_w_invis_inside) {
+              tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, ntl, nbr, opt->outline_color);
+            } else if (opt->outline_w_black_inside) {
+              tile_blit_outline_w_black_inside(tile, x1, x2, y1, y2, ntl, nbr, opt->outline_color);
+            } else if (opt->white_mask) {
+              tile_blit_white_mask(tile, x1, x2, y1, y2, ntl, nbr);
+            } else {
+              err("no blit option set");
+            }
           } else {
-            tile_blit(tile, x1, x2, y1, y2, ntl, nbr, c);
+            if (color_eq(c, WHITE)) {
+              tile_blit(tile, x1, x2, y1, y2, ntl, nbr, col);
+            } else {
+              tile_blit(tile, x1, x2, y1, y2, ntl, nbr, c);
+            }
           }
         }
       }
@@ -156,7 +197,21 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, float
     }
   }
 
-  tile_blit(tile, x1, x2, y1, y2, tl, br, c);
+  if (opt) {
+    if (opt->outlined) {
+      tile_blit_outlined(tile, x1, x2, y1, y2, tl, br, c, opt->outline_color, opt->outline_size, opt->outline_square);
+    } else if (opt->outline_w_invis_inside) {
+      tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, opt->outline_color);
+    } else if (opt->outline_w_black_inside) {
+      tile_blit_outline_w_black_inside(tile, x1, x2, y1, y2, tl, br, opt->outline_color);
+    } else if (opt->white_mask) {
+      tile_blit_white_mask(tile, x1, x2, y1, y2, tl, br);
+    } else {
+      err("no blit option set");
+    }
+  } else {
+    tile_blit(tile, x1, x2, y1, y2, tl, br, c);
+  }
 }
 
 //
@@ -417,8 +472,8 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
 //
 // Solid black outline
 //
-static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, Tilep tile, float x1, float x2, float y1, float y2,
-                                        const color &fg, const color &outline)
+static void thing_display_outlined_blit(Gamep g, Thingp t_maybe_null, Tpp tp, const bpoint &p, spoint tl, spoint br, Tilep tile, float x1,
+                                        float x2, float y1, float y2, FboEnum fbo, const color &fg, const color &outline)
 {
   TRACE_DEBUG();
 
@@ -434,11 +489,14 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
     single_pix_size = 0;
   }
 
-  if (tp_is_blit_outlined(tp)) {
-    tile_blit_outlined(tile, x1, x2, y1, y2, tl, br, fg, outline, single_pix_size, false);
-  } else if (tp_is_blit_square_outlined(tp)) {
-    tile_blit_outlined(tile, x1, x2, y1, y2, tl, br, fg, outline, single_pix_size, true);
-  }
+  ThingBlitOptions opt = {};
+
+  opt.outlined       = true;
+  opt.outline_size   = single_pix_size;
+  opt.outline_square = tp_is_blit_square_outlined(tp);
+  opt.outline_color  = outline;
+
+  thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
 }
 
 //
@@ -467,9 +525,14 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
     return true;
   }
 
-  thing_display_tile_blit(g, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
-  color const c = BLUE;
-  tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, c);
+  thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
+
+  ThingBlitOptions opt = {};
+
+  opt.outline_w_invis_inside = true;
+  opt.outline_color          = BLUE;
+
+  thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
 
   return true;
 }
@@ -496,11 +559,17 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, spoint tl, spoint br, T
 
   if (thing_is_blit_when_obscured_faded(t_maybe_null)) {
     fg.a = h;
-    thing_display_tile_blit(g, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
+    thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
   } else if (thing_is_blit_when_obscured_outline(t_maybe_null)) {
     color c = WHITE;
     c.a     = h;
-    tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, c);
+
+    ThingBlitOptions opt = {};
+
+    opt.outline_w_invis_inside = true;
+    opt.outline_color          = c;
+
+    thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
   } else if (t_maybe_null != nullptr) {
     thing_err(g, v, l, t_maybe_null, "need to set obscured type");
   }
@@ -523,6 +592,42 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tp
       //
       if (t_maybe_null != nullptr) {
         if (! thing_is_blit_if_has_seen(t_maybe_null)) {
+          return;
+        }
+      }
+      break;
+
+    case FBO_MAP_ASCII_BG :
+    case FBO_MAP_ASCII_FG :
+      //
+      // Hidden things need to be shown on top of walls or foliage
+      //
+      if (thing_display_invisible(g, v, l, p, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg)) {
+        return;
+      }
+
+      if (thing_display_hidden(g, v, l, p, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg)) {
+        return;
+      }
+
+      if (t_maybe_null != nullptr) {
+        //
+        // Player in bushes
+        //
+        if (thing_is_hidden(t_maybe_null) != 0) {
+          //
+          // Obscured
+          //
+          return;
+        }
+
+        //
+        // If engulfed, need to be shown inside the monster
+        //
+        if (thing_is_engulfed(t_maybe_null)) {
+          //
+          // MAP_Z_DEPTH_ENGULFING_MONST should handle the ordering
+          //
           return;
         }
       }
@@ -600,7 +705,7 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tp
   // Outline it?
   //
   if (tp_is_blit_outlined(tp) || tp_is_blit_square_outlined(tp)) {
-    thing_display_outlined_blit(g, tp, tl, br, tile, x1, x2, y1, y2, fg, BLACK);
+    thing_display_outlined_blit(g, t_maybe_null, tp, p, tl, br, tile, x1, x2, y1, y2, fbo, fg, BLACK);
     return;
   }
 
@@ -645,7 +750,7 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tp
     }
   }
 
-  thing_display_tile_blit(g, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
+  thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
 }
 
 //
@@ -694,7 +799,8 @@ static void thing_display_rotated(Gamep g, Levelsp v, Levelp l, const bpoint &p,
 //
 // Low health visual
 //
-static void thing_low_health(spoint tl, spoint br, Tilep tile, float x1, float x2, float y1, float y2)
+static void thing_low_health(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp t_maybe_null, spoint tl, spoint br, Tilep tile,
+                             float x1, float x2, float y1, float y2, FboEnum fbo, color fg)
 {
   TRACE();
 
@@ -724,11 +830,16 @@ static void thing_low_health(spoint tl, spoint br, Tilep tile, float x1, float x
   color c = RED;
   c.a     = a;
 
-  tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, c);
+  ThingBlitOptions opt = {};
+
+  opt.outline_w_invis_inside = true;
+  opt.outline_color          = RED;
+
+  thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
 }
 
-static void thing_levitating_shadow(Gamep g, Levelsp v, Levelp l, const bpoint &p, spoint tl, spoint br, Tilep tile, float x1, float x2,
-                                    float y1, float y2, FboEnum fbo)
+static void thing_levitating_shadow(Gamep g, Levelsp v, Levelp l, Thingp t_maybe_null, const bpoint &p, spoint tl, spoint br, Tilep tile,
+                                    float x1, float x2, float y1, float y2, FboEnum fbo)
 {
   TRACE_DEBUG();
 
@@ -750,7 +861,7 @@ static void thing_levitating_shadow(Gamep g, Levelsp v, Levelp l, const bpoint &
   color fg = BLACK;
   fg.a     = 150;
 
-  thing_display_tile_blit(g, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
+  thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg);
 }
 
 static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
@@ -812,7 +923,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
       if (! thing_is_dead(t_maybe_null)) {
         if (! thing_is_boss(t_maybe_null)) {
           if (fbo == FBO_MAP_PIXELART_FG) {
-            thing_levitating_shadow(g, v, l, p, tl, br, tile, x1, x2, y1, y2, fbo);
+            thing_levitating_shadow(g, v, l, t_maybe_null, p, tl, br, tile, x1, x2, y1, y2, fbo);
           }
           thing_levitating_bounce(tl, br, tile);
         }
@@ -838,7 +949,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
       auto h     = thing_health(g, v, l, t_maybe_null);
 
       if (h < h_max / 10) {
-        thing_low_health(tl, br, tile, x1, x2, y1, y2);
+        thing_low_health(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
       }
     }
   }
@@ -851,7 +962,11 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     // Solid white
     //
     if (thing_is_blit_hit_solid_white(t_maybe_null)) {
-      tile_blit_white_mask(tile, x1, x2, y1, y2, tl, br);
+      ThingBlitOptions opt = {};
+
+      opt.white_mask = true;
+
+      thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
       return;
     }
 
@@ -865,7 +980,13 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     if (thing_is_blit_hit_outline_w_invis_inside(t_maybe_null)) {
       color outline = RED;
       outline.a     = static_cast< uint8_t >(a);
-      tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, outline);
+
+      ThingBlitOptions opt = {};
+
+      opt.outline_w_invis_inside = true;
+      opt.outline_color          = outline;
+
+      thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
       return;
     }
 
@@ -875,7 +996,13 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     if (thing_is_blit_hit_outline_w_black_inside(t_maybe_null)) {
       color outline = RED;
       outline.a     = static_cast< uint8_t >(a);
-      tile_blit_outline_w_black_inside(tile, x1, x2, y1, y2, tl, br, outline);
+
+      ThingBlitOptions opt = {};
+
+      opt.outline_w_black_inside = true;
+      opt.outline_color          = outline;
+
+      thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
       return;
     }
 
@@ -904,9 +1031,19 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
       thing_display_blit(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, x2, y1, y2, fbo, fg);
 
       if (thing_is_blit_hit_outline_w_invis_inside(t_maybe_null)) {
-        tile_blit_outline_w_invis_inside(tile, x1, x2, y1, y2, tl, br, fg);
+        ThingBlitOptions opt = {};
+
+        opt.outline_w_invis_inside = true;
+        opt.outline_color          = fg;
+
+        thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
       } else if (thing_is_blit_hit_outline_w_black_inside(t_maybe_null)) {
-        tile_blit_outline_w_black_inside(tile, x1, x2, y1, y2, tl, br, fg);
+        ThingBlitOptions opt = {};
+
+        opt.outline_w_black_inside = true;
+        opt.outline_color          = fg;
+
+        thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
       }
     }
   }
