@@ -17,6 +17,10 @@ void level_light_calculate_all(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
+  if (g_opt_ascii) {
+    return;
+  }
+
   if ((g == nullptr) || (v == nullptr) || (l == nullptr)) [[unlikely]] {
     return;
   }

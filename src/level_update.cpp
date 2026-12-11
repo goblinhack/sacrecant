@@ -111,22 +111,16 @@ void level_update_visibility(Gamep g, Levelsp v, Levelp l)
     update_per_tile_visibility = true;
   }
 
-  if (! g_opt_ascii) {
-    if (update_per_pixel_visibility) {
-      //
-      // We only care about pixel moves.
-      //
-      // This does per thing lighting and also raycasting for the player.
-      //
-      level_light_calculate_all(g, v, l);
-    }
+  if (update_per_pixel_visibility) {
+    //
+    // We only care about pixel moves.
+    //
+    // This does per thing lighting and also raycasting for the player.
+    //
+    level_light_calculate_all(g, v, l);
   }
 
   if (update_per_tile_visibility) {
-    if (g_opt_ascii) {
-      level_light_calculate_all(g, v, l);
-    }
-
     //
     // What can monsters hear?
     //

@@ -51,8 +51,10 @@ void level_vision_calculate_all(Gamep g, Levelsp v, Levelp l)
       continue;
     }
 
-    if ((thing_is_player(t))) [[unlikely]] {
-      continue;
+    if (! g_opt_ascii) {
+      if ((thing_is_player(t))) [[unlikely]] {
+        continue;
+      }
     }
 
 #ifdef WEB_BUILD

@@ -433,6 +433,8 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
         break;
       }
 
+      [[fallthrough]];
+
     case FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES :
       if (level_has_seen_cached(g, v, l, p)) {
         //
@@ -1134,12 +1136,10 @@ void level_display(Gamep g, Levelsp v, Levelp l)
   //
   // Light flicker
   //
-  if (! g_opt_ascii) {
-    static uint32_t last_flicker {};
-    if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, last_flicker)) {
-      level_light_calculate_all(g, v, l);
-      last_flicker = game_time_ms_cached();
-    }
+  static uint32_t last_flicker {};
+  if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, last_flicker)) {
+    level_light_calculate_all(g, v, l);
+    last_flicker = game_time_ms_cached();
   }
 }
 

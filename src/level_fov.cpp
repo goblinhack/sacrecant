@@ -113,6 +113,13 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
     if ((angle * angle) + (distance_from_origin * distance_from_origin) <= radius_squared && (ctx.light_walls || ! vision_blocked)) {
 
       if (ctx.can_see_tile != nullptr) {
+        if (thing_is_player(ctx.me)) {
+          auto *light = thing_player_struct(ctx.g);
+          if (light) {
+            fov_map_set(&light->is_lit, p.x, p.y, 1U);
+          }
+        }
+
         //
         // Can see tile. If not seen already, light it
         //
@@ -194,7 +201,9 @@ void level_fov(const FovContext &ctx)
   // Player age map is set to 1
   //
   if (thing_is_player(ctx.me)) {
-    CROAK("unexpected to have the player here");
+    if (! g_opt_ascii) {
+      CROAK("unexpected to have the player here");
+    }
   }
 
   if (ctx.can_see_tile != nullptr) {
@@ -339,6 +348,13 @@ void level_fov(const FovContext &ctx)
   }
 
   if (ctx.can_see_tile != nullptr) {
+    if (thing_is_player(ctx.me)) {
+      auto *light = thing_player_struct(ctx.g);
+      if (light) {
+        fov_map_set(&light->is_lit, ctx.pov.x, ctx.pov.y, 1U);
+      }
+    }
+
     //
     // If not seen already, light it
     //
