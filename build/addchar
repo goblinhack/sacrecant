@@ -1,15 +1,7 @@
 #
 # Adds a backslash to every but the last line of a file.
 #
-NO_LINES=`awk '
-{
-	if ( $NF > 0 )
-	{
-		no_lines+=1
-	}
-}
-END { printf("%d",no_lines); }
-' $1`
+NO_LINES=`awk 'END { printf("%d",NR); }' $1`
 
 awk '
 {
