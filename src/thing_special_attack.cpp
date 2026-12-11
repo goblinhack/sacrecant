@@ -51,8 +51,13 @@ auto thing_special_attack_get_random(Gamep g, Levelsp v, Levelp l, Thingp attack
       }
 
       if (val.when_distant) {
-        auto target = thing_at(g, v, l, it_maybe_null);
-        if (distance(thing_at(g, v, l, attacker), target) <= 1) {
+        auto target      = thing_at(g, v, l, it_maybe_null);
+        auto attacker_at = thing_at(g, v, l, attacker);
+        //
+        // A diagonal neighbour is at distance ~1.41, so check adjacency too, else it is
+        // treated as both adjacent and distant.
+        //
+        if (adjacent(attacker_at, target) || (distance(attacker_at, target) <= 1)) {
           continue;
         }
       }
