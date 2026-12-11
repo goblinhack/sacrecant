@@ -50,7 +50,7 @@ static auto tp_exit_closed_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -
   tp_flag_set(tp, is_one_per_tile);
   tp_flag_set(tp, is_stone);
   tp_flag_set(tp, is_submergible);
-  tp_name_a_or_an_set(tp, "an boarded up exit");
+  tp_name_a_or_an_set(tp, "a boarded up exit");
   tp_name_apostrophize_set(tp, "boarded up exits'");
   tp_name_long_set(tp, "boarded up exit");
   tp_name_pluralize_set(tp, "boarded up exits");
