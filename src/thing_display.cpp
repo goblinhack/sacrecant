@@ -28,6 +28,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <map>
 #include <numbers>
 
 #include "my_bpoint.hpp"
@@ -57,8 +58,8 @@ void thing_display_reset(Gamep g, Levelsp v, Levelp l)
   thing_tile_map.clear();
 }
 
-void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl,
-                             const spoint br, FboEnum fbo, const color &c)
+static void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tilep &tile, float x1, float x2, float y1, float y2,
+                                    const spoint tl, const spoint br, FboEnum fbo, const color &c)
 {
   TRACE_DEBUG();
 
@@ -133,13 +134,11 @@ void thing_display_tile_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tile
             //
             thing_tile_map[ tl ] = tile;
             return;
-          } else {
-            //
-            // Only show the top fg tile
-            //
-            if (thing_tile_map[ tl ] != tile) {
-              return;
-            }
+          } //
+          // Only show the top fg tile
+          //
+          if (thing_tile_map[ tl ] != tile) {
+            return;
           }
 
           if (color_eq(c, WHITE)) {
@@ -197,7 +196,7 @@ static void thing_display_apply_submerged_pct(Gamep g, spoint &tl, spoint &br, T
   obj_pct_submerged *= (water_tile_full_height_in_pixels / (br.y - tl.y));
 
   //
-  // Remove the submerged part of the tile from the co-ordinates
+  // Remove the submerged part of the tile from the coordinates
   //
   auto removed = static_cast< int >((br.y - tl.y) * obj_pct_submerged);
   br.y -= removed;

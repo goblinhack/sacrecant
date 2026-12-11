@@ -2,24 +2,19 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_color.hpp"
 #include "my_color_defs.hpp"
-#include "my_font.hpp"
 #include "my_fpoint.hpp"
-#include "my_game.hpp"
 #include "my_gl.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_ptrcheck.hpp"
-#include "my_random.hpp"
 #include "my_size.hpp"
 #include "my_spoint.hpp"
 #include "my_tex.hpp"
 #include "my_tile.hpp"
 #include "my_types.hpp"
-#include "my_ui.hpp"
 
 #include <cmath>
 #include <cstdint>
@@ -984,4 +979,3 @@ void tile_blit_white_mask(Tilep &tile, float x1, float x2, float y1, float y2, c
 
   blit(binding, x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, WHITE);
 }
-

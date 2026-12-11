@@ -128,10 +128,16 @@ void thing_get_weapon_list_set(Tpp tp, thing_get_weapon_list_t callback)
   }
 
   //
-  // Decrement charge count if we have a thing
+  // Decrement charge count if we have a thing. A thing with N charges gets N shots. The shot that uses up
+  // the last charge must still be fired, and only then does the thing discharge. Previously the last charge
+  // was consumed without firing, so a thing with N charges only fired N-1 times.
   //
+  bool discharged_now = false;
   if (item != nullptr) {
-    if (thing_charge_count_decr(g, v, l, item) <= 0) {
+    if (thing_charge_count(g, v, l, item) <= 0) {
+      //
+      // Nothing left to fire with.
+      //
       if (thing_is_dead_when_discharged(item)) {
         ThingEvent e {
             .reason     = "by discharging",             //
@@ -147,18 +153,39 @@ void thing_get_weapon_list_set(Tpp tp, thing_get_weapon_list_t callback)
       }
       return false;
     }
+
+    discharged_now = thing_charge_count_decr(g, v, l, item) <= 0;
   }
+
+  bool fired = true;
 
   //
   // Fire away!
   //
   if (tp_is_beam_weapon(fire_what)) {
     if (! thing_beam_weapon_fire_at(g, v, l, me, fire_what, target)) {
-      return false;
+      fired = false;
     }
   } else if (! thing_proj_launch_at(g, v, l, me, fire_what, target)) {
-    return false;
+    fired = false;
   }
 
-  return true;
+  //
+  // That was the last charge, so the thing is now spent.
+  //
+  if (discharged_now && thing_is_dead_when_discharged(item)) {
+    ThingEvent e {
+        .reason     = "by discharging",             //
+        .event_type = THING_EVENT_LIFESPAN_EXPIRED, //
+    };
+
+    if (thing_is_player(me)) {
+      auto the_thing = thing_name_long_The(g, v, l, item);
+      topcon("%s disintegrates.", the_thing.c_str());
+    }
+
+    thing_dead(g, v, l, item, e);
+  }
+
+  return fired;
 }

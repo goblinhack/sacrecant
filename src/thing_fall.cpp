@@ -365,6 +365,7 @@ static void thing_fall_end(Gamep g, Levelsp v, Levelp l, Thingp me)
     l = t_level;
   } else {
     thing_err(g, v, l, me, "fell into nothing");
+    t_level = l; // do not carry on with a null level
   }
 
   if (level_is_chasm(g, v, t_level, thing_at(g, v, l, me)) != nullptr) {
@@ -492,6 +493,7 @@ void thing_fall_end_check(Gamep g, Levelsp v, Levelp l, Thingp me)
     auto *t_level = game_level_get(g, v, me->level_arr_idx);
     if (t_level == nullptr) {
       thing_err(g, v, l, me, "fell into nothing");
+      t_level = l; // do not carry on with a null level
     }
 
     thing_is_falling_set(g, v, t_level, me, false);

@@ -1,10 +1,9 @@
+# syntax=docker/dockerfile:1
 #
 # Fedora Dockerfile
 #
 FROM fedora:latest
 
-ARG SSH_KEY
-ARG SSH_KEY_PASSPHRASE
 
 # avoid prompting for timezone
 ENV DEBIAN_FRONTEND=noninteractive
@@ -41,15 +40,14 @@ ENV NVIDIA_VISIBLE_DEVICES all
 ENV NVIDIA_DRIVER_CAPABILITIES graphics,utility,compute
 RUN rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p $HOME/.ssh/                                                      && \
-    echo "$SSH_KEY" > $HOME/.ssh/id_rsa                                       && \
-    echo "IdentityFile ~/.ssh/id_rsa" >> /etc/ssh/ssh_config                  && \
-    echo "Host github.com\n\tStrictHostKeyChecking no\n" >> $HOME/.ssh/config && \
-    chmod -R 600 $HOME/.ssh/                                                  && \
-    ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts                       && \
-    eval `ssh-agent -s`                                                       && \
-    printf "${SSH_KEY_PASSPHRASE}\n" | ssh-add $HOME/.ssh/id_rsa              && \
-    git clone git@github.com:goblinhack/sacrecant.git                           && \
+#
+# The ssh key is never copied into the image, nor passed as a build arg, as either would be visible in
+# "docker history". Instead the host's ssh-agent is forwarded to just this step (docker build --ssh default).
+#
+RUN --mount=type=ssh \
+    mkdir -p -m 0700 $HOME/.ssh                                               && \
+    ssh-keyscan -t rsa github.com >> $HOME/.ssh/known_hosts                   && \
+    git clone git@github.com:goblinhack/sacrecant.git                         && \
     rm -rf $HOME/.ssh/
 
 RUN cd sacrecant && python ./RUNME.py && ./sacrecant

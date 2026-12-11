@@ -795,12 +795,12 @@ using Thing = struct Thing {
 };
 
 // begin sort marker1 {
-[[nodiscard]] auto astar_solve(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint src, bpoint dst) -> std::vector< bpoint >;
-[[nodiscard]] auto level_vision_blocker_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at) -> bool;
-[[nodiscard]] auto monst_state_to_string(MonstState state) -> std::string;
-[[nodiscard]] auto monst_state(Gamep g, Levelsp v, Levelp l, Thingp me) -> MonstState;
-[[nodiscard]] auto player_check_if_target_needs_jump_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
-[[nodiscard]] auto player_check_if_target_needs_move_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
+[[nodiscard]] [[nodiscard]] auto astar_solve(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint src, bpoint dst) -> std::vector< bpoint >;
+[[nodiscard]] auto               level_vision_blocker_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at) -> bool;
+[[nodiscard]] auto               monst_state_to_string(MonstState state) -> std::string;
+[[nodiscard]] auto               monst_state(Gamep g, Levelsp v, Levelp l, Thingp me) -> MonstState;
+[[nodiscard]] auto               player_check_if_target_needs_jump_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
+[[nodiscard]] auto               player_check_if_target_needs_move_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
 [[nodiscard]] auto player_fire(Gamep g, Levelsp v, Levelp l, int dx, int dy, Tpp fire_what = nullptr, bpoint target = bpoint(0, 0)) -> bool;
 [[nodiscard]] auto player_jump(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
 [[nodiscard]] auto player_mouse_down(Gamep, Levelsp, Levelp, int x, int y, uint32_t button) -> bool;
@@ -1006,7 +1006,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_animated_sync_first(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_argusul(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused82(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_attackable_by_monst(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_attackable_by_player(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_auto_wear(Thingp t) -> bool;
@@ -1150,7 +1149,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_grass(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_grouped_thing(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_haunt(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_hit_decr(Gamep g, Levelsp v, Levelp l, Thingp t, int val = 1) -> int;
 [[nodiscard]] auto thing_is_hit_incr(Gamep g, Levelsp v, Levelp l, Thingp t, int val = 1) -> int;
 [[nodiscard]] auto thing_is_hook(Thingp t) -> bool;
@@ -1370,6 +1368,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused80(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused81(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused82(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
@@ -1790,7 +1789,6 @@ auto thing_vision_reset(Gamep g, Levelsp v, Levelp l, Thingp t) -> void;
 auto thing_water_handle(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto tp_collision_init(Tpp tp) -> void;
 auto tp_display_init(Tpp tp) -> void;
-void thing_display_reset(Gamep g, Levelsp v, Levelp l);
 auto tp_temperature_init(Tpp tp) -> void;
 auto wid_set_thing_context(Gamep g, Levelsp v, Widp w, Thingp t) -> void;
 auto wid_set_tp_context(Gamep g, Widp w, Tpp t) -> void;
@@ -1814,6 +1812,7 @@ void thing_botcon(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) 
 void thing_con(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 5, 6);
 void thing_croak(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 5, 6);
 void thing_dbg(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 5, 6);
+void thing_display_reset(Gamep g, Levelsp v, Levelp l);
 void thing_err(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 5, 6);
 void thing_err(Gamep g, Levelsp v, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 4, 5);
 void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me);

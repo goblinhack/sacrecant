@@ -111,7 +111,7 @@ static bool tp_boss4_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Get a source
         //
-        auto which_source  = PCG_RANDOM_RANGE(0, sources.size());
+        auto which_source = PCG_RANDOM_RANGE(0, sources.size());
 
         //
         // Check it has not fired already
