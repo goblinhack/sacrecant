@@ -254,11 +254,21 @@ void err(const char *fmt, ...)
 {
   TRACE();
 
-  static thread_local bool nested_error;
-  if (nested_error) {
+  //
+  // This is a guard against recursion (an error raised while handling an error), not a latch.
+  // It used to be set on the first error and never cleared, which meant every later error on this thread
+  // was silently dropped, even after "clear errored" (error_clear) and the ENABLE_MAX_ERR_COUNT limit below
+  // could never be reached.
+  //
+  static thread_local bool handling_err;
+  if (handling_err) {
     return;
   }
-  nested_error = true;
+
+  struct ErrGuard {
+    ErrGuard() { handling_err = true; }
+    ~ErrGuard() { handling_err = false; }
+  } const err_guard;
 
   if (g_err_count++ > ENABLE_MAX_ERR_COUNT) {
     CROAK("Too many errors: %d, max %d", g_err_count, ENABLE_MAX_ERR_COUNT);
@@ -272,8 +282,6 @@ void err(const char *fmt, ...)
   va_start(args, fmt);
   err_handle(g, fmt, args);
   va_end(args);
-
-  nested_error = false;
 }
 
 void putf(FILE *fp, const char *s)
