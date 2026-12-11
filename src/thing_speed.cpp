@@ -51,7 +51,17 @@
     no_thing_pointer();
     return 0;
   }
-  return me->_speed += val;
+  //
+  // _speed is unsigned and narrow; clamp rather than wrap round to a tiny value.
+  //
+  const int sum = static_cast< int >(me->_speed) + val;
+  if (sum < 0) {
+    return me->_speed = 0;
+  }
+  if (std::cmp_greater(sum, std::numeric_limits< decltype(me->_speed) >::max())) {
+    return me->_speed = std::numeric_limits< decltype(me->_speed) >::max();
+  }
+  return me->_speed = static_cast< decltype(me->_speed) >(sum);
 }
 
 [[nodiscard]] auto thing_speed_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
