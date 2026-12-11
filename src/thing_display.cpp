@@ -597,7 +597,6 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tp
       }
       break;
 
-    case FBO_MAP_ASCII_BG :
     case FBO_MAP_ASCII_FG :
       //
       // Hidden things need to be shown on top of walls or foliage
@@ -833,7 +832,7 @@ static void thing_low_health(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
   ThingBlitOptions opt = {};
 
   opt.outline_w_invis_inside = true;
-  opt.outline_color          = RED;
+  opt.outline_color          = c;
 
   thing_display_tile_blit(g, t_maybe_null, p, tile, x1, x2, y1, y2, tl, br, fbo, fg, &opt);
 }

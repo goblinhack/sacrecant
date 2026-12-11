@@ -429,6 +429,10 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
   switch (fbo) {
     case FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG :
     case FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG :
+      if (thing_vision_can_see_tile(g, v, player_level, player, p)) {
+        break;
+      }
+
     case FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES :
       if (level_has_seen_cached(g, v, l, p)) {
         //
@@ -455,8 +459,83 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
       }
       break;
 
-    case FBO_MAP_ASCII_BG : [[fallthrough]];
-    case FBO_MAP_ASCII_FG : [[fallthrough]];
+    case FBO_MAP_ASCII_BG :
+      if (thing_vision_can_see_tile(g, v, player_level, player, p)) {
+        //
+        // Can see currently
+        //
+        display_tile = true;
+      }
+
+      //
+      // Only show things we have seen previously
+      //
+      if (level_has_seen_cached(g, v, l, p)) {
+        //
+        // Certain things, like exits, once seen, are always lit above the light
+        //
+        if (level_is_blit_shown_in_overlay_bool(g, v, l, p)) {
+          //
+          // Always show
+          //
+          display_tile = true;
+        }
+      }
+      break;
+
+    case FBO_MAP_ASCII_FG :
+      if (thing_vision_can_see_tile(g, v, player_level, player, p)) {
+        //
+        // Can see currently
+        //
+        display_tile = true;
+      }
+
+      //
+      // Only show things we have seen previously
+      //
+      if (level_has_seen_cached(g, v, l, p)) {
+        //
+        // Certain things, like exits, once seen, are always lit above the light
+        //
+        if (level_is_blit_shown_in_overlay_bool(g, v, l, p)) {
+          //
+          // Always show
+          //
+          display_tile = true;
+        }
+      }
+
+      //
+      // Need to show hidden things in the overlay e.g. a ghost inside a wall
+      //
+      if (! display_tile) {
+        //
+        // But only for base tiles that we have seen already. Else a hidden ghost
+        // might briefly appear off screen
+        //
+        if (thing_vision_can_see_tile(g, v, player_level, player, p)) {
+          FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
+          {
+            if (thing_is_player(it) && thing_is_invisible(g, v, l, it)) {
+              display_tile = true;
+              break;
+            }
+
+            if (thing_is_hidden(it) != 0) {
+              display_tile = true;
+              break;
+            }
+
+            if (thing_is_flying(g, v, l, it) || thing_is_levitating(g, v, l, it) || thing_is_jumping(it) || thing_is_thrown(it)) {
+              display_tile = true;
+              break;
+            }
+          }
+        }
+      }
+      break;
+
     case FBO_MAP_PIXELART_FG :
       if (thing_vision_can_see_tile(g, v, player_level, player, p)) {
         //
@@ -788,27 +867,28 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
     //
     blit_fbo_bind(FBO_FULL_SCREEN_VISIBLE_TILES);
     {
-      //
-      // Blit the floor tiles, water, lava, ripples
-      //
-      glBlendFunc(GL_ONE, GL_ZERO);
-      blit_fbo(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
-
-      //
-      // Blit the lava scrolling pattern
-      //
-      glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-      blit_fbo(g, FBO_MAP_PIXELART_LAVA_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
-
-      //
-      // Blit all other tiles, walls, objects
-      //
-      glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-
       if (g_opt_ascii) {
+        glBlendFunc(GL_ONE, GL_ZERO);
         blit_fbo(g, FBO_MAP_ASCII_BG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
         blit_fbo(g, FBO_MAP_ASCII_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
       } else {
+        //
+        // Blit the floor tiles, water, lava, ripples
+        //
+        glBlendFunc(GL_ONE, GL_ZERO);
+        blit_fbo(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+
+        //
+        // Blit the lava scrolling pattern
+        //
+        glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+        blit_fbo(g, FBO_MAP_PIXELART_LAVA_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+
+        //
+        // Blit all other tiles, walls, objects
+        //
+        glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
         blit_fbo(g, FBO_MAP_PIXELART_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
       }
 
@@ -825,15 +905,15 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
     {
       blit_fbo_bind(FBO_FULL_SCREEN_PREVIOUSLY_SEEN_TILES);
       {
-        glBlendFunc(GL_ONE, GL_ZERO);
-        level_blit_light_mask(g, v, l, WHITE);
-
-        glBlendFunc(GL_ONE_MINUS_DST_ALPHA, GL_ZERO);
         if (g_opt_ascii) {
+          glBlendFunc(GL_ONE, GL_ZERO);
           blit_fbo(g, FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
           glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
           blit_fbo(g, FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
         } else {
+          glBlendFunc(GL_ONE, GL_ZERO);
+          level_blit_light_mask(g, v, l, WHITE);
+          glBlendFunc(GL_ONE_MINUS_DST_ALPHA, GL_ZERO);
           blit_fbo(g, FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
         }
       }
@@ -846,35 +926,37 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
     {
       blit_fbo_bind(FBO_FULL_SCREEN_VISIBLE_TILES);
       {
-        //
-        // Blit the floor tiles, water, lava, ripples
-        //
-        glBlendFunc(GL_ONE, GL_ZERO); // no need to gl_clear
-        blit_fbo(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
-
-        //
-        // Blit the lava scrolling pattern
-        //
-        glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-        blit_fbo(g, FBO_MAP_PIXELART_LAVA_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
-
-        //
-        // Blit all other tiles, walls, objects
-        //
-        glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-
         if (g_opt_ascii) {
+          glBlendFunc(GL_ONE, GL_ZERO); // no need to gl_clear
           blit_fbo(g, FBO_MAP_ASCII_BG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+          glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
           blit_fbo(g, FBO_MAP_ASCII_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
         } else {
-          blit_fbo(g, FBO_MAP_PIXELART_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
-        }
+          //
+          // Blit the floor tiles, water, lava, ripples
+          //
+          glBlendFunc(GL_ONE, GL_ZERO); // no need to gl_clear
+          blit_fbo(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
 
-        //
-        // Blit the fuzzy white light
-        //
-        glBlendFunc(GL_ZERO, GL_SRC_ALPHA);
-        level_blit_light(g, v, l, WHITE);
+          //
+          // Blit the lava scrolling pattern
+          //
+          glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+          blit_fbo(g, FBO_MAP_PIXELART_LAVA_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+
+          //
+          // Blit all other tiles, walls, objects
+          //
+          glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+
+          blit_fbo(g, FBO_MAP_PIXELART_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+
+          //
+          // Blit the fuzzy white light
+          //
+          glBlendFunc(GL_ZERO, GL_SRC_ALPHA);
+          level_blit_light(g, v, l, WHITE);
+        }
       }
       blit_fbo_unbind();
     }
@@ -916,7 +998,12 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
         //
         // Overlay the visible tiles
         //
-        glBlendFunc(GL_ONE_MINUS_DST_ALPHA, GL_ONE);
+        if (g_opt_ascii) {
+          glBlendFunc(GL_SRC_COLOR, GL_DST_COLOR);
+        } else {
+          glBlendFunc(GL_ONE_MINUS_DST_ALPHA, GL_ONE);
+        }
+
         blit_fbo(g, FBO_FULL_SCREEN_VISIBLE_TILES, WHITE);
       }
 
@@ -1047,10 +1134,12 @@ void level_display(Gamep g, Levelsp v, Levelp l)
   //
   // Light flicker
   //
-  static uint32_t last_flicker {};
-  if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, last_flicker)) {
-    level_light_calculate_all(g, v, l);
-    last_flicker = game_time_ms_cached();
+  if (! g_opt_ascii) {
+    static uint32_t last_flicker {};
+    if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, last_flicker)) {
+      level_light_calculate_all(g, v, l);
+      last_flicker = game_time_ms_cached();
+    }
   }
 }
 
