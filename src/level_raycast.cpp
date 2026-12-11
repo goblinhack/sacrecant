@@ -725,6 +725,39 @@ void level_raycast(Gamep g, Levelsp v, Levelp l, FboEnum fbo)
   // sdl_fbo_dump(g, FBO_MAP_LIGHT, "FBO_MAP_LIGHT");
 }
 
+//
+// All light from all light sources, combined.
+//
+void level_raycast(Gamep g, Levelsp v, Levelp l)
+{
+  TRACE();
+
+  if (g_opt_ascii) {
+    return;
+  }
+
+  if ((g == nullptr) || (v == nullptr) || (l == nullptr)) [[unlikely]] {
+    return;
+  }
+
+  auto *player = thing_player(g);
+  if (player == nullptr) [[unlikely]] {
+    return;
+  }
+
+  //
+  // If the player is not on the level being lit, then nothing to do
+  //
+  if (l->level_arr_idx != player->level_arr_idx) {
+    return;
+  }
+
+  //
+  // Calculate player lighting while we wait
+  //
+  level_raycast(g, v, l, FBO_MAP_LIGHT_MASK);
+}
+
 void level_raycast_init(Gamep g) { TRACE(); }
 
 void level_raycast_fini()

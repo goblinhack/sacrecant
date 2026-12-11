@@ -117,7 +117,7 @@ void level_update_visibility(Gamep g, Levelsp v, Levelp l)
     //
     // This does per thing lighting and also raycasting for the player.
     //
-    level_light_calculate_all(g, v, l);
+    level_raycast(g, v, l);
   }
 
   if (update_per_tile_visibility) {
