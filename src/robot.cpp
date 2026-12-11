@@ -290,19 +290,22 @@ static void robot_mode_handler_playing(Gamep g, Robot *robot)
 
       FOR_ALL_THINGS_AT_UNSAFE(g, v, l, t, p)
       {
+        //
+        // Prefer the nearest, as is done for monsters below. The score used to be 0 * 2, so these goals all tied.
+        //
         if (thing_is_exit(t)) {
-          score *= 2;
+          score = -dist;
           goals.insert(Goal(GOAL_PRIO_EXIT, score, p, "exit", t));
         }
 
         if (thing_is_mob(t)) {
-          score *= 2;
-          goals.insert(Goal(GOAL_PRIO_MOB, score, p, "monst", t));
+          score = -dist;
+          goals.insert(Goal(GOAL_PRIO_MOB, score, p, "mob", t));
         }
 
         if (thing_is_treasure(t)) {
-          score *= 2;
-          goals.insert(Goal(GOAL_PRIO_TREASURE, score, p, "exit", t));
+          score = -dist;
+          goals.insert(Goal(GOAL_PRIO_TREASURE, score, p, "treasure", t));
         }
 
         if (thing_is_monst(t)) {

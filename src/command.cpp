@@ -236,6 +236,11 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
       }
 
       if (cnt != 0) {
+        //
+        // As in the first pass, a mismatch means this command is not a candidate. Leaving t at the index of the
+        // mismatching token let a command that failed at exactly that token count as a match.
+        //
+        t = -1;
         break;
       }
     }
@@ -296,6 +301,7 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
           }
 
           if (cnt != 0) {
+            t = -1; // not a candidate, as above
             break;
           }
         }

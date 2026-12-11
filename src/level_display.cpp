@@ -968,7 +968,7 @@ void level_display(Gamep g, Levelsp v, Levelp l)
   // Do we need to update the frame buffer as rapidly as the event loop?
   //
   static uint32_t update {};
-  if (! game_time_have_x_hundredths_passed_since(1, update)) {
+  if (! game_time_have_x_hundredths_passed_since(2, update)) {
     return;
   }
   update = game_time_ms();

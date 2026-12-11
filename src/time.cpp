@@ -107,7 +107,7 @@ static char buf_[ MAXSHORTSTR ];
   //
   ts_t const delay = game_time_now - since;
 
-  return static_cast< ts_t >(delay / 10) > val;
+  return static_cast< ts_t >(delay / 10) >= val; // >=, like the other helpers
 }
 
 [[nodiscard]] auto game_time_have_x_ms_passed_since(ts_t val, ts_t since) -> bool

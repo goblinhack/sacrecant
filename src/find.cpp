@@ -97,7 +97,19 @@ static void find_executable()
   }
 
   g_exec_full_path_and_name = std::string(exec_expanded_name);
-  g_exec_dir                = std::string(exec_expanded_name);
+
+  //
+  // We could not find the executable anywhere, so use argv[0]. g_exec_dir must be a directory, so drop the
+  // program name from the end. This used to keep the program name, giving a directory like "/usr/bin/game/".
+  //
+  {
+    auto const last_sep = exec_expanded_name.find_last_of("/\\");
+    if (last_sep != std::string::npos) {
+      g_exec_dir = exec_expanded_name.substr(0, last_sep + 1);
+    } else {
+      g_exec_dir = std::string(curr_dir); // a bare program name, so it must be relative to here
+    }
+  }
 
 cleanup:
   string_replace(g_exec_dir, "/", DIR_SEP);

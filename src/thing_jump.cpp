@@ -454,12 +454,14 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
   auto stamina     = thing_stamina(g, v, l, me);
   auto stamina_max = thing_stamina_max(g, v, l, me);
 
-  if (stamina < stamina_max / 2) {
-    d /= 2;
-  }
-
+  //
+  // Half the distance when below half stamina, a quarter when below a quarter. These used to both apply,
+  // so below a quarter the distance was divided by eight.
+  //
   if (stamina < stamina_max / 4) {
     d /= 4;
+  } else if (stamina < stamina_max / 2) {
+    d /= 2;
   }
 
   if (stamina != 0) {

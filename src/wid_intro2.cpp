@@ -119,7 +119,7 @@ static void wid_intro2_display(Gamep g)
     // Small delay before scrolling
     //
     if (game_time_have_x_hundredths_passed_since(200, wid_intro2_anim_vert_scroll_start)) {
-      if (game_time_have_x_hundredths_passed_since(1, wid_intro2_anim_vert_scroll_ticker)) {
+      if (game_time_have_x_hundredths_passed_since(2, wid_intro2_anim_vert_scroll_ticker)) {
         wid_intro2_anim_vert_scroll_offset += 2;
         wid_intro2_anim_vert_scroll_ticker = game_time_ms();
       }
