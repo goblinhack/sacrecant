@@ -15,7 +15,7 @@ static auto tp_sac_wall_walker_detail_get(Gamep g, Levelsp v, Levelp l, Thingp m
 
   return                                                                                                                  //
       UI_INFO1_FMT_STR "Glide through walls like a ghost and avoid your enemies with ease.\n"                             //
-      UI_INFO2_FMT_STR "However, just like a ghost, expect to be hunger forever. Food will give you no health bonuses.\n" //
+      UI_INFO2_FMT_STR "However, just like a ghost, expect to be hungry forever. Food will give you no health bonuses.\n" //
       UI_INFO3_FMT_STR "Note, you are not fully ethereal and lava and fire can cause damage.\n"                           //
       UI_INFO4_FMT_STR "Vaults and locked doors will also block your movement.\n";                                        //
 }
