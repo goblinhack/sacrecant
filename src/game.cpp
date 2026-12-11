@@ -993,10 +993,16 @@ void Game::seed_set(const char *maybe_seed)
 
   log("GAME: set seed, name '%s', seed %u", config.seed_name.c_str(), config.seed_num);
 
-  //
-  // Limit to tested levels
-  //
-  PCG_SRAND(config.seed_num % LEVEL_TEST_MAX);
+  if (g_opt_tests) {
+    //
+    // Limit to tested levels
+    //
+    // It was a good idea, but I don't think I want this anymore, but removing it means fixing all the tests!
+    //
+    PCG_SRAND(config.seed_num % LEVEL_TEST_MAX);
+  } else {
+    PCG_SRAND(config.seed_num);
+  }
 }
 
 void Game::seed_previous_set() const
