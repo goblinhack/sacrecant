@@ -177,13 +177,15 @@ void fbo_get_size(Gamep g, FboEnum fbo, int &w, int &h)
   TRACE();
 
   switch (fbo) {
-    case FBO_MAP_BG_PREVIOUSLY_SEEN_TILES :
-    case FBO_MAP_BG_FLOOR_WATER_LAVA :
-    case FBO_MAP_FG :
+    case FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES :
+    case FBO_MAP_PIXELART_FLOOR_WATER_LAVA :
+    case FBO_MAP_PIXELART_FG :
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG :
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG :
     case FBO_MAP_ASCII_BG :
     case FBO_MAP_ASCII_FG :
-    case FBO_MAP_FG_OVERLAY :
-    case FBO_MAP_LAVA_OVERLAY :
+    case FBO_MAP_PIXELART_OVERLAY :
+    case FBO_MAP_PIXELART_LAVA_OVERLAY :
       w = game_map_fbo_width_get(g);
       h = game_map_fbo_height_get(g);
       break;

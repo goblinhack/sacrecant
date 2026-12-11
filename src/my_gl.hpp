@@ -119,26 +119,28 @@
 // Frame buffer objects
 //
 #define FBO_ENUM(list_macro)                                                                                                                    \
-  list_macro(FBO_MAP_BG_PREVIOUSLY_SEEN_TILES, "FBO_MAP_BG_PREVIOUSLY_SEEN_TILES"),               /* newline */                                 \
-      list_macro(FBO_MAP_BG_FLOOR_WATER_LAVA, "FBO_MAP_BG_FLOOR_WATER_LAVA"),                     /* newline */                                 \
-      list_macro(FBO_MAP_LAVA_OVERLAY, "FBO_MAP_LAVA_OVERLAY"),                                   /* newline */                                 \
-      list_macro(FBO_MAP_FG, "FBO_MAP_FG"),                                                       /* newline */                                 \
-      list_macro(FBO_MAP_ASCII_BG, "FBO_MAP_ASCII_BG"),                                           /* newline */                                 \
-      list_macro(FBO_MAP_ASCII_FG, "FBO_MAP_ASCII_FG"),                                           /* newline */                                 \
-      list_macro(FBO_MAP_FG_OVERLAY, "FBO_MAP_FG_OVERLAY"),                                       /* newline */                                 \
-      list_macro(FBO_MAP_LIGHT, "FBO_MAP_LIGHT"),                                                 /* newline */                                 \
-      list_macro(FBO_MAP_LIGHT_MASK, "FBO_MAP_LIGHT_MASK"),                                       /* newline */                                 \
-      list_macro(FBO_FULL_SCREEN_PREVIOUSLY_SEEN_TILES, "FBO_FULL_SCREEN_PREVIOUSLY_SEEN_TILES"), /* newline */                                 \
-      list_macro(FBO_FULL_SCREEN_VISIBLE_TILES, "FBO_FULL_SCREEN_VISIBLE_TILES"),                 /* newline */                                 \
-      list_macro(FBO_FULL_SCREEN_LEVEL_CURR, "FBO_FULL_SCREEN_LEVEL_CURR"),                       /* newline */                                 \
-      list_macro(FBO_FULL_SCREEN_LEVEL_BELOW, "FBO_FULL_SCREEN_LEVEL_BELOW"),                     /* newline */                                 \
-      list_macro(FBO_FULL_SCREEN_LEVEL_MERGED, "FBO_FULL_SCREEN_LEVEL_MERGED"),                   /* newline */                                 \
-      list_macro(FBO_MINIMAP_LEVEL, "FBO_MINIMAP_LEVEL"),                                         /* newline */                                 \
-      list_macro(FBO_FULL_SCREEN_WID, "FBO_FULL_SCREEN_WID"),                                     /* newline */                                 \
-      list_macro(FBO_SPRITE1, "FBO_SPRITE1"),                                                     /* newline */                                 \
-      list_macro(FBO_FLAMES, "FBO_FLAMES"),                                                       /* newline */                                 \
-      list_macro(FBO_SKULLS, "FBO_SKULLS"),                                                       /* newline */                                 \
-      list_macro(FBO_FULL_SCREEN_FINAL, "FBO_FULL_SCREEN_FINAL"),                                 /* newline */
+  list_macro(FBO_FLAMES, "FBO_FLAMES"),                                                             /* newline */                               \
+      list_macro(FBO_FULL_SCREEN_LEVEL_BELOW, "FBO_FULL_SCREEN_LEVEL_BELOW"),                       /* newline */                               \
+      list_macro(FBO_FULL_SCREEN_LEVEL_CURR, "FBO_FULL_SCREEN_LEVEL_CURR"),                         /* newline */                               \
+      list_macro(FBO_FULL_SCREEN_LEVEL_MERGED, "FBO_FULL_SCREEN_LEVEL_MERGED"),                     /* newline */                               \
+      list_macro(FBO_FULL_SCREEN_PREVIOUSLY_SEEN_TILES, "FBO_FULL_SCREEN_PREVIOUSLY_SEEN_TILES"),   /* newline */                               \
+      list_macro(FBO_FULL_SCREEN_VISIBLE_TILES, "FBO_FULL_SCREEN_VISIBLE_TILES"),                   /* newline */                               \
+      list_macro(FBO_FULL_SCREEN_WID, "FBO_FULL_SCREEN_WID"),                                       /* newline */                               \
+      list_macro(FBO_MAP_ASCII_BG, "FBO_MAP_ASCII_BG"),                                             /* newline */                               \
+      list_macro(FBO_MAP_ASCII_FG, "FBO_MAP_ASCII_FG"),                                             /* newline */                               \
+      list_macro(FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG, "FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG"),             /* newline */                               \
+      list_macro(FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG, "FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG"),             /* newline */                               \
+      list_macro(FBO_MAP_LIGHT_MASK, "FBO_MAP_LIGHT_MASK"),                                         /* newline */                               \
+      list_macro(FBO_MAP_LIGHT, "FBO_MAP_LIGHT"),                                                   /* newline */                               \
+      list_macro(FBO_MAP_PIXELART_FG, "FBO_MAP_PIXELART_FG"),                                       /* newline */                               \
+      list_macro(FBO_MAP_PIXELART_FLOOR_WATER_LAVA, "FBO_MAP_PIXELART_FLOOR_WATER_LAVA"),           /* newline */                               \
+      list_macro(FBO_MAP_PIXELART_LAVA_OVERLAY, "FBO_MAP_PIXELART_LAVA_OVERLAY"),                   /* newline */                               \
+      list_macro(FBO_MAP_PIXELART_OVERLAY, "FBO_MAP_PIXELART_OVERLAY"),                             /* newline */                               \
+      list_macro(FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES, "FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES"), /* newline */                               \
+      list_macro(FBO_MINIMAP_LEVEL, "FBO_MINIMAP_LEVEL"),                                           /* newline */                               \
+      list_macro(FBO_SKULLS, "FBO_SKULLS"),                                                         /* newline */                               \
+      list_macro(FBO_SPRITE1, "FBO_SPRITE1"),                                                       /* newline */                               \
+      list_macro(FBO_FULL_SCREEN_FINAL, "FBO_FULL_SCREEN_FINAL"),                                   /* newline */
 
 ENUM_DEF_H(FBO_ENUM, FboEnum);
 

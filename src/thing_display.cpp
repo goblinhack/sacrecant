@@ -76,7 +76,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, float
       ntl.x += static_cast< int >(diff);
       nbr.x -= static_cast< int >(diff);
 
-      if (fbo == FBO_MAP_ASCII_BG) {
+      if ((fbo == FBO_MAP_ASCII_BG) || (fbo == FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG)) {
         const auto bg_char = tile_ascii_bg_char(tile);
         if (bg_char != 0) {
           auto *bg_tile = font_ui->font_get_tile(bg_char);
@@ -122,7 +122,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, float
         }
       }
 
-      if (fbo == FBO_MAP_ASCII_FG) {
+      if ((fbo == FBO_MAP_ASCII_FG) || (fbo == FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG)) {
         const auto col     = tile_ascii_fg_color(tile);
         const auto fg_char = tile_ascii_fg_char(tile);
         if (fg_char != 0) {
@@ -147,9 +147,11 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, float
             tile_blit(tile, x1, x2, y1, y2, ntl, nbr, c);
           }
         }
-        return;
       }
 
+      //
+      // Don't fall through to pixel art drawing
+      //
       return;
     }
   }
@@ -512,7 +514,9 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tp
   TRACE_DEBUG();
 
   switch (fbo) {
-    case FBO_MAP_BG_PREVIOUSLY_SEEN_TILES :
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG : [[fallthrough]];
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG : [[fallthrough]];
+    case FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES :
       //
       // If any monsters leak through to here, check again if they are meant to be shown or not.
       // They're not...
@@ -524,7 +528,7 @@ static void thing_display_blit(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tp
       }
       break;
 
-    case FBO_MAP_FG_OVERLAY :
+    case FBO_MAP_PIXELART_OVERLAY :
       ////////////////////////////////////////////////////////////////////////////////////////////
       // DO NOT show the player in the overlay unconditionally as it then obscures tall pillars.
       ////////////////////////////////////////////////////////////////////////////////////////////
@@ -807,7 +811,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     if (thing_is_levitating(g, v, l, t_maybe_null)) {
       if (! thing_is_dead(t_maybe_null)) {
         if (! thing_is_boss(t_maybe_null)) {
-          if (fbo == FBO_MAP_FG) {
+          if (fbo == FBO_MAP_PIXELART_FG) {
             thing_levitating_shadow(g, v, l, p, tl, br, tile, x1, x2, y1, y2, fbo);
           }
           thing_levitating_bounce(tl, br, tile);
@@ -1046,7 +1050,7 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
         //
         // Add a reflection
         //
-        if (fbo != FBO_MAP_FG_OVERLAY) {
+        if (fbo != FBO_MAP_PIXELART_OVERLAY) {
           //
           // Reflections only in water. Not lava!
           //
@@ -1111,7 +1115,7 @@ auto thing_to_pixel(Gamep g, Levelsp v, Levelp l, Thingp it) -> spoint
   //
   int w = 0;
   int h = 0;
-  fbo_get_size(g, FBO_MAP_BG_FLOOR_WATER_LAVA, w, h);
+  fbo_get_size(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, w, h);
 
   int const zoom = game_map_zoom_get(g, v, l);
 
@@ -1157,7 +1161,7 @@ auto tile_location_to_pixel(Gamep g, Levelsp v, Levelp l, bpoint at) -> spoint
   //
   int w = 0;
   int h = 0;
-  fbo_get_size(g, FBO_MAP_BG_FLOOR_WATER_LAVA, w, h);
+  fbo_get_size(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, w, h);
 
   int const zoom = game_map_zoom_get(g, v, l);
 

@@ -372,37 +372,42 @@ static void level_display_thing(Gamep g, Levelsp v, Levelp l, const bpoint &p, T
   //
   // Do not show the special overlay tile unless showing the overlay it belongs in
   //
-  if (fbo != FBO_MAP_LAVA_OVERLAY) {
+  if (fbo != FBO_MAP_PIXELART_LAVA_OVERLAY) {
     if ((tp != nullptr) && tp_is_lava_bg(tp)) {
       return;
     }
   }
 
   switch (fbo) {
-    case FBO_MAP_BG_PREVIOUSLY_SEEN_TILES : break;
-
-    case FBO_MAP_BG_FLOOR_WATER_LAVA :
+    case FBO_MAP_PIXELART_FLOOR_WATER_LAVA :
       if (depth > MAP_Z_DEPTH_LAVA) {
         return;
       }
       break;
 
-    case FBO_MAP_LAVA_OVERLAY :
+    case FBO_MAP_PIXELART_LAVA_OVERLAY :
       if (depth != MAP_Z_DEPTH_LAVA) {
         return;
       }
       break;
 
-    case FBO_MAP_FG :
+    case FBO_MAP_PIXELART_FG :
       if (depth <= MAP_Z_DEPTH_LAVA) {
         return;
       }
       break;
 
-    case FBO_MAP_ASCII_BG :   break;
-    case FBO_MAP_ASCII_FG :   break;
-    case FBO_MAP_FG_OVERLAY : break;
-    default :                 break;
+    case FBO_MAP_PIXELART_OVERLAY :               [[fallthrough]];
+    case FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES : [[fallthrough]];
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG :       [[fallthrough]];
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG :       [[fallthrough]];
+    case FBO_MAP_ASCII_BG :                       [[fallthrough]];
+    case FBO_MAP_ASCII_FG :
+      //
+      // All tiles are shown
+      //
+      break;
+    default : break;
   }
 
   spoint    tl;
@@ -422,7 +427,9 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
   auto display_tile = false;
 
   switch (fbo) {
-    case FBO_MAP_BG_PREVIOUSLY_SEEN_TILES :
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG :
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG :
+    case FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES :
       if (level_has_seen_cached(g, v, l, p)) {
         //
         // Has seen previously
@@ -431,7 +438,7 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
       }
       break;
 
-    case FBO_MAP_BG_FLOOR_WATER_LAVA :
+    case FBO_MAP_PIXELART_FLOOR_WATER_LAVA :
       if (thing_vision_can_see_tile(g, v, player_level, player, p)) {
         //
         // Can see currently
@@ -440,7 +447,7 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
       }
       break;
 
-    case FBO_MAP_LAVA_OVERLAY :
+    case FBO_MAP_PIXELART_LAVA_OVERLAY :
       if (level_above != nullptr) {
         display_tile = level_is_lava_cached(g, v, l, p);
       } else if (level_has_seen_cached(g, v, l, p)) {
@@ -448,9 +455,9 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
       }
       break;
 
-    case FBO_MAP_FG :
-    case FBO_MAP_ASCII_BG :
-    case FBO_MAP_ASCII_FG :
+    case FBO_MAP_ASCII_BG : [[fallthrough]];
+    case FBO_MAP_ASCII_FG : [[fallthrough]];
+    case FBO_MAP_PIXELART_FG :
       if (thing_vision_can_see_tile(g, v, player_level, player, p)) {
         //
         // Can see currently
@@ -459,7 +466,7 @@ static auto level_display_tile_wanted(Gamep g, Levelsp v, Levelp level_above, Le
       }
       break;
 
-    case FBO_MAP_FG_OVERLAY :
+    case FBO_MAP_PIXELART_OVERLAY :
       //
       // Only show things we have seen previously
       //
@@ -565,7 +572,10 @@ static void level_display_fbo_do(Gamep g, Levelsp v, Levelp level_above, Levelp 
   };
 
   constexpr int row_max    = static_cast< int >(MAP_WIDTH) * static_cast< int >(MAP_THING_SLOTS);
-  const bool    monochrome = (fbo == FBO_MAP_BG_PREVIOUSLY_SEEN_TILES);
+  const bool    monochrome =                       //
+      (fbo == FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG) || //
+      (fbo == FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG) || //
+      (fbo == FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES);
 
   std::vector< RowEntry > row_data;
   row_data.reserve(row_max);
@@ -612,7 +622,7 @@ static void level_display_fbo_do(Gamep g, Levelsp v, Levelp level_above, Levelp 
     g_monochrome = false;
   }
 
-  if (fbo == FBO_MAP_LAVA_OVERLAY) {
+  if (fbo == FBO_MAP_PIXELART_LAVA_OVERLAY) {
     bpoint const p(0, 0);
 
     FOR_ALL_TPS_AT(g, v, l, tp, p)
@@ -651,48 +661,52 @@ static void level_display_fbo(Gamep g, Levelsp v, Levelp level_above, Levelp l, 
     //
     // Blit the cursor if needed
     //
-    if ((fbo == FBO_MAP_ASCII_BG) || (fbo == FBO_MAP_FG_OVERLAY)) {
-      if (wid_over == nullptr) {
-        switch (game_state(g)) {
-          case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
-          case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
-          case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
-          case STATE_PLAYING :
-            blit_init();
-            level_display_cursor(g, v, l, fbo);
-            blit_flush();
-            break;
-          case STATE_PLAYER_SELECT_MENU : [[fallthrough]];
-          case STATE_TEMPLE_SELECT_MENU : [[fallthrough]];
-          case STATE_SPELL_LEARN_MENU :   [[fallthrough]];
-          case STATE_SPELLBOOK_MENU :     [[fallthrough]];
-          case STATE_COLLECT_MENU :       [[fallthrough]];
-          case STATE_DEAD_MENU :          [[fallthrough]];
-          case STATE_STATISTICS_MENU :    [[fallthrough]];
-          case STATE_GENERATED :          [[fallthrough]];
-          case STATE_GENERATING :         [[fallthrough]];
-          case STATE_INIT :               [[fallthrough]];
-          case STATE_INVENTORY_MENU :     [[fallthrough]];
-          case STATE_ITEM_MENU :          [[fallthrough]];
-          case STATE_KEYBOARD_MENU :      [[fallthrough]];
-          case STATE_LOAD_MENU :          [[fallthrough]];
-          case STATE_LOADED :             [[fallthrough]];
-          case STATE_MAIN_MENU :          [[fallthrough]];
-          case STATE_MOVE_WARNING_MENU :  [[fallthrough]];
-          case STATE_QUIT_MENU :          [[fallthrough]];
-          case STATE_QUITTING :           [[fallthrough]];
-          case STATE_SAVE_MENU :          [[fallthrough]];
-          case STATE_GAME_OVER_MENU :     [[fallthrough]];
-          case STATE_THROW_MENU :         [[fallthrough]];
-          case GAME_STATE_ENUM_MAX :      break;
+    switch (fbo) {
+      case FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG :
+      case FBO_MAP_ASCII_BG :
+      case FBO_MAP_PIXELART_OVERLAY :
+        if (wid_over == nullptr) {
+          switch (game_state(g)) {
+            case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
+            case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
+            case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
+            case STATE_PLAYING :
+              blit_init();
+              level_display_cursor(g, v, l, fbo);
+              blit_flush();
+              break;
+            case STATE_PLAYER_SELECT_MENU : [[fallthrough]];
+            case STATE_TEMPLE_SELECT_MENU : [[fallthrough]];
+            case STATE_SPELL_LEARN_MENU :   [[fallthrough]];
+            case STATE_SPELLBOOK_MENU :     [[fallthrough]];
+            case STATE_COLLECT_MENU :       [[fallthrough]];
+            case STATE_DEAD_MENU :          [[fallthrough]];
+            case STATE_STATISTICS_MENU :    [[fallthrough]];
+            case STATE_GENERATED :          [[fallthrough]];
+            case STATE_GENERATING :         [[fallthrough]];
+            case STATE_INIT :               [[fallthrough]];
+            case STATE_INVENTORY_MENU :     [[fallthrough]];
+            case STATE_ITEM_MENU :          [[fallthrough]];
+            case STATE_KEYBOARD_MENU :      [[fallthrough]];
+            case STATE_LOAD_MENU :          [[fallthrough]];
+            case STATE_LOADED :             [[fallthrough]];
+            case STATE_MAIN_MENU :          [[fallthrough]];
+            case STATE_MOVE_WARNING_MENU :  [[fallthrough]];
+            case STATE_QUIT_MENU :          [[fallthrough]];
+            case STATE_QUITTING :           [[fallthrough]];
+            case STATE_SAVE_MENU :          [[fallthrough]];
+            case STATE_GAME_OVER_MENU :     [[fallthrough]];
+            case STATE_THROW_MENU :         [[fallthrough]];
+            case GAME_STATE_ENUM_MAX :      break;
+          }
         }
-      }
-
-      //
-      // Popups (like damage to the player)
-      //
-      game_popups_display(g, v, l);
+      default : break;
     }
+
+    //
+    // Popups (like damage to the player)
+    //
+    game_popups_display(g, v, l);
   }
   blit_fbo_unbind();
 }
@@ -712,43 +726,49 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
   const bool is_level_select = level_is_level_select(g, v, l);
 
   if (level_above == nullptr) {
-    level_display_fbo(g, v, level_above, l, FBO_MAP_BG_PREVIOUSLY_SEEN_TILES);
-    // sdl_fbo_dump(g, FBO_MAP_BG_PREVIOUSLY_SEEN_TILES, "FBO_MAP_BG_PREVIOUSLY_SEEN_TILES");
+    if (g_opt_ascii) {
+      level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG);
+      // sdl_fbo_dump(g, FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG, "FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG");
+
+      // Draw twice for ascii mode. Once to see which fg tile is top and then again for the top fg tile
+      thing_display_reset(g, v, l); // Prepare for drawing all things into the fbo
+      game_request_to_display_dry_run_set(g);
+      level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG);
+      level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_FG);
+      game_request_to_display_dry_run_unset(g);
+      level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG);
+      // sdl_fbo_dump(g, FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG, "FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG");
+    } else {
+      level_display_fbo(g, v, level_above, l, FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES);
+      // sdl_fbo_dump(g, FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES, "FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES");
+    }
   }
 
   if (g_opt_ascii) {
     level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_BG);
     // sdl_fbo_dump(g, FBO_MAP_ASCII_BG, "FBO_MAP_ASCII_BG");
 
-    //
-    // Prepare for drawing all things into the fbo
-    //
-    thing_display_reset(g, v, l);
-
-    //
-    // Used for ascii mode as we need to draw the level twice, once to see what tiles we
-    // need and then again for the actual tile display.
-    //
+    // Draw twice for ascii mode. Once to see which fg tile is top and then again for the top fg tile
+    thing_display_reset(g, v, l); // Prepare for drawing all things into the fbo
     game_request_to_display_dry_run_set(g);
     level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_FG);
     game_request_to_display_dry_run_unset(g);
-
     level_display_fbo(g, v, level_above, l, FBO_MAP_ASCII_FG);
     // sdl_fbo_dump(g, FBO_MAP_ASCII_FG, "FBO_MAP_ASCII_FG");
   } else {
-    level_display_fbo(g, v, level_above, l, FBO_MAP_BG_FLOOR_WATER_LAVA);
-    // sdl_fbo_dump(g, FBO_MAP_BG_FLOOR_WATER_LAVA, "FBO_MAP_BG_FLOOR_WATER_LAVA");
+    level_display_fbo(g, v, level_above, l, FBO_MAP_PIXELART_FLOOR_WATER_LAVA);
+    // sdl_fbo_dump(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, "FBO_MAP_PIXELART_FLOOR_WATER_LAVA");
 
-    level_display_fbo(g, v, level_above, l, FBO_MAP_LAVA_OVERLAY);
-    // sdl_fbo_dump(g, FBO_MAP_LAVA_OVERLAY, "FBO_MAP_LAVA_OVERLAY");
+    level_display_fbo(g, v, level_above, l, FBO_MAP_PIXELART_LAVA_OVERLAY);
+    // sdl_fbo_dump(g, FBO_MAP_PIXELART_LAVA_OVERLAY, "FBO_MAP_PIXELART_LAVA_OVERLAY");
 
-    level_display_fbo(g, v, level_above, l, FBO_MAP_FG);
-    // sdl_fbo_dump(g, FBO_MAP_FG, "FBO_MAP_FG");
+    level_display_fbo(g, v, level_above, l, FBO_MAP_PIXELART_FG);
+    // sdl_fbo_dump(g, FBO_MAP_PIXELART_FG, "FBO_MAP_PIXELART_FG");
   }
 
   if (level_above == nullptr) {
-    level_display_fbo(g, v, level_above, l, FBO_MAP_FG_OVERLAY);
-    // sdl_fbo_dump(g, FBO_MAP_FG_OVERLAY, "FBO_MAP_FG_OVERLAY");
+    level_display_fbo(g, v, level_above, l, FBO_MAP_PIXELART_OVERLAY);
+    // sdl_fbo_dump(g, FBO_MAP_PIXELART_OVERLAY, "FBO_MAP_PIXELART_OVERLAY");
   }
 
   //
@@ -772,13 +792,13 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
       // Blit the floor tiles, water, lava, ripples
       //
       glBlendFunc(GL_ONE, GL_ZERO);
-      blit_fbo(g, FBO_MAP_BG_FLOOR_WATER_LAVA, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+      blit_fbo(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
 
       //
       // Blit the lava scrolling pattern
       //
       glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-      blit_fbo(g, FBO_MAP_LAVA_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+      blit_fbo(g, FBO_MAP_PIXELART_LAVA_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
 
       //
       // Blit all other tiles, walls, objects
@@ -789,7 +809,7 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
         blit_fbo(g, FBO_MAP_ASCII_BG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
         blit_fbo(g, FBO_MAP_ASCII_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
       } else {
-        blit_fbo(g, FBO_MAP_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        blit_fbo(g, FBO_MAP_PIXELART_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
       }
 
       //
@@ -809,7 +829,13 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
         level_blit_light_mask(g, v, l, WHITE);
 
         glBlendFunc(GL_ONE_MINUS_DST_ALPHA, GL_ZERO);
-        blit_fbo(g, FBO_MAP_BG_PREVIOUSLY_SEEN_TILES, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        if (g_opt_ascii) {
+          blit_fbo(g, FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+          glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+          blit_fbo(g, FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        } else {
+          blit_fbo(g, FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        }
       }
       blit_fbo_unbind();
     }
@@ -824,13 +850,13 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
         // Blit the floor tiles, water, lava, ripples
         //
         glBlendFunc(GL_ONE, GL_ZERO); // no need to gl_clear
-        blit_fbo(g, FBO_MAP_BG_FLOOR_WATER_LAVA, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        blit_fbo(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
 
         //
         // Blit the lava scrolling pattern
         //
         glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-        blit_fbo(g, FBO_MAP_LAVA_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+        blit_fbo(g, FBO_MAP_PIXELART_LAVA_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
 
         //
         // Blit all other tiles, walls, objects
@@ -841,7 +867,7 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
           blit_fbo(g, FBO_MAP_ASCII_BG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
           blit_fbo(g, FBO_MAP_ASCII_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
         } else {
-          blit_fbo(g, FBO_MAP_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+          blit_fbo(g, FBO_MAP_PIXELART_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
         }
 
         //
@@ -898,7 +924,7 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
       // Blit things that are always shown (regardless of debug mode) once seen (and popups)
       //
       glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-      blit_fbo(g, FBO_MAP_FG_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
+      blit_fbo(g, FBO_MAP_PIXELART_OVERLAY, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
     }
     blit_fbo_unbind();
   }

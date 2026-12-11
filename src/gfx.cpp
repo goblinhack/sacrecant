@@ -265,18 +265,20 @@ void gfx_update(Gamep g)
 
   log("SDL: Updated gfx config");
 
-  gl_init_fbo(g, FBO_MAP_BG_FLOOR_WATER_LAVA);
-  gl_init_fbo(g, FBO_MAP_FG);
-  gl_init_fbo(g, FBO_MAP_ASCII_BG);
-  gl_init_fbo(g, FBO_MAP_ASCII_FG);
-  gl_init_fbo(g, FBO_MAP_FG_OVERLAY);
-  gl_init_fbo(g, FBO_MAP_BG_PREVIOUSLY_SEEN_TILES);
-  gl_init_fbo(g, FBO_MAP_LAVA_OVERLAY);
-  gl_init_fbo(g, FBO_FULL_SCREEN_PREVIOUSLY_SEEN_TILES);
-  gl_init_fbo(g, FBO_FULL_SCREEN_VISIBLE_TILES);
+  gl_init_fbo(g, FBO_FULL_SCREEN_LEVEL_BELOW);
   gl_init_fbo(g, FBO_FULL_SCREEN_LEVEL_CURR);
   gl_init_fbo(g, FBO_FULL_SCREEN_LEVEL_MERGED);
-  gl_init_fbo(g, FBO_FULL_SCREEN_LEVEL_BELOW);
+  gl_init_fbo(g, FBO_FULL_SCREEN_PREVIOUSLY_SEEN_TILES);
+  gl_init_fbo(g, FBO_FULL_SCREEN_VISIBLE_TILES);
+  gl_init_fbo(g, FBO_MAP_ASCII_BG);
+  gl_init_fbo(g, FBO_MAP_ASCII_FG);
+  gl_init_fbo(g, FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG);
+  gl_init_fbo(g, FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG);
+  gl_init_fbo(g, FBO_MAP_PIXELART_FLOOR_WATER_LAVA);
+  gl_init_fbo(g, FBO_MAP_PIXELART_OVERLAY);
+  gl_init_fbo(g, FBO_MAP_PIXELART_FG);
+  gl_init_fbo(g, FBO_MAP_PIXELART_LAVA_OVERLAY);
+  gl_init_fbo(g, FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES);
   gl_init_fbo(g, FBO_SPRITE1);
 }
 

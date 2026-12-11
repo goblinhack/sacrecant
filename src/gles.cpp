@@ -262,12 +262,14 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   GL_ERROR_CHECK();
 
   switch (fbo) {
-    case FBO_MAP_BG_PREVIOUSLY_SEEN_TILES :
-    case FBO_MAP_BG_FLOOR_WATER_LAVA :
-    case FBO_MAP_FG :
+    case FBO_MAP_PIXELART_PREVIOUSLY_SEEN_TILES :
+    case FBO_MAP_PIXELART_FLOOR_WATER_LAVA :
+    case FBO_MAP_PIXELART_FG :
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG :
+    case FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG :
     case FBO_MAP_ASCII_BG :
     case FBO_MAP_ASCII_FG :
-    case FBO_MAP_FG_OVERLAY :
+    case FBO_MAP_PIXELART_OVERLAY :
     case FBO_MAP_LIGHT :
     case FBO_MAP_LIGHT_MASK :
     case FBO_FULL_SCREEN_PREVIOUSLY_SEEN_TILES :
@@ -287,7 +289,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
       glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
       GL_ERROR_CHECK();
       break;
-    case FBO_MAP_LAVA_OVERLAY :
+    case FBO_MAP_PIXELART_LAVA_OVERLAY :
       glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
       GL_ERROR_CHECK();
       glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
