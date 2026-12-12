@@ -101,7 +101,7 @@ try:
                 newer = True
                 break
 
-        for filepath in root.rglob(r"data/sounds/*/*/.ogg"):
+        for filepath in root.rglob(r"data/sounds/*/*.ogg"):
             if target_ctime < os.path.getctime(filepath):
                 print("{} is newer".format(filepath))
                 newer = True
