@@ -121,16 +121,21 @@ void levels_test(Gamep g)
   }
 
   {
-    LevelGenOverrides const overrides;
+    LevelGenOverrides overrides;
+
+    overrides.o[ 'a' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("argusul"); };
 
     level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "treasure", __FUNCTION__, __LINE__, overrides, 0,
                     /* line */ (const char *) "xxxxxxxxxxx",
+                    /* line */ (const char *) "x.....a...x",
                     /* line */ (const char *) "x.........x",
                     /* line */ (const char *) "x.$$$$$$$$x",
                     /* line */ (const char *) "x.$$$$$$$$x",
                     /* line */ (const char *) "x@$$$$$$$$x",
                     /* line */ (const char *) "x.$$$$$$$$x",
                     /* line */ (const char *) "x.........x",
+                    /* line */ (const char *) "x.........x",
+                    /* line */ (const char *) "x.....a...x",
                     /* line */ (const char *) "xxxxxxxxxxx",
                     /* end */ nullptr);
   }

@@ -3,6 +3,7 @@
 //
 
 #include "../../../my_callstack.hpp"
+#include "../../../my_font.hpp"
 #include "../../../my_level.hpp"
 #include "../../../my_main.hpp"
 #include "../../../my_thing.hpp"
@@ -24,8 +25,11 @@
   // end sort marker1 }
 
   auto *tile = tile_find_mand("effect_spell_target");
-  tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+  tile_ascii_bg_color_set(tile, WHITE);
+  tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+
+  tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
   return true;
 }

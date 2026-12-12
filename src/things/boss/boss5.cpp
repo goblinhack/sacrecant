@@ -417,6 +417,10 @@ static void tp_boss5_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, BOSS5_TILE_WIDTH, BOSS5_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+
+    tile_ascii_fg_color_set(tile, RED);
+    tile_ascii_fg_char_set(tile, L'B');
+
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
@@ -424,6 +428,10 @@ static void tp_boss5_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, BOSS5_TILE_WIDTH, BOSS5_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+
+    tile_ascii_fg_color_set(tile, GRAY);
+    tile_ascii_fg_char_set(tile, L'B');
+
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
 
     //

@@ -141,7 +141,7 @@ static void thing_display_tile_blit(Gamep g, Thingp t_maybe_null, const bpoint &
               auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_change_idx;
               if (color_change_value[ idx ].val == 0) {
                 color_change_value[ idx ].val         = OS_RANDOM_RANGE(0, 40);
-                color_change_value[ idx ].last_change = game_time_ms_cached();
+                color_change_value[ idx ].last_change = game_time_ms_cached() - OS_RANDOM_RANGE(0, 900);
               }
 
               auto color_change = color_change_value[ idx ].val;
@@ -155,7 +155,7 @@ static void thing_display_tile_blit(Gamep g, Thingp t_maybe_null, const bpoint &
                 col.b -= color_change;
               }
 
-              if (game_time_have_x_hundredths_passed_since(50, color_change_value[ idx ].last_change)) {
+              if (game_time_have_x_hundredths_passed_since(100, color_change_value[ idx ].last_change)) {
                 if (OS_RANDOM_RANGE(0, 100) < 5) {
                   color_change_value[ idx ].val = 0;
                 }
@@ -921,7 +921,7 @@ static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
   br.y -= offset;
 
   height *= (float) sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
-  height /= 4.0F;
+  height /= 8.0F;
   height = static_cast< int >(std::floor((height / single_pix_size)) * single_pix_size);
 
   tl.y -= static_cast< int >(height);
