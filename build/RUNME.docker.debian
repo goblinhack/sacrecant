@@ -26,7 +26,10 @@ docker build \
 BUILD_STATUS=$?
 
 # remove intermediate images with SSH info, whether or not the build worked
-docker rmi -f $(docker images -q --filter label=stage=intermediate)
+INTERMEDIATE_IMAGES=$(docker images -q --filter label=stage=intermediate)
+if [[ -n "$INTERMEDIATE_IMAGES" ]]; then
+    docker rmi -f $INTERMEDIATE_IMAGES
+fi
 
 # only run the image if it was built successfully
 if [[ $BUILD_STATUS -eq 0 ]]; then
