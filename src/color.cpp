@@ -68,7 +68,10 @@ void color_fini()
     *t++ = *c++;
   }
 
-  if (c == eo_tmp) {
+  if (t >= eo_tmp) {
+    //
+    // The name filled the buffer. There is no room for the terminating nul, so do not write it.
+    //
     return WHITE;
   }
 
@@ -245,6 +248,6 @@ static auto clamp_to_uint8(float v) -> uint8_t // define a function to bound and
                          + ((static_cast< float >(in.b)) * matrix[ 1 ][ 2 ]));
   out.b = clamp_to_uint8(((static_cast< float >(in.r)) * matrix[ 2 ][ 0 ]) + ((static_cast< float >(in.g)) * matrix[ 2 ][ 1 ])
                          + ((static_cast< float >(in.b)) * matrix[ 2 ][ 2 ]));
-  out.a = in.a;
+  out.a = in.a; // keep the alpha, otherwise it is left uninitialized
   return out;
 }
