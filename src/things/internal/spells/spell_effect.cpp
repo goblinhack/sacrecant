@@ -26,5 +26,6 @@
   auto *tile = tile_find_mand("effect_spell_target");
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+
   return true;
 }

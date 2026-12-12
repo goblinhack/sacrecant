@@ -84,6 +84,7 @@ static void tp_spiderweb_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
     tile_ascii_fg_char_set(tile, L'X');
     tile_ascii_fg_color_set(tile, WHITE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   return true;

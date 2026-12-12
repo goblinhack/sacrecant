@@ -253,11 +253,13 @@ static void tp_door_unlocked_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, T
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   auto *tile = tile_find_mand("door_unlocked.open.0");
   tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_OPEN, tile);
+
 
   door_unlocked_idle_damaged = tile_find_mand("door_unlocked.idle.damaged");
   tile_size_set(door_unlocked_idle_damaged, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);

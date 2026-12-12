@@ -81,8 +81,10 @@ ENUM_DEF_H(TILE_LAYER_ENUM, TileLayerEnum);
 [[nodiscard]] auto tile_ascii_bg_color(Tilep t) -> color;
 [[nodiscard]] auto tile_ascii_is_set(Tilep t) -> bool;
 [[nodiscard]] auto tile_ascii_bg_color_darken(Tilep t) -> bool;
+[[nodiscard]] auto tile_ascii_bg_color_change(Tilep t) -> bool;
 
 void tile_ascii_bg_color_darken_set(Tilep t, bool val);
+void tile_ascii_bg_color_change_set(Tilep t, bool val);
 void tile_ascii_fg_char_set(Tilep t, wchar_t val);
 void tile_ascii_bg_char_set(Tilep t, wchar_t val);
 void tile_ascii_fg_color_set(Tilep t, color val);

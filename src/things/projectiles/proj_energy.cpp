@@ -83,7 +83,14 @@ static void tp_proj_energy_on_moved(Gamep g, Levelsp v, Levelp l, Thingp me)
     auto *tile = tile_find_mand(name + "." + std::to_string(frame));
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+    tile_ascii_fg_char_set(tile, L'o');
+    if (frame == 0) {
+      tile_ascii_fg_color_set(tile, YELLOW);
+    } else {
+      tile_ascii_fg_color_set(tile, ORANGE);
+    }
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   return true;

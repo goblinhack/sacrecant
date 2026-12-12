@@ -180,6 +180,7 @@ static bool tp_bat_minion_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attack
     tile_ascii_fg_char_set(tile, L'b');
     tile_ascii_fg_color_set(tile, BROWN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   return true;

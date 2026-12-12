@@ -76,6 +76,7 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
     tile_ascii_fg_char_set(tile, FONT_CHAR_FLIPPED_V);
     tile_ascii_fg_color_set(tile, DARKGREEN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   for (auto frame = 0; frame < 1; frame++) {
@@ -84,6 +85,7 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
     tile_ascii_fg_char_set(tile, L'_');
     tile_ascii_fg_color_set(tile, DARKGREEN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
+
   }
 
   for (auto frame = 0; frame < 1; frame++) {
@@ -92,6 +94,7 @@ static auto tp_grass_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
     tile_ascii_fg_char_set(tile, L'_');
     tile_ascii_fg_color_set(tile, BROWN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_BURNT, tile);
+
   }
 
   return true;

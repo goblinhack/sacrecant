@@ -197,6 +197,7 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
     tile_ascii_fg_char_set(tile, L'k');
     tile_ascii_fg_color_set(tile, GREEN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   for (auto frame = 0; frame < 1; frame++) {
@@ -206,6 +207,7 @@ static bool tp_kobalos_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker,
     tile_ascii_fg_char_set(tile, L'_');
     tile_ascii_fg_color_set(tile, DARKRED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
+
   }
 
   return true;

@@ -89,6 +89,7 @@ public:
   color   ascii_bg_color {};
   bool    ascii_set {};
   bool    ascii_bg_color_darken {};
+  bool    ascii_bg_color_change {};
 
   //
   // Delay in ms between frames.
@@ -787,6 +788,18 @@ void tile_ascii_bg_color_darken_set(Tilep t, bool val)
 {
   TRACE();
   t->ascii_bg_color_darken = val;
+}
+
+[[nodiscard]] auto tile_ascii_bg_color_change(Tilep t) -> bool
+{
+  TRACE();
+  return t->ascii_bg_color_change;
+}
+
+void tile_ascii_bg_color_change_set(Tilep t, bool val)
+{
+  TRACE();
+  t->ascii_bg_color_change = val;
 }
 
 [[nodiscard]] auto tile_ascii_is_set(Tilep t) -> bool

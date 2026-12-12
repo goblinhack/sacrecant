@@ -378,6 +378,7 @@ static void tp_boss4_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
     tile_size_set(tile, BOSS4_TILE_WIDTH, BOSS4_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   for (auto frame = 0; frame < 4; frame++) {
@@ -385,6 +386,7 @@ static void tp_boss4_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
     tile_size_set(tile, BOSS4_TILE_WIDTH, BOSS4_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
+
 
     //
     // We want the boss to vanish and not all into a chasm

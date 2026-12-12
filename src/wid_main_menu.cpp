@@ -260,8 +260,7 @@ static void game_display_title_bg(Gamep g)
     hue = 0;
   }
 
-  fg   = color_change_hue(fg, hue);
-  fg.a = 255;
+  fg = color_change_hue(fg, hue);
 
   if (fg.r + fg.g + fg.b < 100) {
     fg = RED;

@@ -172,6 +172,7 @@ static bool tp_bat_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thi
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   return true;

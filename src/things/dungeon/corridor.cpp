@@ -34,6 +34,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.2");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -41,6 +42,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.3");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -48,6 +50,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.4");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -55,6 +58,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.5");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -62,6 +66,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.6");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -69,6 +74,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.7");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -76,6 +82,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.8");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -83,6 +90,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.9");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -90,6 +98,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.10");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -97,6 +106,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.11");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -104,6 +114,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.12");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -111,6 +122,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.13");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -118,6 +130,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.14");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -125,6 +138,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.15");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -132,6 +146,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("corridor.16");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -139,6 +154,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
 
   return true;
 }

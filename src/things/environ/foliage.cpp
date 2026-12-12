@@ -88,6 +88,7 @@ static auto tp_foliage_z_depth_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> M
     tile_ascii_fg_char_set(tile, FONT_CHAR_ARIES);
     tile_ascii_fg_color_set(tile, DARKGREEN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   for (auto frame = 0; frame < 1; frame++) {
@@ -96,6 +97,7 @@ static auto tp_foliage_z_depth_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> M
     tile_ascii_fg_char_set(tile, FONT_CHAR_ARIES);
     tile_ascii_fg_color_set(tile, GRAY20);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
+
   }
 
   for (auto frame = 0; frame < 1; frame++) {
@@ -104,6 +106,7 @@ static auto tp_foliage_z_depth_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> M
     tile_ascii_fg_char_set(tile, FONT_CHAR_ARIES);
     tile_ascii_fg_color_set(tile, BROWN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_BURNT, tile);
+
   }
 
   return true;

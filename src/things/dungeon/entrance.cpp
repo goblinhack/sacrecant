@@ -66,6 +66,7 @@ static auto tp_entrance_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> s
     tile_ascii_fg_char_set(tile, FONT_CHAR_UP_ARROW);
     tile_ascii_fg_color_set(tile, LIME);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
   }
 

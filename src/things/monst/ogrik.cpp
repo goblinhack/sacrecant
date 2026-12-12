@@ -196,6 +196,7 @@ static void tp_ogrik_on_moved(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, GRAY50);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   delay = 200;
@@ -207,6 +208,7 @@ static void tp_ogrik_on_moved(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   for (auto frame = 0; frame < 1; frame++) {
@@ -216,6 +218,7 @@ static void tp_ogrik_on_moved(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_color_set(tile, RED);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
+
   }
 
   return true;

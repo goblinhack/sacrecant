@@ -239,7 +239,13 @@ static void tp_fire_on_fall_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, ORANGE);
+    tile_ascii_bg_color_change_set(tile, true);
+    tile_ascii_fg_color_set(tile, RED);
+    tile_ascii_fg_char_set(tile, L'!');
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   return true;

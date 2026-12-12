@@ -1001,7 +1001,7 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
         // Overlay the visible tiles
         //
         if (g_opt_ascii) {
-          glBlendFunc(GL_SRC_COLOR, GL_DST_COLOR);
+          glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
         } else {
           glBlendFunc(GL_ONE_MINUS_DST_ALPHA, GL_ONE);
         }

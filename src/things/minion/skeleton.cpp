@@ -208,6 +208,7 @@ static bool tp_skeleton_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker
     tile_ascii_fg_char_set(tile, L'k');
     tile_ascii_fg_color_set(tile, WHITE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   delay = 250;
@@ -219,6 +220,7 @@ static bool tp_skeleton_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker
     tile_ascii_fg_char_set(tile, L'k');
     tile_ascii_fg_color_set(tile, GRAY20);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
+
 
     if (frame == 2) {
       tile_is_end_of_anim_set(tile);

@@ -316,16 +316,16 @@ void levels_test(Gamep g)
     overrides.o[ '$' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("pot_stealth"); };
 
     level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "foliage", __FUNCTION__, __LINE__, overrides, 0,
-                    /* line */ (const char *) "XXXXXXX",
-                    /* line */ (const char *) "X``@$`X",
-                    /* line */ (const char *) "X`````X",
-                    /* line */ (const char *) "X`````X",
-                    /* line */ (const char *) "X.....X",
-                    /* line */ (const char *) "X.....X",
-                    /* line */ (const char *) "X.....X",
-                    /* line */ (const char *) "X.....X",
-                    /* line */ (const char *) "X....mX",
-                    /* line */ (const char *) "XXXXXXX",
+                    /* line */ (const char *) "xxxxxxx",
+                    /* line */ (const char *) "x`.@.`x",
+                    /* line */ (const char *) "x`...`x",
+                    /* line */ (const char *) "x`````x",
+                    /* line */ (const char *) "x.~~~.x",
+                    /* line */ (const char *) "x.~~~.x",
+                    /* line */ (const char *) "x..~..x",
+                    /* line */ (const char *) "x.....x",
+                    /* line */ (const char *) "x....mx",
+                    /* line */ (const char *) "xxxxxxx",
                     /* end */ nullptr);
   }
 
@@ -675,7 +675,7 @@ void levels_test(Gamep g)
 
     overrides.o[ 'm' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("mantisman"); };
     overrides.o[ 'k' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("kobalos"); };
-    overrides.o[ '!' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("fire_magical"); };
+    overrides.o[ '!' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("fire"); };
     overrides.o[ 's' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("spider_giant"); };
 
     level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "fire", __FUNCTION__, __LINE__, overrides, 0,
@@ -1030,6 +1030,38 @@ void levels_test(Gamep g)
                     /* line */ (const char *) "xWWWWWWWWWWWWWWWWWWWmWWWWWWWWWWx",
                     /* line */ (const char *) "xWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWx",
                     /* line */ (const char *) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    /* end */ nullptr);
+  }
+
+  {
+    LevelGenOverrides overrides;
+
+    overrides.o[ 'm' ].do_thing_spawn = [](Gamep g_in, Levelsp v, Levelp l, const bpoint &at, ThingEvent *e) -> Thingp {
+      (void) thing_spawn(g_in, v, l, tp_find_mand("ogrik"), at, e);
+      (void) thing_spawn(g_in, v, l, tp_first(is_water_deep), at, e);
+      (void) tp_push(g_in, v, l, tp_first(is_dirt), at);
+      return thing_spawn(g_in, v, l, tp_first(is_water_shallow), at, e);
+    };
+
+    level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "environ", __FUNCTION__, __LINE__, overrides, 0,
+                    /* line */ (const char *) "xxxxxxxxxxxxxxxxxxxxxx",
+                    /* line */ (const char *) "x,,,,````,,!!!!!!!!..x",
+                    /* line */ (const char *) "x~~~,,,``,,,,!!!!!!!!x",
+                    /* line */ (const char *) "xWW~~~,,,,,,,.!!!!!!!!",
+                    /* line */ (const char *) "x~~WW~~~~,,,.........x",
+                    /* line */ (const char *) "x~~~WWWW~~W~,,,,,,,,,x",
+                    /* line */ (const char *) "x~~~~~~~~~W~~~~~~~~~~x",
+                    /* line */ (const char *) "x~~~,,,W~~~~~WWWWmWW~x",
+                    /* line */ (const char *) "x~W~,@,WW...~WWWWWWW~x",
+                    /* line */ (const char *) "xW~~,,,WW.B.~WWWWWWW~x",
+                    /* line */ (const char *) "xWW~~~~~~...~WWWW~~~~x",
+                    /* line */ (const char *) "xWWWWWWW~~~~~WWW~,,,,x",
+                    /* line */ (const char *) "x,,,WWWWWW~~~~~~~,CCCx",
+                    /* line */ (const char *) "x,B,~WW~~~,,,,,,,CCCCx",
+                    /* line */ (const char *) "x,,,~~~~,,,CCCCCCCCCCx",
+                    /* line */ (const char *) "xW~~~,,,,CCCCCCCCCCCCx",
+                    /* line */ (const char *) "x~~,,,CCCCCCCCCCCCCCCx",
+                    /* line */ (const char *) "xxxxxxxxxxxxxxxxxxxxxx",
                     /* end */ nullptr);
   }
 

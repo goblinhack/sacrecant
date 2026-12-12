@@ -3,6 +3,7 @@
 //
 
 #include "../../my_callstack.hpp"
+#include "../../my_font.hpp"
 #include "../../my_level_inlines.hpp"
 #include "../../my_main.hpp"
 #include "../../my_sound.hpp"
@@ -186,6 +187,12 @@ static auto tp_spell_wildfire_storm_on_upgrade_do(Gamep g, Levelsp v, Levelp l, 
 
   auto *tile = tile_find_mand("icon_" + name);
   tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+
+  tile_ascii_bg_color_set(tile, RED);
+  tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+  tile_ascii_fg_color_set(tile, BLACK);
+  tile_ascii_fg_char_set(tile, L'?');
+
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
   return true;

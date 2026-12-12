@@ -36,6 +36,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.2");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -43,6 +44,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.3");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -50,6 +52,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.4");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -57,6 +60,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.5");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -64,6 +68,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.6");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -71,6 +76,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.7");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -78,6 +84,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.8");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -85,6 +92,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.9");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -92,6 +100,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.10");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -99,6 +108,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.11");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -106,6 +116,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.12");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -113,6 +124,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.13");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -120,6 +132,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.14");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -127,6 +140,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.15");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -134,6 +148,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   tile = tile_find_mand("dirt.16");
   tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
   tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
@@ -141,6 +156,7 @@
   tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
 
   return true;
 }

@@ -65,6 +65,15 @@ static auto tp_smoke_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    color c = GRAY20;
+    c.a     = 100;
+    tile_ascii_bg_color_set(tile, c);
+    tile_ascii_bg_color_change_set(tile, true);
+    tile_ascii_fg_color_set(tile, BLACK);
+    tile_ascii_fg_char_set(tile, L';');
+
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
   }
 

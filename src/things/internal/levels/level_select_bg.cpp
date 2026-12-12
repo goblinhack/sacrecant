@@ -24,5 +24,6 @@
   auto *tile = tile_find_mand("is_level_select_bg");
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+
   return true;
 }

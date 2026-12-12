@@ -191,6 +191,7 @@ static void tp_phantom_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
     tile_ascii_fg_char_set(tile, L'p');
     tile_ascii_fg_color_set(tile, WHITE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   delay = 100;
@@ -202,6 +203,7 @@ static void tp_phantom_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
     tile_ascii_fg_char_set(tile, L'p');
     tile_ascii_fg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
+
 
     if (frame == 2) {
       tile_is_cleanup_on_end_of_anim_set(tile);

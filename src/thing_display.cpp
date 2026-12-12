@@ -33,7 +33,7 @@
 
 #include "my_bpoint.hpp"
 
-static std::map< spoint, Tilep > thing_tile_map;
+static std::map< bpoint, Tilep > thing_tile_map;
 
 void tp_display_init(Tpp tp)
 {
@@ -105,8 +105,7 @@ static void thing_display_tile_blit(Gamep g, Thingp t_maybe_null, const bpoint &
             // Some tiles like walls, we want to darken the colors to add interest
             //
             if (tile_ascii_bg_color_darken(tile)) {
-              col   = color_change_hue(col, 10);
-              col.a = 255;
+              col = color_change_hue(col, 10);
 
               const int      max_color_darken_idx = MAP_WIDTH * MAP_HEIGHT;
               static uint8_t color_darken_value[ max_color_darken_idx ];
@@ -125,6 +124,41 @@ static void thing_display_tile_blit(Gamep g, Thingp t_maybe_null, const bpoint &
               }
               if (col.b > color_darken) {
                 col.b -= color_darken;
+              }
+            }
+
+            if (tile_ascii_bg_color_change(tile)) {
+              col = color_change_hue(col, 10);
+
+              typedef struct ColorChange_ {
+                uint32_t last_change;
+                uint8_t  val;
+              } ColorChange;
+
+              const int          max_color_change_idx = MAP_WIDTH * MAP_HEIGHT;
+              static ColorChange color_change_value[ max_color_change_idx ];
+
+              auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_change_idx;
+              if (color_change_value[ idx ].val == 0) {
+                color_change_value[ idx ].val         = OS_RANDOM_RANGE(0, 40);
+                color_change_value[ idx ].last_change = game_time_ms_cached();
+              }
+
+              auto color_change = color_change_value[ idx ].val;
+              if (col.r > color_change) {
+                col.r -= color_change;
+              }
+              if (col.g > color_change) {
+                col.g -= color_change;
+              }
+              if (col.b > color_change) {
+                col.b -= color_change;
+              }
+
+              if (game_time_have_x_hundredths_passed_since(50, color_change_value[ idx ].last_change)) {
+                if (OS_RANDOM_RANGE(0, 100) < 5) {
+                  color_change_value[ idx ].val = 0;
+                }
               }
             }
 
@@ -157,14 +191,14 @@ static void thing_display_tile_blit(Gamep g, Thingp t_maybe_null, const bpoint &
             //
             // Save the topmost fg tile
             //
-            thing_tile_map[ tl ] = tile;
+            thing_tile_map[ p ] = tile;
             return;
           }
 
           //
           // Only show the top fg tile
           //
-          if (thing_tile_map[ tl ] != tile) {
+          if (thing_tile_map[ p ] != tile) {
             return;
           }
 

@@ -8,6 +8,7 @@
 #include "../../my_font.hpp"
 #include "../../my_globals.hpp"
 #include "../../my_level.hpp"
+#include "../../my_random.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_tile.hpp"
 #include "../../my_tp.hpp"
@@ -95,7 +96,16 @@ static auto tp_load_beam_of_fire_use_weapon(Gamep g, Levelsp v, Levelp l, Thingp
       auto tile = tile_find_mand(name + "." + std::to_string(frame) + "." + std::to_string(step));
       tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
       tile_delay_ms_set(tile, delay);
+
+      if (OS_RANDOM_RANGE(0, 100) < 50) {
+        tile_ascii_fg_color_set(tile, ORANGE);
+      } else {
+        tile_ascii_fg_color_set(tile, RED);
+      }
+      tile_ascii_fg_char_set(tile, L'*');
+
       tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
       if (frame == THING_BEAM_WEAPON_TILES_MAX - 1) {
         tile_is_cleanup_on_end_of_anim_set(tile);
       }

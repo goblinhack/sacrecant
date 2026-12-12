@@ -214,6 +214,7 @@ static void tp_voider_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_fg_char_set(tile, L'V');
     tile_ascii_fg_color_set(tile, PURPLE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
+
   }
 
   return true;
