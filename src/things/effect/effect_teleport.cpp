@@ -40,6 +40,13 @@
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    if (frame & 1) {
+      tile_ascii_bg_color_set(tile, PURPLE);
+    } else {
+      tile_ascii_bg_color_set(tile, BLUE);
+    }
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+
     if (frame == 3) {
       tile_is_cleanup_on_end_of_anim_set(tile);
     }

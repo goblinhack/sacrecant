@@ -42,6 +42,10 @@
   for (auto frame = 0; frame < 4; frame++) {
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_delay_ms_set(tile, delay);
+
+    tile_ascii_bg_color_set(tile, PINK);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 

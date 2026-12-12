@@ -42,6 +42,13 @@
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    if (frame & 1) {
+      tile_ascii_bg_color_set(tile, WHITE);
+    } else {
+      tile_ascii_bg_color_set(tile, CYAN);
+    }
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
 
     if (frame == 6) {

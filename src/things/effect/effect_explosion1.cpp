@@ -40,9 +40,16 @@
   for (auto frame = 0; frame < 6; frame++) {
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_delay_ms_set(tile, delay);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+
+    if (frame & 1) {
+      tile_ascii_bg_color_set(tile, ORANGE);
+    } else {
+      tile_ascii_bg_color_set(tile, YELLOW);
+    }
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
     if (frame == 5) {
       tile_is_cleanup_on_end_of_anim_set(tile);
