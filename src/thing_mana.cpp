@@ -142,7 +142,16 @@
   }
 
   game_request_to_remake_ui_set(g);
-  return ext->_mana_max = val;
+  ext->_mana_max = val;
+
+  //
+  // As for health and stamina, a lower max must also bring the current value down. A max of zero means no limit.
+  //
+  if ((ext->_mana_max != 0) && (ext->_mana > ext->_mana_max)) {
+    ext->_mana = ext->_mana_max;
+  }
+
+  return ext->_mana_max;
 }
 
 [[nodiscard]] auto thing_mana_max_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -183,7 +192,12 @@
     return ext->_mana_max = 0;
   }
 
-  return ext->_mana_max -= val;
+  ext->_mana_max -= val;
+  if (ext->_mana > ext->_mana_max) {
+    ext->_mana = ext->_mana_max;
+  }
+
+  return ext->_mana_max;
 }
 
 auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp user) -> int
