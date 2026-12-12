@@ -188,7 +188,7 @@ static void tp_voider_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_hearing_threshold_set(tp, 8); // smaller values => better hearing
   tp_is_immune_to_add(tp, THING_EVENT_POISON_DAMAGE);
   tp_monst_group_add(tp, MONST_GROUP2);
-  tp_name_a_or_an_set(tp, "an voider");
+  tp_name_a_or_an_set(tp, "a voider");
   tp_name_apostrophize_set(tp, "voider's");
   tp_name_long_set(tp, "voider");
   tp_name_pluralize_set(tp, "voiders");
