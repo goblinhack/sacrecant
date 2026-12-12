@@ -24,7 +24,7 @@ static void thing_dump_buffs(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   if (! thing_is_able_to_be_buffed(me)) {
-    thing_log(g, v, l, me, "non owner trying to detach hook");
+    thing_log(g, v, l, me, "non owner trying to dump hooks");
     return;
   }
 
