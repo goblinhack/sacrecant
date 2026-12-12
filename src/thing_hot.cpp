@@ -138,11 +138,11 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
 
   if (T < threshold) {
     thing_is_hot_set(g, v, l, me, false);
-    return true;
+    return false;
   }
 
   thing_is_hot_set(g, v, l, me, true);
-  return false;
+  return true;
 }
 
 void thing_is_hot_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
