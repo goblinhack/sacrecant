@@ -106,6 +106,7 @@
   }
 
   if (static_cast< int >(ext->_stamina) - val <= 0) {
+    game_request_to_remake_ui_set(g);
     return ext->_stamina = 0;
   }
   THING_DBG(g, v, l, me, "val %d", val);
@@ -196,6 +197,7 @@
   }
 
   if (static_cast< int >(ext->_stamina_max) - val <= 0) {
+    game_request_to_remake_ui_set(g);
     return ext->_stamina_max = 0;
   }
 

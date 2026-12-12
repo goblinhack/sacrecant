@@ -72,6 +72,7 @@
   }
 
   if (static_cast< int >(me->_health) - val <= 0) {
+    game_request_to_remake_ui_set(g);
     return me->_health = 0;
   }
 
@@ -139,6 +140,7 @@
   }
 
   if (static_cast< int >(me->_health_max) - val <= 0) {
+    game_request_to_remake_ui_set(g);
     return me->_health_max = 0;
   }
 
