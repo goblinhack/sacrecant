@@ -215,7 +215,7 @@ static bool tp_spider_baby_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attac
   tp_temperature_damage_at_set(tp, 35); // celsius
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_LIGHT);      // grams
-  tp_z_depth_set(tp, MAP_Z_DEPTH_MONST);
+  tp_z_depth_set(tp, MAP_Z_DEPTH_SPIDER);
   // end sort marker1 }
 
   auto delay = 800;
@@ -224,10 +224,11 @@ static bool tp_spider_baby_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attac
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+
     tile_ascii_fg_char_set(tile, L's');
     tile_ascii_fg_color_set(tile, BROWN);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   return true;

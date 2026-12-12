@@ -218,10 +218,11 @@ static void tp_glorp_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
+
     tile_ascii_fg_char_set(tile, L'G');
     tile_ascii_fg_color_set(tile, LIME);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   delay = 100;
@@ -229,10 +230,11 @@ static void tp_glorp_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
-    tile_ascii_fg_char_set(tile, L'G');
-    tile_ascii_fg_color_set(tile, RED);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
 
+    tile_ascii_fg_char_set(tile, L'_');
+    tile_ascii_fg_color_set(tile, RED);
+
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
 
     if (frame == 3) {
       tile_is_cleanup_on_end_of_anim_set(tile);

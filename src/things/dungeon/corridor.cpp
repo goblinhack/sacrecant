@@ -155,6 +155,5 @@
   tile_ascii_bg_color_set(tile, BLACK);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
-
   return true;
 }

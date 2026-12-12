@@ -18,12 +18,11 @@
   // begin sort marker1 {
   tp_flag_set(tp, is_internal);
   tp_flag_set(tp, is_level_select_bg);
-  tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
+  tp_z_depth_set(tp, MAP_Z_DEPTH_FLOOR);
   // end sort marker1 }
 
   auto *tile = tile_find_mand("is_level_select_bg");
   tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
 
   return true;
 }

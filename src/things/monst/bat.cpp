@@ -171,8 +171,11 @@ static bool tp_bat_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thi
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    tile_ascii_fg_char_set(tile, L'b');
+    tile_ascii_fg_color_set(tile, BROWN);
+
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   return true;

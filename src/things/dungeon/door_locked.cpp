@@ -308,7 +308,6 @@ static void tp_door_locked_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_temperature_initial_set(tp, 20);    // celsius
   tp_weight_set(tp, WEIGHT_HEAVY);       // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
-  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   auto delay = 500;
@@ -317,22 +316,47 @@ static void tp_door_locked_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
     auto *tile = tile_find_mand(name + std::string(".idle.") + std::to_string(frame));
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    tile_ascii_fg_char_set(tile, L'+');
+    tile_ascii_fg_color_set(tile, BLACK);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, BROWN);
+    tile_ascii_bg_color_darken_set(tile, true);
+
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   auto *tile = tile_find_mand("door_locked.open.0");
   tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
+  tile_ascii_fg_char_set(tile, L'+');
+  tile_ascii_fg_color_set(tile, BLACK);
+  tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+  tile_ascii_bg_color_set(tile, GREEN);
+  tile_ascii_bg_color_darken_set(tile, true);
   tp_tiles_push_back(tp, THING_ANIM_TYPE_OPEN, tile);
 
-
-  door_locked_idle_damaged = tile_find_mand("door_locked.idle.damaged");
+  tile = door_locked_idle_damaged = tile_find_mand("door_locked.idle.damaged");
+  tile_ascii_fg_char_set(tile, L'+');
+  tile_ascii_fg_color_set(tile, BLACK);
+  tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+  tile_ascii_bg_color_set(tile, ORANGE);
+  tile_ascii_bg_color_darken_set(tile, true);
   tile_size_set(door_locked_idle_damaged, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
 
-  door_locked_open_damaged = tile_find_mand("door_locked.open.damaged");
+  tile = door_locked_open_damaged = tile_find_mand("door_locked.open.damaged");
+  tile_ascii_fg_char_set(tile, L'+');
+  tile_ascii_fg_color_set(tile, BLACK);
+  tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+  tile_ascii_bg_color_set(tile, RED);
+  tile_ascii_bg_color_darken_set(tile, true);
   tile_size_set(door_locked_open_damaged, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
 
-  door_locked_open = tile_find_mand("door_locked.idle.1");
+  tile = door_locked_open = tile_find_mand("door_locked.idle.1");
+  tile_ascii_fg_char_set(tile, L'+');
+  tile_ascii_fg_color_set(tile, BLACK);
+  tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+  tile_ascii_bg_color_set(tile, BROWN);
+  tile_ascii_bg_color_darken_set(tile, true);
   tile_size_set(door_locked_open, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
 
   return true;

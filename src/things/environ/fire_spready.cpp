@@ -197,11 +197,13 @@ static void tp_fire_spready_on_fall_begin(Gamep g, Levelsp v, Levelp l, Thingp m
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, ORANGE);
     tile_ascii_bg_color_change_set(tile, true);
-    tile_ascii_fg_color_set(tile, RED);
-    tile_ascii_fg_char_set(tile, L'!');
+
+    if (frame == 15) {
+      tile_ascii_fg_color_set(tile, RED);
+      tile_ascii_fg_char_set(tile, FONT_DOUBLE_EXCLAM);
+    }
 
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
   }
 
   return true;

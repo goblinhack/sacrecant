@@ -835,6 +835,26 @@ void levels_test(Gamep g)
                   /* line */ (const char *) "           ",
                   /* end */ nullptr);
 
+  {
+    LevelGenOverrides overrides;
+
+    overrides.o[ '$' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("spell_stone"); };
+
+    level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "spell_stone", __FUNCTION__, __LINE__, overrides, 0,
+                    /* line */ (const char *) "           ",
+                    /* line */ (const char *) " xxxxx     ",
+                    /* line */ (const char *) " x...x     ",
+                    /* line */ (const char *) " x...xxxxx ",
+                    /* line */ (const char *) " x.......x ",
+                    /* line */ (const char *) " x@..$...x ",
+                    /* line */ (const char *) " x.......x ",
+                    /* line */ (const char *) " x...xxxxx ",
+                    /* line */ (const char *) " x...x     ",
+                    /* line */ (const char *) " xxxxx     ",
+                    /* line */ (const char *) "           ",
+                    /* end */ nullptr);
+  }
+
   level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "item", __FUNCTION__, __LINE__, no_overrides, 0,
                   /* line */ (const char *) "           ",
                   /* line */ (const char *) " xxxxxxxxx ",
@@ -1045,14 +1065,14 @@ void levels_test(Gamep g)
 
     level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "environ", __FUNCTION__, __LINE__, overrides, 0,
                     /* line */ (const char *) "xxxxxxxxxxxxxxxxxxxxxx",
-                    /* line */ (const char *) "x,,,,````,,!!!!!!!!..x",
-                    /* line */ (const char *) "x~~~,,,``,,,,!!!!!!!!x",
-                    /* line */ (const char *) "xWW~~~,,,,,,,.!!!!!!!!",
+                    /* line */ (const char *) "xLLL,````,,!!!!!!!!..x",
+                    /* line */ (const char *) "xLL.,,,``,,,,!!!@!!!!x",
+                    /* line */ (const char *) "x...~~,,,,,,,.!!!!!!!!",
                     /* line */ (const char *) "x~~WW~~~~,,,.........x",
                     /* line */ (const char *) "x~~~WWWW~~W~,,,,,,,,,x",
                     /* line */ (const char *) "x~~~~~~~~~W~~~~~~~~~~x",
                     /* line */ (const char *) "x~~~,,,W~~~~~WWWWmWW~x",
-                    /* line */ (const char *) "x~W~,@,WW...~WWWWWWW~x",
+                    /* line */ (const char *) "x~W~,.,WW...~WWWWWWW~x",
                     /* line */ (const char *) "xW~~,,,WW.B.~WWWWWWW~x",
                     /* line */ (const char *) "xWW~~~~~~...~WWWW~~~~x",
                     /* line */ (const char *) "xWWWWWWW~~~~~WWW~,,,,x",

@@ -103,6 +103,7 @@ static bool tp_ring_life_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   tp_flag_set(tp, is_auto_wear);
   tp_flag_set(tp, is_blit_centered);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);
+  tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_collectable);
   tp_flag_set(tp, is_collision_circle_small);
@@ -140,7 +141,6 @@ static bool tp_ring_life_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   tp_temperature_initial_set(tp, 20);     // celsius
   tp_weight_set(tp, WEIGHT_VLIGHT);       // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
-  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   auto delay = 1000;
@@ -150,7 +150,6 @@ static bool tp_ring_life_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
   }
 
   return true;

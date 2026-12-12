@@ -136,15 +136,13 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, GRAY30);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_NOPATH, tile);
-
   }
 
   {
     tile = tile_find_mand("cursor_at.normal");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, GREEN);
+    tile_ascii_bg_color_set(tile, LIME);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_NORMAL, tile);
-
   }
 
   {
@@ -152,7 +150,6 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, ORANGE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_WARNING, tile);
-
   }
 
   {
@@ -160,15 +157,13 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_HAZARD, tile);
-
   }
 
   {
     tile = tile_find_mand("cursor_at.target");
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, GREEN);
+    tile_ascii_bg_color_set(tile, LIME);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_TARGET, tile);
-
   }
 
   {
@@ -176,7 +171,6 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, GRAY20);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_TARGET_CANNOT_SEE, tile);
-
   }
 
   {
@@ -184,7 +178,6 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_CURSOR_TARGET_OUT_OF_RANGE, tile);
-
   }
 
   return true;

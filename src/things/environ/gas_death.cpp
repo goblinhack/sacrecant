@@ -564,7 +564,6 @@ static void tp_gas_death_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_bg_color_set(tile, PURPLE);
     tile_ascii_bg_color_change_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4, tile);
-
   }
 
   return true;

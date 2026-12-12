@@ -100,17 +100,23 @@ static auto tp_door_secret_description_get(Gamep g, Levelsp v, Levelp l, Thingp 
     tp_variant_set(tp, variant);
     tp_weight_set(tp, WEIGHT_VHEAVY); // grams
     tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
-    tp_flag_set(tp, is_blit_if_has_seen);
     // end sort marker1 }
 
     auto *tile = tile_find_mand(name + ".idle.0");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+    tile_ascii_fg_char_set(tile, L'#');
+    tile_ascii_fg_color_set(tile, BLACK);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, GRAY60);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
     tile = tile_find_mand(name + ".open.0");
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+    tile_ascii_fg_char_set(tile, L'#');
+    tile_ascii_fg_color_set(tile, BLACK);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_bg_color_set(tile, GREEN);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_OPEN, tile);
-
   }
 
   return true;

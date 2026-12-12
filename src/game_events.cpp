@@ -1318,6 +1318,15 @@ static auto game_event_abort(Gamep g) -> bool
   }
 
   switch (game_state(g)) {
+    case STATE_LEVEL_SELECT_MENU :
+      if (sdlk_eq(*key, game_key_ascii_toggle_get(g))) {
+        DBG("Zoom alt");
+        game_map_ascii_toggle(g);
+        (void) sound_play(g, "keypress");
+        return false; // To avoid click noise
+      }
+      break;
+
     case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
     case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
     case STATE_PLAYING :
@@ -1573,7 +1582,6 @@ static auto game_event_abort(Gamep g) -> bool
     case STATE_INVENTORY_MENU :     [[fallthrough]];
     case STATE_ITEM_MENU :          [[fallthrough]];
     case STATE_KEYBOARD_MENU :      [[fallthrough]];
-    case STATE_LEVEL_SELECT_MENU :  [[fallthrough]];
     case STATE_PLAYER_SELECT_MENU : [[fallthrough]];
     case STATE_TEMPLE_SELECT_MENU : [[fallthrough]];
     case STATE_SPELL_LEARN_MENU :   [[fallthrough]];

@@ -166,6 +166,9 @@ static void tp_barrel_on_fall_end(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    tile_ascii_fg_char_set(tile, L'B');
+    tile_ascii_fg_color_set(tile, BROWN);
+
     tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT * 2);
   }
 

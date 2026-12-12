@@ -18,7 +18,7 @@ extern Fontp font_ui;
 enum {
   FONT_CHAR_CURSOR = (static_cast< int >('~') + 1),
   FONT_CHAR_SHIFT,
-  FONT_CHAR_UNKNOWN,
+  FONT_DOUBLE_EXCLAM,
   FONT_CHAR_BLOCK,
   FONT_CHAR_POINTER,
   FONT_CHAR_DOT,

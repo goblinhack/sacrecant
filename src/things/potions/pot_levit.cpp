@@ -155,6 +155,7 @@ static void tp_pot_levit_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
   tp_flag_set(tp, is_able_to_fall);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);
+  tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_burnable); // is capable of being burned by fire
@@ -198,7 +199,6 @@ static void tp_pot_levit_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_LIGHT);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
-  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   auto delay = 1000;
@@ -208,7 +208,6 @@ static void tp_pot_levit_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
   }
 
   return true;

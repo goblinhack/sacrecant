@@ -807,12 +807,12 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
     opt_ascend       = false;
     opt_descend      = false;
     opt_fire         = false;
-    opt_help         = false;
+    opt_help         = true;
     opt_inventory    = false;
     opt_learn        = false;
     opt_cast         = false;
-    opt_quit         = false;
-    opt_ascii_toggle = false;
+    opt_quit         = true;
+    opt_ascii_toggle = true;
     opt_wait         = false;
     opt_zoom_toggle  = false;
   }

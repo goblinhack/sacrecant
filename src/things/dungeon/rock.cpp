@@ -507,7 +507,6 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tile_ascii_bg_color_set(tile, BROWN);
     tile_ascii_bg_color_darken_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4, tile);
-
   }
 
   return true;

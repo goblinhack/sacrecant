@@ -62,6 +62,7 @@ static bool tp_boots_fire_on_use(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_auto_wear);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);
+  tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_boots);
@@ -95,7 +96,6 @@ static bool tp_boots_fire_on_use(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp
   tp_temperature_initial_set(tp, 20);     // celsius
   tp_weight_set(tp, WEIGHT_LIGHT);        // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
-  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   auto delay = 1000;

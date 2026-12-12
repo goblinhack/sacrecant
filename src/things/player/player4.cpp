@@ -92,7 +92,6 @@ auto tp_player4_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
     tile_ascii_fg_char_set(tile, L'@');
     tile_ascii_fg_color_set(tile, LIME);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
   }
 
   for (auto frame = 0; frame < 1; frame++) {
@@ -102,7 +101,6 @@ auto tp_player4_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
     tile_ascii_fg_char_set(tile, L'@');
     tile_ascii_fg_color_set(tile, RED);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
-
   }
 
   return true;

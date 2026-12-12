@@ -71,6 +71,7 @@ static bool tp_eyes_in_a_jar_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, T
   tp_flag_set(tp, is_active_when_carried);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);
+  tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_burnable); // is seen submerged when in water
@@ -105,7 +106,6 @@ static bool tp_eyes_in_a_jar_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, T
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_LIGHT);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
-  tp_flag_set(tp, is_blit_if_has_seen);
   // end sort marker1 }
 
   auto delay = 1000;

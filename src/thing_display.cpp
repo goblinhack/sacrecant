@@ -405,8 +405,19 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
   auto pix_width  = tile_width(tile) * zoom;
 
   if (g_opt_ascii) {
-    pix_width  = TILE_WIDTH * zoom;
-    pix_height = TILE_HEIGHT * zoom;
+    if (tp_maybe_null && tp_is_internal(tp_maybe_null)) {
+      if (pix_height > TILE_WIDTH * zoom * 2) {
+        //
+        // Keep backgrounds as is
+        //
+      } else {
+        pix_width  = TILE_WIDTH * zoom;
+        pix_height = TILE_HEIGHT * zoom;
+      }
+    } else {
+      pix_width  = TILE_WIDTH * zoom;
+      pix_height = TILE_HEIGHT * zoom;
+    }
   }
 
   //

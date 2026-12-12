@@ -5,6 +5,7 @@
 #include "../../my_callstack.hpp"
 #include "../../my_color_defs.hpp"
 #include "../../my_font.hpp"
+#include "../../my_random.hpp"
 #include "../../my_tile.hpp"
 #include "../../my_tp.hpp"
 #include "../../my_tps.hpp"
@@ -35,11 +36,23 @@
       auto *tile = tile_find_mand(name + "." + std::to_string(i));
       tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
       tile_ascii_fg_char_set(tile, FONT_CHAR_DOT);
-      tile_ascii_fg_color_set(tile, WHITE);
+
+      color col    = WHITE;
+      auto  darken = OS_RANDOM_RANGE(0, 150);
+      if (col.r > darken) {
+        col.r -= darken;
+      }
+      if (col.g > darken) {
+        col.g -= darken;
+      }
+      if (col.b > darken) {
+        col.b -= darken;
+      }
+
+      tile_ascii_fg_color_set(tile, col);
       tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
       tile_ascii_bg_color_set(tile, BLACK);
       tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
     }
   }
 

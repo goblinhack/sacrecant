@@ -950,7 +950,6 @@ static void level_display_fbos(Gamep g, Levelsp v, Levelp level_above, Levelp l)
           // Blit all other tiles, walls, objects
           //
           glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-
           blit_fbo(g, FBO_MAP_PIXELART_FG, visible_map_tl_x, visible_map_tl_y, visible_map_br_x, visible_map_br_y, WHITE);
 
           //

@@ -98,7 +98,6 @@ static void tp_proj_fire_slow_on_moved(Gamep g, Levelsp v, Levelp l, Thingp me)
       tile_ascii_fg_color_set(tile, DARKRED);
     }
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
   }
 
   return true;

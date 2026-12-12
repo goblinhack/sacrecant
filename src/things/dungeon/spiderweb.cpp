@@ -50,6 +50,7 @@ static void tp_spiderweb_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_flag_set(tp, is_biome_nethervoid);
   tp_flag_set(tp, is_blit_centered);
   tp_flag_set(tp, is_blit_hit_outline_w_invis_inside);
+  tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_collision_circle_large);
   tp_flag_set(tp, is_combustible); // will continue to burn once on fire
@@ -74,8 +75,7 @@ static void tp_spiderweb_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   tp_temperature_damage_at_set(tp, 30); // celsius
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_FEATHER);    // grams
-  tp_z_depth_set(tp, MAP_Z_DEPTH_ENGULFING_MONST);
-  tp_flag_set(tp, is_blit_if_has_seen);
+  tp_z_depth_set(tp, MAP_Z_DEPTH_SPIDERWEB);
   // end sort marker1 }
 
   for (auto frame = 0; frame < 1; frame++) {
@@ -84,7 +84,6 @@ static void tp_spiderweb_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
     tile_ascii_fg_char_set(tile, L'X');
     tile_ascii_fg_color_set(tile, WHITE);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
-
   }
 
   return true;

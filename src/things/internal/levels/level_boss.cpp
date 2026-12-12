@@ -3,6 +3,8 @@
 //
 
 #include "../../../my_callstack.hpp"
+#include "../../../my_color_defs.hpp"
+#include "../../../my_font.hpp"
 #include "../../../my_tile.hpp"
 #include "../../../my_tp.hpp"
 #include "../../../my_tps.hpp"
@@ -18,8 +20,7 @@
   // begin sort marker1 {
   tp_flag_set(tp, is_animated_sync_first);
   tp_flag_set(tp, is_animated);
-  tp_flag_set(tp, is_blit_centered);
-  tp_flag_set(tp, is_blit_outlined);
+  tp_flag_set(tp, is_blit_on_ground);
   tp_flag_set(tp, is_internal);
   tp_flag_set(tp, is_level_boss_icon);
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
@@ -29,16 +30,26 @@
     const auto delay = 500; /* ms */
     auto      *tile  = tile_find_mand(name + std::string(".") + std::to_string(frame));
     tile_delay_ms_set(tile, delay);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_fg_color_set(tile, WHITE);
+    tile_ascii_fg_char_set(tile, FONT_CHAR_OMEGA);
+
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   for (auto frame = 0; frame < 2; frame++) {
     const auto delay = 500; /* ms */
     auto      *tile  = tile_find_mand(name + std::string(".over.") + std::to_string(frame));
     tile_delay_ms_set(tile, delay);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_MOUSE_OVER, tile);
 
+    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
+    tile_ascii_fg_color_set(tile, WHITE);
+    tile_ascii_fg_char_set(tile, FONT_CHAR_OMEGA);
+
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_MOUSE_OVER, tile);
   }
 
   return true;

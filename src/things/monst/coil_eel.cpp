@@ -241,15 +241,21 @@ static bool tp_coil_eel_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker
       delay = 500;
     }
     tile_delay_ms_set(tile, delay);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
+    tile_ascii_fg_char_set(tile, L'e');
+    tile_ascii_fg_color_set(tile, WHITE);
+
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".dead.") + std::to_string(frame));
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
-    tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
 
+    tile_ascii_fg_char_set(tile, L'e');
+    tile_ascii_fg_color_set(tile, BROWN);
+
+    tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 
   return true;

@@ -493,7 +493,6 @@ static auto tp_water_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) ->
     tile_ascii_fg_color_set(tile, DEEPWATER);
     tile_ascii_fg_char_set(tile, L'~');
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_X4, tile);
-
   }
 
   return true;
