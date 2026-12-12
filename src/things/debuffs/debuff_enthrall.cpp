@@ -14,7 +14,7 @@ static auto tp_debuff_enthrall_detail_get(Gamep g, Levelsp v, Levelp l, Thingp m
 {
   TRACE();
 
-  return UI_INFO1_FMT_STR "You are held tight!";
+  return UI_INFO1_FMT_STR "You are enthralled!";
 }
 
 void tp_buff_enthrall_on_hook_attached(Gamep g, Levelsp v, Levelp l, Thingp me)
