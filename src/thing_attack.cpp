@@ -75,7 +75,7 @@ static void thing_attack_missed_other(Gamep g, Levelsp v, Levelp l, Thingp attac
     auto       *fired_by = thing_missile_fired_by_get(g, v, l, attacker);
     if (fired_by != nullptr) {
       if (fired_by == victim) {
-        by_the_thing = "it's " + thing_name_long(g, v, l, attacker);
+        by_the_thing = "its " + thing_name_long(g, v, l, attacker);
       } else {
         by_the_thing = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, attacker);
       }
