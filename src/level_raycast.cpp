@@ -683,7 +683,7 @@ static auto raycast_new(int ray_max_length_in_pixels, FboEnum fbo) -> Raycast *
   return l;
 }
 
-void level_raycast(Gamep g, Levelsp v, Levelp l, FboEnum fbo)
+static void level_raycast(Gamep g, Levelsp v, Levelp l, FboEnum fbo)
 {
   //
   // Do not generate open gl stuff on any other thread

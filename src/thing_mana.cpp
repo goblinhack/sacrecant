@@ -193,9 +193,7 @@
   }
 
   ext->_mana_max -= val;
-  if (ext->_mana > ext->_mana_max) {
-    ext->_mana = ext->_mana_max;
-  }
+  ext->_mana = std::min(ext->_mana, ext->_mana_max);
 
   return ext->_mana_max;
 }

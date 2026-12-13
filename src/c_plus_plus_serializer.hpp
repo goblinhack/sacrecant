@@ -118,7 +118,7 @@ static inline auto operator>>(std::istream &in, Bits< char & > v) -> std::istrea
     std::cout << "read '" << _b << "'" << std::endl;
 #endif
   } else if (sizeof(char) == 1) {
-    in.read(reinterpret_cast< char * >(&v.t), 1);
+    in.read((&v.t), 1);
   } else {
     static_assert(sizeof(char) <= 4, "char is greater that 32 bit");
   }
@@ -162,7 +162,7 @@ static inline auto operator<<(std::ostream &out, Bits< const char & > const v) -
     std::cout << "write '" << _b << "'" << std::endl;
 #endif
   } else if (sizeof(char) == 1) {
-    out.write(reinterpret_cast< const char * >(&v.t), 1);
+    out.write((&v.t), 1);
   } else {
     static_assert(sizeof(char) <= 4, "char is greater that 32 bit");
   }

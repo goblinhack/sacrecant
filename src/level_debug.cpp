@@ -86,8 +86,8 @@ void game_debug_info(Gamep g)
   TRACE();
 
   int thing_count = 0;
-  for (auto arr_index = 0; arr_index < ARRAY_SIZE(v->thing_body); arr_index++) {
-    auto *t = &v->thing_body[ arr_index ];
+  for (auto &arr_index : v->thing_body) {
+    auto *t = &arr_index;
 
 #ifdef ENABLE_PER_THING_MEMORY
     //

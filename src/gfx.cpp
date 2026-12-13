@@ -192,7 +192,7 @@ void gfx_update(Gamep g)
 
   double const map_w_h_ratio = static_cast< double >(map_w) / static_cast< double >(map_h);
   int          fbo_w         = TILE_WIDTH * game_tiles_visible_across_get(g);
-  int          fbo_h         = static_cast< int >(ceil((float) fbo_w / (float) map_w_h_ratio));
+  int          fbo_h         = static_cast< int >(ceil(static_cast< float >(fbo_w) / static_cast< float >(map_w_h_ratio)));
 
   fbo_w = std::min(fbo_w, max_fbo_w);
   fbo_h = std::min(fbo_h, max_fbo_h);
@@ -232,14 +232,14 @@ void gfx_update(Gamep g)
     //
     // Used in outlines.
     //
-    game_map_single_pix_size_set(g, static_cast< int >(ceil((float) map_w / (float) fbo_w)));
+    game_map_single_pix_size_set(g, static_cast< int >(ceil(static_cast< float >(map_w) / static_cast< float >(fbo_w))));
   }
 
   //
   // The map within the game fbo. Use the height of the screen so the width is pixel perfect.
   //
-  int const tiles_across = static_cast< int >(ceil((float) game_map_fbo_width_get(g) / (float) (TILE_WIDTH * zoom)));
-  int const tiles_down   = static_cast< int >(ceil((float) game_map_fbo_height_get(g) / (float) (TILE_HEIGHT * zoom)));
+  int const tiles_across = static_cast< int >(ceil(static_cast< float >(game_map_fbo_width_get(g)) / static_cast< float >(TILE_WIDTH * zoom)));
+  int const tiles_down   = static_cast< int >(ceil(static_cast< float >(game_map_fbo_height_get(g)) / static_cast< float >(TILE_HEIGHT * zoom)));
 
   game_tiles_visible_across_set(g, tiles_across);
   game_tiles_visible_down_set(g, tiles_down);

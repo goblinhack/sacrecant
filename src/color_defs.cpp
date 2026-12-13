@@ -727,6 +727,7 @@ void color_init()
   color_set("deepskyblue2", &DEEPSKYBLUE2, 0, 178, 238, 255);
   color_set("deepskyblue3", &DEEPSKYBLUE3, 0, 154, 205, 255);
   color_set("deepskyblue4", &DEEPSKYBLUE4, 0, 104, 139, 255);
+  color_set("deepwater", &DEEPWATER, 30, 60, 170, 255);
   color_set("dimgray", &DIMGRAY, 105, 105, 105, 255);
   color_set("dimgrey", &DIMGREY, 105, 105, 105, 255);
   color_set("dodgerblue", &DODGERBLUE, 30, 144, 255, 255);
@@ -1189,7 +1190,6 @@ void color_init()
   color_set("vvdarkslateblue", &VVDARKSLATEBLUE, 32, 21, 99, 255);
   color_set("wall", &WALL, 247, 188, 193, 255);
   color_set("water", &WATER, 60, 120, 250, 255);
-  color_set("deepwater", &DEEPWATER, 30, 60, 170, 255);
   color_set("white_smoke", &WHITE_SMOKE, 245, 245, 245, 255);
   color_set("white", &WHITE, 255, 255, 255, 255);
   color_set("whitesmoke", &WHITESMOKE, 245, 245, 245, 255);

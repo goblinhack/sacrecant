@@ -41,6 +41,7 @@
 #include "my_age_map_inlines.hpp"
 #include "my_callstack.hpp"
 #include "my_fov_map_inlines.hpp"
+#include "my_globals.hpp"
 #include "my_level.hpp"
 #include "my_level_inlines.hpp"
 #include "my_main.hpp"
@@ -115,7 +116,7 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
       if (ctx.can_see_tile != nullptr) {
         if (thing_is_player(ctx.me)) {
           auto *light = thing_player_struct(ctx.g);
-          if (light) {
+          if (light != nullptr) {
             fov_map_set(&light->is_lit, p.x, p.y, 1U);
           }
         }
@@ -350,7 +351,7 @@ void level_fov(const FovContext &ctx)
   if (ctx.can_see_tile != nullptr) {
     if (thing_is_player(ctx.me)) {
       auto *light = thing_player_struct(ctx.g);
-      if (light) {
+      if (light != nullptr) {
         fov_map_set(&light->is_lit, ctx.pov.x, ctx.pov.y, 1U);
       }
     }
