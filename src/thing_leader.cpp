@@ -547,7 +547,11 @@ void thing_leader_move_followers_offset(Gamep g, Levelsp v, Levelp l, Thingp me,
 
     auto move_to = thing_at(g, v, l, follower) + offset;
 
-    if (! thing_can_move_to_possible(g, v, l, me, move_to)) {
+    //
+    // The thing that actually moves is the follower or minion, so the check must use the creature's abilities,
+    // for example a flying leader letting a walking follower into lava would not be good
+    //
+    if (! thing_can_move_to_possible(g, v, l, follower, move_to)) { // it is the follower that moves, not the leader
       continue;
     }
 
