@@ -543,7 +543,7 @@
 #ifdef DEBUG_BUILD
   if (tp == nullptr) [[unlikely]] {
     no_tp_pointer();
-    return MAP_Z_DEPTH_FLOOR;
+    return false;
   }
 #endif
   return tp_flag(tp, is_able_to_be_levitated) != 0;
@@ -559,7 +559,7 @@
 #ifdef DEBUG_BUILD
   if (tp == nullptr) [[unlikely]] {
     no_tp_pointer();
-    return MAP_Z_DEPTH_FLOOR;
+    return false;
   }
 #endif
   return tp_flag(tp, is_able_to_be_invisible) != 0;
