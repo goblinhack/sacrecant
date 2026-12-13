@@ -52,6 +52,10 @@ static inline auto operator>>(std::istream &in, Bits< std::string & > v) -> std:
 {
   my_size_t sz = 0;
   in >> bits(sz);
+  if (in && (sz < 0)) {
+    in.setstate(std::ios::failbit);
+    return in;
+  }
   if (in && (sz != 0)) {
     std::vector< char > tmp(sz);
     in.read(tmp.data(), sz);
@@ -113,6 +117,8 @@ static inline auto operator>>(std::istream &in, Bits< char & > v) -> std::istrea
     std::cout << "read '" << _a << "'" << std::endl;
     std::cout << "read '" << _b << "'" << std::endl;
 #endif
+  } else if (sizeof(char) == 1) {
+    in.read(reinterpret_cast< char * >(&v.t), 1);
   } else {
     static_assert(sizeof(char) <= 4, "char is greater that 32 bit");
   }
@@ -155,6 +161,8 @@ static inline auto operator<<(std::ostream &out, Bits< const char & > const v) -
     std::cout << "write '" << _a << "'" << std::endl;
     std::cout << "write '" << _b << "'" << std::endl;
 #endif
+  } else if (sizeof(char) == 1) {
+    out.write(reinterpret_cast< const char * >(&v.t), 1);
   } else {
     static_assert(sizeof(char) <= 4, "char is greater that 32 bit");
   }
@@ -196,6 +204,8 @@ static inline auto operator<<(std::ostream &out, Bits< char & > const v) -> std:
     std::cout << "write '" << _a << "'" << std::endl;
     std::cout << "write '" << _b << "'" << std::endl;
 #endif
+  } else if (sizeof(char) == 1) {
+    out.write(reinterpret_cast< const char * >(&v.t), 1);
   } else {
     static_assert(sizeof(char) <= 4, "char is greater that 32 bit");
   }
@@ -238,6 +248,10 @@ static inline auto operator>>(std::istream &in, Bits< C< T > & > v) -> std::istr
 {
   my_size_t sz = 0;
   in >> bits(sz);
+  if (in && (sz < 0)) {
+    in.setstate(std::ios::failbit);
+    return in;
+  }
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
   std::cout << "read container<T> " << sz << " elems" << std::endl;
 #endif
@@ -288,9 +302,17 @@ static inline auto operator>>(std::istream &in, Bits< C< T, N > & > v) -> std::i
 {
   my_size_t sz = 0;
   in >> bits(sz);
+  if (in && (sz < 0)) {
+    in.setstate(std::ios::failbit);
+    return in;
+  }
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
   std::cout << "read array container<T> " << sz << " elems" << std::endl;
 #endif
+  if (in && (static_cast< std::size_t >(sz) > N)) {
+    in.setstate(std::ios::failbit);
+    return in;
+  }
   if (in && sz) {
     for (auto n = 0; n < sz; n++) {
       T s;
@@ -345,6 +367,10 @@ static inline auto operator>>(std::istream &in, Bits< M< K, V > & > m) -> std::i
 {
   my_size_t sz = 0;
   in >> bits(sz);
+  if (in && (sz < 0)) {
+    in.setstate(std::ios::failbit);
+    return in;
+  }
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
   std::cout << "read map<K,V> " << sz << " elems" << std::endl;
 #endif
@@ -406,6 +432,10 @@ static inline auto operator>>(std::istream &in, Bits< M< K, V > & > m) -> std::i
 {
   my_size_t sz = 0;
   in >> bits(sz);
+  if (in && (sz < 0)) {
+    in.setstate(std::ios::failbit);
+    return in;
+  }
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
   std::cout << "read unordered_map<K,V> " << sz << " elems" << std::endl;
 #endif
@@ -461,6 +491,10 @@ static inline auto operator>>(std::istream &in, Bits< M< K > & > m) -> std::istr
 {
   my_size_t sz = 0;
   in >> bits(sz);
+  if (in && (sz < 0)) {
+    in.setstate(std::ios::failbit);
+    return in;
+  }
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
   std::cout << "read set<K> " << sz << " elems" << std::endl;
 #endif
