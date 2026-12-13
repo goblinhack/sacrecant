@@ -74,6 +74,11 @@ void level_update_visibility(Gamep g, Levelsp v, Levelp l)
   //
   bool update_per_pixel_visibility = false;
 
+  if (compiler_unused) {
+    THING_DBG(g, v, l, player, "request_to_update_per_pixel_visibility %d", l->request_to_update_per_pixel_visibility);
+    THING_DBG(g, v, l, player, "request_to_update_per_tile_visibility %d", l->request_to_update_per_tile_visibility);
+  }
+
   if (l->tick_in_progress) {
     //
     // Limit the updates unless asked (due to a moving thing likely) as this path
@@ -142,6 +147,11 @@ void level_update_visibility(Gamep g, Levelsp v, Levelp l)
   // If this is not done, then a tile can appear to flash, before being partially obscured.
   //
   level_has_seen_update(g, v, l);
+
+  if (compiler_unused) {
+    THING_DBG(g, v, l, player, "end request_to_update_per_pixel_visibility %d", l->request_to_update_per_pixel_visibility);
+    THING_DBG(g, v, l, player, "end request_to_update_per_tile_visibility %d", l->request_to_update_per_tile_visibility);
+  }
 }
 
 //

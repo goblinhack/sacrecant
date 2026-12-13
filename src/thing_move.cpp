@@ -160,7 +160,6 @@
 [[nodiscard]] auto thing_warp_to(Gamep g, Levelsp v, Levelp new_level, Thingp me, bpoint to) -> bool
 {
   THING_DBG(g, v, new_level, me, "warp to @%d,%d", to.x, to.y);
-  LEVEL_DBG(g, v, new_level, "new level");
 
   TRACE_INDENT();
 
@@ -174,6 +173,10 @@
   if (old_level == nullptr) {
     thing_err(g, v, new_level, me, "warp to oob %d,%d, failed, no old level", to.x, to.y);
     return false;
+  }
+
+  if (new_level != old_level) {
+    LEVEL_DBG(g, v, new_level, "warp to this level");
   }
 
   //
@@ -217,6 +220,9 @@
   spoint pix_at;
   pix_at.x = at.x * TILE_WIDTH;
   pix_at.y = at.y * TILE_HEIGHT;
+
+  THING_DBG(g, v, new_level, me, "set new location");
+  TRACE_INDENT();
 
   thing_pix_at_set(g, v, new_level, me, pix_at);
   thing_at_set(g, v, new_level, me, to);
@@ -265,12 +271,16 @@
     //
     // Update minimaps and lighting
     //
+    THING_DBG(g, v, new_level, me, "update visibility at destination");
+    TRACE_INDENT();
+
     level_update_visibility(g, v, new_level);
   }
 
   new_level->is_tick_requested = true;
 
   THING_DBG(g, v, new_level, me, "moved to new location");
+  TRACE_INDENT();
 
   //
   // Move all minions

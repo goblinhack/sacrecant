@@ -382,9 +382,21 @@ static void thing_collision_handle_common(Gamep g, Levelsp v, Levelp l, Thingp o
   //
   if (thing_is_teleport(obstacle)) {
     if (thing_is_able_to_be_teleported(g, v, l, me)) {
-      THING_DBG(g, v, l, me, "collision over teleport");
+      THING_DBG(g, v, l, me, "collision with teleport");
       TRACE_INDENT();
+
+      THING_DBG(g, v, l, me, "move over teleport");
+      TRACE_INDENT();
+
+      //
+      // Make sure we're at the teleport tile before looking for another teleport
+      //
       if (thing_warp_to(g, v, l, me, thing_at(g, v, l, obstacle))) {
+        //
+        // Now we can teleport
+        //
+        THING_DBG(g, v, l, me, "over teleport now");
+        TRACE_INDENT();
         (void) thing_teleport_handle(g, v, l, me);
         stop = true;
         return;

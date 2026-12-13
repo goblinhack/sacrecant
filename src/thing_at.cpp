@@ -57,13 +57,16 @@ void thing_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &val)
   auto valf = make_fpoint(val);
 
   //
-  // Not sure we need this, it ends up doing updates twice per tick as we do one at the tick end anyway
+  // We need this post teleport, so we update per tile level visibility, else we cannot hear teleport noises
   //
-  if (compiler_unused) {
-    if (thing_is_player(me)) {
-      if (me->_at != valf) {
-        l->request_to_update_per_tile_visibility = true;
-      }
+  //
+  if (thing_is_player(me)) {
+    if (compiler_unused) {
+      THING_DBG(g, v, l, me, "tile at %f,%f -> %f,%f", me->_at.x, me->_at.y, valf.x, valf.y);
+    }
+
+    if (me->_at != valf) {
+      l->request_to_update_per_tile_visibility = true;
     }
   }
 
@@ -95,6 +98,10 @@ void thing_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const fpoint &val)
   //
   if (compiler_unused) {
     if (thing_is_player(me)) {
+      if (compiler_unused) {
+        THING_DBG(g, v, l, me, "tile at %f,%f -> %f,%f", me->_at.x, me->_at.y, val.x, val.y);
+      }
+
       if (me->_at != val) {
         l->request_to_update_per_tile_visibility = true;
       }
@@ -114,6 +121,10 @@ void thing_pix_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const spoint &val
   }
 
   if (thing_is_light_source(g, v, me) != 0) {
+    if (compiler_unused) {
+      THING_DBG(g, v, l, me, "pix %d,%d -> %d,%d", me->_curr_pix_at.x, me->_curr_pix_at.y, val.x, val.y);
+    }
+
     if (me->_curr_pix_at != val) {
       l->request_to_update_per_pixel_visibility = true;
     }
@@ -134,6 +145,10 @@ void thing_pix_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, short x, short y)
   spoint const val(x, y);
 
   if (thing_is_light_source(g, v, me) != 0) {
+    if (compiler_unused) {
+      THING_DBG(g, v, l, me, "pix %d,%d -> %d,%d", me->_curr_pix_at.x, me->_curr_pix_at.y, val.x, val.y);
+    }
+
     if (me->_curr_pix_at != val) {
       l->request_to_update_per_pixel_visibility = true;
     }

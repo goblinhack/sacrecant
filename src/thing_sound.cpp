@@ -39,8 +39,10 @@ void thing_sound_play(Gamep g, Levelsp v, Levelp l, Thingp t, const std::string 
   //
   auto *t_level = game_level_get(g, v, t->level_arr_idx);
   if (t_level == nullptr) [[unlikely]] {
+    THING_DBG(g, v, l, t, "do not play sound %s scale %f (different level)", alias.c_str(), scale);
     return;
   }
+
   if (level_is_boss_level(g, v, t_level)) {
     //
     // Full volume
@@ -54,6 +56,7 @@ void thing_sound_play(Gamep g, Levelsp v, Levelp l, Thingp t, const std::string 
     //
     // It's too far away. Ignore the sound.
     //
+    THING_DBG(g, v, l, t, "do not play sound %s scale %f (too far away)", alias.c_str(), scale);
     return;
   }
 
@@ -64,11 +67,13 @@ void thing_sound_play(Gamep g, Levelsp v, Levelp l, Thingp t, const std::string 
     auto at = thing_at(g, v, l, t);
 
     if (! thing_vision_can_see_tile(g, v, l, player, at)) {
+      THING_DBG(g, v, l, t, "do not play sound %s scale %f (cannot see tile @%d,%d)", alias.c_str(), scale, at.x, at.y);
       return;
     }
   }
 
   if (scale <= 0) {
+    THING_DBG(g, v, l, t, "do not play sound %s scale %f (too quiet)", alias.c_str(), scale);
     return;
   }
 
