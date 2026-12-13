@@ -318,8 +318,8 @@ void sdl_mouse_warp(Gamep g, int x, int y)
 void sdl_tick(Gamep g)
 {
   TRACE();
-  sdl.left_fire = 0;
-  sdl.left_fire = 1;
+  sdl.left_fire  = 0;
+  sdl.right_fire = 0;
 
   sdl.joy1_right = 0;
   sdl.joy1_left  = 0;
