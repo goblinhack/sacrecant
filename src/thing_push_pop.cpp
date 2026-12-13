@@ -285,11 +285,11 @@
       bpoint(-1, 0),
       bpoint(1, 0),
       bpoint(0, 1),
+      //
       bpoint(-1, -1),
-      bpoint(-1, 1),
       bpoint(1, -1),
+      bpoint(-1, 1),
       bpoint(1, 1),
-
       //
       bpoint(-2, -2),
       bpoint(-2, -1),
@@ -298,20 +298,12 @@
       bpoint(-2, 2),
       //
       bpoint(-1, -2),
-      bpoint(-1, -1),
-      bpoint(-1, 0),
-      bpoint(-1, 1),
       bpoint(-1, 2),
       //
       bpoint(0, -2),
-      bpoint(0, -1),
-      bpoint(0, 1),
       bpoint(0, 2),
       //
       bpoint(1, -2),
-      bpoint(1, -1),
-      bpoint(1, 0),
-      bpoint(1, 1),
       bpoint(1, 2),
       //
       bpoint(2, -2),
