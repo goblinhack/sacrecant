@@ -756,9 +756,27 @@ auto Game::save(const std::string &file_to_save) -> bool
 
   log("GAME: opened: %s for writing", file_to_save.c_str());
 
-  fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile);
-  fwrite(dst, dst_size, 1, ofile);
-  fclose(ofile);
+  //
+  // Check the writes, else a full disk gives a truncated save that is reported as saved.
+  //
+  bool write_ok = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1) && (fwrite(dst, dst_size, 1, ofile) == 1);
+  if (fclose(ofile) != 0) {
+    write_ok = false;
+  }
+
+  if (! write_ok) {
+    ERR("failed to write save file '%s': %s", file_to_save.c_str(), strerror(errno));
+    (void) remove(file_to_save.c_str()); // do not leave a truncated save around
+    if (need_larger_src_buffer) {
+      free(src);
+    }
+    free(dst);
+#ifndef USE_LZ4
+    free(wrkmem);
+#endif
+    wid_progress_bar_destroy(this);
+    return false;
+  }
 
   log("GAME: wrote: %s", file_to_save.c_str());
 

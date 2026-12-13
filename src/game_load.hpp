@@ -1242,6 +1242,9 @@ auto read_file(const std::string &filename) -> std::vector< char >
     ifs.unsetf(std::ios::skipws);
 
     std::ifstream::pos_type const sz = ifs.tellg();
+    if (sz < 0) {
+      return {};
+    }
     ifs.seekg(0, std::ios::beg);
 
     std::vector< char > bytes(sz);
@@ -1261,6 +1264,10 @@ static auto read_lzo_file(const std::string &filename, long *uncompressed_sz) ->
     // tellg is not ideal, look into <filesystem> post mojave
     std::ifstream::pos_type sz = ifs.tellg();
     if (sz < 0) {
+      return {};
+    }
+
+    if (sz < static_cast< std::ifstream::pos_type >(sizeof(*uncompressed_sz))) {
       return {};
     }
 
@@ -1306,6 +1313,15 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     return false;
   }
 
+  if ((dst_size <= 0) || (dst_size > static_cast< long >(std::numeric_limits< int >::max()))) {
+    if (! game_headers_only) {
+      wid_error(game, "load error, bad size in [" + file_to_load + "]");
+    }
+    VERIFY(MTYPE_GAME, this);
+    wid_progress_bar_destroy(this);
+    return false;
+  }
+
   auto      *data     = vec.data();
   long const src_size = vec.size();
 
@@ -1336,7 +1352,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
   const auto *which   = "LZ4";
   long        new_len = 0;
   new_len             = LZ4_decompress_safe(static_cast< const char * >(src), static_cast< char * >(dst), src_size, dst_size);
-  if (new_len >= 0)
+  if ((new_len >= 0) && (new_len == dst_size))
 #else
   auto     which   = "LZ0";
   lzo_uint new_len = 0;
@@ -1362,6 +1378,8 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
         (long) dst_size,                 //
         user_visible_time_ms() - start,  //
         file_to_load.c_str());
+    free(dst);
+    free(src);
     VERIFY(MTYPE_GAME, this);
     wid_progress_bar_destroy(this);
     return false;
@@ -1389,6 +1407,8 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     if (! game_headers_only) {
       wid_error(game, "load error, " + game_load_error);
     }
+    free(dst);
+    free(src);
     return false;
   }
 
