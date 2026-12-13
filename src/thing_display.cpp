@@ -406,6 +406,9 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
 
   if (g_opt_ascii) {
     if ((tp_maybe_null != nullptr) && tp_is_internal(tp_maybe_null)) {
+      //
+      // Internal things like level select boxes and backgrounds
+      //
       if (pix_height > TILE_WIDTH * zoom * 2) {
         //
         // Keep backgrounds as is
