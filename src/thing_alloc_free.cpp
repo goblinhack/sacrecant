@@ -536,7 +536,6 @@ void thing_is_scheduled_for_worklist_set(Thingp me, bool val)
   if (me == nullptr) {
     no_thing_pointer();
     return;
-    return;
   }
 
   if (me->_is_scheduled_for_worklist == static_cast< int >(val)) {

@@ -207,7 +207,7 @@ auto wid_set_on_key_up(Widp w, on_key_up_t fn) -> void;
 auto wid_set_on_mouse_down(Widp w, on_mouse_down_t fn) -> void;
 auto wid_set_on_mouse_focus_begin(Widp w, on_mouse_focus_begin_t fn) -> void;
 auto wid_set_on_mouse_focus_end(Widp w, on_mouse_focus_end_t fn) -> void;
-auto wid_set_on_mouse_held(Widp w, on_mouse_down_t fn) -> void;
+auto wid_set_on_mouse_held(Widp w, on_mouse_held_t fn) -> void;
 auto wid_set_on_mouse_motion(Widp w, on_mouse_motion_t fn) -> void;
 auto wid_set_on_mouse_over_begin(Widp w, on_mouse_over_begin_t fn) -> void;
 auto wid_set_on_mouse_over_end(Widp w, on_mouse_over_end_t fn) -> void;
