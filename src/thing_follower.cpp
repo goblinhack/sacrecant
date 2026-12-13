@@ -80,12 +80,12 @@
 //
 [[nodiscard]] auto thing_followers_have_same_leader(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b) -> Thingp
 {
-  auto *top_leader_a = thing_follower_leader_get(g, v, l, a);
+  auto *top_leader_a = thing_follower_top_leader_get(g, v, l, a);
   if (top_leader_a == nullptr) {
     return nullptr;
   }
 
-  auto *top_leader_b = thing_follower_leader_get(g, v, l, b);
+  auto *top_leader_b = thing_follower_top_leader_get(g, v, l, b);
   if (top_leader_b == nullptr) {
     return nullptr;
   }
