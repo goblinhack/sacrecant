@@ -145,6 +145,7 @@ void command_add(Gamep g, command_fn_t callback, const std::string &input, const
 
   if (! result.second) {
     ERR("command insert name [%s] failed", input.c_str());
+    delete command; // not owned by the map, so do not leak it
     return;
   }
 
