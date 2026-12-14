@@ -62,6 +62,10 @@ void game_debug_info(Gamep g)
   levels_thing_ext_histogram(g, v);
   levels_thing_dmap_histogram(g, v);
 
+  if (THING_LEVEL_ID_BITS + THING_PER_LEVEL_THING_ID_BITS + THING_ENTROPY_BITS > 32) {
+    CROAK("You have too many for thing IDs");
+  }
+
   if (LEVEL_ID_REQ > LEVEL_ID_MAX) {
     CROAK("You need more bits for level IDs as the level will use too many");
   }

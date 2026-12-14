@@ -16,7 +16,7 @@ enum {
   MAP_SMALL_HEIGHT = 40,
   MAP_SMALL_WIDTH  = 40,
   MAP_BORDER       = 1,
-  MAP_THING_SLOTS  = 10,
+  MAP_THING_SLOTS  = 16,
   MAP_TP_SLOTS     = 4,
 
   THING_DMAP_ID_PER_LEVEL_MAX  = 100,
@@ -36,8 +36,8 @@ enum {
   // L Level        (enough for LEVEL_ARR_IDX_MAX - 1)
   //
   THING_LEVEL_ID_BITS           = 7,
-  THING_PER_LEVEL_THING_ID_BITS = 14,
-  THING_ENTROPY_BITS            = 11,
+  THING_PER_LEVEL_THING_ID_BITS = 15,
+  THING_ENTROPY_BITS            = 10,
 
   //
   // In the world minimap, this is how large each level tile is
