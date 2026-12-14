@@ -72,7 +72,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     auto *tile         = tile_find_mand(name + ".IS_JOIN_BL." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -82,7 +82,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_BL2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -94,7 +94,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
     tile_ascii_bg_color_set(tile, RED);
     tile_ascii_bg_color_change_set(tile, true);
-    tile_ascii_fg_color_set(tile, ORANGE);
+    tile_ascii_fg_color_set(tile, WHITE);
     tile_ascii_fg_char_set(tile, L'L');
     tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_JOIN_BLOCK, tile);
@@ -102,7 +102,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_BR." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -112,7 +112,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_BR2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -122,7 +122,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_HORIZ." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -132,7 +132,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_LEFT." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -142,7 +142,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_NODE." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -152,7 +152,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_RIGHT." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -162,7 +162,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T_1." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -172,7 +172,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T_2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -182,7 +182,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T_3." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -192,7 +192,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -202,7 +202,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T180_1." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -212,7 +212,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T180_2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -222,7 +222,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T180_3." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -232,7 +232,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T180." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -242,7 +242,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T270_1." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -252,7 +252,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T270_2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -262,7 +262,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T270_3." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -272,7 +272,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T270." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -282,7 +282,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T90_1." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -292,7 +292,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T90_2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -302,7 +302,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T90_3." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -312,7 +312,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_T90." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -322,7 +322,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_TL." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -332,7 +332,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_TL2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -342,7 +342,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_TOP." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -352,7 +352,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_BOT." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -362,7 +362,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_TR." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -372,7 +372,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_TR2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -382,7 +382,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_VERT." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -392,7 +392,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -402,7 +402,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X1_180." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -412,7 +412,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X1_270." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -422,7 +422,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X1_90." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -432,7 +432,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X1." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -442,7 +442,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X2_180." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -452,7 +452,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X2_270." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -462,7 +462,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X2_90." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -472,7 +472,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X2." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -482,7 +482,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X3_180." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -492,7 +492,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X3." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -502,7 +502,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X4_180." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -512,7 +512,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X4_270." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -522,7 +522,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X4_90." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
@@ -532,7 +532,7 @@ static auto tp_lava_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
     tile = tile_find_mand(name + ".IS_JOIN_X4." + frame_string);
     tile_delay_ms_set(tile, delay);
     tile_ascii_bg_char_set(tile, FONT_CHAR_BLOCK);
-    tile_ascii_bg_color_set(tile, RED);
+    tile_ascii_bg_color_set(tile, DARKRED);
     tile_ascii_bg_color_change_set(tile, true);
     tile_ascii_fg_color_set(tile, ORANGE);
     tile_ascii_fg_char_set(tile, L'L');
