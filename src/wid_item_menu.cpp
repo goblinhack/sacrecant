@@ -210,7 +210,7 @@ static Thingp g_item;
   }
 
   ThingEvent e {
-      .reason     = "eater atr item",           //
+      .reason     = "user ate item",           //
       .event_type = THING_EVENT_USER_INITIATED, //
       .source     = player,                     //
   };
@@ -289,7 +289,7 @@ static Thingp g_item;
   //
   // Just go back to playing
   //
-  game_state_reset(g, "dropped item");
+  game_state_reset(g, "used item");
 
   return true;
 }
@@ -435,7 +435,7 @@ static Thingp g_item;
   }
 
   ThingEvent e {
-      .reason     = "user striped",             //
+      .reason     = "user stripped",             //
       .event_type = THING_EVENT_USER_INITIATED, //
       .source     = player,                     //
   };
