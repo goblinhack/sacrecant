@@ -664,13 +664,16 @@ void tile_size_set(Tilep t, uint32_t w, uint32_t h)
 {
   TRACE();
 
+  //
+  // Do the sums as signed ints, as w and h are unsigned and a larger size would wrap around.
+  //
   float const dx = (t->x2 - t->x1) / static_cast< float >(t->pix_width);
-  float const cx = (t->pix_width - w) / 2;
+  float const cx = static_cast< float >((t->pix_width - static_cast< int >(w)) / 2);
   t->x1 += cx * dx;
   t->x2 -= cx * dx;
 
-  float const dy = (t->y2 - t->y1) / static_cast< float >(t->pix_width);
-  float const cy = (t->pix_width - w) / 2;
+  float const dy = (t->y2 - t->y1) / static_cast< float >(t->pix_height);
+  float const cy = static_cast< float >((t->pix_height - static_cast< int >(h)) / 2);
   t->y1 += cy * dy;
   t->y2 -= cy * dy;
 
