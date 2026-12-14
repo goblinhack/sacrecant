@@ -115,6 +115,11 @@ void gl_enter_2d_mode(Gamep g)
   //
   if ((game_map_fbo_width_get(g) == 0) || (game_map_fbo_height_get(g) == 0)) {
     log("cannot set ortho (%d,%d)", game_map_fbo_width_get(g), game_map_fbo_height_get(g));
+
+    //
+    // Undo the projection push above, else each call leaks a stack entry and the stack overflows.
+    //
+    gl_matrix_pop();
     return;
   }
 
