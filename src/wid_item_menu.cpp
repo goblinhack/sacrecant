@@ -210,7 +210,7 @@ static Thingp g_item;
   }
 
   ThingEvent e {
-      .reason     = "user ate item",           //
+      .reason     = "user ate item",            //
       .event_type = THING_EVENT_USER_INITIATED, //
       .source     = player,                     //
   };
@@ -435,7 +435,7 @@ static Thingp g_item;
   }
 
   ThingEvent e {
-      .reason     = "user stripped",             //
+      .reason     = "user stripped",            //
       .event_type = THING_EVENT_USER_INITIATED, //
       .source     = player,                     //
   };

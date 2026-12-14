@@ -2243,7 +2243,7 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
     }
 
     int place_frag_tries = 0;
-    while (place_frag_tries++ < (int) cands.size()) {
+    while (place_frag_tries++ < static_cast< int >(cands.size())) {
       auto  cand = cands[ PCG_RAND() % cands.size() ];
       auto *alt  = fragment_put(lg, f, cand);
       if (alt == nullptr) {

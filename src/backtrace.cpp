@@ -157,16 +157,24 @@ static auto demangle_symbol(char *name) -> std::string
 static void PrintLastError(const char *msg)
 {
   DWORD errCode = GetLastError();
-  char *err;
+  char *err     = nullptr;
+
   if (! FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM, NULL, errCode,
                       MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // default language
-                      (LPTSTR) &err, 0, NULL))
+                      (LPTSTR) &err, 0, NULL)) {
     return;
+  }
 
   static char buffer[ 1024 * 32 ];
-  snprintf(buffer, sizeof(buffer), "ERROR: %s: %s\n", msg, err);
+
+  if (err) {
+    snprintf(buffer, sizeof(buffer), "ERROR: %s: %s\n", msg, err);
+    LocalFree(err);
+  } else {
+    snprintf(buffer, sizeof(buffer), "ERROR: %s: (no error)\n", msg);
+  }
+
   OutputDebugString(buffer);
-  LocalFree(err);
 }
 
 std::string backtrace_string(void)

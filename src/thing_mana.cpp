@@ -6,6 +6,7 @@
 #include "my_game.hpp"
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp"
+#include "my_tp.hpp"
 #include "my_types.hpp"
 
 #include <algorithm>

@@ -662,7 +662,7 @@ ENUM_DEF_H(THING_STAT_ENUM, ThingStatType)
 #define THING_STAT_MIN     1
 
 #define THING_STAT_MOD_MAX 9
-#define THING_STAT_MOD_MIN -9
+#define THING_STAT_MOD_MIN (-9)
 
 #define FOR_ALL_THING_STAT(_iter_)                                                                                                              \
   for (ThingStatType _iter_ = THING_STAT_ENUM_FIRST; /* newline */                                                                              \

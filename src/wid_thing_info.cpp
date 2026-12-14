@@ -1525,7 +1525,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
             }
           }
 
-          if (line != "") {
+          if (! line.empty()) {
             parent->log(g, line, TEXT_FORMAT_LHS);
           }
 
@@ -1554,7 +1554,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
             case THING_STAT_MOD_MAX : line = std::format("- -3 SP cost for {} spells", stat_to_name_long(stat)); break;
           }
 
-          if (line != "") {
+          if (! line.empty()) {
             parent->log(g, line, TEXT_FORMAT_LHS);
           }
 
