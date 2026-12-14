@@ -3,6 +3,7 @@
 //
 
 #include "my_bpoint.hpp"
+#include "my_level_inlines.hpp"
 #include "my_line.hpp"
 #include "my_spoint.hpp"
 
@@ -26,6 +27,14 @@
   short const sy  = y0 < y1 ? 1 : -1;
   short       err = dx + dy;
   short       e2  = 0; /* error value e_xy */
+
+  if (is_oob_or_border(s)) {
+    return out;
+  }
+
+  if (is_oob_or_border(e)) {
+    return out;
+  }
 
   for (;;) { /* loop */
     out.push_back(spoint(x0, y0));
@@ -57,17 +66,28 @@
 {
   std::vector< bpoint > out;
 
-  int8_t       x0 = s.x;
-  int8_t       y0 = s.y;
-  int8_t const x1 = e.x;
-  int8_t const y1 = e.y;
+  short       x0 = s.x;
+  short       y0 = s.y;
+  short const x1 = e.x;
+  short const y1 = e.y;
 
-  int8_t const dx  = abs(x1 - x0);
-  int8_t const sx  = x0 < x1 ? 1 : -1;
-  int8_t const dy  = -abs(y1 - y0);
-  int8_t const sy  = y0 < y1 ? 1 : -1;
-  int8_t       err = dx + dy;
-  int8_t       e2  = 0; /* error value e_xy */
+  //
+  // Using 8 bit values here led to points going oob, so stick with short
+  //
+  short const dx  = abs(x1 - x0);
+  short const sx  = x0 < x1 ? 1 : -1;
+  short const dy  = -abs(y1 - y0);
+  short const sy  = y0 < y1 ? 1 : -1;
+  short       err = dx + dy;
+  short       e2  = 0; /* error value e_xy */
+
+  if (is_oob_or_border(s)) {
+    return out;
+  }
+
+  if (is_oob_or_border(e)) {
+    return out;
+  }
 
   for (;;) { /* loop */
     out.push_back(bpoint(x0, y0));
@@ -87,6 +107,7 @@
       err += dy;
       x0 += sx;
     } /* e_xy+e_x > 0 */
+
     if (e2 <= dx) {
       err += dx;
       y0 += sy;

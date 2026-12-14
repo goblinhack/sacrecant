@@ -36,6 +36,14 @@ static inline auto is_oob_or_border(fpoint p) -> bool
          (p.y >= static_cast< float >(MAP_HEIGHT - BORDER_CHARS));
 }
 
+static inline auto is_oob_or_border(spoint p) -> bool
+{                                             //
+  return (p.x < BORDER_CHARS) ||              //
+         (p.y < BORDER_CHARS) ||              //
+         (p.x >= MAP_WIDTH - BORDER_CHARS) || //
+         (p.y >= MAP_HEIGHT - BORDER_CHARS);
+}
+
 static inline auto is_oob_or_border(bpoint p) -> bool
 {                                             //
   return (p.x < BORDER_CHARS) ||              //
