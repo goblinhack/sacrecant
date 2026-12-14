@@ -98,6 +98,7 @@ int asprintf(char *strp[], const char *fmt, ...)
   va_start(args, format);
 
   if (vasprintf(&buf, format, args) == -1) {
+    va_end(args);
     throw std::bad_alloc();
   }
 
