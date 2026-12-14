@@ -215,36 +215,29 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
   auto cost   = thing_spell_mana_cost(g, v, l, spell);
   auto arcana = thing_spell_arcana(g, v, l, spell);
 
-  switch (thing_stat_mod(g, v, l, user, arcana)) {
-    case -9 : [[fallthrough]];
-    case -8 : [[fallthrough]];
-    case -7 : [[fallthrough]];
-    case -6 : [[fallthrough]];
-    case -5 :
-      //
-      // Increase by 50%
-      //
-      cost += cost / 2;
-      break;
-    case -4 : break;
-    case -3 : break;
-    case -2 : break;
-    case -1 : break;
-    case 0 :  break;
-    case 1 :  break;
-    case 2 :  break;
-    case 3 :  break;
-    case 4 :  break;
-    case 5 :  [[fallthrough]];
-    case 6 :  [[fallthrough]];
-    case 7 :  [[fallthrough]];
-    case 8 :  [[fallthrough]];
-    case 9 :
-      //
-      // Decrease by 50%
-      //
-      cost -= cost / 2;
-      break;
+  //
+  // A stat of 20 or more has a modifier over +9, which the table below does not list. Treat it as +9.
+  //
+  switch (std::clamp(thing_stat_mod(g, v, l, user, arcana), THING_STAT_MOD_MIN, THING_STAT_MOD_MAX)) {
+    case THING_STAT_MOD_MIN :
+    case -8 :                 cost *= 2; break; // Double the cost
+    case -7 :                 cost *= 2; break; // Double the cost
+    case -6 :                 cost *= 2; break; // Double the cost
+    case -5 :                 cost *= 2; break; // Double the cost
+    case -4 :                 break;            // No change in cost
+    case -3 :                 break;            // No change in cost
+    case -2 :                 break;            // No change in cost
+    case -1 :                 break;            // No change in cost
+    case 0 :                  break;            // No change in cost
+    case 1 :                  break;            // No change in cost
+    case 2 :                  break;            // No change in cost
+    case 3 :                  break;            // No change in cost
+    case 4 :                  break;            // No change in cost
+    case 5 :                  cost /= 2; break; // Halve the cost
+    case 6 :                  cost /= 2; break; // Halve the cost
+    case 7 :                  cost /= 2; break; // Halve the cost
+    case 8 :                  cost /= 2; break; // Halve the cost
+    case THING_STAT_MOD_MAX : cost /= 2; break; // Halve the cost
   }
 
   if (cost <= 0) {

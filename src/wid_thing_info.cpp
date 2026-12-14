@@ -1508,128 +1508,77 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
           printed_something = true;
 
           TRACE();
-          if (stat_to_opposing_stat(stat) != THING_STAT_ENUM_MAX) {
-            switch (thing_stat_mod(g, v, l, me, stat)) {
-              case 9 :
-                line = std::format("- +3 SP cost for {} spells", stat_to_name_long(opposing_arcana));
-                parent->log(g, line, TEXT_FORMAT_LHS);
-                break;
-              case 8 :
-                line = std::format("- +2 SP cost for {} spells", stat_to_name_long(opposing_arcana));
-                parent->log(g, line, TEXT_FORMAT_LHS);
-                break;
-              case 7 :
-                line = std::format("- +2 SP cost for {} spells", stat_to_name_long(opposing_arcana));
-                parent->log(g, line, TEXT_FORMAT_LHS);
-                break;
-              case 6 :
-                line = std::format("- +2 SP cost for {} spells", stat_to_name_long(opposing_arcana));
-                parent->log(g, line, TEXT_FORMAT_LHS);
-                break;
-              case 5 :
-                line = std::format("- +1 SP cost for {} spells", stat_to_name_long(opposing_arcana));
-                parent->log(g, line, TEXT_FORMAT_LHS);
-                break;
-              case 4 :
-                line = std::format("- +1 SP cost for {} spells", stat_to_name_long(opposing_arcana));
-                parent->log(g, line, TEXT_FORMAT_LHS);
-                break;
-              case 3 :
-                line = std::format("- +1 SP cost for {} spells", stat_to_name_long(opposing_arcana));
-                parent->log(g, line, TEXT_FORMAT_LHS);
-                break;
-              case 2 : break;
-              case 1 : break;
-              case 0 : break;
+          line = "";
+
+          if (opposing_arcana != THING_STAT_ENUM_MAX) {
+            switch (std::clamp(thing_stat_mod(g, v, l, me, opposing_arcana), THING_STAT_MOD_MIN, THING_STAT_MOD_MAX)) {
+              case 0 :                  break; // No change in cost
+              case 1 :                  break; // No change in cost
+              case 2 :                  break; // No change in cost
+              case 3 :                  line = std::format("- +1 SP penalty for {} spells", stat_to_name_long(stat)); break;
+              case 4 :                  line = std::format("- +1 SP penalty for {} spells", stat_to_name_long(stat)); break;
+              case 5 :                  line = std::format("- +1 SP penalty for {} spells", stat_to_name_long(stat)); break;
+              case 6 :                  line = std::format("- +2 SP penalty for {} spells", stat_to_name_long(stat)); break;
+              case 7 :                  line = std::format("- +2 SP penalty for {} spells", stat_to_name_long(stat)); break;
+              case 8 :                  line = std::format("- +2 SP penalty for {} spells", stat_to_name_long(stat)); break;
+              case THING_STAT_MOD_MAX : line = std::format("- +3 SP penalty for {} spells", stat_to_name_long(stat)); break;
             }
           }
 
-          TRACE();
-          switch (thing_stat_mod(g, v, l, me, stat)) {
-            case -9 :
-              line = std::format("- +3 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case -8 :
-              line = std::format("- +2 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case -7 :
-              line = std::format("- +2 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case -6 :
-              line = std::format("- +2 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case -5 :
-              line = std::format("- +1 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case -4 :
-              line = std::format("- +1 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case -3 :
-              line = std::format("- +1 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case -2 : break;
-            case -1 : break;
-            case 0 :  break;
-            case 1 :  break;
-            case 2 :  break;
-            case 3 :
-              line = std::format("- -1 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case 4 :
-              line = std::format("- -1 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case 5 :
-              line = std::format("- -1 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case 6 :
-              line = std::format("- -2 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case 7 :
-              line = std::format("- -2 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case 8 :
-              line = std::format("- -2 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
-            case 9 :
-              line = std::format("- -3 SP cost for {} spells", stat_to_name_long(stat));
-              parent->log(g, line, TEXT_FORMAT_LHS);
-              break;
+          if (line != "") {
+            parent->log(g, line, TEXT_FORMAT_LHS);
           }
 
           TRACE();
-          switch (thing_stat_mod(g, v, l, me, stat)) {
-            case -9 : [[fallthrough]];
-            case -8 : [[fallthrough]];
-            case -7 : [[fallthrough]];
-            case -6 : [[fallthrough]];
-            case -5 : parent->log(g, "- x2 Mana used on casting", TEXT_FORMAT_LHS); break;
-            case -4 : break;
-            case -3 : break;
-            case -2 : break;
-            case -1 : break;
-            case 0 :  break;
-            case 1 :  break;
-            case 2 :  break;
-            case 3 :  break;
-            case 4 :  break;
-            case 5 :  [[fallthrough]];
-            case 6 :  [[fallthrough]];
-            case 7 :  [[fallthrough]];
-            case 8 :  [[fallthrough]];
-            case 9 :  parent->log(g, "- Half Mana used on casting", TEXT_FORMAT_LHS); break;
+          line = "";
+
+          switch (std::clamp(thing_stat_mod(g, v, l, me, stat), THING_STAT_MOD_MIN, THING_STAT_MOD_MAX)) {
+            case THING_STAT_MOD_MIN : line = std::format("- +3 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case -8 :                 line = std::format("- +2 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case -7 :                 line = std::format("- +2 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case -6 :                 line = std::format("- +2 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case -5 :                 line = std::format("- +1 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case -4 :                 line = std::format("- +1 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case -3 :                 line = std::format("- +1 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case -2 :                 break; // No change in cost
+            case -1 :                 break; // No change in cost
+            case 0 :                  break; // No change in cost
+            case 1 :                  break; // No change in cost
+            case 2 :                  break; // No change in cost
+            case 3 :                  line = std::format("- -1 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case 4 :                  line = std::format("- -1 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case 5 :                  line = std::format("- -1 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case 6 :                  line = std::format("- -2 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case 7 :                  line = std::format("- -2 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case 8 :                  line = std::format("- -2 SP cost for {} spells", stat_to_name_long(stat)); break;
+            case THING_STAT_MOD_MAX : line = std::format("- -3 SP cost for {} spells", stat_to_name_long(stat)); break;
+          }
+
+          if (line != "") {
+            parent->log(g, line, TEXT_FORMAT_LHS);
+          }
+
+          TRACE();
+          switch (std::clamp(thing_stat_mod(g, v, l, me, stat), THING_STAT_MOD_MIN, THING_STAT_MOD_MAX)) {
+            case THING_STAT_MOD_MIN : parent->log(g, "- x2 Mana used on casting", TEXT_FORMAT_LHS); break;
+            case -8 :                 parent->log(g, "- x2 Mana used on casting", TEXT_FORMAT_LHS); break;
+            case -7 :                 parent->log(g, "- x2 Mana used on casting", TEXT_FORMAT_LHS); break;
+            case -6 :                 parent->log(g, "- x2 Mana used on casting", TEXT_FORMAT_LHS); break;
+            case -5 :                 parent->log(g, "- x2 Mana used on casting", TEXT_FORMAT_LHS); break;
+            case -4 :                 break; // No change in cost
+            case -3 :                 break; // No change in cost
+            case -2 :                 break; // No change in cost
+            case -1 :                 break; // No change in cost
+            case 0 :                  break; // No change in cost
+            case 1 :                  break; // No change in cost
+            case 2 :                  break; // No change in cost
+            case 3 :                  break; // No change in cost
+            case 4 :                  break; // No change in cost
+            case 5 :                  parent->log(g, "- Half Mana used on casting", TEXT_FORMAT_LHS); break;
+            case 6 :                  parent->log(g, "- Half Mana used on casting", TEXT_FORMAT_LHS); break;
+            case 7 :                  parent->log(g, "- Half Mana used on casting", TEXT_FORMAT_LHS); break;
+            case 8 :                  parent->log(g, "- Half Mana used on casting", TEXT_FORMAT_LHS); break;
+            case THING_STAT_MOD_MAX : parent->log(g, "- Half Mana used on casting", TEXT_FORMAT_LHS); break;
           }
           break;
         }

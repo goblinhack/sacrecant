@@ -146,26 +146,29 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
   auto cost   = thing_spell_cost(g, v, l, spell);
   auto arcana = thing_spell_arcana(g, v, l, spell);
 
-  switch (thing_stat_mod(g, v, l, user, arcana)) {
-    case -9 : cost += 3; break;
-    case -8 : cost += 2; break;
-    case -7 : cost += 2; break;
-    case -6 : cost += 2; break;
-    case -5 : cost += 1; break;
-    case -4 : cost += 1; break;
-    case -3 : cost += 1; break;
-    case -2 : break;
-    case -1 : break;
-    case 0 :  break;
-    case 1 :  break;
-    case 2 :  break;
-    case 3 :  cost -= 1; break;
-    case 4 :  cost -= 1; break;
-    case 5 :  cost -= 1; break;
-    case 6 :  cost -= 2; break;
-    case 7 :  cost -= 2; break;
-    case 8 :  cost -= 2; break;
-    case 9 :  cost -= 3; break;
+  //
+  // A stat of 20 or more has a modifier over +9, which the table below does not list. Treat it as +9.
+  //
+  switch (std::clamp(thing_stat_mod(g, v, l, user, arcana), THING_STAT_MOD_MIN, THING_STAT_MOD_MAX)) {
+    case THING_STAT_MOD_MIN : cost += 3; break;
+    case -8 :                 cost += 2; break;
+    case -7 :                 cost += 2; break;
+    case -6 :                 cost += 2; break;
+    case -5 :                 cost += 1; break;
+    case -4 :                 cost += 1; break;
+    case -3 :                 cost += 1; break;
+    case -2 :                 break; // no change in cost
+    case -1 :                 break; // no change in cost
+    case 0 :                  break; // no change in cost
+    case 1 :                  break; // no change in cost
+    case 2 :                  break; // No change in cost
+    case 3 :                  cost -= 1; break;
+    case 4 :                  cost -= 1; break;
+    case 5 :                  cost -= 1; break;
+    case 6 :                  cost -= 2; break;
+    case 7 :                  cost -= 2; break;
+    case 8 :                  cost -= 2; break;
+    case THING_STAT_MOD_MAX : cost -= 3; break;
   }
 
   ThingStatType opposing_arcana {};
@@ -181,26 +184,17 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
   }
 
   if (opposing_arcana_set) {
-    switch (thing_stat_mod(g, v, l, user, opposing_arcana)) {
-      case -9 : cost -= 3; break;
-      case -8 : cost -= 2; break;
-      case -7 : cost -= 2; break;
-      case -6 : cost -= 2; break;
-      case -5 : cost -= 1; break;
-      case -4 : cost -= 1; break;
-      case -3 : cost -= 1; break;
-      case -2 : break;
-      case -1 : break;
-      case 0 :  break;
-      case 1 :  break;
-      case 2 :  break;
-      case 3 :  cost += 1; break;
-      case 4 :  cost += 1; break;
-      case 5 :  cost += 1; break;
-      case 6 :  cost += 2; break;
-      case 7 :  cost += 2; break;
-      case 8 :  cost += 2; break;
-      case 9 :  cost += 3; break;
+    switch (std::clamp(thing_stat_mod(g, v, l, user, opposing_arcana), THING_STAT_MOD_MIN, THING_STAT_MOD_MAX)) {
+      case 0 :                  break; // No change in cost
+      case 1 :                  break; // No change in cost
+      case 2 :                  break; // No change in cost
+      case 3 :                  cost += 1; break;
+      case 4 :                  cost += 1; break;
+      case 5 :                  cost += 1; break;
+      case 6 :                  cost += 2; break;
+      case 7 :                  cost += 2; break;
+      case 8 :                  cost += 2; break;
+      case THING_STAT_MOD_MAX : cost += 3; break;
     }
   }
 
