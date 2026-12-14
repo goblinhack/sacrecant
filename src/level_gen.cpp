@@ -105,7 +105,7 @@ static const int MAX_LEVEL_GEN_PLACE_MISSING_KEY_TRIES = 1000;
 //
 // The max amount of fragments to create
 //
-static const int MAX_LEVEL_GEN_FRAGMENTS = 50;
+static const int MAX_LEVEL_GEN_FRAGMENTS = 1000;
 
 //
 // How far away the start and exit should be at a minimum
@@ -1695,11 +1695,12 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
     return nullptr;
   }
 
-  int tries = 0;
+  auto roll  = d10000();
+  int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
     auto *a = f->fragment_alts[ PCG_RANDOM_RANGE(0, f->fragment_alts.size()) ];
 
-    if (d10000() < a->chance) {
+    if (roll < a->chance) {
       return a;
     }
   }
@@ -1718,7 +1719,8 @@ static auto fragment_alt_random_get(LevelGen *lg, Fragment *f, bpoint at) -> cla
     return nullptr;
   }
 
-  int tries = 0;
+  auto roll  = d10000();
+  int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
     auto *a = f->fragment_alts[ PCG_RANDOM_RANGE(0, f->fragment_alts.size()) ];
 
@@ -1764,7 +1766,7 @@ static auto fragment_alt_random_get(LevelGen *lg, Fragment *f, bpoint at) -> cla
       continue;
     }
 
-    if (d10000() < a->chance) {
+    if (roll < a->chance) {
       return a;
     }
   }
@@ -2071,10 +2073,11 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
     CROAK("no fragments");
   }
 
-  int tries = 0;
+  auto roll  = d10000();
+  int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
     auto *f = fragments_all[ PCG_RANDOM_RANGE(0, fragments_all.size()) ];
-    if (d10000() < f->chance) {
+    if (roll < f->chance) {
       return f;
     }
   }
@@ -2239,15 +2242,21 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
       continue;
     }
 
-    auto  cand = cands[ PCG_RAND() % cands.size() ];
-    auto *alt  = fragment_put(lg, f, cand);
-    if (alt == nullptr) {
-      continue;
-    }
+    int place_frag_tries = 0;
+    while (place_frag_tries++ < (int) cands.size()) {
+      auto  cand = cands[ PCG_RAND() % cands.size() ];
+      auto *alt  = fragment_put(lg, f, cand);
+      if (alt == nullptr) {
+        continue;
+      }
 
-    if (lg->debug) [[unlikely]] {
-      auto fragment_name = std::format("placed another fragment {}:{} with {}:{}", f->file, f->line, alt->file, alt->line);
-      level_gen_dump(lg, fragment_name.c_str());
+      if (lg->debug) [[unlikely]] {
+        auto fragment_name
+            = std::format("placed another fragment {}:{} with {}:{} at {},{}", f->file, f->line, alt->file, alt->line, cand.x, cand.y);
+        level_gen_dump(lg, fragment_name.c_str());
+      }
+
+      break;
     }
 
     if (lg->info.fragment_count++ >= MAX_LEVEL_GEN_FRAGMENTS) {
@@ -3356,10 +3365,10 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
 
   switch (game_difficulty_get(g)) {
     case THING_DIFFICULTY_EASY_1 : //
-      if (d100() < 90) {
+      if (d100() < 50) {
         lg->map_width  = MAP_SMALL_WIDTH;
         lg->map_height = MAP_SMALL_HEIGHT;
-      } else if (d100() < 90) {
+      } else if (d100() < 50) {
         lg->map_width  = MAP_MED_WIDTH;
         lg->map_height = MAP_MED_HEIGHT;
       } else {
@@ -3368,10 +3377,10 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
       }
       break;
     case THING_DIFFICULTY_2 : //
-      if (d100() < 50) {
+      if (d100() < 20) {
         lg->map_width  = MAP_SMALL_WIDTH;
         lg->map_height = MAP_SMALL_HEIGHT;
-      } else if (d100() < 90) {
+      } else if (d100() < 10) {
         lg->map_width  = MAP_MED_WIDTH;
         lg->map_height = MAP_MED_HEIGHT;
       } else {

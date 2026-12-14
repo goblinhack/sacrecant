@@ -14,8 +14,8 @@
   TRACE();
 
   LevelArrIdx const level_num = 0;
-  auto              w         = MAP_WIDTH;
-  auto              h         = MAP_HEIGHT;
+  auto              w         = 48;
+  auto              h         = 48;
 
   //
   // How the dungeon starts out, and how we expect it to change
@@ -110,11 +110,11 @@
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
+        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLL@x"
+        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
+        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
+        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLx@LLLLLLLLLLLLLLLLLx"
         "x...........................x..................x"
         "x.............................................Ex"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";

@@ -14,11 +14,11 @@
 #include <cstdint>
 #include <cstdlib>
 
-static float lunge_amount[ MAP_WIDTH ];
+static float lunge_amount[ 48 ];
 
 void level_lunge_precalculate(Gamep g)
 {
-  static const char lunge_map[ (MAP_WIDTH * MAP_HEIGHT) + 1 ]
+  static const char lunge_map[ (48 * 48) + 1 ]
       // lunge distance -------------------------------->
       = "x                                               " //
         "       x                                        " //
@@ -70,12 +70,12 @@ void level_lunge_precalculate(Gamep g)
         "                                                " //
       ;
 
-  for (auto x = 0; x < MAP_WIDTH; x++) {
-    for (auto y = 0; y < MAP_HEIGHT; y++) {
-      auto c = lunge_map[ (MAP_WIDTH * y) + x ];
+  for (auto x = 0; x < 48; x++) {
+    for (auto y = 0; y < 48; y++) {
+      auto c = lunge_map[ (48 * y) + x ];
       if (c == 'x') {
         if (lunge_amount[ y ] == 0) {
-          lunge_amount[ y ] = 0.5F * (static_cast< float >(x) / static_cast< float >(MAP_WIDTH));
+          lunge_amount[ y ] = 0.5F * (static_cast< float >(x) / static_cast< float >(48));
         }
       }
     }

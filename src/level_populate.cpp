@@ -317,7 +317,23 @@ static auto level_populate_biome_dungeon(Gamep g, Levelsp v, Levelp l, class Lev
       break;
     case CHARMAP_EMPTY :
       lp.need_dirt = true;
-      tp           = lp.tp_rock;
+
+      if (! is_oob_or_border(lp.spawn_at)) {
+        auto r = d10000();
+        if (r < 20) {
+          tp = tp_find_random(g, v, l, is_treasure);
+        } else if (r < 20) {
+          tp = lp.tp_fungus;
+        } else if (r < 20) {
+          tp = lp.tp_chasm;
+        } else if (r < 100) {
+          tp = lp.tp_lava;
+        } else if (r < 200) {
+          tp = lp.tp_rubble;
+        } else if (r < 5000) {
+          tp = lp.tp_rock;
+        }
+      }
       break;
     case CHARMAP_TEMPLE :
       lp.need_dirt = true;

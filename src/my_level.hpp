@@ -636,7 +636,8 @@ enum {
   CHANCE_VV_UNLIKELY  = 10,
   CHANCE_V_UNLIKELY   = 100,
   CHANCE_UNLIKELY     = 1000,
-  CHANCE_NORMAL       = 10000,
+  CHANCE_NORMAL       = 2000,
+  CHANCE_COMMON       = 10000,
 };
 
 using RoomFlags = enum RoomFlags_ {

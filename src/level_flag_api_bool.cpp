@@ -414,6 +414,9 @@
 [[nodiscard]] auto level_is_obs_to_ethereal_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
 {
   TRACE_DEBUG();
+  if (level_is_empty_bool(g, v, l, p)) {
+    return true;
+  }
   return level_flag_bool(g, v, l, is_obs_to_ethereal, p, me);
 }
 
@@ -651,6 +654,9 @@
   if (is_oob(p)) {
     return true;
   }
+  if (level_is_empty_bool(g, v, l, p)) {
+    return true;
+  }
   return level_flag_bool(g, v, l, is_obs_to_cursor_path, p, me);
 }
 
@@ -658,6 +664,9 @@
 {
   TRACE_DEBUG();
   if (is_oob(p)) {
+    return true;
+  }
+  if (level_is_empty_bool(g, v, l, p)) {
     return true;
   }
   return level_flag_bool(g, v, l, is_obs_to_explosion, p, me);
@@ -669,6 +678,9 @@
   if (is_oob(p)) {
     return true;
   }
+  if (level_is_empty_bool(g, v, l, p)) {
+    return true;
+  }
   return level_flag_bool(g, v, l, is_obs_to_falling_onto, p, me);
 }
 
@@ -676,6 +688,9 @@
 {
   TRACE_DEBUG();
   if (is_oob(p)) {
+    return true;
+  }
+  if (level_is_empty_bool(g, v, l, p)) {
     return true;
   }
   return level_flag_bool(g, v, l, is_obs_to_fire, p, me);
@@ -687,6 +702,9 @@
   if (is_oob(p)) {
     return true;
   }
+  if (level_is_empty_bool(g, v, l, p)) {
+    return true;
+  }
   return level_flag_bool(g, v, l, is_obs_to_jumping_over, p, me);
 }
 
@@ -694,6 +712,9 @@
 {
   TRACE_DEBUG();
   if (is_oob(p)) {
+    return true;
+  }
+  if (level_is_empty_bool(g, v, l, p)) {
     return true;
   }
   return level_flag_bool(g, v, l, is_obs_to_jumping_onto, p, me);
@@ -705,6 +726,9 @@
   if (is_oob(p)) {
     return true;
   }
+  if (level_is_empty_bool(g, v, l, p)) {
+    return true;
+  }
   return level_flag_bool(g, v, l, is_obs_to_jumping_out_of, p, me);
 }
 
@@ -712,6 +736,9 @@
 {
   TRACE_DEBUG();
   if (is_oob(p)) {
+    return true;
+  }
+  if (level_is_empty_bool(g, v, l, p)) {
     return true;
   }
   return level_flag_bool(g, v, l, is_obs_to_movement, p, me);
@@ -723,6 +750,12 @@
   if (is_oob(p)) {
     return true;
   }
+  if (level_is_empty_bool(g, v, l, p)) {
+    return true;
+  }
+  if (level_is_empty_bool(g, v, l, p)) {
+    return true;
+  }
   return level_flag_bool(g, v, l, is_obs_to_spawning, p, me);
 }
 
@@ -730,6 +763,12 @@
 {
   TRACE_DEBUG();
   if (is_oob(p)) {
+    return true;
+  }
+  if (level_is_empty_bool(g, v, l, p)) {
+    return true;
+  }
+  if (level_is_empty_bool(g, v, l, p)) {
     return true;
   }
   return level_flag_bool(g, v, l, is_obs_to_teleporting_onto, p, me);

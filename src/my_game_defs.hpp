@@ -9,8 +9,8 @@
 // The level map dimensions
 //
 enum {
-  MAP_HEIGHT       = 48,
-  MAP_WIDTH        = 48,
+  MAP_HEIGHT       = 64,
+  MAP_WIDTH        = 64,
   MAP_MED_HEIGHT   = 44,
   MAP_MED_WIDTH    = 44,
   MAP_SMALL_HEIGHT = 40,
