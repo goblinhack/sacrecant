@@ -198,7 +198,6 @@ static auto load_image(const std::string &filename) -> SDL_Surface *
     NEWPTR(MTYPE_SDL, surf, "SDL_CreateRGBSurface4");
     OLDPTR(MTYPE_SDL, old_surf);
     SDL_FreeSurface(old_surf);
-    SDL_SaveBMP(surf, filename.c_str());
   }
 
   free_raw_image(image_data);
@@ -276,7 +275,6 @@ static void load_images(SDL_Surface **surf1_out, const std::string &filename)
     NEWPTR(MTYPE_SDL, surf1, "SDL_CreateRGBSurface14");
     OLDPTR(MTYPE_SDL, old_surf);
     SDL_FreeSurface(old_surf);
-    SDL_SaveBMP(surf1, filename.c_str());
   }
 
   free_raw_image(image_data);
@@ -401,7 +399,7 @@ static auto tex_create_masks_from_surface(SDL_Surface *src, const std::string &f
       if ((col_orig.a == 255) && (col_orig.r == 0) && (col_orig.g == 0) && (col_orig.b == 0)) {
         PUT_PIXEL(dst_outline_w_invis_inside, src_x, src_y, col_white);
       } else if (col_orig.a != 0U) {
-        PUT_PIXEL(dst_outline_w_black_inside, src_x, src_y, col_none);
+        PUT_PIXEL(dst_outline_w_invis_inside, src_x, src_y, col_none);
       }
 
       //
