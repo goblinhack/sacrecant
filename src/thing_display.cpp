@@ -130,7 +130,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, float
             if (tile_ascii_bg_color_change(tile)) {
               col = color_change_hue(col, 10);
 
-              using ColorChange = struct ColorChange {
+              using ColorChange = struct {
                 uint32_t last_change;
                 uint8_t  val;
               };
