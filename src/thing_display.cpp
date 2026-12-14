@@ -421,6 +421,22 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
       pix_width  = TILE_WIDTH * zoom;
       pix_height = TILE_HEIGHT * zoom;
     }
+
+    //
+    // Need to handle multi tiles for bosses. There is a single Thing for the
+    // boss and various multi tiles adjacent that point back to the same Thing.
+    // Therefore we need to look at the distance from the multi tile to the
+    // actual boss thing and move the tile there.
+    //
+    if ((t_maybe_null != nullptr) && thing_is_boss(t_maybe_null)) {
+      auto at     = thing_at(g, v, l, t_maybe_null);
+      auto offset = p - at;
+
+      tl.x += pix_width * offset.x;
+      tl.y += pix_height * offset.y;
+      br.x = tl.x + pix_width;
+      br.y = tl.y + pix_height;
+    }
   }
 
   //
