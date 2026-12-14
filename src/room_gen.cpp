@@ -241,7 +241,7 @@ static void room_gen_keep_largest_chunk(Gamep g, class RoomGen *grid)
   if (br.x >= MAP_SMALL_WIDTH - ROOM_BORDER) {
     return false;
   }
-  if (br.x >= MAP_SMALL_HEIGHT - ROOM_BORDER) {
+  if (br.y >= MAP_SMALL_HEIGHT - ROOM_BORDER) {
     return false;
   }
 
