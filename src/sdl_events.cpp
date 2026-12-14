@@ -511,8 +511,18 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
         int const axis  = event->jaxis.axis;
         int const value = event->jaxis.value;
 
+        //
+        // The code that reads the axes (here and in sdl_tick) uses indexes up to 5, so always
+        // allocate at least that many, else a joystick with fewer axes is read out of bounds.
+        //
+        const int joy_axes_alloc = std::max(sdl.joy_naxes, 6);
+
         if (sdl.joy_axes == nullptr) {
-          sdl.joy_axes = static_cast< int * >(MYZALLOC(SIZEOF(int) * sdl.joy_naxes, "joy axes"));
+          sdl.joy_axes = static_cast< int * >(MYZALLOC(SIZEOF(int) * joy_axes_alloc, "joy axes"));
+        }
+
+        if ((axis < 0) || (axis >= joy_axes_alloc)) {
+          break;
         }
 
         sdl.joy_axes[ axis ] = value;
