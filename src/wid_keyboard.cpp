@@ -258,7 +258,7 @@ static void wid_keyboard_event(Gamep g, Widp w, int focusx, int focusy, const SD
     for (x = 0; x < WID_KEYBOARD_ACROSS; x++) {
       for (y = 0; y < WID_KEYBOARD_DOWN; y++) {
         char const c = key_char[ y ][ x ];
-        if (c == static_cast< char >(key_in->sym)) {
+        if (static_cast< int >(c) == static_cast< int >(key_in->sym)) {
           focusx = x;
           focusy = y;
           break;
