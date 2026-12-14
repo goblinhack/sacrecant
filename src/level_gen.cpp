@@ -338,7 +338,7 @@ public:
   //
   // Start room?
   //
-  RoomType room_type;
+  RoomType room_type = ROOM_TYPE_NORMAL;
 
   //
   // Room size
@@ -3542,12 +3542,17 @@ static auto level_proc_gen_create_rooms(Gamep g, LevelGenAll *lga, LevelArrIdx l
     return lg;
   }
 
+  //
+  // Read the debug flag before the level is freed.
+  //
+  auto const debug = (lg != nullptr) && lg->debug;
+
   delete lg;
   lg = nullptr;
 
   lga->level_create_fail++;
 
-  if (lg->debug) [[unlikely]] {
+  if (debug) [[unlikely]] {
     DBG("LEVELGEN: failed to create room with seed: %s", game_seed_name_get(g));
   }
 
