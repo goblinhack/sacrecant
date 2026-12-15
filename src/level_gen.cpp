@@ -3363,6 +3363,16 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
   lg->info.seed_num = seed;
   lg->level_arr_idx = level_arr_idx;
 
+#ifdef WEB_BUILD
+  //
+  // As it's slow
+  //
+  lg->map_width  = MAP_SMALL_WIDTH;
+  lg->map_height = MAP_SMALL_HEIGHT;
+#else
+  //
+  // Desktop, bigger dungeons
+  //
   switch (game_difficulty_get(g)) {
     case THING_DIFFICULTY_EASY_1 : //
       if (d100() < 50) {
@@ -3410,6 +3420,7 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
       break;
     case THING_DIFFICULTY_ENUM_MAX : CROAK("unhandled game difficulty");
   }
+#endif
 
   lg->min_room_count = MIN_LEVEL_ROOM_COUNT + (level_arr_idx / 10);
   lg->max_room_count = lg->min_room_count + 20;
