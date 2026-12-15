@@ -55,7 +55,7 @@ static auto tp_chest_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std:
 
   std::vector< Thingp > items;
 
-  auto nitems = 2;
+  auto nitems = 6;
 
   while (d100() < 20) {
     nitems++;

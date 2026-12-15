@@ -41,13 +41,13 @@ static void wid_collect_destroy(Gamep g)
 {
   TRACE();
 
-  con("Collect menu: close");
-
   memset(wid_shortcut, 0, sizeof(wid_shortcut));
   memset(wid_icon, 0, sizeof(wid_icon));
   memset(wid_item, 0, sizeof(wid_item));
 
   if (wid_collect_window != nullptr) {
+    con("Collect menu: close");
+
     wid_destroy(g, &wid_collect_window);
 
     game_state_change(g, STATE_PLAYING, "close collect");
@@ -119,14 +119,32 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
     return false;
   }
 
+  THING_DBG(g, v, l, player, "try to collect all items");
+  TRACE_INDENT();
+
+  for (auto item : items) {
+    THING_DBG(g, v, l, item, "wid_collect_all (dump)");
+  }
+
+  THING_DBG(g, v, l, player, "collect all items");
+  TRACE_INDENT();
+
   while (! items.empty()) {
     auto *item = items[ 0 ];
+
+    if (! item) {
+      break;
+    }
+
+    THING_DBG(g, v, l, item, "try to collect");
 
     ThingEvent e {
         .reason     = "collected via menu", //
         .event_type = THING_EVENT_CARRIED,  //
         .source     = player,               //
     };
+
+    THING_DBG(g, v, l, item, "try to collect");
 
     if (! thing_carry(g, v, l, player, item, e)) {
       (void) sound_play(g, "error");
@@ -139,10 +157,53 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
     //
     auto found = std::ranges::find(items, item);
     if (found != items.end()) {
+      THING_DBG(g, v, l, item, "erase due to collect all");
       items.erase(found);
     } else {
+      THING_DBG(g, v, l, item, "not found, erase first element");
       items.erase(items.begin());
     }
+  }
+
+  if (items.empty()) {
+    wid_collect_destroy(g);
+  } else {
+    wid_collect_show(g, v, l, player, items);
+  }
+
+  return true;
+}
+
+[[nodiscard]] bool wid_collect_remove(Gamep g, Thingp item)
+{
+  TRACE();
+
+  if (items.empty()) {
+    return true;
+  }
+
+  auto *v = game_levels_get(g);
+  if (v == nullptr) [[unlikely]] {
+    return false;
+  }
+
+  auto *l = game_level_get(g, v);
+  if (l == nullptr) [[unlikely]] {
+    return false;
+  }
+
+  auto *player = thing_player(g);
+  if (player == nullptr) [[unlikely]] {
+    return false;
+  }
+
+  //
+  // Erasing end() is undefined, so be defensive in case the list was changed under us.
+  //
+  auto found = std::ranges::find(items, item);
+  if (found != items.end()) {
+    THING_DBG(g, v, l, item, "erase due to thing being removed");
+    items.erase(found);
   }
 
   if (items.empty()) {
@@ -183,6 +244,12 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
       .event_type = THING_EVENT_CARRIED,  //
       .source     = player,               //
   };
+
+  THING_DBG(g, v, l, item, "wid_collect_mouse_down (this)");
+
+  for (auto an_item : items) {
+    THING_DBG(g, v, l, an_item, "wid_collect_mouse_down (dump)");
+  }
 
   if (! thing_carry(g, v, l, player, item, e)) {
     //
@@ -426,9 +493,14 @@ void wid_collect_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vector< 
     y_at += button_step;
   }
 
+  for (auto item : items) {
+    THING_DBG(g, v, l, item, "wid_collect_show (dump)");
+  }
+
+  TRACE_INDENT();
+
   auto _n_ = 0;
   for (auto *item : items) {
-
     auto *tp = thing_tp(item);
 
     //

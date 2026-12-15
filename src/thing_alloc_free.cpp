@@ -12,6 +12,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+#include "my_wids.hpp"
 
 #include <cinttypes>
 #include <cmath>
@@ -427,6 +428,11 @@ void thing_free(Gamep g, Levelsp v, Levelp l, Thingp me)
   // Remove from descriptions
   //
   (void) level_cursor_describe_remove(g, v, me);
+
+  //
+  // Remove from menus
+  //
+  (void) wid_collect_remove(g, me);
 
   (void) thing_pop(g, v, me);
 

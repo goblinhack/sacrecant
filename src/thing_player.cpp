@@ -1587,6 +1587,14 @@ void player_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   FOR_ALL_THINGS_AT(g, v, l, it, at)
   {
+    THING_DBG(g, v, l, it, "process player collision");
+    TRACE_INDENT();
+
+    if (game_state(g) != STATE_PLAYING) {
+      THING_DBG(g, v, l, me, "game state changed while processing collision");
+      return;
+    }
+
     //
     // Open secret doors automatically
     //
@@ -1600,6 +1608,11 @@ void player_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
         // Failed to open
         //
         continue;
+      }
+
+      if (game_state(g) != STATE_PLAYING) {
+        THING_DBG(g, v, l, me, "game state changed while opening an item");
+        return;
       }
     }
 

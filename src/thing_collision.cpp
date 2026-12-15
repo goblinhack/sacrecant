@@ -37,7 +37,7 @@ using ThingCands = std::vector< ThingCand >;
 //
 static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, ThingCands &candidates)
 {
-  TRACE();
+  TRACE_DEBUG();
 
   if (compiler_unused) {
     THING_DBG(g, v, l, me, "final candidates: (pre sort)");
@@ -81,6 +81,8 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
 
 [[nodiscard]] static auto thing_collision_check_circle_circle(Gamep g, Levelsp v, Levelp l, Thingp A, fpoint A_at, Thingp B, fpoint B_at) -> bool
 {
+  TRACE_DEBUG();
+
   float const A_radius = thing_collision_radius(A);
   float const B_radius = thing_collision_radius(B);
 
@@ -101,6 +103,8 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
 
 [[nodiscard]] static auto thing_collision_check_circle_square(Gamep g, Levelsp v, Levelp l, Thingp C, fpoint C_at, Thingp B, fpoint B_at) -> bool
 {
+  TRACE_DEBUG();
+
   float const radius = thing_collision_radius(C);
 
   //
@@ -435,6 +439,8 @@ static void thing_collision_handle_common(Gamep g, Levelsp v, Levelp l, Thingp o
 //
 static void thing_collision_handle_dead_thing(Gamep g, Levelsp v, Levelp l, Thingp obstacle, Thingp me, bool &stop)
 {
+  TRACE_DEBUG();
+
   if (compiler_unused) {
     THING_DBG(g, v, l, obstacle, "%s", __FUNCTION__);
   }
@@ -511,6 +517,8 @@ static void thing_collision_handle_dead_thing(Gamep g, Levelsp v, Levelp l, Thin
 //
 static void thing_collision_handle_alive_thing(Gamep g, Levelsp v, Levelp l, Thingp obstacle, Thingp me, bool &stop)
 {
+  TRACE_DEBUG();
+
   if (compiler_unused) {
     THING_DBG(g, v, l, me, "me: %s", __FUNCTION__);
     THING_DBG(g, v, l, obstacle, "obstacle: %s", __FUNCTION__);
@@ -628,6 +636,8 @@ static void thing_collision_handle_alive_thing(Gamep g, Levelsp v, Levelp l, Thi
 //
 [[nodiscard]] auto thing_collision_handle_done_already(Levelsp v, Thingp obstacle, Thingp me) -> bool
 {
+  TRACE_DEBUG();
+
   static std::unordered_set< uint64_t > collided;
 
   //
@@ -656,6 +666,8 @@ static void thing_collision_handle_alive_thing(Gamep g, Levelsp v, Levelp l, Thi
 //
 static void thing_collision_handle_do(Gamep g, Levelsp v, Levelp l, Thingp obstacle, Thingp me, bool &stop)
 {
+  TRACE_DEBUG();
+
   if (obstacle == me) {
     return;
   }
@@ -775,6 +787,8 @@ static void thing_collision_handle_do(Gamep g, Levelsp v, Levelp l, Thingp obsta
 //
 void thing_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
+  TRACE_DEBUG();
+
   //
   // Common collision handling for player and anything else
   //
@@ -795,7 +809,19 @@ void thing_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
   // Handle player specific actions first, like leaving levels
   //
   if (thing_is_player(me)) {
+    THING_DBG(g, v, l, me, "player collision handle");
+    TRACE_INDENT();
+
     player_collision_handle(g, v, l, me);
+
+    //
+    // If we've tried to open a chest, we're now in the collect menu.
+    // Do not continue on, or we might crush an item that the chest spawned!
+    //
+    if (game_state(g) != STATE_PLAYING) {
+      THING_DBG(g, v, l, me, "game state changed, stop colliding");
+      return;
+    }
   }
 
   ThingCands candidates;
@@ -834,6 +860,11 @@ void thing_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
     if (stop) {
       return;
     }
+
+    if (game_state(g) != STATE_PLAYING) {
+      THING_DBG(g, v, l, me, "game state changed while handling collisions");
+      return;
+    }
   }
 }
 
@@ -844,6 +875,8 @@ void thing_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
 static void thing_collision_interpolated_expand_candidates(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &collision_at,
                                                            ThingCands &candidates)
 {
+  TRACE_DEBUG();
+
   //
   // If this is a projectile hitting a wall, then we want to hit the ghost that is
   // also hiding inside the wall
