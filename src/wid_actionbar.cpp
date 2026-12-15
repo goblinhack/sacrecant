@@ -55,8 +55,13 @@ static std::string last_menu_string;
 
   log("actionbar save");
 
+#ifdef WEB_BUILD
+  (void) sound_play(g, "error");
+  return true;
+#else
   (void) sound_play(g, "click");
   return game_event_save(g);
+#endif
 }
 
 static void wid_actionbar_save_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
@@ -103,8 +108,13 @@ static void wid_actionbar_save_over_end(Gamep g, Widp w)
 {
   log("actionbar load");
   TRACE();
+#ifdef WEB_BUILD
+  (void) sound_play(g, "error");
+  return true;
+#else
   (void) sound_play(g, "click");
   return game_event_load(g);
+#endif
 }
 
 static void wid_actionbar_load_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, int /*wheelx*/, int /*wheely*/)
