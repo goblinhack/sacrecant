@@ -90,6 +90,7 @@ public:
   color   ascii_fg_color {};
   color   ascii_bg_color {};
   bool    ascii_set {};
+  bool    ascii_wide {};
   bool    ascii_bg_color_darken {};
   bool    ascii_bg_color_change {};
 
@@ -811,6 +812,19 @@ void tile_ascii_bg_color_change_set(Tilep t, bool val)
 {
   TRACE();
   return t->ascii_set;
+}
+
+void tile_ascii_is_wide_set(Tilep t, bool val)
+{
+  TRACE();
+  t->ascii_wide = val;
+  t->ascii_set  = true;
+}
+
+[[nodiscard]] auto tile_ascii_is_wide(Tilep t) -> bool
+{
+  TRACE();
+  return t->ascii_wide;
 }
 
 [[nodiscard]] auto Tile::gl_binding() const -> int

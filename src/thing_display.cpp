@@ -87,7 +87,11 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
       //
       // 2 is the correct value, but 4 looks a bit better
       //
-      diff /= 4;
+      if (tile_ascii_is_wide(tile)) {
+        diff /= 4;
+      } else {
+        diff /= 2;
+      }
 
       ntl.x += static_cast< int >(diff);
       nbr.x -= static_cast< int >(diff);

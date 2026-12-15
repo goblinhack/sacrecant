@@ -100,6 +100,7 @@ auto tp_player1_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
     tile_delay_ms_set(tile, delay);
     tile_ascii_fg_char_set(tile, L'@');
     tile_ascii_fg_color_set(tile, CYAN);
+    tile_ascii_is_wide_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
   }
 
@@ -109,6 +110,7 @@ auto tp_player1_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
     tile_delay_ms_set(tile, delay);
     tile_ascii_fg_char_set(tile, L'@');
     tile_ascii_fg_color_set(tile, RED);
+    tile_ascii_is_wide_set(tile, true);
     tp_tiles_push_back(tp, THING_ANIM_TYPE_DEAD, tile);
   }
 
