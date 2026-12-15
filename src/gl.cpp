@@ -256,11 +256,22 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
     *fbo_tex_id = 0;
   }
 
+  //
+  // Delete the old framebuffer and its renderbuffer, as the GLES version does. This used to pass the
+  // framebuffer id to glDeleteRenderbuffers, which deleted nothing, and leaked the old renderbuffer.
+  //
   if (static_cast< bool >(*fbo_id)) {
-    DBG2("DesktopOpenGL: - glDeleteRenderbuffers");
-    glDeleteRenderbuffers_EXT(1, fbo_id);
+    DBG2("DesktopOpenGL: - glDeleteFramebuffers");
+    glDeleteFramebuffers_EXT(1, fbo_id);
     GL_ERROR_CHECK();
     *fbo_id = 0;
+  }
+
+  if (static_cast< bool >(*render_buf_id)) {
+    DBG2("DesktopOpenGL: - glDeleteRenderbuffers");
+    glDeleteRenderbuffers_EXT(1, render_buf_id);
+    GL_ERROR_CHECK();
+    *render_buf_id = 0;
   }
 
   glGenTextures(1, fbo_tex_id);
