@@ -41,7 +41,7 @@
     tp_tiles_push_back(tp, THING_ANIM_TYPE_IDLE, tile);
 
     tile_ascii_fg_color_set(tile, CYAN);
-    tile_ascii_fg_char_set(tile, L'O');
+    tile_ascii_fg_char_set(tile, L'~');
 
     if (frame == 4) {
       tile_is_cleanup_on_end_of_anim_set(tile);

@@ -882,45 +882,13 @@ void Tile::set_gl_binding_outline_w_invis_inside(int v)
   _gl_binding_outline_w_invis_inside = v;
 }
 
-void tile_blit(Tilep &tile, const spoint tl, const spoint br, const color &c)
-{
-  TRACE_DEBUG();
-
-  auto x1 = tile->x1;
-  auto x2 = tile->x2;
-  auto y1 = tile->y1;
-  auto y2 = tile->y2;
-
-  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
-}
-
-void tile_blit(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c)
-{
-  TRACE_DEBUG();
-
-  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
-}
-
-void tile_blit(Tilep &tile, spoint tl, spoint br, const color &color_tl, const color &color_tr, const color &color_bl, const color &color_br)
-{
-  TRACE_DEBUG();
-
-  auto x1 = tile->x1;
-  auto x2 = tile->x2;
-  auto y1 = tile->y1;
-  auto y2 = tile->y2;
-
-  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, color_tl, color_tr, color_bl, color_br);
-}
-
-static void ascii_tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br,
-                                    const color &color_tl, const color &color_tr, const color &color_bl, const color &color_br)
+static bool ascii_tile_blit(Tilep &tile, const spoint tl, const spoint br)
 {
   TRACE_DEBUG();
 
   if (! tile_ascii_is_set(tile)) {
-    warn("tile [%s] has no ascii tile", tile_name(tile).c_str());
-    return;
+    // warn("tile [%s] has no ascii tile", tile_name(tile).c_str());
+    return false;
   }
 
   float const tex_width   = br.x - tl.x;
@@ -953,7 +921,74 @@ static void ascii_tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fp
       //
       // Some tiles like walls, we want to darken the colors to add interest
       //
-      tile_blit(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, col);
+      tile_blit(bg_tile, bg_x1, bg_y1, bg_x2, bg_y2, tl, br, col);
+    }
+  }
+
+  //
+  // fg
+  //
+  {
+    const auto col     = tile_ascii_fg_color(tile);
+    const auto fg_char = tile_ascii_fg_char(tile);
+    if (fg_char != 0) {
+      tile = font_ui->font_get_tile(fg_char);
+
+      float x1 = {};
+      float x2 = {};
+      float y1 = {};
+      float y2 = {};
+
+      tile_coords(tile, &x1, &y1, &x2, &y2);
+
+      blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, col, col, col, col);
+    }
+  }
+
+  return true;
+}
+
+static bool ascii_tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br,
+                                    const color &color_tl, const color &color_tr, const color &color_bl, const color &color_br)
+{
+  TRACE_DEBUG();
+
+  if (! tile_ascii_is_set(tile)) {
+    // warn("tile [%s] has no ascii tile", tile_name(tile).c_str());
+    return false;
+  }
+
+  float const tex_width   = br.x - tl.x;
+  float const font_aspect = static_cast< float >(UI_FONT_WIDTH) / static_cast< float >(UI_FONT_HEIGHT);
+  float       diff        = tex_width - (tex_width * font_aspect);
+
+  spoint ntl = tl;
+  spoint nbr = br;
+
+  diff /= 2;
+  ntl.x += static_cast< int >(diff);
+  nbr.x -= static_cast< int >(diff);
+
+  //
+  // bg
+  //
+  const auto bg_char = tile_ascii_bg_char(tile);
+  if (bg_char != 0) {
+    auto *bg_tile = font_ui->font_get_tile(bg_char);
+    if (bg_tile != nullptr) {
+      auto col = tile_ascii_bg_color(tile);
+
+      float bg_x1 = {};
+      float bg_x2 = {};
+      float bg_y1 = {};
+      float bg_y2 = {};
+
+      tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
+
+      //
+      // Some tiles like walls, we want to darken the colors to add interest
+      //
+      tile_blit(bg_tile, bg_x1, bg_y1, bg_x2, bg_y2, tl, br, col);
     }
   }
 
@@ -977,6 +1012,57 @@ static void ascii_tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fp
       blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, col, col, col, col);
     }
   }
+
+  return true;
+}
+
+void tile_blit(Tilep &tile, const spoint tl, const spoint br, const color &c)
+{
+  TRACE_DEBUG();
+
+  if (g_opt_ascii) {
+    if (ascii_tile_blit(tile, tl, br)) {
+      return;
+    }
+  }
+
+  auto x1 = tile->x1;
+  auto x2 = tile->x2;
+  auto y1 = tile->y1;
+  auto y2 = tile->y2;
+
+  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
+}
+
+void tile_blit(Tilep &tile, float x1, float y1, float x2, float y2, const spoint tl, const spoint br, const color &c)
+{
+  TRACE_DEBUG();
+
+  if (g_opt_ascii) {
+    if (ascii_tile_blit(tile, tl, br)) {
+      return;
+    }
+  }
+
+  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, c);
+}
+
+void tile_blit(Tilep &tile, spoint tl, spoint br, const color &color_tl, const color &color_tr, const color &color_bl, const color &color_br)
+{
+  TRACE_DEBUG();
+
+  if (g_opt_ascii) {
+    if (ascii_tile_blit(tile, tl, br)) {
+      return;
+    }
+  }
+
+  auto x1 = tile->x1;
+  auto x2 = tile->x2;
+  auto y1 = tile->y1;
+  auto y2 = tile->y2;
+
+  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, color_tl, color_tr, color_bl, color_br);
 }
 
 void tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br, const color &color_tl,
@@ -985,24 +1071,26 @@ void tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br
   TRACE_DEBUG();
 
   if (g_opt_ascii) {
-    ascii_tile_blit_section(tile, tile_tl, tile_br, tl, br, color_tl, color_tr, color_bl, color_br);
-  } else {
-    auto const tw = tile->x2 - tile->x1;
-    auto const th = tile->y2 - tile->y1;
-
-    auto x1 = tile->x1 + (tile_tl.x * tw);
-    auto x2 = tile->x1 + (tile_br.x * tw);
-    auto y1 = tile->y1 + (tile_tl.y * th);
-    auto y2 = tile->y1 + (tile_br.y * th);
-
-    blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, color_tl, color_tr, color_bl, color_br);
+    if (ascii_tile_blit_section(tile, tile_tl, tile_br, tl, br, color_tl, color_tr, color_bl, color_br)) {
+      return;
+    }
   }
+
+  auto const tw = tile->x2 - tile->x1;
+  auto const th = tile->y2 - tile->y1;
+
+  auto x1 = tile->x1 + (tile_tl.x * tw);
+  auto x2 = tile->x1 + (tile_br.x * tw);
+  auto y1 = tile->y1 + (tile_tl.y * th);
+  auto y2 = tile->y1 + (tile_br.y * th);
+
+  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, color_tl, color_tr, color_bl, color_br);
 }
 
 //
 // Outline with solid black interior
 //
-void tile_blit_outline_w_black_inside(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c)
+void tile_blit_outline_w_black_inside(Tilep &tile, float x1, float y1, float x2, float y2, const spoint tl, const spoint br, const color &c)
 {
   TRACE_DEBUG();
 
@@ -1012,7 +1100,7 @@ void tile_blit_outline_w_black_inside(Tilep &tile, float x1, float x2, float y1,
 //
 // Outline with solid empty interior
 //
-void tile_blit_outline_w_invis_inside(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c)
+void tile_blit_outline_w_invis_inside(Tilep &tile, float x1, float y1, float x2, float y2, const spoint tl, const spoint br, const color &c)
 {
   TRACE_DEBUG();
 
@@ -1022,7 +1110,7 @@ void tile_blit_outline_w_invis_inside(Tilep &tile, float x1, float x2, float y1,
 //
 // Add a black outline
 //
-void tile_blit_outlined(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br, const color &c,
+void tile_blit_outlined(Tilep &tile, float x1, float y1, float x2, float y2, const spoint tl, const spoint br, const color &c,
                         const color &outline, int single_pix_size, bool square)
 {
   TRACE_DEBUG();
@@ -1059,7 +1147,7 @@ void tile_blit_outlined(Tilep &tile, float x1, float x2, float y1, float y2, con
 //
 // Blit as a solid white mask
 //
-void tile_blit_white_mask(Tilep &tile, float x1, float x2, float y1, float y2, const spoint tl, const spoint br)
+void tile_blit_white_mask(Tilep &tile, float x1, float y1, float x2, float y2, const spoint tl, const spoint br)
 {
   TRACE_DEBUG();
 
