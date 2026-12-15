@@ -198,7 +198,7 @@ static void wid_throw_item_mouse_over_end(Gamep g, Widp w)
                   wid_set_color(w, WID_COLOR_TEXT_FG, WHITE);
                 }
                 return true;
-              case '\n' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
                 {
                   TRACE();
@@ -207,6 +207,7 @@ static void wid_throw_item_mouse_over_end(Gamep g, Widp w)
                   game_state_change(g, STATE_PLAYING, "close throw menu");
                   return true;
                 }
+#endif
             }
           }
       }

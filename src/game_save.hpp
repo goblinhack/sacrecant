@@ -950,7 +950,9 @@ static auto wid_save_key_up(Gamep g, Widp w, const struct SDL_Keysym *key) -> bo
                 }
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 {
                   log("GAME: save game cancelled");
                   TRACE_INDENT();

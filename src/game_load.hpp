@@ -1578,7 +1578,9 @@ static auto wid_load_key_up(Gamep g, Widp w, const struct SDL_Keysym *key) -> bo
                 }
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 {
                   log("GAME: load game cancelled");
                   TRACE_INDENT();

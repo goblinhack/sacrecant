@@ -103,7 +103,9 @@ static void wid_more_destroy()
 #endif
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 (void) sound_play(g, "keypress");
                 (void) wid_more_back(g, nullptr, 0, 0, 0);
                 return true;

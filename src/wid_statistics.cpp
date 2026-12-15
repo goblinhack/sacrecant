@@ -70,7 +70,11 @@ static void wid_statistics_destroy(Gamep g)
                 if (g_opt_quick_start) {
                   DIE_CLEAN("Quick quit");
                 }
-                [[fallthrough]];
+
+                (void) sound_play(g, "keypress");
+                wid_statistics_destroy(g);
+                return true;
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
                 {
                   con("Stats menu: escape pressed");
@@ -80,6 +84,7 @@ static void wid_statistics_destroy(Gamep g)
                   wid_statistics_destroy(g);
                   return true;
                 }
+#endif
             }
           }
       }

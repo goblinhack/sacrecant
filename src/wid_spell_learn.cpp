@@ -698,6 +698,7 @@ static void wid_spell_learn_spell_via_mouse_over_end(Gamep g, Widp w)
                   (void) wid_spell_learn_spell_via_mouse_down(g, w, -1, -1, 0);
                 }
                 break;
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
                 {
                   TRACE();
@@ -705,6 +706,7 @@ static void wid_spell_learn_spell_via_mouse_over_end(Gamep g, Widp w)
                   wid_spell_learn_destroy(g);
                   return true;
                 }
+#endif
             }
           }
       }

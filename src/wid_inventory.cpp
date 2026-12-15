@@ -179,7 +179,7 @@ void wid_inventory_mouse_over_end(Gamep g, Widp w)
                   wid_set_color(w, WID_COLOR_TEXT_FG, WHITE);
                 }
                 break;
-              case '\n' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
                 {
                   TRACE();
@@ -187,6 +187,7 @@ void wid_inventory_mouse_over_end(Gamep g, Widp w)
                   wid_inventory_destroy(g);
                   return true;
                 }
+#endif
             }
           }
       }

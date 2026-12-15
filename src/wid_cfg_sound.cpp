@@ -164,7 +164,9 @@ static void wid_cfg_sound_destroy()
                 return true;
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 (void) sound_play(g, "keypress");
                 (void) wid_cfg_sound_cancel(g, nullptr, 0, 0, 0);
                 return true;

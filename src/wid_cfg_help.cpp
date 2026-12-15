@@ -1442,7 +1442,9 @@ static void grab_key(const std::string &which)
             switch (c) {
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 ((void) sound_play(g, "keypress"));
                 (void) wid_cfg_help_cancel(g, nullptr, 0, 0, 0);
                 return true;

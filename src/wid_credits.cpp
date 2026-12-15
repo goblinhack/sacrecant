@@ -57,7 +57,9 @@ static void wid_credits_destroy(Gamep g)
             switch (c) {
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 {
                   TRACE();
                   (void) sound_play(g, "keypress");

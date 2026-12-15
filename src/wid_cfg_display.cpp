@@ -455,7 +455,9 @@ static auto wid_cfg_display_find_closest_resolution() -> std::string
                 return true;
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 (void) sound_play(g, "keypress");
                 (void) wid_cfg_display_cancel(g, 0, 0);
                 return true;

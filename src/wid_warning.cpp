@@ -70,10 +70,11 @@ static void wid_warning_destroy()
                   (callback)(g, false);
                 }
                 break;
-              case '\n' :
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 {
                   (void) sound_play(g, "keypress");
                   wid_warning_destroy();

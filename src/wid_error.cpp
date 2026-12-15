@@ -59,7 +59,9 @@ static void wid_error_destroy(Gamep g)
               case '\n' :
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 {
                   TRACE();
                   (void) sound_play(g, "select");

@@ -470,6 +470,7 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
     return true;
   }
 
+#ifndef WEB_BUILD
   switch (key->mod) {
     default :
       switch (key->sym) {
@@ -480,6 +481,7 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
         default : break;
       }
   }
+#endif
 
   //
   // So screenshots can work

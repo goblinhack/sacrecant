@@ -547,7 +547,9 @@ static Thingp g_item;
                 return true;
               case 'b' :
               case 'B' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
+#endif
                 (void) sound_play(g, "keypress");
                 (void) wid_item_menu_back(g, nullptr, 0, 0, 0);
                 return true;

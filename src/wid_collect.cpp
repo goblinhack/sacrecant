@@ -355,7 +355,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
                   wid_set_color(w, WID_COLOR_TEXT_FG, WHITE);
                 }
                 return true;
-              case '\n' :
+#ifndef WEB_BUILD
               case SDLK_ESCAPE :
                 {
                   TRACE();
@@ -363,6 +363,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
                   wid_collect_destroy(g);
                   return true;
                 }
+#endif
             }
           }
       }

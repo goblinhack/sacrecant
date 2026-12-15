@@ -618,9 +618,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
 
   switch (key->sym) {
     case SDLK_ESCAPE :    (ctx->cancelled)(g, ctx->w, wid_get_text(ctx->input)); return true;
-
     case SDLK_RETURN :    (ctx->selected)(g, ctx->w, wid_get_text(ctx->input)); return true;
-
     case SDLK_BACKSPACE :
     case SDLK_DELETE :
     case SDLK_LEFT :
@@ -629,7 +627,6 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
     case SDLK_DOWN :
     case SDLK_HOME :
     case SDLK_END :       (void) wid_receive_input(g, ctx->input, key); return true;
-
     default :             wid_keyboard_event(g, w, -1, -1, key); return true;
   }
 

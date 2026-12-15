@@ -270,6 +270,7 @@ static void wid_spell_options_key_down_which_spell(Gamep g, Widp w, int index)
     return true;
   }
 
+#ifndef WEB_BUILD
   switch (key->mod) {
     case KMOD_SHIFT :
     case KMOD_LCTRL :
@@ -283,6 +284,7 @@ static void wid_spell_options_key_down_which_spell(Gamep g, Widp w, int index)
         default : break;
       }
   }
+#endif
 
   //
   // So screenshots can work
