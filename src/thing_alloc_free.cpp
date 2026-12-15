@@ -71,10 +71,10 @@ static bool memory_test = true;
     return true;
   }
 
-  if (g_thread_id == MAIN_THREAD) {
-    warn("out of thing ext IDs: max is %08" PRIX32 "", THING_EXT_ID_MAX);
+  if (g_opt_tests) {
+    warn("out of thing ext IDs: max is %" PRIu32 "", THING_EXT_ID_MAX);
   } else {
-    CROAK("out of thing ext IDs: max is %08" PRIX32 "", THING_EXT_ID_MAX);
+    CROAK("out of thing ext IDs: max is %" PRIu32 "", THING_EXT_ID_MAX);
   }
 
   return false;
@@ -143,10 +143,10 @@ static void thing_ext_free(Levelsp v, Thingp me)
     return true;
   }
 
-  if (g_thread_id == MAIN_THREAD) {
-    warn("out of thing dmap IDs: max is %08" PRIX32 "", THING_DMAP_ID_MAX);
+  if (g_opt_tests) {
+    warn("out of thing dmap IDs: max is %" PRIu32 "", THING_DMAP_ID_MAX);
   } else {
-    CROAK("out of thing dmap IDs: max is %08" PRIX32 "", THING_DMAP_ID_MAX);
+    CROAK("out of thing dmap IDs: max is %" PRIu32 "", THING_DMAP_ID_MAX);
   }
 
   return false;
@@ -385,14 +385,13 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
     }
   }
 
-  CROAK("out of thing IDs: max is THING_ID_MAX %08" PRIX32 "", THING_ID_MAX);
+  CROAK("out of thing IDs: max is THING_ID_MAX %" PRIu32 "", THING_ID_MAX);
   return nullptr;
 }
 
 void thing_free(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   if (compiler_unused) {
-    THING_DBG(g, v, l, me, "free");
     THING_DBG(g, v, l, me, "free ext id   %08x", me->ext_id);
 
     auto *ext = thing_ext_struct(g, v, me);

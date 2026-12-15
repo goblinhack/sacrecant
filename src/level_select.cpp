@@ -246,7 +246,7 @@ static auto level_select_get_level_from_grid_coords(Levelsp v, bpoint p) -> Leve
   }
 
   //
-  // Try to fall down into the boss level
+  // Try to fall down into the boss level if the y depth is one below the boss level
   //
   switch (p.y) {
     case 3 :
