@@ -559,7 +559,7 @@ void levels_test(Gamep g)
   {
     LevelGenOverrides overrides;
 
-    overrides.o[ '$' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("boots_fire"); };
+    overrides.o[ '$' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("horseshoe"); };
 
     level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "lava", __FUNCTION__, __LINE__, overrides, 0,
                     /* line */ (const char *) "xxxxxxxxxxx",
@@ -567,7 +567,7 @@ void levels_test(Gamep g)
                     /* line */ (const char *) "xx.....LL.x",
                     /* line */ (const char *) "xx....LLL.x",
                     /* line */ (const char *) "xx...LLLL.x",
-                    /* line */ (const char *) "xx.@LLLLL.x",
+                    /* line */ (const char *) "xx@$LLLLL.x",
                     /* line */ (const char *) "xx..LLLLL.x",
                     /* line */ (const char *) "xx..LLLLL.x",
                     /* line */ (const char *) "xx..LLL.L.x",

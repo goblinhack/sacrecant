@@ -62,13 +62,16 @@ static auto tp_horseshoe_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
   tp_flag_set(tp, is_item);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_lucky);
+  tp_flag_set(tp, is_meltable);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_metal);
+  tp_flag_set(tp, is_physics_temperature);
   tp_flag_set(tp, is_physics_trap);
   tp_flag_set(tp, is_submergible); // is seen submerged when in water
   tp_flag_set(tp, is_throwable);
   tp_flag_set(tp, is_tick_on_drop);
   tp_flag_set(tp, is_treasure);
+  tp_is_immune_to_add(tp, THING_EVENT_FIRE_DAMAGE);
   tp_is_immune_to_add(tp, THING_EVENT_WATER_DAMAGE);
   tp_name_a_or_an_set(tp, "a horseshoe");
   tp_name_apostrophize_set(tp, "horseshoes'");
@@ -78,7 +81,10 @@ static auto tp_horseshoe_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
   tp_priority_set(tp, THING_PRIORITY_OBJECT);
   tp_rarity_set(tp, THING_RARITY_COMMON);
   tp_stat_set(tp, THING_STAT_LUCK, "12");
-  tp_weight_set(tp, WEIGHT_MEDIUM); // grams
+  tp_temperature_burns_at_set(tp, 500);  // celsius
+  tp_temperature_damage_at_set(tp, 500); // celsius
+  tp_temperature_initial_set(tp, 20);    // celsius
+  tp_weight_set(tp, WEIGHT_MEDIUM);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_OBJ);
   // end sort marker1 }
 

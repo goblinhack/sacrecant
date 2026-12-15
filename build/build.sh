@@ -106,7 +106,7 @@ help_full()
         log_warn "  sudo apt-get install -y liblz4-dev"
         log_warn "  sudo apt-get install -y ssh"
         log_warn "  sudo apt-get install -y vim"
-        log_warn "  sudo apt-get install -y xutils-d"
+        log_warn "  sudo apt-get install -y xutils-dev"
 
         echo "Enter 'y' to run the above?"
         read answer
@@ -138,7 +138,7 @@ help_full()
                      liblz4-dev \
                      ssh \
                      vim \
-                     xutils-d
+                     xutils-dev
         fi
       fi
       ;;
@@ -198,7 +198,7 @@ help_full()
       log_warn "  pacman -Sy ${MINGW_PKG_TYPE}-x86_64-windows-default-manifest"
       log_warn "  pacman -Sy ${MINGW_PKG_TYPE}-x86_64-winpthreads-git"
       log_warn "  pacman -Sy ${MINGW_PKG_TYPE}-x86_64-xz"
-      log_warn "  pacman -Sy ${MINGW_PKG_TYPE}-x86_64-zl"
+      log_warn "  pacman -Sy ${MINGW_PKG_TYPE}-x86_64-zlib"
 
       echo "Enter 'y' to run the above?"
       read answer
@@ -257,7 +257,7 @@ help_full()
                            ${MINGW_PKG_TYPE}-x86_64-windows-default-manifest \
                            ${MINGW_PKG_TYPE}-x86_64-winpthreads-git \
                            ${MINGW_PKG_TYPE}-x86_64-xz \
-                           ${MINGW_PKG_TYPE}-x86_64-zl
+                           ${MINGW_PKG_TYPE}-x86_64-zlib
       fi
       ;;
     *Darwin*)
@@ -325,7 +325,7 @@ function detect_distro_phase1() {
 
 #Second phase of Linux distro detection based on architecture and version file
 function detect_distro_phase2() {
-    osversionfile_dir=/etc
+    osversionfile_dir=/etc/
 
     if [ "${DISTRO}" = "Unknown Linux" ]; then
         if [ -f ${osversionfile_dir}"fedora-release" ]; then
@@ -740,7 +740,7 @@ fi
 #
 $(grep -q goblinhack ~/.gitconfig 2>/dev/null)
 GOBLINHACK=$?
-if [[ $GOBLINHACK ]]; then
+if [[ $GOBLINHACK -eq 0 ]]; then # 0 means ~/.gitconfig mentions goblinhack; any value, even 1, is a non-empty string
   WERROR="-Werror"
 fi
 
