@@ -518,6 +518,7 @@ static auto ptrcheck_alloc_(int mtype, const void *ptr, const char *what, int si
 
   if (ptr == nullptr) {
     ERR("NULL pointer");
+    return const_cast< void * >(ptr); // do not record a null pointer as a live allocation
   }
 
   //
