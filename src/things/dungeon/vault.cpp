@@ -13,6 +13,13 @@
 #include "../../my_types.hpp"
 #include "../../my_ui.hpp"
 
+static auto tp_vault_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
+{
+  TRACE();
+
+  return "specially hardened dungeon wall, impenetrable to phantoms";
+}
+
 static void tp_vault_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE();
@@ -38,6 +45,7 @@ static void tp_vault_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     std::string const name      = "vault" + std::to_string(variant);
     auto             *tp        = tp_load(name);
     // begin sort marker1 {
+    thing_description_set(tp, tp_vault_description_get);
     thing_on_melt_set(tp, tp_vault_melt);
     tp_distance_light_penetration_pixels_set(tp, 1);
     tp_flag_set(tp, is_blit_centered);
@@ -45,6 +53,7 @@ static void tp_vault_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tp_flag_set(tp, is_blit_obscures);
     tp_flag_set(tp, is_blit_shown_in_chasms);
     tp_flag_set(tp, is_collision_square);
+    tp_flag_set(tp, is_described_cursor);
     tp_flag_set(tp, is_meltable);
     tp_flag_set(tp, is_obs_to_beam);
     tp_flag_set(tp, is_obs_to_cursor_path);

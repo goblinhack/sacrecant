@@ -13,6 +13,13 @@
 #include "../../my_types.hpp"
 #include "../../my_ui.hpp"
 
+static auto tp_rock_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
+{
+  TRACE();
+
+  return "bedrock, without the bed";
+}
+
 static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE();
@@ -37,6 +44,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     std::string const name = "rock" + std::to_string(variant);
     auto             *tp   = tp_load(name);
     // begin sort marker1 {
+    thing_description_set(tp, tp_rock_description_get);
     thing_on_melt_set(tp, tp_rock_melt);
     tp_distance_light_penetration_pixels_set(tp, TILE_WIDTH);
     tp_flag_set(tp, is_blit_centered);
@@ -44,6 +52,7 @@ static void tp_rock_melt(Gamep g, Levelsp v, Levelp l, Thingp me)
     tp_flag_set(tp, is_blit_obscures);
     tp_flag_set(tp, is_blit_shown_in_chasms);
     tp_flag_set(tp, is_collision_square);
+    tp_flag_set(tp, is_described_cursor);
     tp_flag_set(tp, is_loggable);
     tp_flag_set(tp, is_meltable);
     tp_flag_set(tp, is_obs_to_beam);

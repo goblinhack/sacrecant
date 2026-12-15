@@ -11,6 +11,13 @@
 #include "../../my_types.hpp"
 #include "../../my_ui.hpp"
 
+static auto tp_border_description_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
+{
+  TRACE();
+
+  return "a mystical barrier preventing all from passing";
+}
+
 [[nodiscard]] auto tp_load_border() -> bool
 {
   TRACE();
@@ -18,6 +25,7 @@
   std::string const name = "border";
   auto             *tp   = tp_load(name);
   // begin sort marker1 {
+  thing_description_set(tp, tp_border_description_get);
   tp_distance_light_penetration_pixels_set(tp, 1);
   tp_flag_set(tp, is_blit_centered);
   tp_flag_set(tp, is_blit_if_has_seen);
@@ -25,6 +33,7 @@
   tp_flag_set(tp, is_border);
   tp_flag_set(tp, is_collision_square);
   tp_flag_set(tp, is_critical_to_dungeon_design);
+  tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_indestructible);
   tp_flag_set(tp, is_obs_to_beam);
   tp_flag_set(tp, is_obs_to_cursor_path);
