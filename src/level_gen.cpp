@@ -3373,52 +3373,18 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
   //
   // Desktop, bigger dungeons
   //
-  switch (game_difficulty_get(g)) {
-    case THING_DIFFICULTY_EASY_1 : //
-      if (d100() < 50) {
-        lg->map_width  = MAP_SMALL_WIDTH;
-        lg->map_height = MAP_SMALL_HEIGHT;
-      } else if (d100() < 50) {
-        lg->map_width  = MAP_MED_WIDTH;
-        lg->map_height = MAP_MED_HEIGHT;
-      } else {
-        lg->map_width  = MAP_WIDTH;
-        lg->map_height = MAP_HEIGHT;
-      }
-      break;
-    case THING_DIFFICULTY_2 : //
-      if (d100() < 20) {
-        lg->map_width  = MAP_SMALL_WIDTH;
-        lg->map_height = MAP_SMALL_HEIGHT;
-      } else if (d100() < 10) {
-        lg->map_width  = MAP_MED_WIDTH;
-        lg->map_height = MAP_MED_HEIGHT;
-      } else {
-        lg->map_width  = MAP_WIDTH;
-        lg->map_height = MAP_HEIGHT;
-      }
-      break;
-    case THING_DIFFICULTY_3 : //
-      if (d100() < 10) {
-        lg->map_width  = MAP_SMALL_WIDTH;
-        lg->map_height = MAP_SMALL_HEIGHT;
-      } else if (d100() < 10) {
-        lg->map_width  = MAP_MED_WIDTH;
-        lg->map_height = MAP_MED_HEIGHT;
-      } else {
-        lg->map_width  = MAP_WIDTH;
-        lg->map_height = MAP_HEIGHT;
-      }
-      break;
-    case THING_DIFFICULTY_4 : //
-      lg->map_width  = MAP_WIDTH;
-      lg->map_height = MAP_HEIGHT;
-      break;
-    case THING_DIFFICULTY_HARDEST_5 : //
-      lg->map_width  = MAP_WIDTH;
-      lg->map_height = MAP_HEIGHT;
-      break;
-    case THING_DIFFICULTY_ENUM_MAX : CROAK("unhandled game difficulty");
+  // Do not change the dungeon size based on difficulty, else it's impossible to play different
+  // characters on the same dungeon seed
+  //
+  if (d100() < 50) {
+    lg->map_width  = MAP_SMALL_WIDTH;
+    lg->map_height = MAP_SMALL_HEIGHT;
+  } else if (d100() < 50) {
+    lg->map_width  = MAP_MED_WIDTH;
+    lg->map_height = MAP_MED_HEIGHT;
+  } else {
+    lg->map_width  = MAP_WIDTH;
+    lg->map_height = MAP_HEIGHT;
   }
 #endif
 
