@@ -1168,6 +1168,7 @@ static auto game_event_abort(Gamep g) -> bool
   switch (game_state(g)) {
     case STATE_CHOOSE_THROW_TARGET : [[fallthrough]];
     case STATE_CHOOSE_SPELL_TARGET : [[fallthrough]];
+    case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
     case STATE_PLAYING :             break;
     case STATE_COLLECT_MENU :        [[fallthrough]];
     case STATE_DEAD_MENU :           [[fallthrough]];
@@ -1178,7 +1179,6 @@ static auto game_event_abort(Gamep g) -> bool
     case STATE_INVENTORY_MENU :      [[fallthrough]];
     case STATE_ITEM_MENU :           [[fallthrough]];
     case STATE_KEYBOARD_MENU :       [[fallthrough]];
-    case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
     case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
     case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
     case STATE_SPELL_LEARN_MENU :    [[fallthrough]];
@@ -1207,8 +1207,8 @@ static auto game_event_abort(Gamep g) -> bool
 
   switch (game_state(g)) {
     case STATE_PLAYING :             [[fallthrough]];
-    case STATE_MAIN_MENU :           break;
     case STATE_LEVEL_SELECT_MENU :   [[fallthrough]];
+    case STATE_MAIN_MENU :           break;
     case STATE_PLAYER_SELECT_MENU :  [[fallthrough]];
     case STATE_TEMPLE_SELECT_MENU :  [[fallthrough]];
     case STATE_SPELL_LEARN_MENU :    [[fallthrough]];
