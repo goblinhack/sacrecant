@@ -84,7 +84,11 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
       spoint ntl = tl;
       spoint nbr = br;
 
-      diff /= 2;
+      //
+      // 2 is the correct value, but 4 looks a bit better
+      //
+      diff /= 4;
+
       ntl.x += static_cast< int >(diff);
       nbr.x -= static_cast< int >(diff);
 
