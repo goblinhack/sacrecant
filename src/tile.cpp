@@ -5,6 +5,7 @@
 #include "my_callstack.hpp"
 #include "my_color.hpp"
 #include "my_color_defs.hpp"
+#include "my_font.hpp"
 #include "my_fpoint.hpp"
 #include "my_gl.hpp"
 #include "my_globals.hpp"
@@ -15,6 +16,7 @@
 #include "my_tex.hpp"
 #include "my_tile.hpp"
 #include "my_types.hpp"
+#include "my_ui.hpp"
 
 #include <cmath>
 #include <cstdint>
@@ -911,20 +913,90 @@ void tile_blit(Tilep &tile, spoint tl, spoint br, const color &color_tl, const c
   blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, color_tl, color_tr, color_bl, color_br);
 }
 
+static void ascii_tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br,
+                                    const color &color_tl, const color &color_tr, const color &color_bl, const color &color_br)
+{
+  TRACE_DEBUG();
+
+  if (! tile_ascii_is_set(tile)) {
+    warn("tile [%s] has no ascii tile", tile_name(tile).c_str());
+    return;
+  }
+
+  float const tex_width   = br.x - tl.x;
+  float const font_aspect = static_cast< float >(UI_FONT_WIDTH) / static_cast< float >(UI_FONT_HEIGHT);
+  float       diff        = tex_width - (tex_width * font_aspect);
+
+  spoint ntl = tl;
+  spoint nbr = br;
+
+  diff /= 2;
+  ntl.x += static_cast< int >(diff);
+  nbr.x -= static_cast< int >(diff);
+
+  //
+  // bg
+  //
+  const auto bg_char = tile_ascii_bg_char(tile);
+  if (bg_char != 0) {
+    auto *bg_tile = font_ui->font_get_tile(bg_char);
+    if (bg_tile != nullptr) {
+      auto col = tile_ascii_bg_color(tile);
+
+      float bg_x1 = {};
+      float bg_x2 = {};
+      float bg_y1 = {};
+      float bg_y2 = {};
+
+      tile_coords(bg_tile, &bg_x1, &bg_y1, &bg_x2, &bg_y2);
+
+      //
+      // Some tiles like walls, we want to darken the colors to add interest
+      //
+      tile_blit(bg_tile, bg_x1, bg_x2, bg_y1, bg_y2, tl, br, col);
+    }
+  }
+
+  //
+  // fg
+  //
+  {
+    const auto col     = tile_ascii_fg_color(tile);
+    const auto fg_char = tile_ascii_fg_char(tile);
+    if (fg_char != 0) {
+      tile = font_ui->font_get_tile(fg_char);
+
+      auto const tw = tile->x2 - tile->x1;
+      auto const th = tile->y2 - tile->y1;
+
+      auto x1 = tile->x1 + (tile_tl.x * tw);
+      auto x2 = tile->x1 + (tile_br.x * tw);
+      auto y1 = tile->y1 + (tile_tl.y * th);
+      auto y2 = tile->y1 + (tile_br.y * th);
+
+      blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, col, col, col, col);
+    }
+  }
+}
+
 void tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br, const color &color_tl,
                        const color &color_tr, const color &color_bl, const color &color_br)
 {
   TRACE_DEBUG();
 
-  auto const tw = tile->x2 - tile->x1;
-  auto const th = tile->y2 - tile->y1;
+  if (g_opt_ascii) {
+    ascii_tile_blit_section(tile, tile_tl, tile_br, tl, br, color_tl, color_tr, color_bl, color_br);
+  } else {
+    auto const tw = tile->x2 - tile->x1;
+    auto const th = tile->y2 - tile->y1;
 
-  auto x1 = tile->x1 + (tile_tl.x * tw);
-  auto x2 = tile->x1 + (tile_br.x * tw);
-  auto y1 = tile->y1 + (tile_tl.y * th);
-  auto y2 = tile->y1 + (tile_br.y * th);
+    auto x1 = tile->x1 + (tile_tl.x * tw);
+    auto x2 = tile->x1 + (tile_br.x * tw);
+    auto y1 = tile->y1 + (tile_tl.y * th);
+    auto y2 = tile->y1 + (tile_br.y * th);
 
-  blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, color_tl, color_tr, color_bl, color_br);
+    blit(tile->gl_binding(), x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, color_tl, color_tr, color_bl, color_br);
+  }
 }
 
 //
