@@ -675,9 +675,24 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
   parent->log(g, UI_INFO_FMT_STR + name_str + UI_RESET_FMT);
 
   if (thing_is_player(me)) {
-    name_str = tp_name_long(thing_tp(me));
-    name_str = string_capitalize_all(name_str);
-    parent->log(g, UI_INFO_FMT_STR + name_str + UI_RESET_FMT);
+    if (thing_is_dead(me)) {
+      if (thing_is_burning(me)) {
+        parent->log(g, UI_WARN_FMT_STR "BURNT");
+      } else {
+        parent->log(g, UI_WARN_FMT_STR "DEAD");
+      }
+    } else if (thing_is_burning(me)) {
+      parent->log(g, UI_IMPORTANT_FMT_STR "BURNING");
+    } else if (thing_is_hot(me)) {
+      parent->log(g, UI_WARN_FMT_STR "OVERHEATED");
+    } else {
+      std::string det_name_str;
+      det_name_str = thing_name_long(g, v, l, me);
+      det_name_str = string_capitalize_all(det_name_str);
+      if (det_name_str != name_str) {
+        parent->log(g, UI_INFO_FMT_STR + det_name_str);
+      }
+    }
   }
 
   return true;
@@ -1109,6 +1124,10 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
   parent->log(g, UI_INFO_FMT_STR "Immunity: (no damage)", TEXT_FORMAT_LHS);
   parent->log(g, "- " + out, TEXT_FORMAT_LHS);
+
+  if (thing_is_transfers_immunity(me)) {
+    parent->log(g, "- transfers immunity", TEXT_FORMAT_LHS);
+  }
 
   return true;
 }

@@ -1390,7 +1390,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_unused81) != 0;
 }
 
-[[nodiscard]] auto thing_is_unused82(Thingp t) -> bool
+[[nodiscard]] auto thing_is_transfers_immunity(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -1398,7 +1398,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_unused82) != 0;
+  return tp_flag(thing_tp(t), is_transfers_immunity) != 0;
 }
 
 [[nodiscard]] auto thing_is_unused83(Thingp t) -> bool

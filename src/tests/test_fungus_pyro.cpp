@@ -40,11 +40,11 @@
         "xxxxxxx";
   std::string const expect2
       = "xxxxxxx"
-        "x..!!!x"
-        "x.!!!.x"
-        "x!@!!.x"
-        "x.!!!.x"
-        "x!..!!x"
+        "x!!!!.x"
+        "x!!!!!x"
+        "x!!@!.x"
+        "x!!!!.x"
+        "x.....x"
         "xxxxxxx";
 
   //

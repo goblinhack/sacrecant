@@ -1328,10 +1328,10 @@
   return level_open(g, v, l, is_unused81, p);
 }
 
-[[nodiscard]] auto level_open_is_unused82(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_open_is_transfers_immunity(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_open(g, v, l, is_unused82, p);
+  return level_open(g, v, l, is_transfers_immunity, p);
 }
 
 [[nodiscard]] auto level_open_is_unused83(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp

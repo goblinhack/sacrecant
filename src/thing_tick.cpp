@@ -142,12 +142,30 @@ void thing_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   // Tick buffs and items
   //
   FOR_ALL_HOOKS(g, v, l, me, hook) { thing_on_tick_begin(g, v, l, hook); }
+  if (thing_is_dead(me)) {
+    return;
+  }
 
   FOR_ALL_ACTIVE_ITEMS(g, v, l, me, item) { thing_on_tick_begin(g, v, l, item); }
+  if (thing_is_dead(me)) {
+    return;
+  }
 
   thing_continue_to_burn_check(g, v, l, me);
   if (thing_is_dead(me)) {
     return;
+  }
+
+  //
+  // Holding onto a hot item?
+  //
+  FOR_ALL_INVENTORY_ITEMS(g, v, l, me, an_item)
+  {
+    if (! l->is_handling_temperature_changes) {
+      l->is_handling_temperature_changes = true;
+      level_thing_pair_temperature_handle(g, v, l, me, an_item);
+      l->is_handling_temperature_changes = false;
+    }
   }
 }
 

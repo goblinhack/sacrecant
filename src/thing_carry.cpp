@@ -100,6 +100,15 @@ static auto thing_carry_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp c
 
   thing_inventory_dump(g, v, l, collector);
 
+  //
+  // Picking up a hot item?
+  //
+  if (! l->is_handling_temperature_changes) {
+    l->is_handling_temperature_changes = true;
+    level_thing_pair_temperature_handle(g, v, l, collector, item, e);
+    l->is_handling_temperature_changes = false;
+  }
+
   return true;
 }
 

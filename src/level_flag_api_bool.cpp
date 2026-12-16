@@ -1428,10 +1428,10 @@
   return level_flag_bool(g, v, l, is_unused81, p, me);
 }
 
-[[nodiscard]] auto level_is_unused82_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
+[[nodiscard]] auto level_is_transfers_immunity_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_bool(g, v, l, is_unused82, p, me);
+  return level_flag_bool(g, v, l, is_transfers_immunity, p, me);
 }
 
 [[nodiscard]] auto level_is_unused83_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool

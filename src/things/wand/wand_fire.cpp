@@ -5,6 +5,7 @@
 #include "../../my_callstack.hpp"
 #include "../../my_color_defs.hpp"
 #include "../../my_font.hpp"
+#include "../../my_level_inlines.hpp"
 #include "../../my_main.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
@@ -18,7 +19,7 @@ static auto tp_wand_fire_description_get(Gamep g, Levelsp v, Levelp l, Thingp me
 {
   TRACE();
 
-  return "wand_fire";
+  return "wand of fire";
 }
 
 static auto tp_wand_fire_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
@@ -29,6 +30,59 @@ static auto tp_wand_fire_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
       UI_INFO1_FMT_STR "A fiery red wand. Burning sparks drip from it.\n"                                                                    //
       UI_INFO2_FMT_STR "Tip: wands can fire multiple rounds down long corridors. However, this means monsters can potentially avoid them.\n" //
       UI_INFO3_FMT_STR "Info: wands are less powerful than staves, but have more charges and be worn without a move penalty.\n";
+}
+
+static void tp_wand_fire_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp me)
+{
+  TRACE();
+
+  const std::initializer_list< bpoint > points = {
+      bpoint(-1, -1), bpoint(1, -1), bpoint(0, -1), bpoint(-1, 0), bpoint(1, 0), bpoint(0, 0), bpoint(-1, 1), bpoint(1, 1), bpoint(0, 1),
+  };
+
+  auto at = thing_at(g, v, l, me);
+
+  for (auto delta : points) {
+    auto p = at + delta;
+    if (! is_oob(p)) {
+      if (level_is_obs_to_explosion(g, v, l, p) == nullptr) {
+        if (! level_is_explosion_bool(g, v, l, p)) {
+          (void) thing_spawn(g, v, l, tp_first(is_explosion), p);
+        }
+      }
+    }
+  }
+
+  auto *player = thing_player(g);
+  if (player != nullptr) {
+    if (thing_on_same_level_as_player(g, v, me)) {
+      if (thing_vision_can_see_tile(g, v, l, player, at)) {
+        topcon(UI_IMPORTANT_FMT_STR "The wand of fire explodes!" UI_RESET_FMT);
+      } else {
+        topcon(UI_WARN_FMT_STR "You hear a distant explosion!" UI_RESET_FMT);
+      }
+    } else {
+      topcon("You hear a very muffled explosion!");
+    }
+  }
+}
+
+static void tp_wand_fire_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
+{
+  TRACE();
+
+  auto at = thing_at(g, v, l, me);
+
+  if (level_is_water_shallow_bool(g, v, l, at) || level_is_water_deep_bool(g, v, l, at)) {
+    //
+    // No explosion
+    //
+  } else {
+    //
+    // Boom
+    //
+    tp_wand_fire_spawn_explosion(g, v, l, me);
+  }
 }
 
 [[nodiscard]] static auto tp_wand_fire_on_use_weapon_request(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp user) -> Tpp
@@ -78,6 +132,7 @@ static auto tp_wand_fire_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
   thing_description_set(tp, tp_wand_fire_description_get);
   thing_detail_set(tp, tp_wand_fire_detail_get);
   thing_get_weapon_list_set(tp, tp_wand_fire_get_weapon_list);
+  thing_on_death_set(tp, tp_wand_fire_on_death);
   thing_on_use_weapon_request_set(tp, tp_wand_fire_on_use_weapon_request);
   tp_charge_count_set(tp, 1000);
   tp_flag_set(tp, is_able_to_be_buffed);
@@ -95,7 +150,6 @@ static auto tp_wand_fire_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_collectable);
   tp_flag_set(tp, is_collision_circle_small);
-  tp_flag_set(tp, is_combustible); // will continue to burn once on fire
   tp_flag_set(tp, is_dead_when_discharged);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_droppable);
@@ -117,7 +171,7 @@ static auto tp_wand_fire_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> 
   tp_flag_set(tp, is_wand);
   tp_flag_set(tp, is_weapon);
   tp_flag_set(tp, is_wood);
-  tp_health_set(tp, "1d4");
+  tp_health_set(tp, "1d4+10");
   tp_is_immune_to_add(tp, THING_EVENT_FIRE_DAMAGE);
   tp_light_color_set(tp, "red");
   tp_name_a_or_an_set(tp, "a wand of fire");

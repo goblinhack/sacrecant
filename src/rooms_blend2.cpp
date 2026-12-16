@@ -4340,5 +4340,4 @@ void rooms_blend2(Gamep g)
            /* line */ (const char *) "        .......    ,ff ",
            /* line */ (const char *) "            ^      ff, ",
            /* end */ nullptr);
-
 }

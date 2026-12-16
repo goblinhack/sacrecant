@@ -390,7 +390,7 @@
       list_macro(is_unused8, "is_unused8"),                                                 /* newline */                                       \
       list_macro(is_unused80, "is_unused80"),                                               /* newline */                                       \
       list_macro(is_unused81, "is_unused81"),                                               /* newline */                                       \
-      list_macro(is_unused82, "is_unused82"),                                               /* newline */                                       \
+      list_macro(is_transfers_immunity, "is_transfers_immunity"),                           /* newline */                                       \
       list_macro(is_unused83, "is_unused83"),                                               /* newline */                                       \
       list_macro(is_enthralled, "is_enthralled"),                                           /* newline */                                       \
       list_macro(is_effect_enthrall, "is_effect_enthrall"),                                 /* newline */                                       \
@@ -1194,6 +1194,7 @@ class Tp;
 [[nodiscard]] auto               tp_is_tickable(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_tiled(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_tireless(Tpp tp) -> bool;
+[[nodiscard]] auto               tp_is_transfers_immunity(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_trap(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_treasure(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_undead(Tpp tp) -> bool;
@@ -1279,7 +1280,6 @@ class Tp;
 [[nodiscard]] auto               tp_is_unused8(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_unused80(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_unused81(Tpp tp) -> bool;
-[[nodiscard]] auto               tp_is_unused82(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_unused83(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_unused9(Tpp tp) -> bool;
 [[nodiscard]] auto               tp_is_usable(Tpp tp) -> bool;
@@ -1459,7 +1459,7 @@ void tp_z_depth_set(Tpp tp, MapZDepthType val);
 //
 #define HEAT_CAPACITY_GEL     0.02f
 #define HEAT_CAPACITY_GOLD    0.1f
-#define HEAT_CAPACITY_STEEL   0.5f
+#define HEAT_CAPACITY_METAL   0.5f
 #define HEAT_CAPACITY_GLASS   0.8f
 #define HEAT_CAPACITY_STONE   0.8f
 #define HEAT_CAPACITY_WALL    0.8f
@@ -1475,6 +1475,8 @@ void tp_z_depth_set(Tpp tp, MapZDepthType val);
 //
 // Unit is weight per mass per kelvin
 //
+// Higher values mean better conductivity of heat
+//
 #define THERMAL_CONDUCTIVITY_AIR     0.025f
 #define THERMAL_CONDUCTIVITY_GAS     0.01f
 #define THERMAL_CONDUCTIVITY_WOOD    0.1f
@@ -1484,7 +1486,7 @@ void tp_z_depth_set(Tpp tp, MapZDepthType val);
 #define THERMAL_CONDUCTIVITY_UNKNOWN 1.0f
 #define THERMAL_CONDUCTIVITY_FLESH   10.0f
 #define THERMAL_CONDUCTIVITY_PAPER   10.0f
-#define THERMAL_CONDUCTIVITY_STEEL   32.0f
+#define THERMAL_CONDUCTIVITY_METAL   50.0f
 #define THERMAL_CONDUCTIVITY_STONE   70.0f
 #define THERMAL_CONDUCTIVITY_WALL    70.0f
 #define THERMAL_CONDUCTIVITY_HIGH    70.0f

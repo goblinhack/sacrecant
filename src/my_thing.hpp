@@ -1281,6 +1281,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_tickable(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_tiled(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_tireless(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
+[[nodiscard]] auto thing_is_transfers_immunity(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_trap(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_treasure(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_undead(Thingp me) -> bool;
@@ -1367,7 +1368,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused8(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused80(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused81(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused82(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool;
@@ -1474,6 +1474,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_name_a_or_an(Thingp t) -> std::string;
 [[nodiscard]] auto thing_name_a_or_an(Thingp, ThingTextFlags) -> std::string;
 [[nodiscard]] auto thing_name_apostrophize_the(Gamep g, Levelsp v, Levelp l, Thingp t) -> std::string;
+[[nodiscard]] auto thing_name_apostrophize_The(Gamep g, Levelsp v, Levelp l, Thingp t) -> std::string;
 [[nodiscard]] auto thing_name_apostrophize(Gamep g, Levelsp v, Levelp l, Thingp t) -> std::string;
 [[nodiscard]] auto thing_name_long_the(Gamep g, Levelsp v, Levelp l, Thingp t, ThingTextFlags flags = 0) -> std::string;
 [[nodiscard]] auto thing_name_long_The(Gamep g, Levelsp v, Levelp l, Thingp t, ThingTextFlags flags = 0) -> std::string;
@@ -1878,138 +1879,139 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
 //
 // NOTE: break will not work
 //
-#define FOR_ALL_MISSILE_SLOTS_NO_BREAK(_g_, _v_, _l_, _owner_, _slot_, _missile_)                                                               \
+#define FOR_ALL_MISSILE_SLOTS_NO_BREAK(_g_, _v_, _l_, _owner_, _missile_slot_, _missile_)                                                       \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_MISSILE_MAX; _n_++)                                                                                        \
-        for (AUTO(_slot_) = &_ext_->missiles.missile[ _n_ ]; _slot_; (_slot_) = nullptr)                                                        \
-          for (AUTO(_missile_) = thing_find_optional(g, v, (_slot_)->missile_id), loop2 = (Thingp) 1; loop2 == (Thingp) 1; loop2 = (Thingp) 0)
+        for (AUTO(_missile_slot_) = &_ext_->missiles.missile[ _n_ ]; _missile_slot_; (_missile_slot_) = nullptr)                                \
+          for (AUTO(_missile_) = thing_find_optional(g, v, (_missile_slot_)->missile_id), loop2 = (Thingp) 1; loop2 == (Thingp) 1;              \
+               loop2 = (Thingp) 0)
 
 #define FOR_ALL_MISSILES(_g_, _v_, _l_, _owner_, _missile_)                                                                                     \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_MISSILE_MAX; _n_++)                                                                                        \
-        if (AUTO(_slot_) = &_ext_->missiles.missile[ _n_ ])                                                                                     \
-          if ((_slot_)->missile_id)                                                                                                             \
-            if (AUTO(_missile_) = thing_find_optional(g, v, _slot_->missile_id))
+        if (AUTO(_missile_slot_) = &_ext_->missiles.missile[ _n_ ])                                                                             \
+          if ((_missile_slot_)->missile_id)                                                                                                     \
+            if (AUTO(_missile_) = thing_find_optional(g, v, _missile_slot_->missile_id))
 
 //
 // NOTE: break will not work
 //
-#define FOR_ALL_HOOKS_DUMP_NO_BREAK(_g_, _v_, _l_, _owner_, _slot_, _hook_)                                                                     \
+#define FOR_ALL_HOOKS_DUMP_NO_BREAK(_g_, _v_, _l_, _owner_, _hook_slot_, _hook_)                                                                \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
-        for (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ]; _slot_; (_slot_) = nullptr)                                                              \
-          log("owner: id %08" PRIX32 " slot: %d, hook id %08" PRIX32 "", (_owner_)->id, _n_, (_slot_)->hook_id);
+        for (AUTO(_hook_slot_) = &_ext_->hooks.hook[ _n_ ]; _hook_slot_; (_hook_slot_) = nullptr)                                               \
+          log("owner: id %08" PRIX32 " slot: %d, hook id %08" PRIX32 "", (_owner_)->id, _n_, (_hook_slot_)->hook_id);
 
 //
 // NOTE: break will not work
 //
-#define FOR_ALL_HOOKS_SLOTS_NO_BREAK(_g_, _v_, _l_, _owner_, _slot_, _hook_)                                                                    \
+#define FOR_ALL_HOOKS_SLOTS_NO_BREAK(_g_, _v_, _l_, _owner_, _hook_slot_, _hook_)                                                               \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
-        for (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ]; _slot_; (_slot_) = nullptr)                                                              \
-          for (AUTO(_hook_) = thing_find_optional(g, v, (_slot_)->hook_id), loop2 = (Thingp) 1; loop2 == (Thingp) 1; loop2 = (Thingp) 0)
+        for (AUTO(_hook_slot_) = &_ext_->hooks.hook[ _n_ ]; _hook_slot_; (_hook_slot_) = nullptr)                                               \
+          for (AUTO(_hook_) = thing_find_optional(g, v, (_hook_slot_)->hook_id), loop2 = (Thingp) 1; loop2 == (Thingp) 1; loop2 = (Thingp) 0)
 
 #define FOR_ALL_HOOKS(_g_, _v_, _l_, _owner_, _hook_)                                                                                           \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
-        if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if ((_slot_)->hook_id)                                                                                                                \
-            if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))
+        if (AUTO(_hook_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                      \
+          if ((_hook_slot_)->hook_id)                                                                                                           \
+            if (AUTO(_hook_) = thing_find_optional(g, v, _hook_slot_->hook_id))
 
 #define FOR_ALL_BUFFS(_g_, _v_, _l_, _owner_, _hook_)                                                                                           \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
-        if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                        \
-            if ((_slot_)->hook_id)                                                                                                              \
+        if (AUTO(_hook_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                      \
+          if (AUTO(_hook_) = thing_find_optional(g, v, _hook_slot_->hook_id))                                                                   \
+            if ((_hook_slot_)->hook_id)                                                                                                         \
               if (thing_is_buff(_hook_))
 
 #define FOR_ALL_DEBUFFS(_g_, _v_, _l_, _owner_, _hook_)                                                                                         \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
-        if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if ((_slot_)->hook_id)                                                                                                                \
-            if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                      \
+        if (AUTO(_hook_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                      \
+          if ((_hook_slot_)->hook_id)                                                                                                           \
+            if (AUTO(_hook_) = thing_find_optional(g, v, _hook_slot_->hook_id))                                                                 \
               if (thing_is_debuff(_hook_))
 
 #define FOR_ALL_SACRIFICES(_g_, _v_, _l_, _owner_, _hook_)                                                                                      \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
-        if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if ((_slot_)->hook_id)                                                                                                                \
-            if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                      \
+        if (AUTO(_hook_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                      \
+          if ((_hook_slot_)->hook_id)                                                                                                           \
+            if (AUTO(_hook_) = thing_find_optional(g, v, _hook_slot_->hook_id))                                                                 \
               if (thing_is_sacrifice(_hook_))
 
 #define FOR_ALL_BOOSTS(_g_, _v_, _l_, _owner_, _hook_)                                                                                          \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
-        if (AUTO(_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                           \
-          if ((_slot_)->hook_id)                                                                                                                \
-            if (AUTO(_hook_) = thing_find_optional(g, v, _slot_->hook_id))                                                                      \
+        if (AUTO(_hook_slot_) = &_ext_->hooks.hook[ _n_ ])                                                                                      \
+          if ((_hook_slot_)->hook_id)                                                                                                           \
+            if (AUTO(_hook_) = thing_find_optional(g, v, _hook_slot_->hook_id))                                                                 \
               if (thing_is_boost(_hook_))
 
 //
 // NOTE: break will not work
 //
-#define FOR_ALL_INVENTORY_SLOTS_NO_BREAK(_g_, _v_, _l_, _owner_, _slot_, _item_)                                                                \
+#define FOR_ALL_INVENTORY_SLOTS_NO_BREAK(_g_, _v_, _l_, _owner_, _inv_slot_, _item_)                                                            \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     for (auto _ext_ = thing_ext_struct(_g_, _v_, _owner_); _ext_; _ext_ = nullptr)                                                              \
       for (auto _n_ = 0; _n_ < THING_INVENTORY_MAX; _n_++)                                                                                      \
-        for (AUTO(_slot_) = &_ext_->inventory.slots[ _n_ ]; _slot_; (_slot_) = nullptr)                                                         \
-          for (AUTO(_item_) = thing_find_optional(g, v, (_slot_)->thing_id), loop2 = (Thingp) 1; loop2 == (Thingp) 1; loop2 = (Thingp) 0)
+        for (AUTO(_inv_slot_) = &_ext_->inventory.slots[ _n_ ]; _inv_slot_; (_inv_slot_) = nullptr)                                             \
+          for (AUTO(_item_) = thing_find_optional(g, v, (_inv_slot_)->thing_id), loop2 = (Thingp) 1; loop2 == (Thingp) 1; loop2 = (Thingp) 0)
 
 #define FOR_ALL_INVENTORY_ITEMS(_g_, _v_, _l_, _owner_, _item_)                                                                                 \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_INVENTORY_MAX; _n_++)                                                                                      \
-        if (AUTO(_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                      \
-          if ((_slot_)->thing_id)                                                                                                               \
-            if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))
+        if (AUTO(_inv_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                  \
+          if ((_inv_slot_)->thing_id)                                                                                                           \
+            if (AUTO(_item_) = thing_find_optional(g, v, _inv_slot_->thing_id))
 
 #define FOR_ALL_WORN_ITEMS(_g_, _v_, _l_, _owner_, _item_)                                                                                      \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_INVENTORY_MAX; _n_++)                                                                                      \
-        if (AUTO(_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                      \
-          if ((_slot_)->thing_id)                                                                                                               \
-            if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))                                                                     \
+        if (AUTO(_inv_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                  \
+          if ((_inv_slot_)->thing_id)                                                                                                           \
+            if (AUTO(_item_) = thing_find_optional(g, v, _inv_slot_->thing_id))                                                                 \
               if (thing_is_worn(_item_))
 
 #define FOR_ALL_ACTIVE_ITEMS(_g_, _v_, _l_, _owner_, _item_)                                                                                    \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_INVENTORY_MAX; _n_++)                                                                                      \
-        if (AUTO(_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                      \
-          if ((_slot_)->thing_id)                                                                                                               \
-            if (AUTO(_item_) = thing_find_optional(g, v, _slot_->thing_id))                                                                     \
+        if (AUTO(_inv_slot_) = &_ext_->inventory.slots[ _n_ ])                                                                                  \
+          if ((_inv_slot_)->thing_id)                                                                                                           \
+            if (AUTO(_item_) = thing_find_optional(g, v, _inv_slot_->thing_id))                                                                 \
               if ((thing_is_worn(_item_) && thing_is_active_when_worn(_item_)) || thing_is_active_when_carried(_item_) /* horseshoe */)
 
 //
 // NOTE: break will not work
 //
-#define FOR_ALL_SPELLBOOK_SLOTS_NO_BREAK(_g_, _v_, _l_, _owner_, _slot_, _spell_)                                                               \
+#define FOR_ALL_SPELLBOOK_SLOTS_NO_BREAK(_g_, _v_, _l_, _owner_, _spell_slot_, _spell_)                                                         \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     for (auto _ext_ = thing_ext_struct(_g_, _v_, _owner_); _ext_; _ext_ = nullptr)                                                              \
       for (auto _n_ = 0; _n_ < THING_SPELLBOOK_MAX; _n_++)                                                                                      \
-        for (AUTO(_slot_) = &_ext_->spellbook.slots[ _n_ ]; _slot_; (_slot_) = nullptr)                                                         \
-          for (AUTO(_spell_) = thing_find_optional(g, v, (_slot_)->thing_id), loop2 = (Thingp) 1; loop2 == (Thingp) 1; loop2 = (Thingp) 0)
+        for (AUTO(_spell_slot_) = &_ext_->spellbook.slots[ _n_ ]; _spell_slot_; (_spell_slot_) = nullptr)                                       \
+          for (AUTO(_spell_) = thing_find_optional(g, v, (_spell_slot_)->thing_id), loop2 = (Thingp) 1; loop2 == (Thingp) 1; loop2 = (Thingp) 0)
 
 #define FOR_ALL_SPELLBOOK_SPELLS(_g_, _v_, _l_, _owner_, _spell_)                                                                               \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_SPELLBOOK_MAX; _n_++)                                                                                      \
-        if (AUTO(_slot_) = &_ext_->spellbook.slots[ _n_ ])                                                                                      \
-          if ((_slot_)->thing_id)                                                                                                               \
-            if (AUTO(_spell_) = thing_find_optional(g, v, _slot_->thing_id))
+        if (AUTO(_spell_slot_) = &_ext_->spellbook.slots[ _n_ ])                                                                                \
+          if ((_spell_slot_)->thing_id)                                                                                                         \
+            if (AUTO(_spell_) = thing_find_optional(g, v, _spell_slot_->thing_id))
 
 #define THING_DBG IF_DEBUG thing_dbg
 #define LEVEL_DBG IF_DEBUG level_dbg

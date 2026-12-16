@@ -338,19 +338,19 @@ static void thing_damage_to_player(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
 
     switch (e.event_type) {
       case THING_EVENT_THROWN : //
-        topcon(UI_WARN_FMT_STR "You are thrown by %s!" UI_RESET_FMT, by_the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You are thrown by %s for %d damage!" UI_RESET_FMT, by_the_thing.c_str(), e.damage);
         break;
       case THING_EVENT_SHOVED : //
-        topcon(UI_WARN_FMT_STR "You are shoved by %s." UI_RESET_FMT, by_the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You are shoved by %s for %d damage." UI_RESET_FMT, by_the_thing.c_str(), e.damage);
         break;
       case THING_EVENT_CRUSH_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You are crushed by %s." UI_RESET_FMT, by_the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You are crushed by %s for %d damage." UI_RESET_FMT, by_the_thing.c_str(), e.damage);
         break;
       case THING_EVENT_ENGULF_DAMAGE :
         if (e.crit) {
-          topcon(UI_WARN_FMT_STR "You suffer critted digestive damage from %s." UI_RESET_FMT, by_the_thing.c_str());
+          topcon(UI_WARN_FMT_STR "You suffer %d critted digestive damage from %s." UI_RESET_FMT, e.damage, by_the_thing.c_str());
         } else {
-          topcon(UI_WARN_FMT_STR "You suffer digestive damage from %s." UI_RESET_FMT, by_the_thing.c_str());
+          topcon(UI_WARN_FMT_STR "You suffer %d digestive damage from %s." UI_RESET_FMT, e.damage, by_the_thing.c_str());
         }
         break;
       case THING_EVENT_SPELL_DAMAGE :  [[fallthrough]];
@@ -376,63 +376,61 @@ static void thing_damage_to_player(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
           // This is an assumption that only the player is being attacked.
           // We don't have a count per creature. This will be ok most of the time.
           //
-          topcon(UI_WARN_FMT_STR "You are %s again by %s." UI_RESET_FMT, damage_name.c_str(), by_the_thing.c_str());
+          topcon(UI_WARN_FMT_STR "You are %s again by %s for %d damage." UI_RESET_FMT, damage_name.c_str(), by_the_thing.c_str(), e.damage);
         } else {
-          topcon(UI_WARN_FMT_STR "You are %s by %s." UI_RESET_FMT, damage_name.c_str(), by_the_thing.c_str());
+          topcon(UI_WARN_FMT_STR "You are %s by %s for %d damage." UI_RESET_FMT, damage_name.c_str(), by_the_thing.c_str(), e.damage);
         }
         break;
       case THING_EVENT_WATER_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You suffer water damage from %s." UI_RESET_FMT, by_the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You suffer %d water damage from %s." UI_RESET_FMT, e.damage, by_the_thing.c_str());
         break;
       case THING_EVENT_EXPLOSION_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You suffer concussive damage from %s." UI_RESET_FMT, by_the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You suffer %d concussive damage from %s." UI_RESET_FMT, e.damage, by_the_thing.c_str());
         break;
       case THING_EVENT_GAS_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You choke in %s." UI_RESET_FMT, by_the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You choke in %s for %d damage." UI_RESET_FMT, by_the_thing.c_str(), e.damage);
         break;
       case THING_EVENT_ENERGY_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You suffer blast damage from %s." UI_RESET_FMT, by_the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You suffer %d blast damage from %s." UI_RESET_FMT, e.damage, by_the_thing.c_str());
         break;
       case THING_EVENT_FIRE_DAMAGE :
         if (e.temperature_damage) {
           if (e.nested_damage) {
             if (thing_is_lava(it)) {
-              topcon(UI_WARN_FMT_STR "You suffer additional heat damage in lava!" UI_RESET_FMT);
+              topcon(UI_WARN_FMT_STR "You suffer additional %d damage from bathing in lava!" UI_RESET_FMT, e.damage);
             } else if (thing_is_fire(it)) {
-              topcon(UI_WARN_FMT_STR "You suffer additional heat damage standing in the flames!" UI_RESET_FMT);
+              topcon(UI_WARN_FMT_STR "You suffer additional %d damage standing in the flames!" UI_RESET_FMT, e.damage);
             } else if (thing_is_water_shallow(it) || thing_is_water_deep(it)) {
-              topcon(UI_WARN_FMT_STR "You suffer additional heat damage from the boiling water." UI_RESET_FMT);
+              topcon(UI_WARN_FMT_STR "You suffer additional %d damage from the boiling water." UI_RESET_FMT, e.damage);
             } else if (thing_is_steam(it)) {
-              topcon(UI_WARN_FMT_STR "You suffer additional heat damage from the scalding steam." UI_RESET_FMT);
+              topcon(UI_WARN_FMT_STR "You suffer additional %d damage from the scalding steam." UI_RESET_FMT, e.damage);
             } else {
-              topcon(UI_WARN_FMT_STR "You suffer additional heat damage from %s." UI_RESET_FMT, by_the_thing.c_str());
+              topcon(UI_WARN_FMT_STR "You suffer additional %d fire damage from %s." UI_RESET_FMT, e.damage, by_the_thing.c_str());
             }
           } else {
             if (thing_is_lava(it)) {
-              topcon(UI_WARN_FMT_STR "You suffer heat damage in lava!" UI_RESET_FMT);
+              topcon(UI_WARN_FMT_STR "You suffer %d damage from wading in lava!" UI_RESET_FMT, e.damage);
             } else if (thing_is_fire(it)) {
-              topcon(UI_WARN_FMT_STR "You suffer heat damage from standing in the flames!" UI_RESET_FMT);
+              topcon(UI_WARN_FMT_STR "You suffer %d damage from standing in the flames!" UI_RESET_FMT, e.damage);
             } else if (thing_is_water_shallow(it) || thing_is_water_deep(it)) {
-              topcon(UI_WARN_FMT_STR "You suffer heat damage from the boiling water." UI_RESET_FMT);
+              topcon(UI_WARN_FMT_STR "You suffer %d damage from the boiling water." UI_RESET_FMT, e.damage);
             } else if (thing_is_steam(it)) {
-              topcon(UI_WARN_FMT_STR "You suffer heat damage from the scalding steam." UI_RESET_FMT);
+              topcon(UI_WARN_FMT_STR "You suffer %d damage from the scalding steam." UI_RESET_FMT, e.damage);
             } else {
-              topcon(UI_WARN_FMT_STR "You suffer heat damage from %s." UI_RESET_FMT, by_the_thing.c_str());
+              topcon(UI_WARN_FMT_STR "You suffer %d fire damage from %s." UI_RESET_FMT, e.damage, by_the_thing.c_str());
             }
           }
         } else {
           if (thing_is_lava(it)) {
-            topcon(UI_WARN_FMT_STR "You are burning in lava!" UI_RESET_FMT);
+            topcon(UI_WARN_FMT_STR "You suffer %d damage in lava!" UI_RESET_FMT, e.damage);
           } else if (thing_is_fire(it)) {
-            topcon(UI_WARN_FMT_STR "You are standing in flames!" UI_RESET_FMT);
+            topcon(UI_WARN_FMT_STR "You suffer %d damage in fire!" UI_RESET_FMT, e.damage);
           } else if (thing_is_water_shallow(it) || thing_is_water_deep(it)) {
-            topcon(UI_WARN_FMT_STR "You are boiling in water." UI_RESET_FMT);
+            topcon(UI_WARN_FMT_STR "You suffer %d damage in boiling water!" UI_RESET_FMT, e.damage);
           } else if (thing_is_steam(it)) {
-            topcon(UI_WARN_FMT_STR "You are scalded by the steam." UI_RESET_FMT);
-          } else if (thing_is_projectile(it)) {
-            topcon(UI_WARN_FMT_STR "You are hit by %s." UI_RESET_FMT, by_the_thing.c_str());
+            topcon(UI_WARN_FMT_STR "You suffer %d damage in scalding steam!" UI_RESET_FMT, e.damage);
           } else {
-            topcon(UI_WARN_FMT_STR "You are burnt by %s." UI_RESET_FMT, by_the_thing.c_str());
+            topcon(UI_WARN_FMT_STR "You suffer %d fire damage from %s!" UI_RESET_FMT, e.damage, by_the_thing.c_str());
           }
         }
         break;
@@ -457,42 +455,43 @@ static void thing_damage_to_player(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   } else {
     switch (e.event_type) {
       case THING_EVENT_THROWN : //
-        topcon(UI_WARN_FMT_STR "You took %d damage from being thrown!" UI_RESET_FMT, e.damage);
+        topcon(UI_WARN_FMT_STR "You took %d thrown damage!" UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_FALL : //
-        topcon(UI_WARN_FMT_STR "You took %d damage from falling." UI_RESET_FMT, e.damage);
+        topcon(UI_WARN_FMT_STR "You took %d fall damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_SHOVED : //
-        topcon(UI_WARN_FMT_STR "You are shoved." UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d shove damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_CRUSH_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You are crushed." UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d crush damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_ENGULF_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You are being digested!" UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d digestion damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_POISON_DAMAGE : //
+        topcon(UI_WARN_FMT_STR "You took %d poison damage." UI_RESET_FMT, e.damage);
         topcon(UI_WARN_FMT_STR "You are being poisoned." UI_RESET_FMT);
         break;
       case THING_EVENT_SPELL_DAMAGE :  [[fallthrough]];
       case THING_EVENT_THROWN_DAMAGE : [[fallthrough]];
       case THING_EVENT_MELEE_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You are hit." UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d melee damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_WATER_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You suffer water damage." UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d water damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_GAS_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You choke in the gas." UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d choking damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_EXPLOSION_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You suffer explosion damage." UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d explosion damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_ENERGY_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You suffer dazzling damage." UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d blinding damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_FIRE_DAMAGE : //
-        topcon(UI_WARN_FMT_STR "You are burning." UI_RESET_FMT);
+        topcon(UI_WARN_FMT_STR "You took %d burning damage." UI_RESET_FMT, e.damage);
         break;
       case THING_EVENT_NONE :             [[fallthrough]];
       case THING_EVENT_FINI :             [[fallthrough]];
@@ -589,8 +588,7 @@ static void thing_damage_by_player(Gamep g, Levelsp v, Levelp l, Thingp it, Thin
           //
           // The player is burning.
           //
-          auto n = thing_name_long_the(g, v, l, it, TEXT_EXCLUDE_BURNING);
-          topcon(UI_IMPORTANT_FMT_STR "You burn %s." UI_RESET_FMT, n.c_str());
+          auto n = thing_name_long_the(g, v, l, it, TEXT_EXCLUDE_BURNING | TEXT_INCLUDE_OWNER);
 
           if (thing_is_burning(it)) {
             topcon(UI_IMPORTANT_FMT_STR "Your burning body burns %s." UI_RESET_FMT, n.c_str());

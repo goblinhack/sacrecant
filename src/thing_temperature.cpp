@@ -51,7 +51,11 @@ void thing_temperature_handle(Gamep g, Levelsp v, Levelp l, Thingp source, Thing
       //
       // No fire here. Set it on fire.
       //
-      if (thing_is_flammable(me) || thing_is_combustible(me)) {
+      if (thing_is_immune_to(g, v, l, me, THING_EVENT_FIRE_DAMAGE)) {
+        //
+        // Immune, no fire
+        //
+      } else if (thing_is_flammable(me) || thing_is_combustible(me)) {
         //
         // But only if combustible.
         //
@@ -111,7 +115,13 @@ static void thing_temperature_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp 
 
   e.temperature_damage = true;
 
-  if (thing_is_steam(source)) {
+  if (thing_is_carried(source)) {
+    //
+    // e.g. carrying a hot horseshoe
+    //
+    auto the_thing = thing_name_long_the(g, v, l, source);
+    e.reason       = "by " + the_thing;
+  } else if (thing_is_steam(source)) {
     e.reason = "by steam";
   } else if (level_is_lava_bool(g, v, l, thing_at(g, v, l, me))) {
     e.reason = "by lava";
@@ -176,8 +186,8 @@ void tp_temperature_init(Tpp tp)
     heat_exchange_set = true;
   }
   if (tp_is_metal(tp)) {
-    tp_temperature_thermal_conductivity_set(tp, THERMAL_CONDUCTIVITY_STEEL);
-    tp_temperature_heat_capacity_set(tp, HEAT_CAPACITY_STEEL);
+    tp_temperature_thermal_conductivity_set(tp, THERMAL_CONDUCTIVITY_METAL);
+    tp_temperature_heat_capacity_set(tp, HEAT_CAPACITY_METAL);
     heat_exchange_set = true;
   }
   if (tp_is_water_shallow(tp) || tp_is_water_deep(tp)) {

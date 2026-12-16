@@ -120,47 +120,91 @@ void thing_continue_to_burn_check(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 }
 
-[[nodiscard]] auto thing_is_burning(Thingp t) -> bool
+[[nodiscard]] auto thing_is_burning(Thingp me) -> bool
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (me == nullptr) {
     no_thing_pointer();
     return false;
   }
-  return t->_is_burning;
+  return me->_is_burning;
 }
 
-void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp t, bool val)
+void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (me == nullptr) {
     no_thing_pointer();
     return;
   }
 
-  if (t->_is_burning == static_cast< int >(val)) {
+  if (thing_is_immune_to(g, v, l, me, THING_EVENT_FIRE_DAMAGE)) {
+    THING_DBG(g, v, l, me, "is immune to burning");
+    val = false;
+  }
+
+  if (me->_is_burning == static_cast< int >(val)) {
     return;
   }
-  t->_is_burning = val;
+
+  me->_is_burning = val;
+
+  auto *owner  = thing_owner(g, v, l, me);
+  auto *player = thing_player(g);
 
   if (val) {
-    THING_DBG(g, v, l, t, "is burning set, %u degrees", thing_temperature(t));
+    if (thing_is_player(me)) {
+      //
+      // You start burning
+      //
+      topcon(UI_IMPORTANT_FMT_STR "You start to burn!" UI_RESET_FMT);
+    } else if (owner) {
+      //
+      // A carried item starts burning
+      //
+      if (thing_is_player(owner)) {
+        //
+        // Your carried item starts burning
+        //
+        auto name = thing_name_long(g, v, l, me, TEXT_EXCLUDE_BURNING);
+        topcon(UI_IMPORTANT_FMT_STR "Your %s starts to burn!" UI_RESET_FMT, name.c_str());
+      } else if (player) {
+        //
+        // Someone else's carried item starts burning. Can we see it?
+        //
+        if (thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, owner))) {
+          auto The_thing = thing_name_apostrophize_The(g, v, l, owner);
+          auto name      = thing_name_long(g, v, l, me, TEXT_EXCLUDE_BURNING);
+          topcon(UI_IMPORTANT_FMT_STR "%s %s starts to burn!" UI_RESET_FMT, The_thing.c_str(), name.c_str());
+        }
+      }
+    } else if (player) {
+      //
+      // An item starts burning. Can we see it?
+      //
+      if (thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, me))) {
+        auto the_thing = thing_name_long_The(g, v, l, me, TEXT_EXCLUDE_BURNING);
+        topcon(UI_WARN_FMT_STR "%s starts to burn!" UI_RESET_FMT, the_thing.c_str());
+      }
+    }
+
+    THING_DBG(g, v, l, me, "is burning set, %u degrees", thing_temperature(me));
   } else {
     //
     // Reset the temperature
     //
-    auto *tp = thing_tp(t);
-    (void) thing_temperature_set(g, v, l, t, tp_temperature_initial_get(tp));
+    auto *tp = thing_tp(me);
+    (void) thing_temperature_set(g, v, l, me, tp_temperature_initial_get(tp));
 
-    THING_DBG(g, v, l, t, "is no longer burning, %u degrees", thing_temperature(t));
+    THING_DBG(g, v, l, me, "is no longer burning, %u degrees", thing_temperature(me));
   }
 }
 
-void thing_is_burning_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
+void thing_is_burning_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE_DEBUG();
 
-  thing_is_burning_set(g, v, l, t, false);
+  thing_is_burning_set(g, v, l, me, false);
 }

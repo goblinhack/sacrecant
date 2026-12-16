@@ -5,6 +5,8 @@
 #include "../../my_callstack.hpp"
 #include "../../my_color_defs.hpp"
 #include "../../my_font.hpp"
+#include "../../my_level.hpp"
+#include "../../my_level_inlines.hpp"
 #include "../../my_main.hpp"
 #include "../../my_thing_callbacks.hpp"
 #include "../../my_thing_inlines.hpp"
@@ -18,7 +20,7 @@ static auto tp_staff_energy_description_get(Gamep g, Levelsp v, Levelp l, Thingp
 {
   TRACE();
 
-  return "staff_energy";
+  return "staff of energy";
 }
 
 static auto tp_staff_energy_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
@@ -30,6 +32,59 @@ static auto tp_staff_energy_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) 
       UI_INFO2_FMT_STR "Tip: staves fire a single blast at a time, unavoidable by monsters.\n"                                  //
       UI_INFO3_FMT_STR "Tip: blast can pass through multiple monsters, so aim to create a conga line of death.\n"               //
       UI_INFO4_FMT_STR "Info: staves are more powerful than wands, but have fewer charges and are worn with a move penalty.\n"; //
+}
+
+static void tp_staff_energy_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp me)
+{
+  TRACE();
+
+  const std::initializer_list< bpoint > points = {
+      bpoint(-1, -1), bpoint(1, -1), bpoint(0, -1), bpoint(-1, 0), bpoint(1, 0), bpoint(0, 0), bpoint(-1, 1), bpoint(1, 1), bpoint(0, 1),
+  };
+
+  auto at = thing_at(g, v, l, me);
+
+  for (auto delta : points) {
+    auto p = at + delta;
+    if (! is_oob(p)) {
+      if (level_is_obs_to_explosion(g, v, l, p) == nullptr) {
+        if (! level_is_explosion_bool(g, v, l, p)) {
+          (void) thing_spawn(g, v, l, tp_first(is_explosion), p);
+        }
+      }
+    }
+  }
+
+  auto *player = thing_player(g);
+  if (player != nullptr) {
+    if (thing_on_same_level_as_player(g, v, me)) {
+      if (thing_vision_can_see_tile(g, v, l, player, at)) {
+        topcon(UI_IMPORTANT_FMT_STR "The staff of energy explodes!" UI_RESET_FMT);
+      } else {
+        topcon(UI_WARN_FMT_STR "You hear a distant explosion!" UI_RESET_FMT);
+      }
+    } else {
+      topcon("You hear a very muffled explosion!");
+    }
+  }
+}
+
+static void tp_staff_energy_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
+{
+  TRACE();
+
+  auto at = thing_at(g, v, l, me);
+
+  if (level_is_water_shallow_bool(g, v, l, at) || level_is_water_deep_bool(g, v, l, at)) {
+    //
+    // No explosion
+    //
+  } else {
+    //
+    // Boom
+    //
+    tp_staff_energy_spawn_explosion(g, v, l, me);
+  }
 }
 
 [[nodiscard]] static auto tp_staff_energy_on_use_weapon_request(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp user) -> Tpp
@@ -77,6 +132,7 @@ static auto tp_staff_energy_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) 
 
   // begin sort marker1 {
   thing_description_set(tp, tp_staff_energy_description_get);
+  thing_on_death_set(tp, tp_staff_energy_on_death);
   thing_detail_set(tp, tp_staff_energy_detail_get);
   thing_get_weapon_list_set(tp, tp_staff_energy_get_weapon_list);
   thing_on_use_weapon_request_set(tp, tp_staff_energy_on_use_weapon_request);
@@ -120,7 +176,7 @@ static auto tp_staff_energy_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) 
   tp_flag_set(tp, is_treasure);
   tp_flag_set(tp, is_weapon);
   tp_flag_set(tp, is_wood);
-  tp_health_set(tp, "1d4");
+  tp_health_set(tp, "1d4+20");
   tp_is_immune_to_add(tp, THING_EVENT_WATER_DAMAGE);
   tp_light_color_set(tp, "red");
   tp_name_a_or_an_set(tp, "a staff of energy");

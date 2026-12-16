@@ -289,6 +289,13 @@ void level_cursor_describe(Gamep g, Levelsp v, Levelp l)
       continue;
     }
 
+    //
+    // So we give a warning prior to collecting burning things
+    //
+    if (thing_is_hot(it) || thing_is_burning(it)) {
+      one_desc = thing_name_long(g, v, l, it);
+    }
+
     auto one_detail = thing_detail_get(g, v, l, it);
     if (! one_detail.empty()) {
       (void) level_cursor_describe_add(g, v, it);

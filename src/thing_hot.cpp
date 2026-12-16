@@ -63,13 +63,10 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
     return;
   }
 
-  auto threshold = ((upper_limit - lower_limit) / 2) + lower_limit;
-
-  if (compiler_unused) {
-    THING_DBG(g, v, l, me, "lower_limit %d upper_limit %d threshold %d temp %d", lower_limit, upper_limit, threshold, T);
-  }
-
-  if (T < threshold) {
+  //
+  // It's hot from the point of view of the human that might collect i
+  //
+  if (T < lower_limit + 20) {
     me->_is_hot = 0;
     return;
   }
@@ -134,9 +131,10 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
     return false;
   }
 
-  auto threshold = ((upper_limit - lower_limit) / 2) + lower_limit;
-
-  if (T < threshold) {
+  //
+  // It's hot from the point of view of the human that might collect i
+  //
+  if (T < lower_limit + 20) {
     thing_is_hot_set(g, v, l, me, false);
     return false;
   }

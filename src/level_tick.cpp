@@ -520,6 +520,8 @@ static void level_tick_begin(Gamep g, Levelsp v, Levelp l)
   }
   TRACE_INDENT();
 
+  con("-");
+
   l->tick_begin_requested = false;
   l->tick_in_progress     = true;
   l->tick_ended           = false;

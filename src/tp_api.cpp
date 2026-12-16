@@ -1351,10 +1351,10 @@
   return tp_flag(tp, is_unused81) != 0;
 }
 
-[[nodiscard]] auto tp_is_unused82(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_transfers_immunity(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_unused82) != 0;
+  return tp_flag(tp, is_transfers_immunity) != 0;
 }
 
 [[nodiscard]] auto tp_is_unused83(Tpp tp) -> bool

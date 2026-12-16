@@ -80,6 +80,7 @@ static bool tp_boots_fire_on_use(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp
   tp_flag_set(tp, is_throwable);
   tp_flag_set(tp, is_tick_on_drop);
   tp_flag_set(tp, is_tickable);
+  tp_flag_set(tp, is_transfers_immunity);
   tp_flag_set(tp, is_treasure);
   tp_flag_set(tp, is_wearable);
   tp_health_set(tp, "1d10");

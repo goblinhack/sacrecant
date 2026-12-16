@@ -28,8 +28,10 @@
 
   FOR_ALL_ACTIVE_ITEMS(g, v, l, me, item)
   {
-    if (thing_is_immune_to(g, v, l, item, val)) {
-      return true;
+    if (thing_is_transfers_immunity(item)) {
+      if (thing_is_immune_to(g, v, l, item, val)) {
+        return true;
+      }
     }
   }
 
@@ -56,8 +58,10 @@
 
   FOR_ALL_ACTIVE_ITEMS(g, v, l, me, item)
   {
-    if (thing_is_resistant_to(g, v, l, item, val)) {
-      return true;
+    if (thing_is_transfers_immunity(item)) {
+      if (thing_is_resistant_to(g, v, l, item, val)) {
+        return true;
+      }
     }
   }
 

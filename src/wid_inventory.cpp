@@ -342,7 +342,7 @@ void wid_inventory_show(Gamep g, Levelsp v, Levelp l, Thingp player)
       std::string line;
 
       if (item != nullptr) {
-        line = tp_name_long(tp);
+        line = thing_name_long(g, v, l, item);
       } else {
         line = "-";
       }

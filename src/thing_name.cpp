@@ -8,6 +8,8 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+#include "my_ui.hpp"
+
 #include <string>
 
 [[nodiscard]] auto thing_name_pluralize(Gamep g, Levelsp v, Levelp l, Thingp t) -> std::string
@@ -50,6 +52,12 @@
   return "the " + thing_name_apostrophize(g, v, l, t);
 }
 
+[[nodiscard]] auto thing_name_apostrophize_The(Gamep g, Levelsp v, Levelp l, Thingp t) -> std::string
+{
+  TRACE();
+  return "The " + thing_name_apostrophize(g, v, l, t);
+}
+
 [[nodiscard]] auto thing_name_a_or_an(Thingp t) -> std::string
 {
   TRACE();
@@ -75,19 +83,35 @@
   //
   auto *t_o = thing_owner(g, v, l, t);
   if ((f & TEXT_INCLUDE_OWNER) != 0) {
-    if ((t_o != nullptr) && ! thing_is_player(t_o)) {
-
-      out += tp_name_long(thing_tp(t_o));
-      out += "'s ";
+    if (t_o != nullptr) {
+      if (thing_is_player(t_o)) {
+        out += "your ";
+      } else {
+        out += tp_name_apostrophize(thing_tp(t_o));
+      }
     }
   }
 
   if ((f & TEXT_EXCLUDE_BURNING) == 0) {
-    if (thing_is_burning(t)) {
+    auto thing_temp_str = "(" + std::to_string((int) thing_temperature(t)) + " deg) ";
+
+    if (thing_is_always_hot(t)) {
+      //
+      // Don't describe lava as hot
+      //
+    } else if (thing_is_burning(t)) {
       if (thing_is_dead(t)) {
         out += "burnt ";
       } else {
         out += "burning ";
+        out += thing_temp_str;
+      }
+    } else if (thing_is_hot(t)) {
+      if (thing_is_dead(t)) {
+        out += "roasted ";
+      } else {
+        out += "hot ";
+        out += thing_temp_str;
       }
     }
   }
@@ -122,7 +146,10 @@
       name = game_player_name_get(g);
     }
 
-    out += name;
+    auto det = out + name;
+    if (det.size() <= UI_RIGHTBAR_WIDTH) {
+      out = det;
+    }
   }
 
   return out;
@@ -159,10 +186,12 @@
   //
   auto *t_o = thing_owner(g, v, l, t);
   if ((f & TEXT_INCLUDE_OWNER) != 0) {
-    if ((t_o != nullptr) && ! thing_is_player(t_o)) {
-
-      out += tp_name_short(thing_tp(t_o));
-      out += "'s ";
+    if (t_o != nullptr) {
+      if (thing_is_player(t_o)) {
+        out += "your ";
+      } else {
+        out += tp_name_apostrophize(thing_tp(t_o));
+      }
     }
   }
 

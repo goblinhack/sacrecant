@@ -2831,5 +2831,4 @@ void rooms_chunky(Gamep g)
            /* line */ (const char *) "    ... ,,R ",
            /* line */ (const char *) "    ^   ,RR ",
            /* end */ nullptr);
-
 }
