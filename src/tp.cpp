@@ -1674,7 +1674,7 @@ void tp_stamina_set(Tpp tp, const std::string &val)
     no_tp_pointer();
     return 0;
   }
-  return tp->stamina;
+  return tp->stamina_initial.roll(); // as tp_health_get does; tp_stamina_set stores the dice here
 }
 
 [[nodiscard]] auto tp_stamina_max_get(Tpp tp) -> int
