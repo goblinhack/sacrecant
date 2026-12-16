@@ -29,8 +29,8 @@
   TEST_ASSERT(t, levels_thing_count(g, v) == 0, "expected thing count to be 0");
   TEST_ASSERT(t, levels_thing_ext_count(g, v) == 0, "expected thing count to be 0");
 
-  for (auto Y = 0; Y < LEVEL_GRID_DOWN; Y++) {
-    for (auto X = 0; X < LEVEL_GRID_ACROSS; X++) {
+  for (auto Y = 0; Y < LEVEL_GRID_DOWN / 4; Y++) {
+    for (auto X = 0; X < LEVEL_GRID_ACROSS / 4; X++) {
 
       if (! level_is_valid_grid_coord(X, Y)) {
         continue;

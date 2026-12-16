@@ -12,13 +12,16 @@ enum {
   //
   // If you change this, lava_bg will need resized
   //
-  MAP_HEIGHT = 64,
-  MAP_WIDTH  = 64,
+  MAP_HEIGHT = 80,
+  MAP_WIDTH  = 80,
   //
-  // Various other level sizes
+  // Medium level
   //
-  MAP_MED_HEIGHT   = 44,
-  MAP_MED_WIDTH    = 44,
+  MAP_MED_HEIGHT = 60,
+  MAP_MED_WIDTH  = 60,
+  //
+  // Small level
+  //
   MAP_SMALL_HEIGHT = 40,
   MAP_SMALL_WIDTH  = 40,
   //
@@ -29,7 +32,7 @@ enum {
   MAP_TP_SLOTS    = 4,
 
   THING_DMAP_ID_PER_LEVEL_MAX  = 100,
-  THING_EXT_ID_PER_LEVEL_MAX   = 400,
+  THING_EXT_ID_PER_LEVEL_MAX   = 500,
   THING_LIGHT_ID_PER_LEVEL_MAX = 1,
 
   //

@@ -1031,7 +1031,7 @@ void fragments_init(Gamep g)
     if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
                            /* alt  */ (const char *) ".....",
                            /* alt  */ (const char *) ".vDv.",
-                           /* alt  */ (const char *) ".vTv.",
+                           /* alt  */ (const char *) ".v$v.",
                            /* alt  */ (const char *) ".vvv.",
                            /* alt  */ (const char *) ".....", nullptr)) {
       CROAK("failed to add fragment alt");

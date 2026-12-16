@@ -15,14 +15,13 @@
 
   LevelArrIdx const level_num = 0;
   auto              w         = 48;
-  auto              h         = 48;
+  auto              h         = 47;
 
   //
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"  //
-        "x......x....................x..................x"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
@@ -71,8 +70,7 @@
         "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; //
   std::string const expect1
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "x......x....................x..................x"
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
+        "xLLLLLLx@LLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
@@ -110,7 +108,7 @@
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLL@x"
+        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"

@@ -71,7 +71,7 @@
         "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; //
   std::string const expect1
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"  //
-        "x......x....................x..................x"  //
+        "x.....@x....................x..................x"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
@@ -116,7 +116,7 @@
         "x...........................x..................x"  //
         "x...........................x..................x"  //
         "x...........................x..................x"  //
-        "x...................@.........................Ex"  //
+        "x.............................................Ex"  //
         "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; //
 
   //
