@@ -1086,7 +1086,7 @@ if [[ $OPT_WEB_BUILD = "" ]]; then
   echo "  ./${TARGET} --seed daily      # to play the daily seed"
   echo "  ./${TARGET} --seed someseed   # to play a specific seed"
   echo "  ./${TARGET} --level <n>       # to start at level number <n>"
-  echo "  ./${TARGET} --quickstart      # to jump past the initial menus"
+  echo "  ./${TARGET} --quick-start     # to jump past the initial menus"
   echo "  ./${TARGET} --tests           # to run unit tests"
   echo "  ./${TARGET}                   # to play the game"
 
