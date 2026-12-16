@@ -775,7 +775,7 @@
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    topcon(UI_WARN_FMT_STR "You cannot descend !" UI_RESET_FMT);
+    topcon(UI_WARN_FMT_STR "You cannot descend!" UI_RESET_FMT);
     (void) sound_play(g, "error");
     return false;
   }
@@ -842,7 +842,7 @@
     case STATE_GAME_OVER_MENU :      [[fallthrough]];
     case STATE_THROW_MENU :          [[fallthrough]];
     case GAME_STATE_ENUM_MAX :
-      topcon(UI_WARN_FMT_STR "You cannot descend in this state!" UI_RESET_FMT);
+      topcon(UI_WARN_FMT_STR "You cannot ascend in this state!" UI_RESET_FMT);
       (void) sound_play(g, "error");
       return false;
   }
