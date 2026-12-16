@@ -160,7 +160,7 @@ void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
       // You start burning
       //
       topcon(UI_IMPORTANT_FMT_STR "You start to burn!" UI_RESET_FMT);
-    } else if (owner) {
+    } else if (owner != nullptr) {
       //
       // A carried item starts burning
       //
@@ -170,7 +170,7 @@ void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
         //
         auto name = thing_name_long(g, v, l, me, TEXT_EXCLUDE_BURNING);
         topcon(UI_IMPORTANT_FMT_STR "Your %s starts to burn!" UI_RESET_FMT, name.c_str());
-      } else if (player) {
+      } else if (player != nullptr) {
         //
         // Someone else's carried item starts burning. Can we see it?
         //
@@ -180,7 +180,7 @@ void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
           topcon(UI_IMPORTANT_FMT_STR "%s %s starts to burn!" UI_RESET_FMT, The_thing.c_str(), name.c_str());
         }
       }
-    } else if (player) {
+    } else if (player != nullptr) {
       //
       // An item starts burning. Can we see it?
       //

@@ -262,7 +262,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
 // trimmed and looks submerged.
 //
 static void thing_display_apply_submerged_pct(Gamep g, spoint &tl, spoint &br, //
-                                              float &x1, float &y1, float &x2, float &y2, float percent)
+                                              float &y1, float &y2, float percent)
 {
   TRACE_DEBUG();
 
@@ -1252,7 +1252,7 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
         if (thing_is_reeds(t_maybe_null)) {
           thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1, x2, y2, fbo, fg);
         } else {
-          thing_display_apply_submerged_pct(g, tl, br, x1, y1, x2, y2, submerged_pct);
+          thing_display_apply_submerged_pct(g, tl, br, y1, y2, submerged_pct);
           thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1, x2, y2, fbo, fg);
         }
 

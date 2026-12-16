@@ -122,7 +122,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
   THING_DBG(g, v, l, player, "try to collect all items");
   TRACE_INDENT();
 
-  for (auto item : items) {
+  for (auto *item : items) {
     THING_DBG(g, v, l, item, "wid_collect_all (dump)");
   }
 
@@ -132,7 +132,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
   while (! items.empty()) {
     auto *item = items[ 0 ];
 
-    if (! item) {
+    if (item == nullptr) {
       break;
     }
 
@@ -174,7 +174,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
   return true;
 }
 
-[[nodiscard]] bool wid_collect_remove(Gamep g, Thingp item)
+[[nodiscard]] auto wid_collect_remove(Gamep g, Thingp item) -> bool
 {
   TRACE();
 
@@ -247,7 +247,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
 
   THING_DBG(g, v, l, item, "wid_collect_mouse_down (this)");
 
-  for (auto an_item : items) {
+  for (auto *an_item : items) {
     THING_DBG(g, v, l, an_item, "wid_collect_mouse_down (dump)");
   }
 
@@ -494,7 +494,7 @@ void wid_collect_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vector< 
     y_at += button_step;
   }
 
-  for (auto item : items) {
+  for (auto *item : items) {
     THING_DBG(g, v, l, item, "wid_collect_show (dump)");
   }
 

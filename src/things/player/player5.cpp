@@ -70,8 +70,8 @@ auto tp_player5_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::stri
   thing_detail_set(tp, tp_player5_detail_get);
   thing_on_spawned_set(tp, tp_player5_on_spawned);
   tp_difficulty_set(tp, THING_DIFFICULTY_HARDEST_5);
-  tp_health_set(tp, "100");
   tp_flag_set(tp, is_combustible);
+  tp_health_set(tp, "100");
   tp_mana_set(tp, 100);
   tp_name_long_set(tp, "chaos wizard");
   tp_sac_points_set(tp, 9);

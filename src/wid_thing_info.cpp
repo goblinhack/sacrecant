@@ -683,7 +683,7 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
       }
     } else if (thing_is_burning(me)) {
       parent->log(g, UI_IMPORTANT_FMT_STR "BURNING");
-    } else if (thing_is_hot(me)) {
+    } else if (thing_is_hot(me) != 0) {
       parent->log(g, UI_WARN_FMT_STR "OVERHEATED");
     } else {
       std::string det_name_str;

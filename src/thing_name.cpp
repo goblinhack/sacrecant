@@ -93,7 +93,7 @@
   }
 
   if ((f & TEXT_EXCLUDE_BURNING) == 0) {
-    auto thing_temp_str = "(" + std::to_string((int) thing_temperature(t)) + " deg) ";
+    auto thing_temp_str = "(" + std::to_string(thing_temperature(t)) + " deg) ";
 
     if (thing_is_always_hot(t)) {
       //
@@ -106,7 +106,7 @@
         out += "burning ";
         out += thing_temp_str;
       }
-    } else if (thing_is_hot(t)) {
+    } else if (thing_is_hot(t) != 0) {
       if (thing_is_dead(t)) {
         out += "roasted ";
       } else {

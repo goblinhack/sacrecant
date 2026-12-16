@@ -671,12 +671,12 @@ void tile_size_set(Tilep t, uint32_t w, uint32_t h)
   // Do the sums as signed ints, as w and h are unsigned and a larger size would wrap around.
   //
   float const dx = (t->x2 - t->x1) / static_cast< float >(t->pix_width);
-  float const cx = static_cast< float >((t->pix_width - static_cast< int >(w)) / 2);
+  auto const  cx = static_cast< float >((t->pix_width - static_cast< int >(w)) / 2);
   t->x1 += cx * dx;
   t->x2 -= cx * dx;
 
   float const dy = (t->y2 - t->y1) / static_cast< float >(t->pix_height);
-  float const cy = static_cast< float >((t->pix_height - static_cast< int >(h)) / 2);
+  auto const  cy = static_cast< float >((t->pix_height - static_cast< int >(h)) / 2);
   t->y1 += cy * dy;
   t->y2 -= cy * dy;
 
@@ -896,7 +896,7 @@ void Tile::set_gl_binding_outline_w_invis_inside(int v)
   _gl_binding_outline_w_invis_inside = v;
 }
 
-static bool ascii_tile_blit(Tilep &tile, const spoint tl, const spoint br)
+static auto ascii_tile_blit(Tilep &tile, const spoint tl, const spoint br) -> bool
 {
   TRACE_DEBUG();
 
@@ -962,8 +962,8 @@ static bool ascii_tile_blit(Tilep &tile, const spoint tl, const spoint br)
   return true;
 }
 
-static bool ascii_tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br,
-                                    const color &color_tl, const color &color_tr, const color &color_bl, const color &color_br)
+static auto ascii_tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br, const spoint tl, const spoint br,
+                                    const color &color_bl, const color &color_br) -> bool
 {
   TRACE_DEBUG();
 
@@ -1085,7 +1085,7 @@ void tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br
   TRACE_DEBUG();
 
   if (g_opt_ascii) {
-    if (ascii_tile_blit_section(tile, tile_tl, tile_br, tl, br, color_tl, color_tr, color_bl, color_br)) {
+    if (ascii_tile_blit_section(tile, tile_tl, tile_br, tl, br, color_bl, color_br)) {
       return;
     }
   }

@@ -355,7 +355,7 @@ static void wid_main_menu_tick(Gamep g, Widp w)
   std::string msg = "This is the web version. Desktop version has bigger dungeons, is faster and has save game support.";
   ascii_putf((TERM_WIDTH - msg.size()) / 2, 0, YELLOW, BLACK, "%s", msg.c_str());
 #else
-  std::string msg = "This is the desktop version with bigger dungeons and save game support during level selection.";
+  std::string const msg = "This is the desktop version with bigger dungeons and save game support during level selection.";
   ascii_putf((TERM_WIDTH - msg.size()) / 2, 0, YELLOW, BLACK, "%s", msg.c_str());
 #endif
 

@@ -139,7 +139,7 @@ void level_tick_begin_temperature(Gamep g, Levelsp v, Levelp l)
       float const heat_capacity = tp_temperature_heat_capacity_get(tp);
       float const diff          = Ta - To;
       float const ndiff         = diff * (1.0F - ((HEAT_CAPACITY_MAX - heat_capacity) / HEAT_CAPACITY_MAX));
-      int const   Tn            = (int) std::floor(Ta - ndiff);
+      int const   Tn            = static_cast< int >(std::floor(Ta - ndiff));
 
       //
       // No ice yet

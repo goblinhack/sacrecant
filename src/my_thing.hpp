@@ -1055,7 +1055,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_broken_on_death(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_buff(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_burnable(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_burning(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_burning(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_cannibal(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_carried_unset(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp owner, ThingEvent & /*e*/) -> bool;
 [[nodiscard]] auto thing_is_carried(Thingp t) -> bool;
@@ -1709,8 +1709,8 @@ auto thing_hit_time_step(Gamep g, Levelsp v, Levelp l, Thingp t, int time_step) 
 auto thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int time_step) -> void;
 auto thing_interpolate(Gamep g, Levelsp v, Levelp l, Thingp me, float dt) -> void;
 auto thing_inventory_dump(Gamep g, Levelsp v, Levelp l, Thingp owner) -> void;
-auto thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp t, bool val = true) -> void;
-auto thing_is_burning_unset(Gamep g, Levelsp v, Levelp l, Thingp t) -> void;
+auto thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val = true) -> void;
+auto thing_is_burning_unset(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_is_corpse_set(Gamep g, Levelsp v, Levelp l, Thingp t, bool val = true) -> void;
 auto thing_is_corpse_unset(Gamep g, Levelsp v, Levelp l, Thingp t) -> void;
 auto thing_is_dead_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val = true) -> void;

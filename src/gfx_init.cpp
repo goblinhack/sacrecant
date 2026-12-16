@@ -3,6 +3,7 @@
 //
 
 #include "my_callstack.hpp"
+#include "my_game_defs.hpp"
 #include "my_gfx.hpp"
 #include "my_globals.hpp"
 #include "my_tex.hpp"

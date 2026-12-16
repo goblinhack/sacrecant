@@ -9,7 +9,6 @@
 
 #include <cmath>
 #include <cstddef>
-#include <cstdint>
 #include <vector>
 
 [[nodiscard]] auto draw_line(const spoint s, const spoint e, size_t max_elems) -> std::vector< spoint >

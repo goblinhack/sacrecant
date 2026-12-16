@@ -132,8 +132,8 @@ static void tp_wand_energy_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thi
   thing_description_set(tp, tp_wand_energy_description_get);
   thing_detail_set(tp, tp_wand_energy_detail_get);
   thing_get_weapon_list_set(tp, tp_wand_energy_get_weapon_list);
-  thing_on_use_weapon_request_set(tp, tp_wand_energy_on_use_weapon_request);
   thing_on_death_set(tp, tp_wand_energy_on_death);
+  thing_on_use_weapon_request_set(tp, tp_wand_energy_on_use_weapon_request);
   tp_charge_count_set(tp, 1000);
   tp_flag_set(tp, is_able_to_be_buffed);
   tp_flag_set(tp, is_able_to_be_buffed); // e.g. to allow holding spell

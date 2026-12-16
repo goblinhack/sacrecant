@@ -29,13 +29,13 @@
     return "<Esc>";
   }
 
-  auto out = SDL_GetKeyName(k.sym);
-  if (out) {
+  const auto *out = SDL_GetKeyName(k.sym);
+  if (out != nullptr) {
     return out;
   }
 
   out = SDL_GetScancodeName(k.scancode);
-  if (out) {
+  if (out != nullptr) {
     return out;
   }
 
