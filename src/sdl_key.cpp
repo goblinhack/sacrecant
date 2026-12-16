@@ -261,7 +261,7 @@
         return k;
       case SDLK_MINUS :
         // _
-        k.sym = SDLK_MINUS;
+        k.sym = SDLK_UNDERSCORE;
         return k;
       case SDLK_PERIOD :
         // >
