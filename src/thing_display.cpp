@@ -1299,6 +1299,10 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     blit_init();
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
   } else {
+    //
+    // Draw either the full thing, or the part of the thing that is below the water, as we
+    // drew the part above the water earlier.
+    //
     thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1, x2, y2, fbo, fg);
   }
 }

@@ -1185,8 +1185,8 @@ static void gfx_ui_init_lava()
 {
   TRACE();
   const char *tiles[] = {"lava_bg"};
-  tile_load_arr("data/gfx/tiles_lava.tga", "lava", static_cast< int >(TILE_WIDTH) * 48, static_cast< int >(TILE_HEIGHT) * 48, ARRAY_SIZE(tiles),
-                tiles);
+  tile_load_arr("data/gfx/tiles_lava.tga", "lava", static_cast< int >(TILE_WIDTH) * MAP_WIDTH, static_cast< int >(TILE_HEIGHT) * MAP_WIDTH,
+                ARRAY_SIZE(tiles), tiles);
 
   if (! g_opt_tests && ! g_opt_do_level_gen) {
     auto *tex = tex_find("lava");

@@ -9,15 +9,24 @@
 // The level map dimensions
 //
 enum {
-  MAP_HEIGHT       = 64,
-  MAP_WIDTH        = 64,
+  //
+  // If you change this, lava_bg will need resized
+  //
+  MAP_HEIGHT = 64,
+  MAP_WIDTH  = 64,
+  //
+  // Various other level sizes
+  //
   MAP_MED_HEIGHT   = 44,
   MAP_MED_WIDTH    = 44,
   MAP_SMALL_HEIGHT = 40,
   MAP_SMALL_WIDTH  = 40,
-  MAP_BORDER       = 1,
-  MAP_THING_SLOTS  = 16,
-  MAP_TP_SLOTS     = 4,
+  //
+  // The hard border at the edge of the level
+  //
+  MAP_BORDER      = 1,
+  MAP_THING_SLOTS = 16,
+  MAP_TP_SLOTS    = 4,
 
   THING_DMAP_ID_PER_LEVEL_MAX  = 100,
   THING_EXT_ID_PER_LEVEL_MAX   = 400,
