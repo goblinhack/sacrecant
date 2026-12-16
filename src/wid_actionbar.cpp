@@ -498,7 +498,7 @@ static void wid_actionbar_ascend_over_begin(Gamep g, Widp w, int /*relx*/, int /
   wid_over_ascend = new WidPopup(g, "Up", tl, br, nullptr, "", false, false);
   wid_over_ascend->log(g, UI_HIGHLIGHT_FMT_STR "Up");
   wid_over_ascend->log_empty_line(g);
-  wid_over_ascend->log(g, "Select this return to level selection.");
+  wid_over_ascend->log(g, "Select this to return to level selection.");
   wid_over_ascend->compress(g);
 
   level_cursor_path_reset(g);
