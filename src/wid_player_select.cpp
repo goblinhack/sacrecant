@@ -555,6 +555,10 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_end(Gamep g, W
 {
   TRACE();
 
+  if (wid_player_and_sacrfifice_select_window == nullptr) {
+    return;
+  }
+
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) {
     return;
