@@ -17,7 +17,6 @@
 [[nodiscard]] auto sdl_filter_events(void *userdata, SDL_Event *event) -> sdl_compat_event_filter_ret_t;
 [[nodiscard]] auto sdl_mouse_read_position(Gamep g) -> int;
 
-[[nodiscard]] auto sdlk_normalize(SDL_Keysym k) -> SDL_Keysym;
 [[nodiscard]] auto sdlk_to_scancode(const SDL_Keysym &k) -> SDL_Scancode;
 
 [[nodiscard]] auto to_plain_text_string(const SDL_Keysym &k) -> std::string;

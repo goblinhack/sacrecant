@@ -250,109 +250,10 @@
   return out + to_string_ignoring_mods(k);
 }
 
-[[nodiscard]] auto sdlk_normalize(SDL_Keysym k_in) -> SDL_Keysym
-{
-  SDL_Keysym k = k_in;
-
-  if (((k.mod & KMOD_LSHIFT) != 0) || ((k.mod & KMOD_RSHIFT) != 0)) {
-    k.mod &= ~KMOD_SHIFT;
-    switch (k.sym) {
-      case SDLK_COMMA :
-        // <
-        k.sym = SDLK_LESS;
-        return k;
-      case SDLK_MINUS :
-        // _
-        k.sym = SDLK_UNDERSCORE;
-        return k;
-      case SDLK_PERIOD :
-        // >
-        k.sym = SDLK_GREATER;
-        return k;
-      case SDLK_SLASH :
-        // ?
-        k.sym = SDLK_QUESTION;
-        return k;
-      case SDLK_EQUALS :
-        // +
-        k.sym = SDLK_PLUS;
-        return k;
-      case SDLK_0 :
-        // )
-        k.sym = SDLK_RIGHTPAREN;
-        return k;
-      case SDLK_1 :
-        // !
-        k.sym = SDLK_EXCLAIM;
-        return k;
-      case SDLK_2 :
-        // @
-        k.sym = SDLK_AT;
-        return k;
-      case SDLK_3 :
-        // #
-        k.sym = SDLK_HASH;
-        return k;
-      case SDLK_4 :
-        // $
-        k.sym = SDLK_DOLLAR;
-        return k;
-      case SDLK_5 :
-        // %
-        k.sym = SDLK_PERCENT;
-        return k;
-      case SDLK_6 :
-        // ^
-        k.sym = SDLK_CARET;
-        return k;
-      case SDLK_7 :
-        // &
-        k.sym = SDLK_AMPERSAND;
-        return k;
-      case SDLK_8 :
-        // *
-        k.sym = SDLK_ASTERISK;
-        return k;
-      case SDLK_9 :
-        // (
-        k.sym = SDLK_LEFTPAREN;
-        return k;
-      case SDLK_SEMICOLON :
-        // :
-        k.sym = SDLK_COLON;
-        return k;
-      case SDLK_LEFTBRACKET :
-        // {
-        k.sym = SDLK_LEFTBRACKET;
-        return k;
-      case SDLK_BACKSLASH :
-        // |
-        k.sym = SDLK_KP_VERTICALBAR;
-        return k;
-      case SDLK_RIGHTBRACKET :
-        // }
-        k.sym = SDLK_RIGHTBRACKET;
-        return k;
-      case SDLK_HASH :
-        // ~
-        //
-        // Not sure about this one for tilde in US and UK keyboards
-        //
-        k.sym = SDLK_BACKQUOTE;
-        return k;
-    }
-  }
-  return k_in;
-}
-
 [[nodiscard]] auto sdlk_eq(const SDL_Keysym &a, const SDL_Keysym &b) -> bool
 {
-  auto k1 = sdlk_normalize(a);
-  auto k2 = sdlk_normalize(b);
-
-  if (compiler_unused) {
-    topcon("%s %s %d A [%s] B [%s]\n", __FILE__, __FUNCTION__, __LINE__, to_plain_text_string(a).c_str(), to_plain_text_string(b).c_str());
-  }
+  auto k1 = a;
+  auto k2 = b;
 
   //
   // So either shift key works
@@ -377,6 +278,27 @@
   //
   k1.mod &= ~KMOD_NUM;
   k2.mod &= ~KMOD_NUM;
+
+  if (compiler_unused) {
+    auto k1_scan_name = std::string(SDL_GetScancodeName(k1.scancode));
+    auto k2_scan_name = std::string(SDL_GetScancodeName(k2.scancode));
+    auto k1_sym_name  = std::string(SDL_GetKeyName(k1.sym));
+    auto k2_sym_name  = std::string(SDL_GetKeyName(k2.sym));
+
+    topcon("A [ch:'%s' sym:'%s'/%d scan:'%s'/%d mod:%d] B [ch:'%s' sym:'%s'/%d scan:'%s'/%d mod:%d]\n",
+           to_plain_text_string(k1).c_str(), //
+           k1_sym_name.c_str(),
+           k1.sym,                           //
+           k1_scan_name.c_str(),             //
+           k1.scancode,                      //
+           k1.mod,                           //
+           to_plain_text_string(k2).c_str(), //
+           k2_sym_name.c_str(),
+           k2.sym,               //
+           k2_scan_name.c_str(), //
+           k2.scancode,          //
+           k2.mod);
+  }
 
   return (k1.sym == k2.sym) && (k1.mod == k2.mod);
 }

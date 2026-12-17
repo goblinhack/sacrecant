@@ -303,7 +303,9 @@ static void __attribute__((noinline)) sdl_event_keyup(Gamep g, SDL_Keysym *key)
     DBG("SDL: Keyboard: Grabbed 0x%08" PRIX32 " = %s / %s", key->sym, to_plain_text_string(*key).c_str(), SDL_GetScancodeName(key->scancode));
 
     g_grab_next_key = false;
-    sdl.grabbed_key = sdlk_normalize(*key);
+
+    sdl.grabbed_key = *key;
+
     if (sdl.on_sdl_key_grab != nullptr) {
       ((void) sound_play(g, "keypress"));
       (*sdl.on_sdl_key_grab)(g, sdl.grabbed_key);

@@ -1938,7 +1938,7 @@ void wid_cfg_help_select(Gamep g)
     wid_set_on_mouse_down(w, wid_cfg_key_learn);
     wid_set_pos(w, tl, br);
     wid_set_text_lhs(w);
-    wid_set_text(w, "Inventory");
+    wid_set_text(w, "Learn");
   }
   {
     TRACE();

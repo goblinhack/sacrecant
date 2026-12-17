@@ -501,60 +501,104 @@ void Config::reset()
   tiles_visible_across   = MAP_TILES_ACROSS_DEF;
   tiles_visible_down     = MAP_TILES_DOWN_DEF;
 
-  key_ascend.sym       = SDLK_LESS;
-  key_console.sym      = SDLK_BACKQUOTE;
-  key_descend.sym      = SDLK_GREATER;
-  key_help.sym         = SDLK_h;
-  key_inventory.sym    = SDLK_i;
-  key_learn.sym        = SDLK_l;
-  key_cast.sym         = SDLK_c;
-  key_fire.sym         = SDLK_SPACE;
-  key_jump.sym         = SDLK_j;
-  key_throw.sym        = SDLK_t;
-  key_abort.sym        = SDLK_ESCAPE;
-  key_load.sym         = SDLK_F1;
-  key_move_down.sym    = SDLK_s;
-  key_move_left.sym    = SDLK_a;
-  key_move_right.sym   = SDLK_d;
-  key_move_up.sym      = SDLK_w;
-  key_quit.sym         = SDLK_q;
-  key_save.sym         = SDLK_F12;
-  key_screenshot.sym   = SDLK_F10;
-  key_wait.sym         = SDLK_PERIOD;
-  key_zoom_in.sym      = SDLK_z;
-  key_zoom_toggle.sym  = SDLK_z;
-  key_zoom_toggle.mod  = KMOD_SHIFT;
-  key_ascii_toggle.sym = SDLK_AT;
-  key_spell1.sym       = SDLK_1;
-  key_spell2.sym       = SDLK_2;
-  key_spell3.sym       = SDLK_3;
-  key_spell4.sym       = SDLK_4;
-  key_spell5.sym       = SDLK_5;
-  key_spell6.sym       = SDLK_6;
-  key_spell7.sym       = SDLK_7;
-  key_spell8.sym       = SDLK_8;
-  key_spell9.sym       = SDLK_9;
-  key_spell10.sym      = SDLK_0;
-  key_spell11.sym      = SDLK_1;
-  key_spell11.mod      = KMOD_SHIFT;
-  key_spell12.sym      = SDLK_2;
-  key_spell12.mod      = KMOD_SHIFT;
-  key_spell13.sym      = SDLK_3;
-  key_spell13.mod      = KMOD_SHIFT;
-  key_spell14.sym      = SDLK_4;
-  key_spell14.mod      = KMOD_SHIFT;
-  key_spell15.sym      = SDLK_5;
-  key_spell15.mod      = KMOD_SHIFT;
-  key_spell16.sym      = SDLK_6;
-  key_spell16.mod      = KMOD_SHIFT;
-  key_spell17.sym      = SDLK_7;
-  key_spell17.mod      = KMOD_SHIFT;
-  key_spell18.sym      = SDLK_8;
-  key_spell18.mod      = KMOD_SHIFT;
-  key_spell19.sym      = SDLK_9;
-  key_spell19.mod      = KMOD_SHIFT;
-  key_spell20.sym      = SDLK_0;
-  key_spell20.mod      = KMOD_SHIFT;
+  key_ascend.sym = SDLK_COMMA;
+  key_ascend.mod = KMOD_SHIFT;
+
+  key_descend.sym = SDLK_PERIOD;
+  key_descend.mod = KMOD_SHIFT;
+
+  key_wait.sym = SDLK_PERIOD;
+
+  key_console.sym = SDLK_BACKQUOTE;
+
+  key_help.sym = SDLK_h;
+
+  key_inventory.sym = SDLK_i;
+
+  key_learn.sym = SDLK_l;
+
+  key_cast.sym = SDLK_c;
+
+  key_fire.sym = SDLK_SPACE;
+
+  key_jump.sym = SDLK_j;
+
+  key_throw.sym = SDLK_t;
+
+  key_abort.sym = SDLK_ESCAPE;
+
+  key_load.sym = SDLK_F1;
+
+  key_move_down.sym = SDLK_s;
+
+  key_move_left.sym = SDLK_a;
+
+  key_move_right.sym = SDLK_d;
+
+  key_move_up.sym = SDLK_w;
+
+  key_quit.sym = SDLK_q;
+
+  key_save.sym = SDLK_F12;
+
+  key_screenshot.sym = SDLK_F10;
+
+  key_zoom_in.sym = SDLK_z;
+
+  key_zoom_toggle.sym = SDLK_z;
+  key_zoom_toggle.mod = KMOD_SHIFT;
+
+  key_ascii_toggle.sym = SDLK_TAB;
+
+  key_spell1.sym = SDLK_1;
+
+  key_spell2.sym = SDLK_2;
+
+  key_spell3.sym = SDLK_3;
+
+  key_spell4.sym = SDLK_4;
+
+  key_spell5.sym = SDLK_5;
+
+  key_spell6.sym = SDLK_6;
+
+  key_spell7.sym = SDLK_7;
+
+  key_spell8.sym = SDLK_8;
+
+  key_spell9.sym = SDLK_9;
+
+  key_spell10.sym = SDLK_0;
+
+  key_spell11.sym = SDLK_1;
+  key_spell11.mod = KMOD_SHIFT;
+
+  key_spell12.sym = SDLK_2;
+  key_spell12.mod = KMOD_SHIFT;
+
+  key_spell13.sym = SDLK_3;
+  key_spell13.mod = KMOD_SHIFT;
+
+  key_spell14.sym = SDLK_4;
+  key_spell14.mod = KMOD_SHIFT;
+
+  key_spell15.sym = SDLK_5;
+  key_spell15.mod = KMOD_SHIFT;
+
+  key_spell16.sym = SDLK_6;
+  key_spell16.mod = KMOD_SHIFT;
+
+  key_spell17.sym = SDLK_7;
+  key_spell17.mod = KMOD_SHIFT;
+
+  key_spell18.sym = SDLK_8;
+  key_spell18.mod = KMOD_SHIFT;
+
+  key_spell19.sym = SDLK_9;
+  key_spell19.mod = KMOD_SHIFT;
+
+  key_spell20.sym = SDLK_0;
+  key_spell20.mod = KMOD_SHIFT;
 
   music_volume = {MIX_MAX_VOLUME / 4};
   sdl_delay    = 1;
