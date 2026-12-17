@@ -950,21 +950,28 @@ void game_save_config(Gamep g)
 #endif
 }
 
+[[nodiscard]] auto game_popups_ptr_get(Gamep g) -> std::array< std::array< GamePopups, MAP_HEIGHT >, MAP_WIDTH > *
+{
+  TRACE_DEBUG();
+
+  return &g->popups;
+}
+
 [[nodiscard]] auto game_popups_get(Gamep g, int x, int y) -> std::list< GamePopup * > *
 {
-  TRACE();
+  TRACE_DEBUG();
   return &g->popups[ x ][ y ].all;
 }
 
 void game_popups_set(Gamep g, int x, int y, std::list< GamePopup * > &l)
 {
-  TRACE();
+  TRACE_DEBUG();
   g->popups[ x ][ y ].all = l;
 }
 
 [[nodiscard]] auto game_popups_present(Gamep g, int x, int y) -> bool
 {
-  TRACE();
+  TRACE_DEBUG();
   return ! g->popups[ x ][ y ].all.empty();
 }
 

@@ -1493,8 +1493,8 @@ void thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me)
   auto start = game_time_ms();
   thing_monst_event_loop(g, v, l, me);
   auto end = game_time_ms();
-  if ((end - start) != 0) {
-    THING_DBG(g, v, l, me, "event loop took %u ms", end - start);
+  if ((end - start) > 1) {
+    thing_con(g, v, l, me, "event loop took %u ms", end - start);
   }
 }
 

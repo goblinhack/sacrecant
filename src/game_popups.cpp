@@ -92,9 +92,12 @@ void game_popups_age(Gamep g)
     return;
   }
 
+  const auto present = game_popups_ptr_get(g);
+
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
-      if (! game_popups_present(g, x, y)) {
+
+      if ((*present)[ x ][ y ].all.empty()) {
         continue;
       }
 
@@ -124,9 +127,12 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
     return;
   }
 
+  const auto present = game_popups_ptr_get(g);
+
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
-      if (! game_popups_present(g, x, y)) {
+
+      if ((*present)[ x ][ y ].all.empty()) {
         continue;
       }
 
@@ -222,11 +228,18 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         //
         // Disable outlines when zoomed out
         //
-        if (! game_map_zoom_is_full_map_visible(g)) {
-          blit_init();
-          thing_blit_text(g, v, l, tl, br, text, bg, true /* outline */);
-          blit_flush();
+#ifndef WEB_BUILD
+        //
+        // Too slow and doesn't add a lot. It's especially slow in the web build.
+        //
+        if (compiler_unused) {
+          if (! game_map_zoom_is_full_map_visible(g)) {
+            blit_init();
+            thing_blit_text(g, v, l, tl, br, text, bg, true /* outline */);
+            blit_flush();
+          }
         }
+#endif
 
         blit_init();
         thing_blit_text(g, v, l, tl, br, text, fg, false /* outline */);
@@ -252,9 +265,12 @@ void game_popups_clear(Gamep g)
     return;
   }
 
+  const auto present = game_popups_ptr_get(g);
+
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
-      if (! game_popups_present(g, x, y)) {
+
+      if ((*present)[ x ][ y ].all.empty()) {
         continue;
       }
 

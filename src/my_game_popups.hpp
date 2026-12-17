@@ -7,7 +7,9 @@
 
 #include "my_color.hpp"
 #include "my_color_defs.hpp"
+#include "my_game_defs.hpp"
 
+#include <array>
 #include <list>
 #include <string>
 
@@ -45,6 +47,7 @@ auto               game_popups_age(Gamep g) -> void;
 auto               game_popups_clear(Gamep g) -> void;
 auto               game_popups_display(Gamep g, Levelsp v, Levelp l) -> void;
 
+[[nodiscard]] auto game_popups_ptr_get(Gamep g) -> std::array< std::array< GamePopups, MAP_HEIGHT >, MAP_WIDTH > *;
 [[nodiscard]] auto game_popups_get(Gamep g, int x, int y) -> std::list< GamePopup * > *;
 auto               game_popups_set(Gamep g, int x, int y, std::list< GamePopup * > &l) -> void;
 

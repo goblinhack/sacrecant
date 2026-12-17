@@ -147,7 +147,7 @@ enum {
   //
   // How hard to try to find a target
   //
-  THING_MONST_AI_TRIES = 2,
+  THING_MONST_AI_TRIES = 10,
 #else
   //
   // How hard to try to find a target
@@ -202,20 +202,15 @@ enum {
   //
   THING_BEAM_WEAPON_TILES_MAX = 16,
 
-  POPUP_DURATION_MS          = 1000,
+  POPUP_DURATION_MS          = 750,
   POPUP_DURATION_TILE_HEIGHT = 3,
   POPUP_TEXT_SCALE_ACROSS    = 3,
 
-//
-// Number of light rays the player casts
-//
-#ifdef WEB_BUILD
+  //
+  // Number of light rays the player casts
+  //
   LIGHT_MAX_RAYS_MAX = 180,
-#else
-  LIGHT_MAX_RAYS_MAX = 360,
-#endif
-
-  LEVEL_TEST_MAX = 1000,
+  LEVEL_TEST_MAX     = 1000,
 
   //
   // This is the level selection grid
