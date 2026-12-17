@@ -12,11 +12,12 @@
 #include "my_gl.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_tile.hpp"
 #include "my_types.hpp"
 #include "my_ui.hpp"
-#include <SDL_video.h>
+
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

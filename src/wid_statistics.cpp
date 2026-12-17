@@ -23,8 +23,6 @@
 #include "my_wid_text_box.hpp"
 #include "my_wids.hpp"
 
-#include <SDL_keyboard.h>
-#include <SDL_keycode.h>
 #include <cstdint>
 
 static WidPopup *wid_statistics_popup;

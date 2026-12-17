@@ -2,24 +2,12 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_sdl_compat.hpp"
-#include <SDL_events.h>
-#include <SDL_joystick.h>
-#include <SDL_keyboard.h>
-#include <SDL_keycode.h>
-#include <SDL_mouse.h>
-#include <SDL_scancode.h>
-#include <SDL_video.h>
-#include <algorithm>
-#include <cinttypes>
-#include <cstdint>
-#include <cstring>
-
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_ptrcheck.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
@@ -30,6 +18,11 @@
 #include "my_ui.hpp"
 #include "my_wid.hpp"
 #include "my_wid_class.hpp"
+
+#include <algorithm>
+#include <cinttypes>
+#include <cstdint>
+#include <cstring>
 
 static struct SDL_Keysym last_key_pressed;
 

@@ -11,17 +11,12 @@
 #include "my_main.hpp"
 #include "my_pixel.hpp"
 #include "my_ptrcheck.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_string.hpp"
 #include "my_tex.hpp"
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
-#include "my_sdl_compat.hpp"
-
-#include <SDL_endian.h>
-#include <SDL_error.h>
-#include <SDL_pixels.h>
-#include <SDL_surface.h>
 #include <cstdint>
 #include <cstring>
 #include <string>

@@ -8,6 +8,7 @@
 #include "my_gl.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_time.hpp"
@@ -16,14 +17,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include "my_sdl_compat.hpp"
-#include <SDL.h>
-#include <SDL_error.h>
-#include <SDL_gamecontroller.h>
-#include <SDL_haptic.h>
-#include <SDL_joystick.h>
-#include <SDL_version.h>
-#include <SDL_video.h>
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

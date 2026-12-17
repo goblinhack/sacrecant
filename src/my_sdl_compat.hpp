@@ -1342,8 +1342,9 @@ static inline auto sdl_compat_create_window(const char *title, int w, int h, uin
 }
 
 //
-// SDL2 took the SDL_WINDOW_FULLSCREEN or SDL_WINDOW_FULLSCREEN_DESKTOP flag, or zero. SDL3 takes a bool and
-// both of the SDL2 flags are the same thing; fullscreen at the desktop resolution.
+// SDL2 took the SDL_WINDOW_FULLSCREEN or SDL_WINDOW_FULLSCREEN_DESKTOP flag, or zero.
+//
+// SDL3 takes a bool and both of the SDL2 flags are the same thing; fullscreen at the desktop resolution.
 //
 static inline void sdl_compat_set_window_fullscreen(SDL_Window *window, uint64_t flags) { SDL_SetWindowFullscreen(window, flags != 0); }
 
@@ -1368,7 +1369,25 @@ static inline auto sdl_compat_convert_surface(SDL_Surface *surface, SDL_PixelFor
 #else // SDL2
 
 #include <SDL.h>
+#include <SDL_endian.h>
+#include <SDL_error.h>
+#include <SDL_events.h>
+#include <SDL_gamecontroller.h>
+#include <SDL_haptic.h>
+#include <SDL_joystick.h>
+#include <SDL_keyboard.h>
+#include <SDL_keycode.h>
+#include <SDL_log.h>
+#include <SDL_messagebox.h>
 #include <SDL_mixer.h>
+#include <SDL_mouse.h>
+#include <SDL_pixels.h>
+#include <SDL_rwops.h>
+#include <SDL_scancode.h>
+#include <SDL_surface.h>
+#include <SDL_timer.h>
+#include <SDL_version.h>
+#include <SDL_video.h>
 
 #define SDL_SURFACE_BYTES_PER_PIXEL(_s_) ((_s_)->format->BytesPerPixel)
 #define SDL_SURFACE_FORMAT(_s_)          ((_s_)->format->format)

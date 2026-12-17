@@ -32,10 +32,6 @@
 #include "my_wid_class.hpp"
 #include "my_wids.hpp"
 
-#include <SDL_keyboard.h>
-#include <SDL_keycode.h>
-#include <SDL_mouse.h>
-#include <SDL_version.h>
 #include <array>
 #include <cstdarg>
 #include <cstddef>
@@ -1066,7 +1062,7 @@ static void wid_set_scissors(int tlx, int tly, int brx, int bry)
     case SDLK_QUOTEDBL :     return '"';
     case SDLK_HASH :         return '#';
     case SDLK_DOLLAR :       return '$';
-    case SDLK_AMPERSAND :    return '%';
+    case SDLK_AMPERSAND :    return '&';
     case SDLK_QUOTE :        return '\'';
     case SDLK_LEFTPAREN :    return '(';
     case SDLK_RIGHTPAREN :   return ')';
@@ -1126,74 +1122,61 @@ static void wid_set_scissors(int tlx, int tly, int brx, int bry)
     case SDLK_y :            return 'y';
     case SDLK_z :            return 'z';
     case SDLK_DELETE :       return '';
-#if SDL_MAJOR_VERSION == 1 // {
-    case SDLK_KP0 : return '0';
-    case SDLK_KP1 : return '1';
-    case SDLK_KP2 : return '2';
-    case SDLK_KP3 : return '3';
-    case SDLK_KP4 : return '4';
-    case SDLK_KP5 : return '5';
-    case SDLK_KP6 : return '6';
-    case SDLK_KP7 : return '7';
-    case SDLK_KP8 : return '8';
-    case SDLK_KP9 : return '9';
-#else
-    case SDLK_KP_0 : return '0';
-    case SDLK_KP_1 : return '1';
-    case SDLK_KP_2 : return '2';
-    case SDLK_KP_3 : return '3';
-    case SDLK_KP_4 : return '4';
-    case SDLK_KP_5 : return '5';
-    case SDLK_KP_6 : return '6';
-    case SDLK_KP_7 : return '7';
-    case SDLK_KP_8 : return '8';
-    case SDLK_KP_9 : return '9';
-#endif // }
-    case SDLK_KP_PERIOD :   return '.';
-    case SDLK_KP_DIVIDE :   return '/';
-    case SDLK_KP_MULTIPLY : return '*';
-    case SDLK_KP_MINUS :    return '-';
-    case SDLK_KP_PLUS :     return '+';
-    case SDLK_KP_ENTER :    return '\0';
-    case SDLK_KP_EQUALS :   return '=';
-    case SDLK_UP :          return '\0';
-    case SDLK_DOWN :        return '\0';
-    case SDLK_RIGHT :       return '\0';
-    case SDLK_LEFT :        return '\0';
-    case SDLK_INSERT :      return '\0';
-    case SDLK_HOME :        return '\0';
-    case SDLK_END :         return '\0';
-    case SDLK_PAGEUP :      return '\0';
-    case SDLK_PAGEDOWN :    return '\0';
-    case SDLK_F1 :          return '\0';
-    case SDLK_F2 :          return '\0';
-    case SDLK_F3 :          return '\0';
-    case SDLK_F4 :          return '\0';
-    case SDLK_F5 :          return '\0';
-    case SDLK_F6 :          return '\0';
-    case SDLK_F7 :          return '\0';
-    case SDLK_F8 :          return '\0';
-    case SDLK_F9 :          return '\0';
-    case SDLK_F10 :         return '\0';
-    case SDLK_F11 :         return '\0';
-    case SDLK_F12 :         return '\0';
-    case SDLK_F13 :         return '\0';
-    case SDLK_F14 :         return '\0';
-    case SDLK_F15 :         return '\0';
-    case SDLK_CAPSLOCK :    return '\0';
-    case SDLK_RSHIFT :      return '\0';
-    case SDLK_LSHIFT :      return '\0';
-    case SDLK_RCTRL :       return '\0';
-    case SDLK_LCTRL :       return '\0';
-    case SDLK_RALT :        return '\0';
-    case SDLK_LALT :        return '\0';
-    case SDLK_MODE :        return '\0';
-    case SDLK_HELP :        return '!';
-    case SDLK_SYSREQ :      return '\0';
-    case SDLK_MENU :        return '\0';
-    case SDLK_POWER :       return '\0';
-    case SDLK_UNDO :        return '\0';
-    default :               return '\0';
+    case SDLK_KP_0 :         return '0';
+    case SDLK_KP_1 :         return '1';
+    case SDLK_KP_2 :         return '2';
+    case SDLK_KP_3 :         return '3';
+    case SDLK_KP_4 :         return '4';
+    case SDLK_KP_5 :         return '5';
+    case SDLK_KP_6 :         return '6';
+    case SDLK_KP_7 :         return '7';
+    case SDLK_KP_8 :         return '8';
+    case SDLK_KP_9 :         return '9';
+    case SDLK_KP_PERIOD :    return '.';
+    case SDLK_KP_DIVIDE :    return '/';
+    case SDLK_KP_MULTIPLY :  return '*';
+    case SDLK_KP_MINUS :     return '-';
+    case SDLK_KP_PLUS :      return '+';
+    case SDLK_KP_ENTER :     return '\0';
+    case SDLK_KP_EQUALS :    return '=';
+    case SDLK_UP :           return '\0';
+    case SDLK_DOWN :         return '\0';
+    case SDLK_RIGHT :        return '\0';
+    case SDLK_LEFT :         return '\0';
+    case SDLK_INSERT :       return '\0';
+    case SDLK_HOME :         return '\0';
+    case SDLK_END :          return '\0';
+    case SDLK_PAGEUP :       return '\0';
+    case SDLK_PAGEDOWN :     return '\0';
+    case SDLK_F1 :           return '\0';
+    case SDLK_F2 :           return '\0';
+    case SDLK_F3 :           return '\0';
+    case SDLK_F4 :           return '\0';
+    case SDLK_F5 :           return '\0';
+    case SDLK_F6 :           return '\0';
+    case SDLK_F7 :           return '\0';
+    case SDLK_F8 :           return '\0';
+    case SDLK_F9 :           return '\0';
+    case SDLK_F10 :          return '\0';
+    case SDLK_F11 :          return '\0';
+    case SDLK_F12 :          return '\0';
+    case SDLK_F13 :          return '\0';
+    case SDLK_F14 :          return '\0';
+    case SDLK_F15 :          return '\0';
+    case SDLK_CAPSLOCK :     return '\0';
+    case SDLK_RSHIFT :       return '\0';
+    case SDLK_LSHIFT :       return '\0';
+    case SDLK_RCTRL :        return '\0';
+    case SDLK_LCTRL :        return '\0';
+    case SDLK_RALT :         return '\0';
+    case SDLK_LALT :         return '\0';
+    case SDLK_MODE :         return '\0';
+    case SDLK_HELP :         return '!';
+    case SDLK_SYSREQ :       return '\0';
+    case SDLK_MENU :         return '\0';
+    case SDLK_POWER :        return '\0';
+    case SDLK_UNDO :         return '\0';
+    default :                return '\0';
   }
   return '\0';
 }

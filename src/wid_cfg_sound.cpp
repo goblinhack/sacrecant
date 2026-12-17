@@ -2,12 +2,6 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include <SDL_keyboard.h>
-#include <SDL_keycode.h>
-#include <SDL_mixer.h>
-#include <cstdint>
-#include <string>
-
 #include "my_ascii.hpp"
 #include "my_callstack.hpp"
 #include "my_game.hpp"
@@ -21,6 +15,9 @@
 #include "my_wid.hpp"
 #include "my_wid_popup.hpp"
 #include "my_wids.hpp"
+
+#include <cstdint>
+#include <string>
 
 static WidPopup *wid_cfg_sound_window;
 static bool      local_g_config_changed;

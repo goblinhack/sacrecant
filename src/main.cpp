@@ -18,6 +18,7 @@
 #include "my_music.hpp"
 #include "my_ramdisk.hpp"
 #include "my_random_name.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_test.hpp"
@@ -29,8 +30,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <SDL_events.h>
-#include <SDL_video.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>

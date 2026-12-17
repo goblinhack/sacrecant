@@ -2,7 +2,6 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include <SDL_mouse.h>
 #include <cstdint>
 #include <ranges>
 #include <vector>
