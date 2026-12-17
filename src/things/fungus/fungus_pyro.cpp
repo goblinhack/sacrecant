@@ -106,7 +106,6 @@ static bool tp_fungus_pyro_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, Th
   tp_distance_light_penetration_pixels_set(tp, TILE_WIDTH / 2);
   tp_flag_set(tp, is_able_to_fall);
   tp_flag_set(tp, is_always_hit);
-  tp_flag_set(tp, is_attackable_by_monst);
   tp_flag_set(tp, is_attackable_by_player);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);
   tp_flag_set(tp, is_blit_if_has_seen);

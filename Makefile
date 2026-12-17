@@ -18,6 +18,7 @@ FORMAT_DIRS=$(DIRS) \
 		src/things/effect \
 		src/things/environ \
 		src/things/food \
+		src/things/fungus \
 		src/things/internal \
 		src/things/internal/cursor \
 		src/things/internal/levels \

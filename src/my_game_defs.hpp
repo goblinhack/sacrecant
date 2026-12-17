@@ -70,7 +70,7 @@ enum {
   THING_ENTROPY_BITS            = 10,
 
   //
-  // Mouse scolling speed
+  // Mouse scrolling speed
   //
   MAP_SCROLL_SPEED = 50,
 
