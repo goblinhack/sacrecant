@@ -21,8 +21,6 @@
 #include "my_wid_popup.hpp"
 #include "my_wids.hpp"
 
-#include <SDL_keyboard.h>
-#include <SDL_keycode.h>
 #include <cmath>
 #include <cstdint>
 #include <initializer_list>

@@ -19,13 +19,6 @@
 #include "my_wid.hpp"
 #include "my_wid_class.hpp"
 
-#include <SDL_events.h>
-#include <SDL_joystick.h>
-#include <SDL_keyboard.h>
-#include <SDL_keycode.h>
-#include <SDL_mouse.h>
-#include <SDL_scancode.h>
-#include <SDL_video.h>
 #include <algorithm>
 #include <cinttypes>
 #include <cstdint>

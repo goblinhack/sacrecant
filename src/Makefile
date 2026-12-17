@@ -173,6 +173,7 @@ tidy:
 	$(SCRIPT_DIR)/splat "level_is_\([a-z0-9_]*\)(g, v, l, p) != nullptr" "level_is_\1_bool(g, v, l, p)" "*pp" do
 	$(SCRIPT_DIR)/splat "empty() != 0u" "empty()" "*pp" do
 	$(SCRIPT_DIR)/splat "level_is_\([a-z0-9_]*\)(g, v, l, \(.*\)) != nullptr" "level_is_\1_bool(g, v, l, \2)" "*pp" do
+	$(SCRIPT_DIR)/splat-del "include.*SDL" "*cpp" do 
 	@echo "Done"
 
 .PHONY: format tidy

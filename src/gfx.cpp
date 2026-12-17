@@ -17,7 +17,6 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
-#include <SDL_video.h>
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

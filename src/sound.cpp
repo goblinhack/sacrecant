@@ -13,9 +13,6 @@
 #include "my_thing.hpp"
 #include "my_types.hpp"
 
-#include <SDL_error.h>
-#include <SDL_mixer.h>
-#include <SDL_rwops.h>
 #include <array>
 #include <cmath>
 #include <cstdint>

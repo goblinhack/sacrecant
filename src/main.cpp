@@ -29,8 +29,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <SDL_events.h>
-#include <SDL_video.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>

@@ -18,8 +18,6 @@
 #include "my_wid_keyboard.hpp"
 #include "my_wids.hpp"
 
-#include <SDL_keyboard.h>
-#include <SDL_keycode.h>
 #include <cstddef>
 #include <cstdint>
 #include <string>

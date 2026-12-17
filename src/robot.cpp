@@ -20,9 +20,6 @@
 #include "my_types.hpp"
 #include "my_wids.hpp"
 
-#include <SDL_events.h>
-#include <SDL_keyboard.h>
-#include <SDL_keycode.h>
 #include <cmath>
 #include <cstdlib>
 #include <initializer_list>

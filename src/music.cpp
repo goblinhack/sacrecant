@@ -12,9 +12,6 @@
 #include "my_ptrcheck.hpp"
 #include "my_types.hpp"
 
-#include <SDL_error.h>
-#include <SDL_mixer.h>
-#include <SDL_rwops.h>
 #include <cmath>
 #include <cstdint>
 #include <map>
