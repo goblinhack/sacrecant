@@ -219,7 +219,7 @@ static void tp_pot_incin_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
 
   for (auto frame = 0; frame < 2; frame++) {
     auto *tile = tile_find_mand(name + std::string(".") + std::to_string(frame));
-    tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
 
     tile_ascii_bg_color_set(tile, RED);

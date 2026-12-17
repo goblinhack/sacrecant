@@ -173,7 +173,7 @@ static bool tp_copious_chest_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, 
 
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".closed.") + std::to_string(frame));
-    tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
 
     tile_ascii_bg_color_set(tile, DARKRED);
@@ -186,7 +186,7 @@ static bool tp_copious_chest_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, 
 
   for (auto frame = 0; frame < 1; frame++) {
     auto *tile = tile_find_mand(name + std::string(".open.") + std::to_string(frame));
-    tile_size_set(tile, TILE_WIDTH, TILE_HEIGHT);
+    tile_size_set(tile, OUTLINE_TILE_WIDTH, OUTLINE_TILE_HEIGHT);
     tile_delay_ms_set(tile, delay);
 
     tile_ascii_bg_color_set(tile, DARKRED);
