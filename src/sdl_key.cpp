@@ -54,13 +54,15 @@
   std::string out;
 
   if (k.mod == KMOD_SHIFT) {
-    out += static_cast< unsigned char >(FONT_CHAR_SHIFT);
+    out = static_cast< unsigned char >(FONT_CHAR_SHIFT);
   } else {
     if ((k.mod & KMOD_LSHIFT) != 0) {
-      out += "<L-shift> ";
+      out = "L-";
+      out += static_cast< unsigned char >(FONT_CHAR_SHIFT);
     }
     if ((k.mod & KMOD_RSHIFT) != 0) {
-      out += "<R-shift> ";
+      out = "R-";
+      out += static_cast< unsigned char >(FONT_CHAR_SHIFT);
     }
   }
 
