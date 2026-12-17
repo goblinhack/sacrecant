@@ -2345,7 +2345,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   }
 
   if (! got_one) {
-    parent->log(g, UI_IMPORTANT_FMT_STR "- Melee invulnerable only", TEXT_FORMAT_LHS);
+    parent->log(g, UI_IMPORTANT_FMT_STR "- Melee vulnerable only", TEXT_FORMAT_LHS);
     return true;
   }
 
