@@ -861,6 +861,23 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
 
   auto *tp = thing_tp(me);
 
+  Thingp player   = thing_player(g);
+  Thingp attacker = nullptr;
+  Thingp target   = me;
+  if (e.source != nullptr) {
+    attacker = thing_get_attacker(g, v, l, e.source);
+    if (attacker == nullptr) {
+      attacker = e.source;
+    }
+  }
+
+  if (e.source) {
+    THING_DBG(g, v, l, e.source, "current attacker");
+    if (attacker != nullptr) {
+      THING_DBG(g, v, l, attacker, "real attacker");
+    }
+  }
+
   //
   // Indestructible?
   //
@@ -889,7 +906,13 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
   if (thing_is_immune_to(g, v, l, me, e.event_type)) {
     THING_DBG(g, v, l, me, "%s: no damage as immune", to_string(g, v, l, e).c_str());
     if (thing_is_player(me)) {
-      topcon(UI_GOOD_FMT_STR "You take no damage from the %s." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
+      if ((e.source != nullptr) && (player == thing_owner(g, v, l, e.source))) {
+        //
+        // Quiet messages from your own burning items
+        //
+      } else {
+        topcon(UI_GOOD_FMT_STR "You take no damage from the %s." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
+      }
     }
     THING_DBG(g, v, l, me, "%s: attack blocked, no damage due to immune", to_string(g, v, l, e).c_str());
     return;
@@ -899,7 +922,11 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
   // Prone and resistant at the same time?
   //
   if (thing_is_prone_to(g, v, l, me, e.event_type) && thing_is_resistant_to(g, v, l, me, e.event_type)) {
-    if (thing_is_player(me)) {
+    if ((e.source != nullptr) && (player == thing_owner(g, v, l, e.source))) {
+      //
+      // Quiet messages from your own burning items
+      //
+    } else {
       topcon(UI_GOOD_FMT_STR "You take no damage from the %s." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
     }
     THING_DBG(g, v, l, me, "%s: attack blocked, no damage due to prone and resistant", to_string(g, v, l, e).c_str());
@@ -927,7 +954,13 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
 
     if (e.damage <= 0) {
       if (thing_is_player(me)) {
-        topcon(UI_GOOD_FMT_STR "You take no damage from the %s." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
+        if ((e.source != nullptr) && (player == thing_owner(g, v, l, e.source))) {
+          //
+          // Quiet messages from your own burning items
+          //
+        } else {
+          topcon(UI_GOOD_FMT_STR "You take no damage from the %s." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
+        }
       }
       THING_DBG(g, v, l, me, "%s: attack blocked, no damage due to resistant", to_string(g, v, l, e).c_str());
       return;
@@ -941,19 +974,7 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
   //
   // Who attacked?
   //
-  Thingp attacker = nullptr;
-  Thingp target   = me;
   if (e.source != nullptr) {
-    attacker = thing_get_attacker(g, v, l, e.source);
-    if (attacker == nullptr) {
-      attacker = e.source;
-    }
-
-    THING_DBG(g, v, l, e.source, "current attacker");
-    if (attacker != nullptr) {
-      THING_DBG(g, v, l, attacker, "real attacker");
-    }
-
     //
     // Thing callback for the current attacker
     //

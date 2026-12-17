@@ -28,7 +28,7 @@ static void level_log_(Gamep g, Levelsp v, Levelp l, const char *fmt, va_list ar
   get_timestamp(buf, MAXLONGSTR);
 
   len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, MAXLONGSTR - len, "[%-60s]: %*s", to_string(g, v, l).c_str(), g_callframes_indent, "");
+  snprintf(buf + len, MAXLONGSTR - len, "[%-70s]: %*s", to_string(g, v, l).c_str(), g_callframes_indent, "");
 
   len = static_cast< int >(strlen(buf));
   vsnprintf(buf + len, MAXLONGSTR - len, fmt, args);

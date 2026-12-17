@@ -149,6 +149,8 @@
     auto det = out + name;
     if (det.size() <= UI_RIGHTBAR_WIDTH) {
       out = det;
+    } else {
+      out = out + tp_name_short(tp);
     }
   }
 

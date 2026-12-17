@@ -36,7 +36,8 @@ static auto tp_staff_energy_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) 
 
 static void tp_staff_energy_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
-  TRACE();
+  THING_DBG(g, v, l, me, "on death, explode");
+  TRACE_INDENT();
 
   const std::initializer_list< bpoint > points = {
       bpoint(-1, -1), bpoint(1, -1), bpoint(0, -1), bpoint(-1, 0), bpoint(1, 0), bpoint(0, 0), bpoint(-1, 1), bpoint(1, 1), bpoint(0, 1),
@@ -46,9 +47,13 @@ static void tp_staff_energy_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp
 
   for (auto delta : points) {
     auto p = at + delta;
+    THING_DBG(g, v, l, me, "on death, explode %d,%d", p.x, p.y);
     if (! is_oob(p)) {
+      THING_DBG(g, v, l, me, "on death, explode %d,%d ok", p.x, p.y);
       if (level_is_obs_to_explosion(g, v, l, p) == nullptr) {
+        THING_DBG(g, v, l, me, "on death, explode %d,%d ok2", p.x, p.y);
         if (! level_is_explosion_bool(g, v, l, p)) {
+          THING_DBG(g, v, l, me, "on death, explode %d,%d ok3", p.x, p.y);
           (void) thing_spawn(g, v, l, tp_first(is_explosion), p);
         }
       }
@@ -71,7 +76,8 @@ static void tp_staff_energy_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp
 
 static void tp_staff_energy_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
 {
-  TRACE();
+  THING_DBG(g, v, l, me, "on death");
+  TRACE_INDENT();
 
   auto at = thing_at(g, v, l, me);
 

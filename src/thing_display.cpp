@@ -1263,6 +1263,13 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
           //
           // Reflections only in water. Not lava!
           //
+          if (level_is_lava_cached(g, v, l, p)) {
+            //
+            // No reflection
+            //
+            return;
+          }
+
           if (level_is_water_shallow_cached(g, v, l, p)) {
             fg.a /= 2;
             fg.r /= 2;

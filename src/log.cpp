@@ -72,7 +72,7 @@ void log_(const char *fmt, va_list args)
 
   IF_DEBUG
   {
-    snprintf(buf + len, MAXLONGSTR - len, "[%-60s]: %s%*s", "", "", g_callframes_indent, "");
+    snprintf(buf + len, MAXLONGSTR - len, "[%-70s]: %s%*s", "", "", g_callframes_indent, "");
     len = static_cast< int >(strlen(buf));
   }
 

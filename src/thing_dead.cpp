@@ -317,7 +317,7 @@ static void thing_killed_by_player(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
 //
 // The monster has been attacked by something else
 //
-static void thing_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
+static void thing_monst_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
 {
   TRACE();
 
@@ -362,6 +362,10 @@ static void thing_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
       by_attacker = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, e.source);
     } else {
       by_attacker = thing_name_long_the(g, v, l, e.source);
+    }
+
+    if (thing_is_player(e.source)) {
+      by_attacker = "you";
     }
 
     switch (e.event_type) {
@@ -481,6 +485,163 @@ static void thing_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
 }
 
 //
+// The item has been attacked by something else other than the player
+//
+static void thing_item_killed(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
+{
+  TRACE();
+
+  auto *player = thing_player(g);
+  if (player == nullptr) [[unlikely]] {
+    return;
+  }
+
+  if (thing_is_dead(me) || thing_is_corpse(me)) {
+    return;
+  }
+
+  if (! thing_on_same_level_as_player(g, v, me)) {
+    return;
+  }
+
+  auto at = thing_at(g, v, l, me);
+
+  if (! thing_vision_can_see_tile(g, v, l, player, at)) {
+    return;
+  }
+
+  auto the_thing = string_capitalize_first(thing_name_long_the(g, v, l, me));
+
+  std::string by_attacker;
+  if (e.source != nullptr) {
+    auto *fired_by = thing_missile_fired_by_get(g, v, l, e.source);
+    if (fired_by != nullptr) {
+      by_attacker = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, e.source);
+    } else {
+      by_attacker = thing_name_long_the(g, v, l, e.source);
+    }
+
+    if (thing_is_player(e.source)) {
+      by_attacker = "you";
+    }
+
+    switch (e.event_type) {
+      case THING_EVENT_THROWN : //
+        topcon("%s is thrown and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_SHOVED : //
+        topcon("%s is knocked over and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_CRUSH_DAMAGE : //
+        topcon("%s is crushed to death by %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_ENGULF_DAMAGE : //
+        topcon("%s is engulfed and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_POISON_DAMAGE : //
+        topcon("%s is killed by poison.", the_thing.c_str());
+        break;
+      case THING_EVENT_THROWN_DAMAGE : [[fallthrough]];
+      case THING_EVENT_SPELL_DAMAGE :  [[fallthrough]];
+      case THING_EVENT_MELEE_DAMAGE : //
+        topcon("%s is killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_WATER_DAMAGE : //
+        topcon("%s is killed with water damage from %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_GAS_DAMAGE : //
+        topcon("%s is choked to death from %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_EXPLOSION_DAMAGE : //
+        topcon("%s is killed with blast damage from %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_FIRE_DAMAGE : //
+        topcon("%s is incinerated by %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_ENERGY_DAMAGE : //
+        topcon("%s is blasted to bits by %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_EATEN : //
+        topcon("%s is eaten and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        break;
+      case THING_EVENT_CARRIED :          [[fallthrough]];
+      case THING_EVENT_USED :             [[fallthrough]];
+      case THING_EVENT_CARRIED_MERGED :   [[fallthrough]];
+      case THING_EVENT_OPEN :             [[fallthrough]];
+      case THING_EVENT_LEVITATED :        [[fallthrough]];
+      case THING_EVENT_NONE :             [[fallthrough]];
+      case THING_EVENT_GAME_OVER :        [[fallthrough]];
+      case THING_EVENT_FALL :             [[fallthrough]];
+      case THING_EVENT_LIFESPAN_EXPIRED : [[fallthrough]];
+      case THING_EVENT_MELT :             [[fallthrough]];
+      case THING_EVENT_USER_INITIATED :   [[fallthrough]];
+      case THING_EVENT_SPAWNED :          [[fallthrough]];
+      case THING_EVENT_FINI :             break;
+      case THING_EVENT_ENUM_MAX : //
+        ERR("unexpected event: %s", ThingEventType_to_string(e.event_type).c_str());
+        break;
+    }
+  } else {
+    switch (e.event_type) {
+      case THING_EVENT_THROWN : //
+        topcon("%s is thrown and killed.", the_thing.c_str());
+        break;
+      case THING_EVENT_SHOVED : //
+        topcon("%s is knocked over and killed.", the_thing.c_str());
+        break;
+      case THING_EVENT_CRUSH_DAMAGE : //
+        topcon("%s is crushed to death.", the_thing.c_str());
+        break;
+      case THING_EVENT_ENGULF_DAMAGE : //
+        topcon("%s is engulfed and killed.", the_thing.c_str());
+        break;
+      case THING_EVENT_POISON_DAMAGE : //
+        topcon("%s is killed by poison.", the_thing.c_str());
+        break;
+      case THING_EVENT_THROWN_DAMAGE : [[fallthrough]];
+      case THING_EVENT_SPELL_DAMAGE :  [[fallthrough]];
+      case THING_EVENT_MELEE_DAMAGE : //
+        topcon("%s is hit and killed.", the_thing.c_str());
+        break;
+      case THING_EVENT_WATER_DAMAGE : //
+        topcon("%s is killed by water.", the_thing.c_str());
+        break;
+      case THING_EVENT_GAS_DAMAGE : //
+        topcon("%s is gassed and killed.", the_thing.c_str());
+        break;
+      case THING_EVENT_EXPLOSION_DAMAGE : //
+        topcon("%s is blasted and killed.", the_thing.c_str());
+        break;
+      case THING_EVENT_FIRE_DAMAGE : //
+        topcon("%s is incinerated.", the_thing.c_str());
+        break;
+      case THING_EVENT_ENERGY_DAMAGE : //
+        topcon("%s is blasted to bits.", the_thing.c_str());
+        break;
+      case THING_EVENT_EATEN : //
+        topcon("%s is eaten and killed.", the_thing.c_str());
+        break;
+      case THING_EVENT_CARRIED :          [[fallthrough]];
+      case THING_EVENT_USED :             [[fallthrough]];
+      case THING_EVENT_CARRIED_MERGED :   [[fallthrough]];
+      case THING_EVENT_OPEN :             [[fallthrough]];
+      case THING_EVENT_LEVITATED :        [[fallthrough]];
+      case THING_EVENT_NONE :             [[fallthrough]];
+      case THING_EVENT_GAME_OVER :        [[fallthrough]];
+      case THING_EVENT_FALL :             [[fallthrough]];
+      case THING_EVENT_LIFESPAN_EXPIRED : [[fallthrough]];
+      case THING_EVENT_MELT :             [[fallthrough]];
+      case THING_EVENT_USER_INITIATED :   [[fallthrough]];
+      case THING_EVENT_FINI :             [[fallthrough]];
+      case THING_EVENT_SPAWNED :          break;
+      case THING_EVENT_ENUM_MAX : //
+        ERR("unexpected event: %s", ThingEventType_to_string(e.event_type).c_str());
+        break;
+    }
+  }
+}
+
+//
 // Initiate the death process
 //
 void thing_dead(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
@@ -534,12 +695,14 @@ void thing_dead(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
     //
     // Call this prior to setting death, else we are told that we killed an already dead thing
     //
-    if (thing_is_player(me)) {
+    if (thing_is_item(me)) {
+      thing_item_killed(g, v, l, me, e);
+    } else if (thing_is_player(me)) {
       thing_killed_player(g, v, l, me, e);
     } else if ((killer != nullptr) && thing_is_player(killer)) {
       thing_killed_by_player(g, v, l, me, e);
     } else if (thing_is_monst(me)) {
-      thing_killed_by_other(g, v, l, me, e);
+      thing_monst_killed_by_other(g, v, l, me, e);
     }
   }
 

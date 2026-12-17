@@ -517,12 +517,12 @@ static void level_tick_begin(Gamep g, Levelsp v, Levelp l)
 
   if (level_is_player_level(g, v, l)) {
     LEVEL_DBG(g, v, l, "Tick %u: begin", v->tick);
-  }
-  TRACE_INDENT();
 
 #ifndef WEB_BUILD
-  con("-");
+    con("-");
 #endif
+  }
+  TRACE_INDENT();
 
   l->tick_begin_requested = false;
   l->tick_in_progress     = true;
