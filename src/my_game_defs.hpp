@@ -282,9 +282,13 @@ enum {
 #define TEST_SEED             "test-seed"
 
 enum {
-  TEST_ITERATIONS           = 100, // newline
-  TICK_DURATION_MS          = 125, // newline
-  TICK_FAR_OFF_MONST_CHANCE = 20,  // newline
+  TEST_ITERATIONS  = 100, // newline
+  TICK_DURATION_MS = 125, // newline
+#ifdef WEB_BUILD
+  TICK_FAR_OFF_MONST_CHANCE = 5, // newline
+#else
+  TICK_FAR_OFF_MONST_CHANCE = 20, // newline
+#endif
 };
 
 enum {
