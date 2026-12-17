@@ -46,7 +46,7 @@ enum {
   // The hard border at the edge of the level
   //
   MAP_BORDER      = 1,
-  MAP_THING_SLOTS = 16,
+  MAP_THING_SLOTS = 12,
   MAP_TP_SLOTS    = 4,
 
   THING_DMAP_ID_PER_LEVEL_MAX  = 100,
