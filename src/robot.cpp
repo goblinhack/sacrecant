@@ -12,7 +12,6 @@
 #include "my_main.hpp"
 #include "my_random_name.hpp"
 #include "my_robot.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_spoint.hpp"
 #include "my_thing.hpp"
@@ -21,6 +20,9 @@
 #include "my_types.hpp"
 #include "my_wids.hpp"
 
+#include <SDL_events.h>
+#include <SDL_keyboard.h>
+#include <SDL_keycode.h>
 #include <cmath>
 #include <cstdlib>
 #include <initializer_list>

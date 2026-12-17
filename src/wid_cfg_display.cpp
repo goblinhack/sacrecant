@@ -20,6 +20,10 @@
 #include "my_wids.hpp"
 
 #include "my_sdl_compat.hpp"
+#include <SDL_keyboard.h>
+#include <SDL_keycode.h>
+#include <SDL_stdinc.h>
+#include <SDL_video.h>
 #include <climits>
 #include <cmath>
 #include <cstdint>

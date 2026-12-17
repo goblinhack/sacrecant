@@ -705,7 +705,7 @@ static void level_raycast(Gamep g, Levelsp v, Levelp l, FboEnum fbo)
   //
   // Re-create the raycasting for each new player, as they can have differing vision distance.
   //
-  if ((player_raycast == nullptr) || ! player->tick) {
+  if ((player_raycast == nullptr) || (player->tick == 0u)) {
     //
     // This is how far the light rays reach
     //

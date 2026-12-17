@@ -15,6 +15,8 @@
 #include "my_wid_popup.hpp"
 #include "my_wid_text_box.hpp"
 #include "my_wids.hpp"
+#include <SDL_keyboard.h>
+#include <SDL_keycode.h>
 
 static WidPopup *wid_error_window;
 

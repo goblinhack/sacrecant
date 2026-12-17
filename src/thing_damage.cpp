@@ -871,7 +871,7 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
     }
   }
 
-  if (e.source) {
+  if (e.source != nullptr) {
     THING_DBG(g, v, l, e.source, "current attacker");
     if (attacker != nullptr) {
       THING_DBG(g, v, l, attacker, "real attacker");

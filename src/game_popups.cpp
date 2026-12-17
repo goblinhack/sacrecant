@@ -92,7 +92,7 @@ void game_popups_age(Gamep g)
     return;
   }
 
-  const auto present = game_popups_ptr_get(g);
+  auto *const present = game_popups_ptr_get(g);
 
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
@@ -127,7 +127,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
     return;
   }
 
-  const auto present = game_popups_ptr_get(g);
+  auto *const present = game_popups_ptr_get(g);
 
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
@@ -265,7 +265,7 @@ void game_popups_clear(Gamep g)
     return;
   }
 
-  const auto present = game_popups_ptr_get(g);
+  auto *const present = game_popups_ptr_get(g);
 
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {

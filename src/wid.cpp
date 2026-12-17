@@ -32,6 +32,9 @@
 #include "my_wid_class.hpp"
 #include "my_wids.hpp"
 
+#include <SDL_keyboard.h>
+#include <SDL_keycode.h>
+#include <SDL_mouse.h>
 #include <array>
 #include <cstdarg>
 #include <cstddef>

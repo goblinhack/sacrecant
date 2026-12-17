@@ -17,6 +17,13 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
+#include <SDL.h>
+#include <SDL_error.h>
+#include <SDL_gamecontroller.h>
+#include <SDL_haptic.h>
+#include <SDL_joystick.h>
+#include <SDL_version.h>
+#include <SDL_video.h>
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

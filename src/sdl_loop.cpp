@@ -16,6 +16,8 @@
 #include "my_ui.hpp"
 #include "my_wid.hpp"
 #include "my_wids.hpp"
+#include <SDL_events.h>
+#include <SDL_version.h>
 
 #ifdef WEB_BUILD
 #include <emscripten.h>
