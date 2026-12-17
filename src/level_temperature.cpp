@@ -107,7 +107,7 @@ void level_tick_begin_temperature(Gamep g, Levelsp v, Levelp l)
       //
       FOR_ALL_INVENTORY_ITEMS(g, v, l, t, an_item)
       {
-        if (thing_is_physics_temperature(t)) {
+        if (thing_is_physics_temperature(an_item)) {
           things.push_back(an_item);
         }
       }
@@ -440,6 +440,18 @@ void level_tick_end_temperature(Gamep g, Levelsp v, Levelp l)
       // Check if the thing needs to pulse
       //
       (void) thing_is_hot_check(g, v, l, t);
+
+      FOR_ALL_INVENTORY_ITEMS(g, v, l, t, an_item)
+      {
+        if (thing_is_physics_temperature(an_item)) {
+          things.push_back(an_item);
+
+          //
+          // Check if the thing needs to pulse
+          //
+          (void) thing_is_hot_check(g, v, l, an_item);
+        }
+      }
     }
 
     //

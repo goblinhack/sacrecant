@@ -108,10 +108,17 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
 
   auto T = thing_temperature(me);
   if (! thing_is_physics_temperature(me)) {
+    if (compiler_unused) {
+      THING_DBG(g, v, l, me, "is hot check; n/a");
+    }
+    thing_is_hot_set(g, v, l, me, false);
     return false;
   }
 
   if (thing_is_always_hot(me)) {
+    if (compiler_unused) {
+      THING_DBG(g, v, l, me, "is hot check; is always hot");
+    }
     thing_is_hot_set(g, v, l, me, true);
     return true;
   }
@@ -122,22 +129,34 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
   auto *tp          = thing_tp(me);
   auto  upper_limit = std::max(tp_temperature_burns_at_get(tp), tp_temperature_melts_at_get(tp));
   if (upper_limit == 0) {
+    thing_is_hot_set(g, v, l, me, false);
     return false;
   }
 
   auto lower_limit = tp_temperature_initial_get(tp);
   if (lower_limit == 0) {
-    return false;
-  }
-
-  //
-  // It's hot from the point of view of the human that might collect i
-  //
-  if (T < lower_limit + 20) {
     thing_is_hot_set(g, v, l, me, false);
     return false;
   }
 
+  if (compiler_unused) {
+    THING_DBG(g, v, l, me, "lower_limit %d ... T %d ... upper_limit %d", lower_limit, T, upper_limit);
+  }
+
+  //
+  // It's hot from the point of view of the human that might collect it
+  //
+  if (T < lower_limit + 20) {
+    thing_is_hot_set(g, v, l, me, false);
+    if (compiler_unused) {
+      THING_DBG(g, v, l, me, "is not hot");
+    }
+    return false;
+  }
+
+  if (compiler_unused) {
+    THING_DBG(g, v, l, me, "is hot");
+  }
   thing_is_hot_set(g, v, l, me, true);
   return true;
 }

@@ -262,6 +262,7 @@
   if (!test_load_teleport()) { return false; }
   if (!test_load_throw_item_at_monst()) { return false; }
   if (!test_load_throw_item_chasm()) { return false; }
+  if (!test_load_throw_item_in_lava()) { return false; }
   if (!test_load_throw_item_pot_disloc()) { return false; }
   if (!test_load_throw_item_pot_healing_into_lava()) { return false; }
   if (!test_load_throw_item_pot_healing()) { return false; }

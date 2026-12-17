@@ -16,7 +16,6 @@
 #include "my_wid_text_box.hpp"
 #include "my_wids.hpp"
 
-
 static WidPopup *wid_error_window;
 
 static void wid_error_destroy(Gamep g)

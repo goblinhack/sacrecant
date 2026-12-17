@@ -260,6 +260,7 @@ auto test_load_teleport_shove_mob() -> bool;
 auto test_load_teleport() -> bool;
 auto test_load_throw_item_at_monst() -> bool;
 auto test_load_throw_item_chasm() -> bool;
+auto test_load_throw_item_in_lava() -> bool;
 auto test_load_throw_item_pot_disloc() -> bool;
 auto test_load_throw_item_pot_healing_into_lava() -> bool;
 auto test_load_throw_item_pot_healing() -> bool;

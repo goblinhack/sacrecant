@@ -284,6 +284,7 @@ const std::initializer_list< std::string > tests = {
     "teleport",
     "throw_item_at_monst",
     "throw_item_chasm",
+    "throw_item_in_lava",
     "throw_item_pot_disloc",
     "throw_item_pot_healing_into_lava",
     "throw_item_pot_healing",
