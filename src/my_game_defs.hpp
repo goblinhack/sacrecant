@@ -9,8 +9,25 @@
 // The level map dimensions
 //
 enum {
+#ifdef WEB_BUILD
   //
-  // If you change this, lava_bg will need resized
+  // Lower values as the web build is slow
+  //
+  MAP_HEIGHT = 48,
+  MAP_WIDTH  = 48,
+  //
+  // Medium level
+  //
+  MAP_MED_HEIGHT = 48,
+  MAP_MED_WIDTH  = 48,
+  //
+  // Small level
+  //
+  MAP_SMALL_HEIGHT = 48,
+  MAP_SMALL_WIDTH  = 48,
+#else
+  //
+  // If you increase this, lava_bg will need resized
   //
   MAP_HEIGHT = 80,
   MAP_WIDTH  = 80,
@@ -22,8 +39,9 @@ enum {
   //
   // Small level
   //
-  MAP_SMALL_HEIGHT = 40,
-  MAP_SMALL_WIDTH  = 40,
+  MAP_SMALL_HEIGHT = 48,
+  MAP_SMALL_WIDTH  = 48,
+#endif
   //
   // The hard border at the edge of the level
   //
@@ -52,11 +70,13 @@ enum {
   THING_ENTROPY_BITS            = 10,
 
   //
-  // In the world minimap, this is how large each level tile is
+  // Mouse scolling speed
   //
-  MAP_WORLD_MAP_PIXEL_SIZE_PER_LEVEL = 4,
+  MAP_SCROLL_SPEED = 50,
 
-  MAP_SCROLL_SPEED          = 50,
+  //
+  // Scroll speed when teleported
+  //
   MAP_SCROLL_TELEPORT_SPEED = 200,
 
   //
@@ -123,10 +143,17 @@ enum {
   //
   THING_NOISE_MAX = 20,
 
+#ifdef WEB_BUILD
+  //
+  // How hard to try to find a target
+  //
+  THING_MONST_AI_TRIES = 2,
+#else
   //
   // How hard to try to find a target
   //
   THING_MONST_AI_TRIES = 100,
+#endif
 
   //
   // Various sounds

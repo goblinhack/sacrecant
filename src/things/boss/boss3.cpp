@@ -265,7 +265,7 @@ static void tp_boss3_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_chance_set(tp, THING_CHANCE_START_BURNING, "1d2");    // fumble => flames spread to you
   tp_damage_set(tp, THING_EVENT_MELEE_DAMAGE, "1d4");
   tp_distance_jump_set(tp, 5);
-  tp_distance_vision_set(tp, MAP_WIDTH);
+  tp_distance_vision_set(tp, MAP_WIDTH / 2);
   tp_flag_set(tp, is_able_to_be_buffed);
   tp_flag_set(tp, is_able_to_be_invisible);
   tp_flag_set(tp, is_able_to_be_teleported);

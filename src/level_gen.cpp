@@ -3363,15 +3363,6 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
   lg->info.seed_num = seed;
   lg->level_arr_idx = level_arr_idx;
 
-#ifdef WEB_BUILD
-  //
-  // As it's slow
-  //
-  lg->map_width  = MAP_SMALL_WIDTH;
-  lg->map_height = MAP_SMALL_HEIGHT;
-#else
-  //
-  // Desktop, bigger dungeons
   //
   // Do not change the dungeon size based on difficulty, else it's impossible to play different
   // characters on the same dungeon seed
@@ -3386,7 +3377,6 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
     lg->map_width  = MAP_WIDTH;
     lg->map_height = MAP_HEIGHT;
   }
-#endif
 
   lg->min_room_count = MIN_LEVEL_ROOM_COUNT + (level_arr_idx / 10);
   lg->max_room_count = lg->min_room_count + 20;
