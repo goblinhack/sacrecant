@@ -69,7 +69,7 @@ public:
   Ray rays[ LIGHT_MAX_RAYS_MAX ] {};
 
   //
-  // The precalculated ray lines
+  // The pre-calculated ray lines
   //
   std::array< std::vector< RayPixel >, LIGHT_MAX_RAYS_MAX > ray_pixels;
 
@@ -122,6 +122,7 @@ void Raycast::ray_pixel_line_draw(int16_t index, const spoint p0, const spoint p
     longLen        = swap;
     yLonger        = true;
   }
+
   int decInc = 0;
   if (longLen == 0) {
     decInc = 0;
@@ -702,13 +703,15 @@ static void level_raycast(Gamep g, Levelsp v, Levelp l, FboEnum fbo)
   }
 
   //
-  // First time init
+  // Re-create the raycasting for each new player, as they can have differing vision distance.
   //
-  if (player_raycast == nullptr) {
+  if ((player_raycast == nullptr) || ! player->tick) {
     //
     // This is how far the light rays reach
     //
     auto ray_max_length_in_pixels = thing_distance_vision(g, v, l, player) * TILE_WIDTH;
+
+    delete player_raycast;
 
     player_raycast = raycast_new(ray_max_length_in_pixels, fbo);
     if (player_raycast == nullptr) {
