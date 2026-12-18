@@ -113,6 +113,16 @@ static void thing_temperature_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp 
     e.source = source;
   }
 
+  if (e.nested_damage) {
+    //
+    // This is to avoid logging twice:
+    //
+    // "You burn the wall"
+    // "You burn the wall"
+    //
+    e.source = nullptr;
+  }
+
   e.temperature_damage = true;
 
   if (thing_is_carried(source)) {
