@@ -112,7 +112,7 @@ void tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fpoint &tile_br
                        const color &color_tr, const color &color_bl, const color &color_br);
 void tile_blit_outlined(Tilep &tile, float x1, float y1, float x2, float y2, spoint tl, spoint br, const color &c, const color &outline,
                         int single_pix_size, bool square);
-void tile_blit_white_mask(Tilep &tile, float x1, float y1, float x2, float y2, spoint tl, spoint br);
+void tile_blit_white_mask(Tilep &tile, float x1, float y1, float x2, float y2, spoint tl, spoint br, const color &col);
 auto tile_blit_outline_w_black_inside(Tilep &tile, float x1, float y1, float x2, float y2, spoint tl, spoint br, const color &c) -> void;
 auto tile_blit_outline_w_invis_inside(Tilep &tile, float x1, float y1, float x2, float y2, spoint tl, spoint br, const color &c) -> void;
 

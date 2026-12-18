@@ -1161,11 +1161,11 @@ void tile_blit_outlined(Tilep &tile, float x1, float y1, float x2, float y2, con
 //
 // Blit as a solid white mask
 //
-void tile_blit_white_mask(Tilep &tile, float x1, float y1, float x2, float y2, const spoint tl, const spoint br)
+void tile_blit_white_mask(Tilep &tile, float x1, float y1, float x2, float y2, const spoint tl, const spoint br, const color &col)
 {
   TRACE_DEBUG();
 
   auto binding = tile->gl_binding_mask();
 
-  blit(binding, x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, WHITE);
+  blit(binding, x1, y2, x2, y1, tl.x, br.y, br.x, tl.y, col);
 }

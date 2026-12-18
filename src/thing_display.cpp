@@ -65,8 +65,9 @@ public:
   bool  outline_w_black_inside {};
   int   outline_size {};
   bool  outline_square {};
-  color outline_color {};
+  color outline_color {BLACK};
   bool  white_mask {};
+  color mask_color {WHITE};
 };
 
 static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
@@ -179,7 +180,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
               } else if (opt->outline_w_black_inside) {
                 tile_blit_outline_w_black_inside(bg_tile, bg_x1, bg_y1, bg_x2, bg_y2, tl, br, opt->outline_color);
               } else if (opt->white_mask) {
-                tile_blit_white_mask(bg_tile, bg_x1, bg_y1, bg_x2, bg_y2, tl, br);
+                tile_blit_white_mask(bg_tile, bg_x1, bg_y1, bg_x2, bg_y2, tl, br, opt->mask_color);
               } else {
                 err("no blit option set");
               }
@@ -219,7 +220,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
             } else if (opt->outline_w_black_inside) {
               tile_blit_outline_w_black_inside(tile, x1, y1, x2, y2, ntl, nbr, opt->outline_color);
             } else if (opt->white_mask) {
-              tile_blit_white_mask(tile, x1, y1, x2, y2, ntl, nbr);
+              tile_blit_white_mask(tile, x1, y1, x2, y2, ntl, nbr, opt->mask_color);
             } else {
               err("no blit option set");
             }
@@ -248,7 +249,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
     } else if (opt->outline_w_black_inside) {
       tile_blit_outline_w_black_inside(tile, x1, y1, x2, y2, tl, br, opt->outline_color);
     } else if (opt->white_mask) {
-      tile_blit_white_mask(tile, x1, y1, x2, y2, tl, br);
+      tile_blit_white_mask(tile, x1, y1, x2, y2, tl, br, opt->mask_color);
     } else {
       err("no blit option set");
     }
@@ -1081,12 +1082,18 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     //
     // Just red
     //
-    color const is_hit = RED;
-    fg.r               = is_hit.r;
-    fg.g               = is_hit.g;
-    fg.b               = is_hit.b;
-    fg.a               = static_cast< uint8_t >(a);
-    thing_display_blit(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1, x2, y2, fbo, fg);
+    {
+      color hit_color = RED;
+      hit_color.a     = static_cast< uint8_t >(a);
+
+      ThingBlitOptions opt = {};
+
+      opt.white_mask = true;
+      opt.mask_color = hit_color;
+
+      thing_display_tile_blit(g, p, tile, x1, y1, x2, y2, tl, br, fbo, hit_color, &opt);
+    }
+
     return;
   }
 
@@ -1095,28 +1102,15 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     // Pulse when hot. But not when dead. Else a monster killed by a proj_fire will pulse!
     //
     if (! thing_is_always_hot(t_maybe_null)) {
-      color const hot = ORANGE;
-      fg.r            = hot.r;
-      fg.g            = hot.g;
-      fg.b            = hot.b;
-      fg.a            = thing_is_hot(t_maybe_null);
-      thing_display_blit(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1, x2, y2, fbo, fg);
+      color hot_color = ORANGE;
+      hot_color.a     = thing_is_hot(t_maybe_null);
 
-      if (thing_is_blit_hit_outline_w_invis_inside(t_maybe_null)) {
-        ThingBlitOptions opt = {};
+      ThingBlitOptions opt = {};
 
-        opt.outline_w_invis_inside = true;
-        opt.outline_color          = fg;
+      opt.white_mask = true;
+      opt.mask_color = hot_color;
 
-        thing_display_tile_blit(g, p, tile, x1, y1, x2, y2, tl, br, fbo, fg, &opt);
-      } else if (thing_is_blit_hit_outline_w_black_inside(t_maybe_null)) {
-        ThingBlitOptions opt = {};
-
-        opt.outline_w_black_inside = true;
-        opt.outline_color          = fg;
-
-        thing_display_tile_blit(g, p, tile, x1, y1, x2, y2, tl, br, fbo, fg, &opt);
-      }
+      thing_display_tile_blit(g, p, tile, x1, y1, x2, y2, tl, br, fbo, hot_color, &opt);
     }
   }
 }
