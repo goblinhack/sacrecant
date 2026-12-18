@@ -44,7 +44,16 @@ static bool tp_spell_watery_grave_on_cast_per_tile(Gamep g, Levelsp v, Levelp l,
   (void) thing_spawn(g, v, l, tp_first(is_effect_white_explosion), p);
 
   if (level_is_obs_to_spawning(g, v, l, p)) {
-    return true;
+    if (level_is_lava(g, v, l, p)) {
+      //
+      // Make an exception for lava, so we can create obsidian
+      //
+    } else {
+      //
+      // Block spawning
+      //
+      return true;
+    }
   }
 
   if (level_is_critical_to_dungeon_design_bool(g, v, l, p)) {

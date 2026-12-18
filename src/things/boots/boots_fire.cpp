@@ -83,7 +83,7 @@ static bool tp_boots_fire_on_use(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp
   tp_flag_set(tp, is_transfers_immunity);
   tp_flag_set(tp, is_treasure);
   tp_flag_set(tp, is_wearable);
-  tp_health_set(tp, "1d10");
+  tp_health_set(tp, "1d100");
   tp_is_immune_to_add(tp, THING_EVENT_FIRE_DAMAGE);
   tp_name_a_or_an_set(tp, "fire boots");
   tp_name_apostrophize_set(tp, "fire boots'");
