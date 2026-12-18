@@ -999,7 +999,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_active_when_carried(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_active_when_worn(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_always_hit(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_always_hot(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_always_hot(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_amphibious(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated_can_hflip(Thingp t) -> bool;
