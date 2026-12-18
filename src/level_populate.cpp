@@ -448,6 +448,7 @@ static auto level_populate_biome_bogland(Gamep g, Levelsp v, Levelp l, class Lev
     case CHARMAP_CHASM :       [[fallthrough]];
     case CHARMAP_BRIDGE :      [[fallthrough]];
     case CHARMAP_TREASURE :    [[fallthrough]];
+    case CHARMAP_OBSIDIAN :    [[fallthrough]];
     case CHARMAP_TELEPORT :    [[fallthrough]];
     case CHARMAP_FOLIAGE :     [[fallthrough]];
     case CHARMAP_FUNGUS :      [[fallthrough]];
@@ -529,6 +530,7 @@ static auto level_populate_biome_nethervoid(Gamep g, Levelsp v, Levelp l, class 
     case CHARMAP_MONST2 :        [[fallthrough]];
     case CHARMAP_MOB1 :          [[fallthrough]];
     case CHARMAP_MOB2 :          [[fallthrough]];
+    case CHARMAP_OBSIDIAN :      [[fallthrough]];
     case CHARMAP_FIRE :          [[fallthrough]];
     case CHARMAP_SMOKE :         [[fallthrough]];
     case CHARMAP_STEAM :         [[fallthrough]];
@@ -636,6 +638,7 @@ static auto level_populate_biome_graveyard(Gamep g, Levelsp v, Levelp l, class L
     case CHARMAP_MOB2 :          [[fallthrough]];
     case CHARMAP_FIRE :          [[fallthrough]];
     case CHARMAP_SMOKE :         [[fallthrough]];
+    case CHARMAP_OBSIDIAN :      [[fallthrough]];
     case CHARMAP_STEAM :         [[fallthrough]];
     case CHARMAP_KEY :           [[fallthrough]];
     case CHARMAP_ENTRANCE :      [[fallthrough]];
@@ -734,6 +737,7 @@ static auto level_populate_biome_underhell(Gamep g, Levelsp v, Levelp l, class L
     case CHARMAP_MOB2 :          [[fallthrough]];
     case CHARMAP_FIRE :          [[fallthrough]];
     case CHARMAP_SMOKE :         [[fallthrough]];
+    case CHARMAP_OBSIDIAN :      [[fallthrough]];
     case CHARMAP_STEAM :         [[fallthrough]];
     case CHARMAP_KEY :           [[fallthrough]];
     case CHARMAP_ENTRANCE :      [[fallthrough]];
