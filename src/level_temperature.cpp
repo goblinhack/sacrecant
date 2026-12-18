@@ -47,15 +47,7 @@ void level_temperature_reset(void)
   uint64_t const p = (static_cast< uint64_t >(a) << 32) | b;
 
   if (temperature_pair_interactions_this_tick.contains(p)) {
-    if (compiler_unused) {
-      THING_DBG(g, v, l, me, "pair found");
-    }
     return true;
-  }
-
-  if (compiler_unused) {
-    THING_DBG(g, v, l, obstacle, "add id %0llu", p);
-    THING_DBG(g, v, l, me, "add id %0llu", p);
   }
 
   temperature_pair_interactions_this_tick.insert(p);
