@@ -21,6 +21,7 @@
   auto  name = tp_name(tp);
 
   // begin sort marker1 {
+  tp_flag_set(tp, is_always_hot);
   tp_flag_set(tp, is_animated_can_hflip);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_blit_centered);

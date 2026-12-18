@@ -17,19 +17,11 @@
 {
   TRACE_DEBUG();
 
-  if (thing_is_brazier(me)) {
-    return ! thing_is_dead(me);
+  if (thing_is_dead(me)) {
+    return false;
   }
-  if (thing_is_fire(me)) {
-    return true;
-  }
-  if (thing_is_lava(me)) {
-    return true;
-  }
-  if (thing_is_explosion(me)) {
-    return true;
-  }
-  return false;
+
+  return tp_flag(thing_tp(me), is_always_hot) != 0;
 }
 
 //

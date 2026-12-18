@@ -55,6 +55,7 @@ static auto tp_load_beam_of_fire_use_weapon(Gamep g, Levelsp v, Levelp l, Thingp
   thing_on_use_weapon_set(tp, tp_load_beam_of_fire_use_weapon);
   tp_damage_set(tp, THING_EVENT_FIRE_DAMAGE, "1d3");
   tp_flag_set(tp, is_able_to_be_teleported);
+  tp_flag_set(tp, is_always_hot);
   tp_flag_set(tp, is_animated_sync_first);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_beam_weapon);

@@ -197,6 +197,7 @@ static void tp_fire_on_fall_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_damage_set(tp, THING_EVENT_FIRE_DAMAGE, "1d6");
   tp_flag_set(tp, is_able_to_be_teleported);
   tp_flag_set(tp, is_able_to_fall);
+  tp_flag_set(tp, is_always_hot);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_blit_if_has_seen);
   tp_flag_set(tp, is_blit_on_ground);

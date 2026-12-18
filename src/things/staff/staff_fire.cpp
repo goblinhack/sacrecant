@@ -146,6 +146,7 @@ static void tp_staff_fire_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   tp_flag_set(tp, is_able_to_be_teleported);
   tp_flag_set(tp, is_able_to_fall_sound);
   tp_flag_set(tp, is_able_to_fall);
+  tp_flag_set(tp, is_always_hot);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_auto_wear);
   tp_flag_set(tp, is_blit_hit_outline_w_black_inside);

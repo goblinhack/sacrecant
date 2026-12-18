@@ -1000,6 +1000,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_active_when_worn(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_always_hit(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_always_hot(Thingp me) -> bool;
+[[nodiscard]] auto thing_is_always_hot(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_amphibious(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated_can_hflip(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated_no_dir(Thingp t) -> bool;
@@ -1367,7 +1368,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused78(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused79(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused8(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused80(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_upgradable(Gamep g, Levelsp v, Levelp l, Thingp me, TpSpellUpgrade u) -> bool;

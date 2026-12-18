@@ -388,7 +388,7 @@
       list_macro(is_unused78, "is_unused78"),                                               /* newline */                                       \
       list_macro(is_unused79, "is_unused79"),                                               /* newline */                                       \
       list_macro(is_unused8, "is_unused8"),                                                 /* newline */                                       \
-      list_macro(is_unused80, "is_unused80"),                                               /* newline */                                       \
+      list_macro(is_always_hot, "is_always_hot"),                                           /* newline */                                       \
       list_macro(is_obsidian, "is_obsidian"),                                               /* newline */                                       \
       list_macro(is_transfers_immunity, "is_transfers_immunity"),                           /* newline */                                       \
       list_macro(is_unused83, "is_unused83"),                                               /* newline */                                       \
@@ -935,6 +935,7 @@ class Tp;
 [[nodiscard]] auto tp_is_active_when_carried(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_active_when_worn(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_always_hit(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_always_hot(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_amphibious(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_animated_can_hflip(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_animated_no_dir(Tpp tp) -> bool;
@@ -1279,7 +1280,6 @@ class Tp;
 [[nodiscard]] auto tp_is_unused78(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused79(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused8(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_unused80(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused83(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused9(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_usable(Tpp tp) -> bool;

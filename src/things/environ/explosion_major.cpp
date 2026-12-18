@@ -35,6 +35,7 @@ static void tp_explosion_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, ThingE
   // begin sort marker1 {
   thing_on_spawned_set(tp, tp_explosion_spawned);
   tp_damage_set(tp, THING_EVENT_EXPLOSION_DAMAGE, "1d10+10");
+  tp_flag_set(tp, is_always_hot);
   tp_flag_set(tp, is_animated_sync_first);
   tp_flag_set(tp, is_animated);
   tp_flag_set(tp, is_blit_on_ground);
