@@ -1552,10 +1552,10 @@ void wid_set_text_lhs(Widp w, bool val)
   return static_cast< bool >(w->text_rhs);
 }
 
-void wid_set_text_rhs(Widp w, bool /*val*/)
+void wid_set_text_rhs(Widp w, bool val)
 {
   TRACE();
-  w->text_rhs = 1U;
+  w->text_rhs = static_cast< uint8_t >(val);
 }
 
 [[nodiscard]] auto wid_get_text_centerx(Widp w) -> bool
@@ -3881,6 +3881,17 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
             beforecursor.erase(beforecursor.end() - 1);
             auto result = beforecursor + aftercursor;
             wid_set_text(w, result);
+          }
+          break;
+
+        case SDLK_DELETE :
+          //
+          // Delete the character after the cursor. Without this the DEL character that
+          // wid_event_to_char returns for this key was typed into the text.
+          //
+          if (! aftercursor.empty()) {
+            aftercursor.erase(0, 1);
+            wid_set_text(w, beforecursor + aftercursor);
           }
           break;
 
