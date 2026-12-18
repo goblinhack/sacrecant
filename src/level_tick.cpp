@@ -989,6 +989,13 @@ static void level_tick_all(Gamep g, Levelsp v)
   bool const tick_begin_requested = level_tick_process_pending_request(g, v) > 0;
 
   //
+  // Reset temperature interactions
+  //
+  if (tick_begin_requested) {
+    level_temperature_reset();
+  }
+
+  //
   // Do the actual tick of the levels now
   //
   FOR_ALL_TICKING_LEVELS(g, v, iter)

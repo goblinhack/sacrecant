@@ -96,6 +96,7 @@ auto wid_topcon_log(const std::string &s) -> void;
 [[nodiscard]] auto wid_new_menu_button(Gamep g, Widp parent, const std::string &name) -> Widp;
 [[nodiscard]] auto wid_new_bright_button(Gamep g, Widp parent, const std::string &name) -> Widp;
 [[nodiscard]] auto wid_console_find_text(Gamep g, const std::string &in) -> bool;
+[[nodiscard]] auto wid_console_find_regex(Gamep g, const std::string &in) -> bool;
 [[nodiscard]] auto wid_new_red_button(Gamep g, Widp parent, const std::string &name) -> Widp;
 [[nodiscard]] auto wid_new_save_button(Gamep g, Widp parent, const std::string &name) -> Widp;
 [[nodiscard]] auto wid_rightbar_init(Gamep g) -> bool;

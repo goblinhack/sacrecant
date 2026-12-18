@@ -56,7 +56,8 @@
   int  health_max {};
 
   const std::initializer_list< std::string > usable_items = {
-      "boots_fire", //
+      "boots_fire",  //
+      "wand_energy", // should be protected by the boots
   };
 
   auto *player = thing_player(g);

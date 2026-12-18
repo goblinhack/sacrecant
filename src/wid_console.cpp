@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <map>
+#include <regex>
 #include <string>
 #include <utility>
 #include <vector>
@@ -279,6 +280,20 @@ static void wid_console_wid_create(Gamep g)
 
   for (const auto &out : wid_console_serialize()) {
     if (out.find(in) != std::string::npos) {
+      return true;
+    }
+  }
+  return false;
+}
+
+[[nodiscard]] auto wid_console_find_regex(Gamep g, const std::string &in) -> bool
+{
+  TRACE();
+
+  std::regex r(in);
+
+  for (const auto &out : wid_console_serialize()) {
+    if (regex_match(out, r)) {
       return true;
     }
   }

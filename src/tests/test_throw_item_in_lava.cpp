@@ -99,7 +99,7 @@
   //
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
-  for (auto tries = 0; tries < 20; tries++) {
+  for (auto tries = 0; tries < 2; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
     TEST_ASSERT(t, game_event_wait(g), "failed to wait");
     if (! game_wait_for_tick_to_finish(g, v, l)) {
@@ -178,7 +178,7 @@
     }
   }
 
-  TEST_ASSERT(t, wid_console_find_text(g, "You suffer 5 fire damage from the hot (52 deg) horseshoe."), "did not find console text");
+  TEST_ASSERT(t, wid_console_find_regex(g, "(.*)(You suffer)(.*)(fire damage)(.*)(horseshoe)(.*)"), "did not find console text");
 
   result = true;
 

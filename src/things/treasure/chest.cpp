@@ -150,7 +150,7 @@ static bool tp_chest_on_damage(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEve
   if (player != nullptr) {
     if (thing_on_same_level_as_player(g, v, me)) {
       if (thing_vision_can_see_tile(g, v, l, player, at)) {
-        topcon("The treasure chest explodes! Must have had something volatile inside!");
+        topcon(UI_WARN_FMT_STR "The treasure chest explodes! Must have had something volatile inside!");
       } else {
         topcon("You hear a distant treasure chest explode!");
       }

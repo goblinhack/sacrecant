@@ -161,12 +161,30 @@
 {
   TRACE();
 
+  auto *t_o = thing_owner(g, v, l, t);
+  if ((f & TEXT_INCLUDE_OWNER) != 0) {
+    if (t_o != nullptr) {
+      if (thing_is_player(t_o)) {
+        return thing_name_long(g, v, l, t, f);
+      }
+    }
+  }
+
   return "the " + thing_name_long(g, v, l, t, f);
 }
 
 [[nodiscard]] auto thing_name_long_The(Gamep g, Levelsp v, Levelp l, Thingp t, ThingTextFlags f) -> std::string
 {
   TRACE();
+
+  auto *t_o = thing_owner(g, v, l, t);
+  if ((f & TEXT_INCLUDE_OWNER) != 0) {
+    if (t_o != nullptr) {
+      if (thing_is_player(t_o)) {
+        return string_capitalize_first(thing_name_long(g, v, l, t, f));
+      }
+    }
+  }
 
   return "The " + thing_name_long(g, v, l, t, f);
 }

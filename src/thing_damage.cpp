@@ -519,7 +519,7 @@ static void thing_damage_by_player(Gamep g, Levelsp v, Levelp l, Thingp it, Thin
 {
   TRACE();
 
-  auto *the_player = e.source;
+  auto *player = e.source;
 
   //
   // Popup for damage to monsters
@@ -535,10 +535,10 @@ static void thing_damage_by_player(Gamep g, Levelsp v, Levelp l, Thingp it, Thin
     game_popup_text_add(g, at.x, at.y, msg, WHITE);
   }
 
-  if ((the_player != nullptr) && thing_is_loggable(it)) {
+  if ((player != nullptr) && thing_is_loggable(it)) {
     auto the_thing_name_long = thing_name_long_the(g, v, l, it);
     auto The_thing_name_long = string_capitalize_first(the_thing_name_long);
-    auto by_player           = thing_name_long(g, v, l, the_player);
+    auto by_player           = thing_name_long(g, v, l, player);
 
     switch (e.event_type) {
       case THING_EVENT_THROWN : //
@@ -584,7 +584,7 @@ static void thing_damage_by_player(Gamep g, Levelsp v, Levelp l, Thingp it, Thin
         }
         break;
       case THING_EVENT_FIRE_DAMAGE : //
-        if (thing_is_burning(the_player)) {
+        if (thing_is_burning(player)) {
           //
           // The player is burning.
           //
@@ -910,8 +910,13 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
         //
         // Quiet messages from your own burning items
         //
+      } else if ((e.source != nullptr) && thing_is_lava(e.source)) {
+        //
+        // Lava does fire damage, but looks odd saying "from the fire'
+        //
+        topcon(UI_GOOD_FMT_STR "You are immune to the lava and take no damage." UI_RESET_FMT);
       } else {
-        topcon(UI_GOOD_FMT_STR "You take no damage from the %s." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
+        topcon(UI_GOOD_FMT_STR "You are immune to the %s and take no damage." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
       }
     }
     THING_DBG(g, v, l, me, "%s: attack blocked, no damage due to immune", to_string(g, v, l, e).c_str());
@@ -926,8 +931,13 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
       //
       // Quiet messages from your own burning items
       //
+    } else if ((e.source != nullptr) && thing_is_lava(e.source)) {
+      //
+      // Lava does fire damage, but looks odd saying "from the fire'
+      //
+      topcon(UI_GOOD_FMT_STR "You are resistant to the lava and take no damage." UI_RESET_FMT);
     } else {
-      topcon(UI_GOOD_FMT_STR "You take no damage from the %s." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
+      topcon(UI_GOOD_FMT_STR "You are resistant to the %s and take no damage." UI_RESET_FMT, ThingEventType_to_string(e.event_type).c_str());
     }
     THING_DBG(g, v, l, me, "%s: attack blocked, no damage due to prone and resistant", to_string(g, v, l, e).c_str());
     return;

@@ -773,6 +773,7 @@ auto fragment_alts_fini(Gamep g) -> void;
 auto fragments_fini(Gamep g) -> void;
 auto fragments_init(Gamep g) -> void;
 auto game_debug_info(Gamep g) -> void;
+void level_temperature_reset(void);
 auto level_anim(Gamep g, Levelsp v, Levelp l) -> void;
 auto level_assign_tiles(Gamep g, Levelsp v, Levelp l) -> void;
 auto level_blit(Gamep g) -> void;

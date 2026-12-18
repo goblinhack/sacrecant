@@ -58,7 +58,8 @@ static void tp_wand_fire_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp me
   if (player != nullptr) {
     if (thing_on_same_level_as_player(g, v, me)) {
       if (thing_vision_can_see_tile(g, v, l, player, at)) {
-        topcon(UI_IMPORTANT_FMT_STR "The wand of fire explodes!" UI_RESET_FMT);
+        auto n = thing_name_long_The(g, v, l, me, TEXT_INCLUDE_OWNER);
+        topcon(UI_IMPORTANT_FMT_STR "%s explodes!" UI_RESET_FMT, n.c_str());
       } else {
         topcon(UI_WARN_FMT_STR "You hear a distant explosion!" UI_RESET_FMT);
       }
@@ -173,7 +174,7 @@ static void tp_wand_fire_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
   tp_flag_set(tp, is_wand);
   tp_flag_set(tp, is_weapon);
   tp_flag_set(tp, is_wood);
-  tp_health_set(tp, "1d4+10");
+  tp_health_set(tp, "1d100");
   tp_is_immune_to_add(tp, THING_EVENT_FIRE_DAMAGE);
   tp_light_color_set(tp, "red");
   tp_name_a_or_an_set(tp, "a wand of fire");

@@ -21,28 +21,44 @@
 #include <utility>
 #include <vector>
 
-//
-// Check we only collide once between objects per tick
-//
-[[nodiscard]] static auto thing_temperature_handle_done_already(Levelsp v, Thingp obstacle, Thingp me) -> bool
-{
-  static std::unordered_set< uint64_t > temperature;
+static std::unordered_set< uint64_t > temperature_pair_interactions_this_tick;
 
-  //
-  // Reset each new tick
-  //
-  static uint32_t temperature_tick;
-  if (v->tick != temperature_tick) {
-    temperature.clear();
-    temperature_tick = v->tick;
+//
+// Reset the map of temperature interactions between pairs of objects
+//
+void level_temperature_reset(void)
+{
+  DBG("RESET");
+  temperature_pair_interactions_this_tick.clear();
+}
+
+//
+// Check we only check temperature interactions between pairs of objects once per tick
+//
+[[nodiscard]] static auto thing_temperature_handle_done_already(Gamep g, Levelsp v, Levelp l, Thingp obstacle, Thingp me) -> bool
+{
+  auto a = obstacle->id;
+  auto b = me->id;
+
+  if (a > b) {
+    std::swap(a, b);
   }
 
-  uint64_t const p = (static_cast< uint64_t >(obstacle->id) << 32) | me->id;
-  if (temperature.contains(p)) {
+  uint64_t const p = (static_cast< uint64_t >(a) << 32) | b;
+
+  if (temperature_pair_interactions_this_tick.contains(p)) {
+    if (compiler_unused) {
+      THING_DBG(g, v, l, me, "pair found");
+    }
     return true;
   }
 
-  temperature.insert(p);
+  if (compiler_unused) {
+    THING_DBG(g, v, l, obstacle, "add id %0llu", p);
+    THING_DBG(g, v, l, me, "add id %0llu", p);
+  }
+
+  temperature_pair_interactions_this_tick.insert(p);
   return false;
 }
 
@@ -56,10 +72,8 @@ void level_tick_begin_temperature(Gamep g, Levelsp v, Levelp l)
   int x = 0;
   int y = 0;
 
-  if (compiler_unused) {
-    level_log(g, v, l, "tick begin temperature");
-    TRACE_INDENT();
-  }
+  LEVEL_DBG(g, v, l, "tick begin temperature");
+  TRACE_INDENT();
 
   FOR_ALL_MAP_POINTS_NO_BREAK(g, v, l, x, y)
   {
@@ -305,12 +319,19 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
     THING_DBG(g, v, l, a, "a");
     THING_DBG(g, v, l, b, "b");
   }
-  THING_DBG(g, v, l, a, "Ta %f Tb %f dT %f K %f m %f c %f Q %f final dT %f => %d", Ta, Tb, dT, K, m, c, Q, final_dT, finalT);
+  THING_DBG(g, v, l, a, "heat exchange: Ta %f Tb %f dT %f K %f m %f c %f Q %f final dT %f => %d", Ta, Tb, dT, K, m, c, Q, final_dT, finalT);
 }
 
 void level_thing_pair_temperature_handle(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b, const ThingEvent &e)
 {
   TRACE();
+
+  //
+  // Ensure only one interaction per tick
+  //
+  if (thing_temperature_handle_done_already(g, v, l, a, b)) {
+    return;
+  }
 
   if (thing_is_blasted_when_dead(a) || thing_is_blasted_when_dead(b)) {
     // ok
@@ -336,11 +357,10 @@ void level_thing_pair_temperature_handle(Gamep g, Levelsp v, Levelp l, Thingp a,
   int const Ta = thing_temperature(a);
   int const Tb = thing_temperature(b);
 
-  IF_DEBUG3
-  {
-    THING_DBG(g, v, l, a, "a Ta %d", Ta);
-    THING_DBG(g, v, l, b, "b Tb %d", Tb);
-  }
+  THING_DBG(g, v, l, a, "temperature pair handle Ta %d", Ta);
+  TRACE_INDENT();
+  THING_DBG(g, v, l, b, "temperature pair handle Tb %d", Tb);
+  TRACE_INDENT();
 
   //
   // The new temperatures
@@ -357,12 +377,14 @@ void level_thing_pair_temperature_handle(Gamep g, Levelsp v, Levelp l, Thingp a,
   if (Ta != Na) {
     a->tick_temperature_last_change = v->tick;
     THING_DBG(g, v, l, a, "temperature change (a) %d->%d degrees", Ta, Na);
+    TRACE_INDENT();
     thing_temperature_handle(g, v, l, b, a, Na);
   }
 
   if (Tb != Nb) {
     b->tick_temperature_last_change = v->tick;
     THING_DBG(g, v, l, b, "temperature change (b) %d->%d degrees", Tb, Nb);
+    TRACE_INDENT();
     thing_temperature_handle(g, v, l, a, b, Nb);
   }
 
@@ -384,10 +406,8 @@ void level_tick_end_temperature(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
-  if (compiler_unused) {
-    level_log(g, v, l, "tick end temperature");
-    TRACE_INDENT();
-  }
+  LEVEL_DBG(g, v, l, "tick end temperature");
+  TRACE_INDENT();
 
   int x = 0;
   int y = 0;
@@ -470,13 +490,6 @@ void level_tick_end_temperature(Gamep g, Levelsp v, Levelp l)
 
         if ((void *) Ti > (void *) Tj) {
           std::swap(Ti, Tj);
-        }
-
-        //
-        // Ensure only one interaction per tick
-        //
-        if (thing_temperature_handle_done_already(v, Ti, Tj)) {
-          continue;
         }
 
         pairs.insert(std::make_pair(Ti, Tj));

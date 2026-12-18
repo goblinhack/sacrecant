@@ -59,7 +59,8 @@ static void tp_pot_incin_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp me
   if (player != nullptr) {
     if (thing_on_same_level_as_player(g, v, me)) {
       if (thing_vision_can_see_tile(g, v, l, player, at)) {
-        topcon("The potion of incineration explodes!");
+        auto n = thing_name_long_The(g, v, l, me, TEXT_INCLUDE_OWNER);
+        topcon(UI_IMPORTANT_FMT_STR "%s incinerates itself!" UI_RESET_FMT, n.c_str());
       } else {
         topcon("You hear a distant potion like explosion!");
       }

@@ -105,13 +105,22 @@ void thing_continue_to_burn_check(Gamep g, Levelsp v, Levelp l, Thingp me)
       .damage     = d4(),                    //
   };
 
-  if (! level_is_fire_bool(g, v, l, thing_at(g, v, l, me))) {
-    if (thing_is_burning(me)) {
-      THING_DBG(g, v, l, me, "apply burning damage");
-      TRACE_INDENT();
+  if (level_is_lava_bool(g, v, l, thing_at(g, v, l, me))) {
+    //
+    // The lava will do enough damage already
+    //
+  } else if (level_is_fire_bool(g, v, l, thing_at(g, v, l, me))) {
+    //
+    // The fire will do damage also
+    //
+  } else if (thing_is_burning(me)) {
+    //
+    // Apply burning damage
+    //
+    THING_DBG(g, v, l, me, "apply burning damage");
+    TRACE_INDENT();
 
-      thing_damage_apply(g, v, l, me, e);
-    }
+    thing_damage_apply(g, v, l, me, e);
   }
 
   if (! level_is_smoke_bool(g, v, l, thing_at(g, v, l, me))) {
@@ -169,7 +178,11 @@ void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
         // Your carried item starts burning
         //
         auto name = thing_name_long(g, v, l, me, TEXT_EXCLUDE_BURNING);
-        topcon(UI_IMPORTANT_FMT_STR "Your %s starts to burn!" UI_RESET_FMT, name.c_str());
+        if (thing_is_metal(me)) {
+          topcon(UI_IMPORTANT_FMT_STR "Your %s starts to glow red hot!" UI_RESET_FMT, name.c_str());
+        } else {
+          topcon(UI_IMPORTANT_FMT_STR "Your %s starts to burn!" UI_RESET_FMT, name.c_str());
+        }
       } else if (player != nullptr) {
         //
         // Someone else's carried item starts burning. Can we see it?
@@ -177,7 +190,11 @@ void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
         if (thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, owner))) {
           auto The_thing = thing_name_apostrophize_The(g, v, l, owner);
           auto name      = thing_name_long(g, v, l, me, TEXT_EXCLUDE_BURNING);
-          topcon(UI_IMPORTANT_FMT_STR "%s %s starts to burn!" UI_RESET_FMT, The_thing.c_str(), name.c_str());
+          if (thing_is_metal(me)) {
+            topcon(UI_IMPORTANT_FMT_STR "%s %s starts to glow red hot!" UI_RESET_FMT, The_thing.c_str(), name.c_str());
+          } else {
+            topcon(UI_IMPORTANT_FMT_STR "%s %s starts to burn!" UI_RESET_FMT, The_thing.c_str(), name.c_str());
+          }
         }
       }
     } else if (player != nullptr) {
@@ -186,7 +203,11 @@ void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
       //
       if (thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, me))) {
         auto the_thing = thing_name_long_The(g, v, l, me, TEXT_EXCLUDE_BURNING);
-        topcon(UI_WARN_FMT_STR "%s starts to burn!" UI_RESET_FMT, the_thing.c_str());
+        if (thing_is_metal(me)) {
+          topcon(UI_WARN_FMT_STR "%s starts to glow red hot!" UI_RESET_FMT, the_thing.c_str());
+        } else {
+          topcon(UI_WARN_FMT_STR "%s starts to burn!" UI_RESET_FMT, the_thing.c_str());
+        }
       }
     }
 

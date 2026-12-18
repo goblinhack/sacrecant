@@ -47,13 +47,9 @@ static void tp_staff_energy_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp
 
   for (auto delta : points) {
     auto p = at + delta;
-    THING_DBG(g, v, l, me, "on death, explode %d,%d", p.x, p.y);
     if (! is_oob(p)) {
-      THING_DBG(g, v, l, me, "on death, explode %d,%d ok", p.x, p.y);
       if (level_is_obs_to_explosion(g, v, l, p) == nullptr) {
-        THING_DBG(g, v, l, me, "on death, explode %d,%d ok2", p.x, p.y);
         if (! level_is_explosion_bool(g, v, l, p)) {
-          THING_DBG(g, v, l, me, "on death, explode %d,%d ok3", p.x, p.y);
           (void) thing_spawn(g, v, l, tp_first(is_explosion), p);
         }
       }
@@ -63,11 +59,8 @@ static void tp_staff_energy_spawn_explosion(Gamep g, Levelsp v, Levelp l, Thingp
   auto *player = thing_player(g);
   if (player != nullptr) {
     if (thing_on_same_level_as_player(g, v, me)) {
-      if (thing_vision_can_see_tile(g, v, l, player, at)) {
-        topcon(UI_IMPORTANT_FMT_STR "The staff of energy explodes!" UI_RESET_FMT);
-      } else {
-        topcon(UI_WARN_FMT_STR "You hear a distant explosion!" UI_RESET_FMT);
-      }
+      auto n = thing_name_long_The(g, v, l, me, TEXT_INCLUDE_OWNER);
+      topcon(UI_IMPORTANT_FMT_STR "%s explodes!" UI_RESET_FMT, n.c_str());
     } else {
       topcon("You hear a very muffled explosion!");
     }
@@ -182,8 +175,9 @@ static void tp_staff_energy_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, Th
   tp_flag_set(tp, is_treasure);
   tp_flag_set(tp, is_weapon);
   tp_flag_set(tp, is_wood);
-  tp_health_set(tp, "1d4+20");
+  tp_health_set(tp, "1d200");
   tp_is_immune_to_add(tp, THING_EVENT_WATER_DAMAGE);
+  tp_is_resistant_to_add(tp, THING_EVENT_FIRE_DAMAGE);
   tp_light_color_set(tp, "red");
   tp_name_a_or_an_set(tp, "a staff of energy");
   tp_name_apostrophize_set(tp, "staff of energy's");
