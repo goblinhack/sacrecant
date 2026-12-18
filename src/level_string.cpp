@@ -108,6 +108,9 @@
       if (level_is_lava_bool(g, v, l, p)) {
         c = CHARMAP_LAVA;
       }
+      if (level_is_obsidian_bool(g, v, l, p)) {
+        c = CHARMAP_OBSIDIAN;
+      }
       if (level_is_water_shallow_bool(g, v, l, p)) {
         c = CHARMAP_WATER;
       }

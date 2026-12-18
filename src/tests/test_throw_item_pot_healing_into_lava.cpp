@@ -32,7 +32,7 @@
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x.........................x"
         "x.LLLLL...................x"
-        "x@~~~~~~..................x"
+        "x@00000~..................x"
         "x.LLLLL...................x"
         "x.........................x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";

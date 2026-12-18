@@ -389,7 +389,7 @@
       list_macro(is_unused79, "is_unused79"),                                               /* newline */                                       \
       list_macro(is_unused8, "is_unused8"),                                                 /* newline */                                       \
       list_macro(is_unused80, "is_unused80"),                                               /* newline */                                       \
-      list_macro(is_unused81, "is_unused81"),                                               /* newline */                                       \
+      list_macro(is_obsidian, "is_obsidian"),                                               /* newline */                                       \
       list_macro(is_transfers_immunity, "is_transfers_immunity"),                           /* newline */                                       \
       list_macro(is_unused83, "is_unused83"),                                               /* newline */                                       \
       list_macro(is_enthralled, "is_enthralled"),                                           /* newline */                                       \
@@ -1139,6 +1139,7 @@ class Tp;
 [[nodiscard]] auto tp_is_obs_to_vision(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_obs_to_wall_walker(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_obs_when_dead(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_obsidian(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_one_per_tile(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_openable(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_phantom(Tpp tp) -> bool;
@@ -1279,7 +1280,6 @@ class Tp;
 [[nodiscard]] auto tp_is_unused79(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused8(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused80(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_unused81(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused83(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused9(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_usable(Tpp tp) -> bool;

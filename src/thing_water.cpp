@@ -4,7 +4,9 @@
 
 #include "my_callstack.hpp"
 #include "my_level.hpp"
+#include "my_level_inlines.hpp"
 #include "my_thing.hpp"
+#include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
@@ -44,6 +46,26 @@ void thing_water_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   THING_DBG(g, v, l, me, "apply water damage");
   TRACE_INDENT();
+
+  if (thing_is_lava(me)) {
+    THING_DBG(g, v, l, me, "convert to obsidian");
+    TRACE_INDENT();
+
+    FOR_ALL_THINGS_AT(g, v, l, it, at)
+    {
+      if (thing_is_water_shallow(it) || thing_is_water_deep(it)) {
+        thing_dead(g, v, l, it, e);
+      }
+    }
+
+    thing_dead(g, v, l, me, e);
+    (void) thing_spawn(g, v, l, tp_first(is_obsidian), me);
+    return;
+  }
+
+  if (! thing_is_submergible(g, v, l, me)) {
+    return;
+  }
 
   thing_damage_apply(g, v, l, me, e);
 }

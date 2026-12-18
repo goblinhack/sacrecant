@@ -115,6 +115,7 @@
   if (!tp_load_mantisman()) { return false; }
   if (!tp_load_minotorte()) { return false; }
   if (!tp_load_mummy()) { return false; }
+  if (!tp_load_obsidian()) { return false; }
   if (!tp_load_ogrik()) { return false; }
   if (!tp_load_pale_eel()) { return false; }
   if (!tp_load_phantom_mob()) { return false; }

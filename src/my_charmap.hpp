@@ -32,6 +32,7 @@ enum : char {
   CHARMAP_JOIN               = '^',
   CHARMAP_KEY                = 'k',
   CHARMAP_LAVA               = 'L',
+  CHARMAP_OBSIDIAN           = '0',
   CHARMAP_MAGIC_WALL         = '_',
   CHARMAP_MOB1               = 'g',
   CHARMAP_MOB2               = 'G',

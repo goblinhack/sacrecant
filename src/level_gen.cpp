@@ -674,6 +674,7 @@ static auto room_flip_horiz(class Room *r) -> class Room *
     case CHARMAP_JOIN :               return true;
     case CHARMAP_KEY :                return true;
     case CHARMAP_LAVA :               return true;
+    case CHARMAP_OBSIDIAN :           return true;
     case CHARMAP_MOB1 :               return true;
     case CHARMAP_MOB2 :               return true;
     case CHARMAP_MONST1 :             return true;
@@ -732,6 +733,7 @@ static auto room_flip_horiz(class Room *r) -> class Room *
     case CHARMAP_JOIN :               return true;
     case CHARMAP_KEY :                return false;
     case CHARMAP_LAVA :               return false;
+    case CHARMAP_OBSIDIAN :           return false;
     case CHARMAP_MOB1 :               return false;
     case CHARMAP_MOB2 :               return false;
     case CHARMAP_MONST1 :             return false;
@@ -787,6 +789,7 @@ static auto room_flip_horiz(class Room *r) -> class Room *
     case CHARMAP_FUNGUS :             return false;
     case CHARMAP_GRASS :              return false;
     case CHARMAP_JOIN :               return false;
+    case CHARMAP_OBSIDIAN :           return false;
     case CHARMAP_KEY :                return true;
     case CHARMAP_LAVA :               return false;
     case CHARMAP_MOB1 :               return false;
@@ -911,6 +914,7 @@ void room_add(Gamep g, int chance, int room_flags, const char *file, int line, .
         case CHARMAP_JOIN :               break;
         case CHARMAP_KEY :                break;
         case CHARMAP_LAVA :               break;
+        case CHARMAP_OBSIDIAN :           break;
         case CHARMAP_MOB1 :               break;
         case CHARMAP_MOB2 :               break;
         case CHARMAP_MONST1 :             break;
@@ -1261,6 +1265,7 @@ void rooms_dump(Gamep g)
           case CHARMAP_WATER :
           case CHARMAP_DEEP_WATER :
           case CHARMAP_LAVA :
+          case CHARMAP_OBSIDIAN :
           case CHARMAP_CHASM :
           case CHARMAP_JOIN :
           case CHARMAP_BRIDGE :
@@ -1580,6 +1585,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
         case CHARMAP_JOIN :               break;
         case CHARMAP_KEY :                break;
         case CHARMAP_LAVA :               break;
+        case CHARMAP_OBSIDIAN :           break;
         case CHARMAP_MOB1 :               break;
         case CHARMAP_MOB2 :               break;
         case CHARMAP_MONST1 :             break;
@@ -1974,6 +1980,7 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
         case CHARMAP_JOIN :               break;
         case CHARMAP_KEY :                break;
         case CHARMAP_LAVA :               break;
+        case CHARMAP_OBSIDIAN :           break;
         case CHARMAP_MOB1 :               break;
         case CHARMAP_MOB2 :               break;
         case CHARMAP_MONST1 :             break;
@@ -2351,6 +2358,7 @@ void level_fixed_add(Gamep g, int chance, LevelType level_type, const std::strin
         case CHARMAP_JOIN :               break;
         case CHARMAP_KEY :                break;
         case CHARMAP_LAVA :               break;
+        case CHARMAP_OBSIDIAN :           break;
         case CHARMAP_MOB1 :               break;
         case CHARMAP_MOB2 :               break;
         case CHARMAP_MONST1 :             break;
@@ -2663,6 +2671,7 @@ static void level_gen_dump(LevelGen *lg, const char *msg)
           case CHARMAP_KEY :
           case CHARMAP_BRIDGE :
           case CHARMAP_LAVA :
+          case CHARMAP_OBSIDIAN :
           case CHARMAP_WALL :
           case CHARMAP_WALL_DO_NOT_REMOVE :
           case CHARMAP_VAULT :
@@ -3221,6 +3230,7 @@ static void level_gen_single_large_blob_in_center(Gamep g, class LevelGen *lg, c
           case CHARMAP_JOIN :
           case CHARMAP_KEY :
           case CHARMAP_LAVA :
+          case CHARMAP_OBSIDIAN :
           case CHARMAP_MOB1 :
           case CHARMAP_MOB2 :
           case CHARMAP_MONST1 :
@@ -3305,6 +3315,7 @@ static void level_gen_blob(Gamep g, LevelGen *lg, char c)
           case CHARMAP_JOIN :
           case CHARMAP_KEY :
           case CHARMAP_LAVA :
+          case CHARMAP_OBSIDIAN :
           case CHARMAP_MOB1 :
           case CHARMAP_MOB2 :
           case CHARMAP_MONST1 :
@@ -3685,6 +3696,7 @@ static void level_gen_connect_adjacent_rooms_with_distance_and_chance(class Leve
                   case CHARMAP_DEEP_WATER :
                   case CHARMAP_CHASM :
                   case CHARMAP_LAVA :
+                  case CHARMAP_OBSIDIAN :
                   case CHARMAP_EMPTY :      break;
                   default :                 has_clear_path = false; break;
                 }
@@ -4220,6 +4232,7 @@ static void level_gen_add_foliage_around_secret_doors(Gamep g, class LevelGen *l
         case CHARMAP_WATER :
         case CHARMAP_DEEP_WATER :
         case CHARMAP_LAVA :
+        case CHARMAP_OBSIDIAN :
         case CHARMAP_CHASM_50 :
         case CHARMAP_EMPTY :
         case CHARMAP_WALL :
@@ -4384,35 +4397,35 @@ static void level_gen_add_foliage_around_secret_doors(Gamep g, class LevelGen *l
       auto c = lg->data[ x ][ y ].c;
       if (c == CHARMAP_WATER) {
         if ((lg->data[ x - 1 ][ y - 1 ].c == CHARMAP_LAVA) || lg->data[ x - 1 ][ y - 1 ].c == CHARMAP_CHASM) {
-          lg->data[ x - 1 ][ y - 1 ].c = CHARMAP_WATER;
+          lg->data[ x - 1 ][ y - 1 ].c = CHARMAP_OBSIDIAN;
           did_something                = true;
         }
         if ((lg->data[ x - 1 ][ y + 1 ].c == CHARMAP_LAVA) || lg->data[ x - 1 ][ y + 1 ].c == CHARMAP_CHASM) {
-          lg->data[ x - 1 ][ y + 1 ].c = CHARMAP_WATER;
+          lg->data[ x - 1 ][ y + 1 ].c = CHARMAP_OBSIDIAN;
           did_something                = true;
         }
         if ((lg->data[ x + 1 ][ y - 1 ].c == CHARMAP_LAVA) || lg->data[ x + 1 ][ y - 1 ].c == CHARMAP_CHASM) {
-          lg->data[ x + 1 ][ y - 1 ].c = CHARMAP_WATER;
+          lg->data[ x + 1 ][ y - 1 ].c = CHARMAP_OBSIDIAN;
           did_something                = true;
         }
         if ((lg->data[ x + 1 ][ y + 1 ].c == CHARMAP_LAVA) || lg->data[ x + 1 ][ y + 1 ].c == CHARMAP_CHASM) {
-          lg->data[ x + 1 ][ y + 1 ].c = CHARMAP_WATER;
+          lg->data[ x + 1 ][ y + 1 ].c = CHARMAP_OBSIDIAN;
           did_something                = true;
         }
         if ((lg->data[ x - 1 ][ y ].c == CHARMAP_LAVA) || lg->data[ x - 1 ][ y ].c == CHARMAP_CHASM) {
-          lg->data[ x - 1 ][ y ].c = CHARMAP_WATER;
+          lg->data[ x - 1 ][ y ].c = CHARMAP_OBSIDIAN;
           did_something            = true;
         }
         if ((lg->data[ x + 1 ][ y ].c == CHARMAP_LAVA) || lg->data[ x + 1 ][ y ].c == CHARMAP_CHASM) {
-          lg->data[ x + 1 ][ y ].c = CHARMAP_WATER;
+          lg->data[ x + 1 ][ y ].c = CHARMAP_OBSIDIAN;
           did_something            = true;
         }
         if ((lg->data[ x ][ y - 1 ].c == CHARMAP_LAVA) || lg->data[ x ][ y - 1 ].c == CHARMAP_CHASM) {
-          lg->data[ x ][ y - 1 ].c = CHARMAP_WATER;
+          lg->data[ x ][ y - 1 ].c = CHARMAP_OBSIDIAN;
           did_something            = true;
         }
         if ((lg->data[ x ][ y + 1 ].c == CHARMAP_LAVA) || lg->data[ x ][ y + 1 ].c == CHARMAP_CHASM) {
-          lg->data[ x ][ y + 1 ].c = CHARMAP_WATER;
+          lg->data[ x ][ y + 1 ].c = CHARMAP_OBSIDIAN;
           did_something            = true;
         }
       }
@@ -5392,6 +5405,7 @@ static void level_gen_extend_bridges_do(Gamep g, class LevelGenAll *lga, LevelGe
     case CHARMAP_FUNGUS :
     case CHARMAP_REEDS :
     case CHARMAP_WATER :
+    case CHARMAP_OBSIDIAN :
     case CHARMAP_LAVA :
     case CHARMAP_BRIDGE :
     case CHARMAP_CHASM :

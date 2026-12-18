@@ -1345,10 +1345,10 @@
   return tp_flag(tp, is_unused80) != 0;
 }
 
-[[nodiscard]] auto tp_is_unused81(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_obsidian(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_unused81) != 0;
+  return tp_flag(tp, is_obsidian) != 0;
 }
 
 [[nodiscard]] auto tp_is_transfers_immunity(Tpp tp) -> bool

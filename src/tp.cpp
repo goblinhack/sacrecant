@@ -225,6 +225,7 @@ const std::initializer_list< std::string > tps = {
     "mantisman",
     "minotorte",
     "mummy",
+    "obsidian",
     "ogrik",
     "pale_eel",
     "phantom_mob",

@@ -1323,10 +1323,10 @@
   return level_count(g, v, l, is_unused80, p);
 }
 
-[[nodiscard]] auto level_count_is_unused81(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_obsidian(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_unused81, p);
+  return level_count(g, v, l, is_obsidian, p);
 }
 
 [[nodiscard]] auto level_count_is_transfers_immunity(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t

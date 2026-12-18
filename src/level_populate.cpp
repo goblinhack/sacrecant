@@ -69,6 +69,7 @@ public:
   Tpp       tp_spell_stone        = {};
   Tpp       tp_water              = {};
   Tpp       tp_lava               = {};
+  Tpp       tp_obsidian           = {};
   Tpp       tp_bridge             = {};
   Tpp       tp_chasm              = {};
   Tpp       tp_water_deep         = {};
@@ -193,6 +194,10 @@ static auto level_populate_biome_dungeon(Gamep g, Levelsp v, Levelp l, class Lev
     case CHARMAP_LAVA :
       lp.need_dirt = true;
       tp           = lp.tp_lava;
+      break;
+    case CHARMAP_OBSIDIAN :
+      lp.need_dirt = true;
+      tp           = lp.tp_obsidian;
       break;
     case CHARMAP_BRAZIER :
       lp.need_floor = true;
@@ -413,6 +418,9 @@ static auto level_populate_biome_bogland(Gamep g, Levelsp v, Levelp l, class Lev
       }
       break;
     case CHARMAP_LAVA :
+      //
+      // Replace with water
+      //
       lp.need_dirt  = true;
       tp            = lp.tp_water_deep;
       lp.need_water = true;
@@ -808,6 +816,7 @@ static auto level_populate_fixup_biome_underhell(class LevelPopulate &lp, Tpp tp
   lp.tp_spell_stone = tp_first(is_spell_stone);
   lp.tp_water       = tp_find_random(g, v, l, is_water_shallow);
   lp.tp_lava        = tp_find_random(g, v, l, is_lava);
+  lp.tp_obsidian    = tp_find_random(g, v, l, is_obsidian);
   lp.tp_bridge      = tp_find_random(g, v, l, is_bridge);
   lp.tp_chasm       = tp_find_random(g, v, l, is_chasm);
   lp.tp_water_deep  = tp_find_random(g, v, l, is_water_deep);

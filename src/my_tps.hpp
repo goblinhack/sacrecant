@@ -113,6 +113,7 @@ auto tp_load_magic_wall() -> bool;
 auto tp_load_mantisman() -> bool;
 auto tp_load_minotorte() -> bool;
 auto tp_load_mummy() -> bool;
+auto tp_load_obsidian() -> bool;
 auto tp_load_ogrik() -> bool;
 auto tp_load_pale_eel() -> bool;
 auto tp_load_phantom_mob() -> bool;

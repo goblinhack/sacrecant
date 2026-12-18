@@ -427,10 +427,10 @@ static void thing_monst_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me,
   } else {
     switch (e.event_type) {
       case THING_EVENT_THROWN : //
-        topcon("%s is thrown and killed.", the_thing.c_str());
+        topcon("%s is thrown and destroyed.", the_thing.c_str());
         break;
       case THING_EVENT_SHOVED : //
-        topcon("%s is knocked over and killed.", the_thing.c_str());
+        topcon("%s is knocked over and destroyed.", the_thing.c_str());
         break;
       case THING_EVENT_CRUSH_DAMAGE : //
         topcon("%s is crushed to death.", the_thing.c_str());
@@ -527,10 +527,10 @@ static void thing_item_killed(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
 
     switch (e.event_type) {
       case THING_EVENT_THROWN : //
-        topcon("%s is thrown and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        topcon("%s is thrown and destroyed by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_SHOVED : //
-        topcon("%s is knocked over and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        topcon("%s is knocked over and destroyed by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_CRUSH_DAMAGE : //
         topcon("%s is crushed to death by %s.", the_thing.c_str(), by_attacker.c_str());
@@ -584,10 +584,10 @@ static void thing_item_killed(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
   } else {
     switch (e.event_type) {
       case THING_EVENT_THROWN : //
-        topcon("%s is thrown and killed.", the_thing.c_str());
+        topcon("%s is thrown and destroyed.", the_thing.c_str());
         break;
       case THING_EVENT_SHOVED : //
-        topcon("%s is knocked over and killed.", the_thing.c_str());
+        topcon("%s is knocked over and destroyed.", the_thing.c_str());
         break;
       case THING_EVENT_CRUSH_DAMAGE : //
         topcon("%s is crushed to death.", the_thing.c_str());

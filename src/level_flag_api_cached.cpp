@@ -1359,10 +1359,10 @@
   return level_flag_cached(g, v, l, is_unused80, p);
 }
 
-[[nodiscard]] auto level_is_unused81_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_obsidian_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_unused81, p);
+  return level_flag_cached(g, v, l, is_obsidian, p);
 }
 
 [[nodiscard]] auto level_is_transfers_immunity_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool

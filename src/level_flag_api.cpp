@@ -1322,10 +1322,10 @@
   return level_flag(g, v, l, is_unused80, p, me);
 }
 
-[[nodiscard]] auto level_is_unused81(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
+[[nodiscard]] auto level_is_obsidian(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();
-  return level_flag(g, v, l, is_unused81, p, me);
+  return level_flag(g, v, l, is_obsidian, p, me);
 }
 
 [[nodiscard]] auto level_is_transfers_immunity(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> Thingp
