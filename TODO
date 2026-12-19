@@ -1,10 +1,6 @@
 bugs
 ----
-The hot (50 deg) blitzhound
-test to possess spider and babies
-spider cannibal test
 followers across levels
-chance of possession failing with psi
 
 todo
 ----
@@ -41,6 +37,7 @@ gameplay
   - enchants
   - lever for a bridge? use an overlay for rooms
 items
+  - psi boosting treasure
   - potion, feathertail (jump)
   - potion, etherealness (wall throu walls, vaults?)
   - potion, haste

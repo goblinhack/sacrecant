@@ -23,10 +23,10 @@
   //
   std::string const start
       = "XXXXXXXXXXXXXXX"
-        "XkkkkkkkkkkkkkX"
-        "XkkkkkkkkkkkkkX"
-        "XkkkkkkkkkkkkkX"
-        "XxxkkkkkkkkkkkX"
+        "XkkkkkkkkkkkkmX"
+        "XkkkkkkkkkkkkmX"
+        "XkkkkkkkkkkkkmX"
+        "XxxkkkkkkkkkkmX"
         "X@xkkkkkkkkkkmX"
         "XXXXXXXXXXXXXXX";
 

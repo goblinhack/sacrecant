@@ -261,6 +261,7 @@ const std::initializer_list< std::string > tests = {
     "spell_broken_earth",
     "spell_deep_cover",
     "spell_dispel_obstacles",
+    "spell_enthrall_monst",
     "spell_fungus_amongus",
     "spell_hellish_onslaught",
     "spell_holding_and_broken_earth",

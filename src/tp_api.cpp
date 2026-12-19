@@ -1333,10 +1333,10 @@
   return tp_flag(tp, is_unused78) != 0;
 }
 
-[[nodiscard]] auto tp_is_unused79(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_mantisman(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_unused79) != 0;
+  return tp_flag(tp, is_mantisman) != 0;
 }
 
 [[nodiscard]] auto tp_is_always_hot(Tpp tp) -> bool

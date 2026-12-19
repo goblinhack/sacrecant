@@ -237,12 +237,13 @@ static bool tp_spider_giant_on_missing(Gamep g, Levelsp v, Levelp l, Thingp atta
   tp_speed_set(tp, 25);
   tp_stat_set(tp, THING_STAT_ATT, "1d8+10");
   tp_stat_set(tp, THING_STAT_DEF, "8");
-  tp_stat_set(tp, THING_STAT_PSI, "1d8+10");
+  tp_stat_set(tp, THING_STAT_PSI, "1d8+5");
   tp_temperature_burns_at_set(tp, 50);  // celsius
   tp_temperature_damage_at_set(tp, 35); // celsius
   tp_temperature_initial_set(tp, 20);   // celsius
   tp_weight_set(tp, WEIGHT_HEAVY);      // grams
   tp_z_depth_set(tp, MAP_Z_DEPTH_SPIDER);
+  tp_flag_set(tp, is_attackable_by_monst);
   // end sort marker1 }
 
   auto delay = 800;

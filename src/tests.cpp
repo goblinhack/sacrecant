@@ -239,6 +239,7 @@
   if (!test_load_spell_broken_earth()) { return false; }
   if (!test_load_spell_deep_cover()) { return false; }
   if (!test_load_spell_dispel_obstacles()) { return false; }
+  if (!test_load_spell_enthrall_monst()) { return false; }
   if (!test_load_spell_fungus_amongus()) { return false; }
   if (!test_load_spell_hellish_onslaught()) { return false; }
   if (!test_load_spell_holding_and_broken_earth()) { return false; }

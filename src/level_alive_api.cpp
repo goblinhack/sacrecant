@@ -1310,10 +1310,10 @@
   return level_alive(g, v, l, is_unused78, p);
 }
 
-[[nodiscard]] auto level_alive_is_unused79(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_alive_is_mantisman(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_alive(g, v, l, is_unused79, p);
+  return level_alive(g, v, l, is_mantisman, p);
 }
 
 [[nodiscard]] auto level_alive_is_always_hot(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp

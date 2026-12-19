@@ -1347,10 +1347,10 @@
   return level_flag_cached(g, v, l, is_unused78, p);
 }
 
-[[nodiscard]] auto level_is_unused79_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
+[[nodiscard]] auto level_is_mantisman_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_cached(g, v, l, is_unused79, p);
+  return level_flag_cached(g, v, l, is_mantisman, p);
 }
 
 [[nodiscard]] auto level_is_always_hot_cached(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> bool

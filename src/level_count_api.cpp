@@ -1311,10 +1311,10 @@
   return level_count(g, v, l, is_unused78, p);
 }
 
-[[nodiscard]] auto level_count_is_unused79(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_mantisman(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_unused79, p);
+  return level_count(g, v, l, is_mantisman, p);
 }
 
 [[nodiscard]] auto level_count_is_always_hot(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t

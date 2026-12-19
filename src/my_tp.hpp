@@ -386,7 +386,7 @@
       list_macro(is_unused76, "is_unused76"),                                               /* newline */                                       \
       list_macro(is_unused77, "is_unused77"),                                               /* newline */                                       \
       list_macro(is_unused78, "is_unused78"),                                               /* newline */                                       \
-      list_macro(is_unused79, "is_unused79"),                                               /* newline */                                       \
+      list_macro(is_mantisman, "is_mantisman"),                                             /* newline */                                       \
       list_macro(is_unused8, "is_unused8"),                                                 /* newline */                                       \
       list_macro(is_always_hot, "is_always_hot"),                                           /* newline */                                       \
       list_macro(is_obsidian, "is_obsidian"),                                               /* newline */                                       \
@@ -1102,6 +1102,7 @@ class Tp;
 [[nodiscard]] auto tp_is_loggable(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_lucky(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_magic_wall(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_mantisman(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_meat_eater(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_meat(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_meltable(Tpp tp) -> bool;
@@ -1278,7 +1279,6 @@ class Tp;
 [[nodiscard]] auto tp_is_unused76(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused77(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused78(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_unused79(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused8(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused83(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused9(Tpp tp) -> bool;

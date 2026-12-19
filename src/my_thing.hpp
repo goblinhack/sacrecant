@@ -1180,6 +1180,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_loggable(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_lucky(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_magic_wall(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_mantisman(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_meat_eater(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_meat(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_meltable(Thingp t) -> bool;
@@ -1365,7 +1366,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused76(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused77(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused78(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused79(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused8(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;

@@ -77,7 +77,7 @@ static bool tp_spell_enthrall_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp 
 
     if (thing_leader_follower_count_get(g, v, l, attacker) >= thing_follower_count_max(g, v, l, attacker)) {
       auto the_thing = thing_name_long_the(g, v, l, victim);
-      topcon(UI_WARN_FMT_STR "You fail to possess the %s. Your puny mind is over-stretched!" UI_RESET_FMT, the_thing.c_str());
+      topcon(UI_WARN_FMT_STR "You fail to enthrall the %s. Your puny mind is over-stretched!" UI_RESET_FMT, the_thing.c_str());
       continue;
     }
 
@@ -88,7 +88,7 @@ static bool tp_spell_enthrall_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp 
     auto success = thing_stat_success(g, v, l, attacker, THING_STAT_PSI, def, e);
     if (! success) {
       auto the_thing = thing_name_long_the(g, v, l, victim);
-      topcon(UI_WARN_FMT_STR "You fail to possess the %s. It resists your mind!" UI_RESET_FMT, the_thing.c_str());
+      topcon(UI_WARN_FMT_STR "You fail to enthrall the %s. It resists your mind!" UI_RESET_FMT, the_thing.c_str());
       continue;
     }
 
@@ -104,14 +104,14 @@ static bool tp_spell_enthrall_monst_on_cast_per_tile(Gamep g, Levelsp v, Levelp 
 
       if (thing_is_player(attacker)) {
         auto the_thing = thing_name_long_the(g, v, l, victim);
-        topcon(UI_WARN_FMT_STR "You fail to possess the %s." UI_RESET_FMT, the_thing.c_str());
+        topcon(UI_WARN_FMT_STR "You fail to enthrall the %s." UI_RESET_FMT, the_thing.c_str());
       }
       continue;
     }
 
     if (thing_is_player(attacker)) {
       auto the_thing = thing_name_long_the(g, v, l, victim);
-      topcon(UI_GOOD_FMT_STR "You possess the %s." UI_RESET_FMT, the_thing.c_str());
+      topcon(UI_GOOD_FMT_STR "You enthrall the %s." UI_RESET_FMT, the_thing.c_str());
     }
   }
 
@@ -130,7 +130,7 @@ static bool tp_spell_enthrall_monst_on_cast_do(Gamep g, Levelsp v, Levelp l, Thi
 
   if (thing_is_player(user)) {
     if (old_count == new_count) {
-      topcon(UI_GOOD_FMT_STR "You fail to possess anything!" UI_RESET_FMT);
+      topcon(UI_GOOD_FMT_STR "You fail to enthrall anything!" UI_RESET_FMT);
       thing_sound_play(g, v, l, user, "error");
     }
   } else {

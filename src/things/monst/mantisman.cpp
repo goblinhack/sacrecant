@@ -156,6 +156,7 @@ static bool tp_mantisman_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacke
   tp_flag_set(tp, is_able_to_recoil);
   tp_flag_set(tp, is_animated_can_hflip);
   tp_flag_set(tp, is_animated);
+  tp_flag_set(tp, is_attackable_by_monst);
   tp_flag_set(tp, is_attackable_by_player);
   tp_flag_set(tp, is_biome_bogland);
   tp_flag_set(tp, is_biome_dungeon);
@@ -170,6 +171,7 @@ static bool tp_mantisman_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacke
   tp_flag_set(tp, is_described_when_killed);
   tp_flag_set(tp, is_insectoid);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_mantisman);
   tp_flag_set(tp, is_meat_eater);
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);

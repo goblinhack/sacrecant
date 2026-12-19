@@ -350,6 +350,7 @@ static void thing_monst_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me,
   }
 
   if (! thing_vision_can_see_tile(g, v, l, player, at)) {
+    THING_DBG(g, v, l, player, "player cannot see monster infighting");
     return;
   }
 
@@ -362,10 +363,6 @@ static void thing_monst_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me,
       by_attacker = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, e.source);
     } else {
       by_attacker = thing_name_long_the(g, v, l, e.source);
-    }
-
-    if (thing_is_player(e.source)) {
-      by_attacker = "you";
     }
 
     switch (e.event_type) {
