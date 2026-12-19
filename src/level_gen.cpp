@@ -5452,7 +5452,12 @@ static void level_gen_extend_bridges(Gamep g, class LevelGenAll *lga, LevelGen *
     return;
   }
 
-  level_gen_extend_bridges_do(g, lga, lg, x, y, lr, ud);
+  //
+  // Start at the next tile along, as the direction check does. Starting at x,y marks it as walked, so
+  // the call for the opposite direction from the same tile then returned at once and a bridge was only
+  // ever extended to the right or downwards.
+  //
+  level_gen_extend_bridges_do(g, lga, lg, x + lr, y + ud, lr, ud);
 }
 
 //
