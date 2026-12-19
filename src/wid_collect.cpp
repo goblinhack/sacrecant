@@ -157,9 +157,6 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
     if (found != items.end()) {
       THING_DBG(g, v, l, item, "erase due to collect all");
       items.erase(found);
-    } else {
-      THING_DBG(g, v, l, item, "not found, erase first element");
-      items.erase(items.begin());
     }
   }
 
@@ -257,11 +254,13 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
     return true;
   }
 
-  {
-    auto found = std::ranges::find(items, item);
-    if (found != items.end()) {
-      items.erase(found);
-    }
+  //
+  // Erasing end() is undefined, so be defensive in case the list was changed under us.
+  //
+  auto found = std::ranges::find(items, item);
+  if (found != items.end()) {
+    THING_DBG(g, v, l, item, "erase due to thing being collected");
+    items.erase(found);
   }
 
   if (items.empty()) {
