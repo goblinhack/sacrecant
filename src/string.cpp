@@ -108,6 +108,14 @@ void string_copy(std::span< char > dst, std::string_view src)
     return result;
   }
 
+  //
+  // A width of zero can never make progress; we would loop forever adding empty lines. This can
+  // happen with a very narrow window, so degrade to one character per line instead.
+  //
+  if (max_line_len == 0) {
+    max_line_len = 1;
+  }
+
   bool keep_leading_spaces = true;
   bool first_line          = true;
 
