@@ -13,6 +13,7 @@
 #include "my_types.hpp"
 
 #include <cerrno>
+#include <limits>
 #include <cmath>
 #include <cstdarg>
 #include <cstdint>
@@ -157,12 +158,17 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
     return nullptr;
   }
 
-  len = static_cast< uint32_t >(ftell(file));
-  if (len == -1) {
+  //
+  // ftell returns a long, with -1 for failure. Do not squeeze it through an unsigned type, and do not
+  // overflow the int length we use if the file is huge.
+  //
+  long const file_size = ftell(file);
+  if ((file_size < 0) || (file_size > (std::numeric_limits< int >::max() - 1))) {
     std::println(MY_STDERR, "failed to get size of file \"{}\": {}", filename, strerror(errno));
     fclose(file);
     return nullptr;
   }
+  len = static_cast< int >(file_size);
 
   if (fseek(file, 0, SEEK_SET) != 0) {
     std::println(MY_STDERR, "failed to seek begin of file \"{}\": {}", filename, strerror(errno));
@@ -184,6 +190,11 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
     return nullptr;
   }
 
+  //
+  // Callers may treat the data as a string.
+  //
+  buffer[ len ] = '\0';
+
   if (out_len != nullptr) {
     *out_len = len;
   }
@@ -199,8 +210,8 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
 {
   TRACE();
 
-  FILE   *file = nullptr;
-  uint8_t rc   = 0;
+  FILE  *file = nullptr;
+  size_t rc   = 0;
 
   file = fopen(filename, "wb"); // binary, else Windows translates newlines in the data
   if (file == nullptr) {
@@ -208,17 +219,20 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
     return -1;
   }
 
-  rc = fwrite(buffer, len, 1, file);
+  //
+  // An empty buffer is not an error, but fwrite of nothing returns zero objects written.
+  //
+  if (len > 0) {
+    rc = fwrite(buffer, len, 1, file);
 
-  file_log("Saved %s, %d bytes", filename, len);
-
-  /*
-   * Check written one object.
-   */
-  if (! static_cast< bool >(rc)) {
-    ERR("failed to write file \"%s\": %s\n", filename, strerror(errno));
-    fclose(file);
-    return -1;
+    /*
+     * Check written one object.
+     */
+    if (rc != 1) {
+      ERR("failed to write file \"%s\": %s\n", filename, strerror(errno));
+      fclose(file);
+      return -1;
+    }
   }
 
   if (ferror(file) != 0) {
@@ -227,7 +241,15 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
     return -1;
   }
 
-  fclose(file);
+  //
+  // Buffered data is only really written at close, which is when a full disk shows up.
+  //
+  if (fclose(file) != 0) {
+    ERR("failed to close file \"%s\" after writing: %s\n", filename, strerror(errno));
+    return -1;
+  }
+
+  file_log("Saved %s, %d bytes", filename, len);
   return 0;
 }
 
