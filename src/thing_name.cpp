@@ -93,7 +93,14 @@
   }
 
   if ((f & TEXT_EXCLUDE_BURNING) == 0) {
-    auto thing_temp_str = "(" + std::to_string(thing_temperature(t)) + " deg) ";
+    std::string thing_temp_str;
+
+    //
+    // No "hot (500) deg mantisman"
+    //
+    if (! thing_is_monst(t)) {
+      thing_temp_str = "(" + std::to_string(thing_temperature(t)) + " deg) ";
+    }
 
     if (thing_is_always_hot(t)) {
       //
