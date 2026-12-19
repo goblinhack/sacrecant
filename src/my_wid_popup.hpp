@@ -33,6 +33,14 @@ public:
   std::string name;
 
   ~WidPopup();
+
+  //
+  // We own the widgets; copying would lead to them being destroyed twice.
+  //
+  WidPopup(const WidPopup &)                     = delete;
+  WidPopup(WidPopup &&)                          = delete;
+  auto operator=(const WidPopup &) -> WidPopup & = delete;
+  auto operator=(WidPopup &&) -> WidPopup &      = delete;
   WidPopup(Gamep g, std::string name, spoint tl, spoint br, Tilep title_tile = nullptr, std::string background = "", bool horiz_scroll = true,
            bool vert_scoll = true, int scroll_height = -1);
 
