@@ -897,12 +897,16 @@ auto Game::save_config() -> bool
     const Config &c = game->config;
     out << bits(c);
     out << std::flush;
+    if (! out) {
+      ERR("failed to write config to '%s': %s", filename.c_str(), strerror(errno));
+      return false;
+    }
     con("Saved config to '%s'", filename.c_str());
     return true;
   }
 
-  const auto         *filename_fallback = "config";
-  std::ofstream const out_fallback(filename_fallback, std::ios::binary);
+  const auto   *filename_fallback = "config";
+  std::ofstream out_fallback(filename_fallback, std::ios::binary);
 
   if (! out_fallback) {
     ERR("failed to open '%s' or '%s' for writing: %s", filename.c_str(), filename_fallback, strerror(errno));
@@ -911,11 +915,18 @@ auto Game::save_config() -> bool
 
   log("GAME: opened fallback of '%s' for writing", filename_fallback);
 
-  con("Saving config to fallback '%s'", filename.c_str());
+  //
+  // Write to the stream that is actually open; the first one failed to open.
+  //
+  con("Saving config to fallback '%s'", filename_fallback);
   const Config &c = game->config;
-  out << bits(c);
-  out << std::flush;
-  con("Saved config to fallback '%s'", filename.c_str());
+  out_fallback << bits(c);
+  out_fallback << std::flush;
+  if (! out_fallback) {
+    ERR("failed to write config to '%s': %s", filename_fallback, strerror(errno));
+    return false;
+  }
+  con("Saved config to fallback '%s'", filename_fallback);
 
   return true;
 }
