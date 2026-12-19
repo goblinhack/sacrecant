@@ -79,8 +79,6 @@ auto HiScores::is_new_hiscore(uint32_t score) -> bool
 
 auto HiScores::is_new_highest_hiscore(uint32_t score) -> bool
 {
-  auto h = hiscores.begin();
-
   if (score == 0) {
     //
     // Poor player.
@@ -88,10 +86,14 @@ auto HiScores::is_new_highest_hiscore(uint32_t score) -> bool
     return false;
   }
 
-  while (h != hiscores.end()) {
-    return score > h->score;
+  //
+  // The table is sorted, so the first entry is the highest. Anything beats an empty table.
+  //
+  if (hiscores.empty()) {
+    return true;
   }
-  return false;
+
+  return score > hiscores.front().score;
 }
 
 auto HiScores::place_str(uint32_t score) -> const char *
