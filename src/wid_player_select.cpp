@@ -88,6 +88,16 @@ static void wid_player_and_sacrfifice_select_all_done(Gamep g)
   TRACE();
 
   //
+  // The continue button is only offered once a player and sacrifice are chosen, but check again in
+  // case one was removed since.
+  //
+  if ((game_cand_player_get(g) == nullptr) || game_cand_sacrifice_get(g).empty()) {
+    (void) sound_play(g, "error");
+    topcon("You must choose a player and a sacrifice first.\n");
+    return;
+  }
+
+  //
   // Boosts are paid for with SPs, so never start a game that has spent more than it has.
   //
   if (! game_cand_boost_get(g).empty() && (wid_player_total_sac_points(g) < 0)) {
@@ -131,6 +141,11 @@ static void wid_player_and_sacrfifice_select_check_if_done(Gamep g)
   TRACE();
 
   if ((game_cand_player_get(g) == nullptr) || (game_cand_sacrifice_get(g).empty())) {
+    //
+    // The selection is no longer complete, so we can no longer continue.
+    //
+    delete wid_player_and_sacrfifice_select_continue_window;
+    wid_player_and_sacrfifice_select_continue_window = nullptr;
     return;
   }
 

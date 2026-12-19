@@ -72,6 +72,16 @@ static void wid_temple_sacrifice_select_all_done(Gamep g)
   TRACE();
 
   //
+  // The continue button is only offered once a sacrifice is chosen, but check again in case it was
+  // removed since.
+  //
+  if (game_cand_sacrifice_get(g).empty()) {
+    (void) sound_play(g, "error");
+    topcon("You must choose a sacrifice first.\n");
+    return;
+  }
+
+  //
   // Boosts are paid for with SPs, so never accept a selection that has spent more than it has.
   //
   if (! game_cand_boost_get(g).empty() && (wid_player_total_sac_points(g) < 0)) {
@@ -147,6 +157,11 @@ static void wid_temple_sacrifice_select_check_if_done(Gamep g)
   TRACE();
 
   if (game_cand_sacrifice_get(g).empty()) {
+    //
+    // The sacrifice was removed again, so we can no longer leave.
+    //
+    delete wid_temple_sacrifice_select_continue_window;
+    wid_temple_sacrifice_select_continue_window = nullptr;
     return;
   }
 
