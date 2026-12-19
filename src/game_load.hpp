@@ -1226,6 +1226,15 @@ auto operator>>(std::istream &in, Bits< class Game & > my) -> std::istream &
   Levelsp tmp = static_cast< Levelsp >(MYMALLOC(sizeof(Levels), "loaded level"));
   NEWPTR(MTYPE_LEVELS, tmp, "loaded levels");
   in.read(reinterpret_cast< char * >(tmp), sizeof(Levels));
+  if (in.gcount() != static_cast< std::streamsize >(sizeof(Levels))) {
+    //
+    // The file is truncated; do not use a half initialized levels structure.
+    //
+    game_load_error = "Save file is truncated: level data is incomplete";
+    MYFREE(tmp);
+    OLDPTR(MTYPE_LEVELS, tmp);
+    return in;
+  }
   my.t.levels = tmp;
 
   return in;
@@ -1324,6 +1333,19 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
 
   auto      *data     = vec.data();
   long const src_size = vec.size();
+
+  //
+  // LZ4 and LZO cannot compress better than about 255:1, so a larger claimed size means a corrupt header.
+  // Catch that now rather than trying to allocate gigabytes for it.
+  //
+  if (dst_size > ((src_size + 16) * 256)) {
+    if (! game_headers_only) {
+      wid_error(game, "load error, bad size in [" + file_to_load + "]");
+    }
+    VERIFY(MTYPE_GAME, this);
+    wid_progress_bar_destroy(this);
+    return false;
+  }
 
   auto *src = malloc(src_size MALLOC_PAD);
   if (src == nullptr) {
@@ -1486,17 +1508,25 @@ auto Game::load(int slot) -> bool
 
   log("GAME: loading: %s", this_save_file.c_str());
   g_loading = true;
-  load(this_save_file, *this);
+  bool const loaded = load(this_save_file, *this);
   g_loading = false;
+
+  //
+  // Some failures (an empty file, a bad size, decompression failing) are reported by the return value
+  // and do not set a load error, so make sure we do not report those as a successful load.
+  //
+  if (! loaded && game_load_error.empty()) {
+    game_load_error = "could not read the save file";
+  }
 
   state_change(STATE_LOADED, "reset");
   state_change(STATE_PLAYING, "loaded game");
 
   if (! game_load_error.empty()) {
     (void) sound_play(this, "error");
-    topcon("failed to load the game config from '%s'", this_save_file.c_str());
+    topcon("failed to load the game from %s: '%s'", this_save_file.c_str(), game_load_error.c_str());
   } else {
-    topcon("Loaded the game config from '%s'", this_save_file.c_str());
+    topcon("Loaded the game from '%s'", this_save_file.c_str());
   }
 
   return game_load_error.empty();
@@ -1513,13 +1543,25 @@ auto Game::load_snapshot() -> bool
 
   con("Loading snapshot from '%s'", this_save_file.c_str());
   g_loading = true;
-  load(this_save_file, *this);
+  bool const loaded = load(this_save_file, *this);
   g_loading = false;
-  con("Loaded snapshot from '%s'", this_save_file.c_str());
+
+  //
+  // See Game::load(int); not every failure sets a load error.
+  //
+  if (! loaded && game_load_error.empty()) {
+    game_load_error = "could not read the save file";
+  }
 
   state_change(STATE_PLAYING, "loaded snapshot");
 
-  topcon("Loaded the game config from '%s'", this_save_file.c_str());
+  if (! game_load_error.empty()) {
+    (void) sound_play(this, "error");
+    topcon("failed to load the snapshot from '%s': %s", this_save_file.c_str(), game_load_error.c_str());
+  } else {
+    con("Loaded snapshot from '%s'", this_save_file.c_str());
+    topcon("Loaded the game from %s", this_save_file.c_str());
+  }
 
   return game_load_error.empty();
 }
