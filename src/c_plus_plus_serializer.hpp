@@ -2,6 +2,7 @@
 #ifndef C_PLUS_PLUS_SERIALIZER
 #define C_PLUS_PLUS_SERIALIZER
 #include <fstream>
+#include <string>
 #include <sstream>
 #include <vector>
 
@@ -57,9 +58,23 @@ static inline auto operator>>(std::istream &in, Bits< std::string & > v) -> std:
     return in;
   }
   if (in && (sz != 0)) {
-    std::vector< char > tmp(sz);
-    in.read(tmp.data(), sz);
-    v.t.assign(tmp.data(), sz);
+    //
+    // Do not trust the size to allocate up front; a corrupt or truncated file could ask for gigabytes. Read in
+    // chunks so we can never use more memory than there is data in the stream.
+    //
+    std::string result;
+    char        chunk[ 4096 ];
+    my_size_t   remaining = sz;
+    while ((remaining > 0) && in) {
+      auto const want = static_cast< std::streamsize >((remaining < static_cast< my_size_t >(sizeof(chunk))) ? remaining : sizeof(chunk));
+      in.read(chunk, want);
+      auto const got = in.gcount();
+      result.append(chunk, static_cast< size_t >(got));
+      remaining -= static_cast< my_size_t >(want);
+    }
+    if (in) {
+      v.t = std::move(result);
+    }
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
     std::cout << "read '" << v.t << "'" << std::endl;
 #endif
@@ -257,8 +272,14 @@ static inline auto operator>>(std::istream &in, Bits< C< T > & > v) -> std::istr
 #endif
   if (in && sz) {
     while (sz--) {
-      T s;
+      T s {};
       in >> bits(s);
+      //
+      // Stop on a short read, else a bad size in a corrupt file has us adding millions of junk elements.
+      //
+      if (! in) {
+        break;
+      }
       v.t.push_back(s);
     }
   }
@@ -315,8 +336,11 @@ static inline auto operator>>(std::istream &in, Bits< C< T, N > & > v) -> std::i
   }
   if (in && sz) {
     for (auto n = 0; n < sz; n++) {
-      T s;
+      T s {};
       in >> bits(s);
+      if (! in) {
+        break;
+      }
       v.t[ n ] = s;
     }
   }
@@ -376,9 +400,12 @@ static inline auto operator>>(std::istream &in, Bits< M< K, V > & > m) -> std::i
 #endif
   if (in && sz) {
     while (sz--) {
-      K k;
-      V v;
+      K k {};
+      V v {};
       in >> bits(k) >> bits(v);
+      if (! in) {
+        break;
+      }
       m.t.insert(std::make_pair(k, v));
     }
   }
@@ -441,9 +468,12 @@ static inline auto operator>>(std::istream &in, Bits< M< K, V > & > m) -> std::i
 #endif
   if (in && sz) {
     while (sz--) {
-      K k;
-      V v;
+      K k {};
+      V v {};
       in >> bits(k) >> bits(v);
+      if (! in) {
+        break;
+      }
       m.t.insert(std::make_pair(k, v));
     }
   }
@@ -500,8 +530,11 @@ static inline auto operator>>(std::istream &in, Bits< M< K > & > m) -> std::istr
 #endif
   if (in && sz) {
     while (sz--) {
-      K k;
+      K k {};
       in >> bits(k);
+      if (! in) {
+        break;
+      }
       m.t.insert(k);
     }
   }
