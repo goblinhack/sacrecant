@@ -169,6 +169,13 @@ static auto my_strftime(char *s, size_t max, const char *fmt, const struct tm *t
   time(&rawtime);
   timeinfo = localtime(&rawtime);
 
+  //
+  // localtime can fail, e.g. for a clock that is wildly wrong.
+  //
+  if (timeinfo == nullptr) {
+    return {};
+  }
+
   // Code    Example Description
   //  %a  Sun Weekday as locale’s abbreviated name.
   //  %A  Sunday  Weekday as locale’s full name.
@@ -205,7 +212,12 @@ static auto my_strftime(char *s, size_t max, const char *fmt, const struct tm *t
   //  %X  07:06:05    Locale’s appropriate time representation.
   //  %%  %   A literal '%' character.
   //
-  my_strftime(buffer, SIZEOF(buffer), "%c", timeinfo);
+  //
+  // The contents of the buffer are undefined if strftime fails.
+  //
+  if (my_strftime(buffer, SIZEOF(buffer), "%c", timeinfo) == 0) {
+    return {};
+  }
 
   return {buffer};
 }
@@ -224,8 +236,26 @@ static auto my_strftime(char *s, size_t max, const char *fmt, const struct tm *t
 
   time_last                = the_time_now;
   std::time_t const result = std::time(nullptr);
-  auto              s      = std::string(std::asctime(std::localtime(&result)));
-  s.pop_back();
+  std::string       s;
+
+  //
+  // Both of these can fail, e.g. for a clock that is wildly wrong, and return null.
+  //
+  const struct tm *timeinfo = std::localtime(&result);
+  if (timeinfo != nullptr) {
+    const char *text = std::asctime(timeinfo);
+    if (text != nullptr) {
+      s = text;
+    }
+  }
+
+  //
+  // asctime ends the string with a newline.
+  //
+  if (! s.empty() && (s.back() == '\n')) {
+    s.pop_back();
+  }
+
   last_timestamp = s;
   return last_timestamp;
 }
