@@ -114,10 +114,10 @@ static void find_executable()
 cleanup:
   string_replace(g_exec_dir, "/", DIR_SEP);
 
-  DBG2("g_exec_dir set to %s", g_exec_dir.c_str());
-  DBG2("Parent dir  : \"%s\"", parent_dir.c_str());
-  DBG2("Curr dir    : \"%s\"", curr_dir.c_str());
-  DBG2("Full name   : \"%s\"", exec_expanded_name.c_str());
+  DBG2("g_exec_dir set to '%s'", g_exec_dir.c_str());
+  DBG2("Parent dir  : '%s'", parent_dir.c_str());
+  DBG2("Curr dir    : '%s'", curr_dir.c_str());
+  DBG2("Full name   : '%s'", exec_expanded_name.c_str());
 }
 
 //

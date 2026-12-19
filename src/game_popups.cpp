@@ -215,7 +215,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
           br.y -= offset;
 
           if (debug) {
-            con("popup: changed to %s %u..%u last %u...%u", i->text.c_str(), tl.y, br.y, last_tl.y, last_br.y);
+            con("popup: changed to '%s' %u..%u last %u...%u", i->text.c_str(), tl.y, br.y, last_tl.y, last_br.y);
           }
         }
 

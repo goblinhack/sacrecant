@@ -19,6 +19,7 @@
 #include "my_serialize.hpp"
 #include "my_wid_popup.hpp"
 
+#include <filesystem>
 #include <unistd.h>
 
 static WidPopup *wid_save;
@@ -740,9 +741,15 @@ auto Game::save(const std::string &file_to_save) -> bool
   //
   // Save the post compress buffer
   //
-  auto *ofile = fopen(file_to_save.c_str(), "wb");
+  //
+  // Write to a temporary file and only replace the real save once it is complete. That way a crash or a
+  // full disk part way through cannot destroy the previous good save.
+  //
+  const std::string tmp_file = file_to_save + ".tmp";
+
+  auto *ofile = fopen(tmp_file.c_str(), "wb");
   if (ofile == nullptr) {
-    ERR("failed to open '%s' for writing save file: %s", file_to_save.c_str(), strerror(errno));
+    ERR("failed to open '%s' for writing save file: %s", tmp_file.c_str(), strerror(errno));
     if (need_larger_src_buffer) {
       free(src);
     }
@@ -754,7 +761,7 @@ auto Game::save(const std::string &file_to_save) -> bool
     return false;
   }
 
-  log("GAME: opened: %s for writing", file_to_save.c_str());
+  log("GAME: opened: %s for writing", tmp_file.c_str());
 
   //
   // Check the writes, else a full disk gives a truncated save that is reported as saved.
@@ -765,8 +772,8 @@ auto Game::save(const std::string &file_to_save) -> bool
   }
 
   if (! write_ok) {
-    ERR("failed to write save file '%s': %s", file_to_save.c_str(), strerror(errno));
-    (void) remove(file_to_save.c_str()); // do not leave a truncated save around
+    ERR("failed to write save file '%s': %s", tmp_file.c_str(), strerror(errno));
+    (void) remove(tmp_file.c_str()); // do not leave a truncated file around; the previous save is untouched
     if (need_larger_src_buffer) {
       free(src);
     }
@@ -778,8 +785,6 @@ auto Game::save(const std::string &file_to_save) -> bool
     return false;
   }
 
-  log("GAME: wrote: %s", file_to_save.c_str());
-
   if (need_larger_src_buffer) {
     free(src);
   }
@@ -788,6 +793,20 @@ auto Game::save(const std::string &file_to_save) -> bool
 #ifndef USE_LZ4
   free(wrkmem);
 #endif
+
+  //
+  // Atomically replace the old save, if any, with the new one.
+  //
+  std::error_code rename_ec;
+  std::filesystem::rename(tmp_file, file_to_save, rename_ec);
+  if (rename_ec) {
+    ERR("failed to move save file '%s' to '%s': %s", tmp_file.c_str(), file_to_save.c_str(), rename_ec.message().c_str());
+    (void) remove(tmp_file.c_str());
+    wid_progress_bar_destroy(this);
+    return false;
+  }
+
+  log("GAME: wrote: %s", file_to_save.c_str());
 
   if (! game_headers_only) {
     wid_progress_bar(this, "Saved", 1.0F);
@@ -830,7 +849,7 @@ auto Game::save(int slot) -> bool
   log("GAME: saving: %s", this_save_file.c_str());
   auto ret = save(this_save_file);
 
-  con("Saved the game to %s.", this_save_file.c_str());
+  con("Saved the game to '%s'", this_save_file.c_str());
 
   return ret;
 }

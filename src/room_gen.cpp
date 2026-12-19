@@ -859,11 +859,11 @@ static void rooms_write_source_file_for_n_rooms(Gamep g, int n, int which, const
 
   std::string const f = "src/rooms_" + std::string(name) + ".cpp";
 
-  con("Write to %s", f.c_str());
+  con("Write to '%s'", f.c_str());
 
   FILE *out = fopen(f.c_str(), "w+");
   if (out == nullptr) {
-    CROAK("could not write to %s", f.c_str());
+    CROAK("could not write to '%s'", f.c_str());
   }
 
   std::println(out, "//");
