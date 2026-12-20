@@ -1890,23 +1890,7 @@ void fragment_alts_fini(Gamep g)
 //
 // Read a fragment char
 //
-[[nodiscard]] auto fragment_char(class Fragment *f, int x, int y) -> char
-{
-  if (x < 0) {
-    return CHARMAP_EMPTY;
-  }
-  if (y < 0) {
-    return CHARMAP_EMPTY;
-  }
-  if (x >= f->width) {
-    return CHARMAP_EMPTY;
-  }
-  if (y >= f->height) {
-    return CHARMAP_EMPTY;
-  }
-
-  return f->data[ (y * f->width) + x ];
-}
+[[nodiscard]] auto fragment_char(class Fragment *f, int x, int y) -> char { return f->data[ (y * f->width) + x ]; }
 
 //
 // Rotate the current fragment clockwise and put that into a new fragment
@@ -2189,27 +2173,14 @@ void fragments_dump(Gamep g)
 //
 [[nodiscard]] static auto fragment_match(LevelGen *lg, class Fragment *f, bpoint at) -> bool
 {
-  for (int ry = 0; ry < f->height; ry++) {
-    for (int rx = 0; rx < f->width; rx++) {
+  for (short ry = 0; ry < f->height; ry++) {
+    for (short rx = 0; rx < f->width; rx++) {
       bpoint const p(rx + at.x, ry + at.y);
-
-      if ((p.x <= 0)) [[unlikely]] {
-        return false;
-      }
-      if ((p.x >= lg->map_width - 1)) [[unlikely]] {
-        return false;
-      }
-      if ((p.y <= 0)) [[unlikely]] {
-        return false;
-      }
-      if ((p.y >= lg->map_height - 1)) [[unlikely]] {
-        return false;
-      }
 
       auto c          = fragment_char(f, rx, ry);
       auto existing_c = lg->data[ p.x ][ p.y ].c;
 
-      if (c == CHARMAP_WILDCARD) {
+      if (c == CHARMAP_WILDCARD) [[unlikely]] {
         if (level_char_is_tile_blocked_for_fragments(existing_c)) {
           return false;
         }
