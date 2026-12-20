@@ -1006,7 +1006,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_animated_sync_first(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_argusul(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_attackable_by_monst(Thingp me) -> bool;
+[[nodiscard]] auto thing_is_attackable_by_monst(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp it) -> bool;
 [[nodiscard]] auto thing_is_attackable_by_player(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_auto_wear(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_barrel(Thingp t) -> bool;

@@ -5,6 +5,7 @@
 #include "my_callstack.hpp"
 #include "my_main.hpp" // NOLINT
 #include "my_thing.hpp"
+#include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
@@ -35,6 +36,39 @@
   if (thing_is_grass(me)) {
     if (! thing_is_able_to_crush_grass(crusher)) {
       return false;
+    }
+  }
+
+  //
+  // Can we eat it versus crushing it?
+  //
+  if (thing_is_monst(crusher)) {
+    if (! thing_is_monst(me)) {
+      if (thing_is_meat(me)) {
+        if (thing_is_meat_eater(crusher)) {
+          ThingEvent e {
+              .reason     = "by monster eating", //
+              .event_type = THING_EVENT_EATEN,   //
+              .source     = crusher              //
+          };
+
+          if (thing_eat(g, v, l, crusher, me, e)) {
+            return false;
+          }
+        }
+      }
+    }
+  } else if (thing_is_player(crusher)) {
+    if (thing_is_edible(me)) {
+      ThingEvent e {
+          .reason     = "by player eating", //
+          .event_type = THING_EVENT_EATEN,  //
+          .source     = crusher             //
+      };
+
+      if (thing_eat(g, v, l, crusher, me, e)) {
+        return false;
+      }
     }
   }
 

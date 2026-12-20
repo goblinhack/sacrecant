@@ -463,7 +463,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         //
         // I am a follower and my leader is a monster. If my leader would attack this thing, I can attack it.
         //
-        if (thing_is_attackable_by_monst(o)) {
+        if (thing_is_attackable_by_monst(g, v, l, me, o)) {
           cands.push_back(o);
           continue;
         }
@@ -506,7 +506,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         //
         // I am a leader and my own leader is a monster. If my leader would attack this thing, I can attack it.
         //
-        if (thing_is_attackable_by_monst(o)) {
+        if (thing_is_attackable_by_monst(g, v, l, me, o)) {
           cands.push_back(o);
           continue;
         }
@@ -515,7 +515,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     }
 
     if (thing_is_monst(attacker)) {
-      if (thing_is_attackable_by_monst(o)) {
+      if (thing_is_attackable_by_monst(g, v, l, me, o)) {
         cands.push_back(o);
         continue;
       }
@@ -691,7 +691,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   return tp_flag(thing_tp(me), is_attackable_by_player) != 0;
 }
 
-[[nodiscard]] auto thing_is_attackable_by_monst(Thingp me) -> bool
+[[nodiscard]] auto thing_is_attackable_by_monst(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp victim) -> bool
 {
   TRACE_DEBUG();
 
@@ -699,5 +699,38 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(me), is_attackable_by_monst) != 0;
+
+  //
+  // If we cannot attack it, no point continuing
+  //
+  if (! tp_flag(thing_tp(victim), is_attackable_by_monst)) {
+    return false;
+  }
+
+  if (thing_is_monst(victim)) {
+    //
+    // It's another monster. Don't attack stronger monsters
+    //
+    auto my_health = thing_health(g, v, l, me);
+    auto it_health = thing_health(g, v, l, victim);
+
+    if (it_health >= my_health) {
+      return false;
+    }
+  } else if (thing_is_meat(victim) && thing_is_meat_eater(me)) {
+    //
+    // Is it edible? If not hungry, ignore the food
+    //
+    auto my_health_max = thing_health_max(g, v, l, me);
+    auto my_health     = thing_health(g, v, l, me);
+
+    if (my_health >= my_health_max / 2) {
+      //
+      // Not hungry enough
+      //
+      return false;
+    }
+  }
+
+  return true;
 }
