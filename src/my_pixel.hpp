@@ -57,10 +57,15 @@ static void inline PUT_PIXEL(SDL_Surface *surface, uint16_t x, uint16_t y, const
   }
 #endif
 
+  uint32_t r = col.r;
+  uint32_t g = col.g;
+  uint32_t b = col.b;
+  uint32_t a = col.a;
+
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
-  rgb = ((col.r << 24) | (col.g << 16) | (col.b << 8) | col.a);
+  rgb = ((r << 24) | (g << 16) | (b << 8) | a);
 #else
-  rgb = (col.r | (col.g << 8) | (col.b << 16) | (col.a << 24));
+  rgb = (r | (g << 8) | (b << 16) | (a << 24));
 #endif
 
   PUT_PIXEL_32bpp(surface, x, y, rgb);

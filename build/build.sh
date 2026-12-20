@@ -896,6 +896,7 @@ MY_OS_NAME=$MY_OS_NAME
 SDL2_INC_PATH=$SDL2_INC_PATH
 
 COMMON_WARNING_FLAGS=-Wall -Wextra -Wpedantic
+
 #
 # Additional warnings for uninitialized variables; seem to be gcc only
 #
