@@ -203,10 +203,10 @@ void rooms_prefab_exit(Gamep g)
            /* line */ (const char *) " x..........x ",
            /* line */ (const char *) " x.E......M.x ",
            /* line */ (const char *) " x...xxxx...x ",
-           /* line */ (const char *) " QQ+QQ  QQsQQ ",
-           /* line */ (const char *) " Q...Q  Q...Q ",
-           /* line */ (const char *) " Q.$.Q  Q.$.Q ",
-           /* line */ (const char *) " QQQQQ  QQQQQ ",
+           /* line */ (const char *) " QQ+QQCCQQsQQ ",
+           /* line */ (const char *) " Q...QCCQ...Q ",
+           /* line */ (const char *) " Q.$.QCCQ.$.Q ",
+           /* line */ (const char *) " QQQQQCCQQQQQ ",
            /* end */ nullptr);
 
   room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
@@ -811,8 +811,8 @@ void rooms_prefab_exit(Gamep g)
            /* line */ (const char *) "Q....s.....Q ",
            /* line */ (const char *) "Q$..|QQQQQ.Q ",
            /* line */ (const char *) "QQQsQQCCCQ.Q ",
-           /* line */ (const char *) "  Q.Q CCCQ.Q ",
-           /* line */ (const char *) "  Q.Q C CQsQ ",
+           /* line */ (const char *) "CCQ.Q.CCCQ.Q ",
+           /* line */ (const char *) "CCQ.Q.C.CQsQ ",
            /* line */ (const char *) "QQQsQQCCCC..^",
            /* line */ (const char *) "QE..|QCCCC.x ",
            /* line */ (const char *) "Q....+.r...x ",
@@ -827,7 +827,7 @@ void rooms_prefab_exit(Gamep g)
            /* line */ (const char *) "xM...xxxxxxx ",
            /* line */ (const char *) "x......r...x ",
            /* line */ (const char *) "x....xxxxx.x ",
-           /* line */ (const char *) "xB...x   x..^",
+           /* line */ (const char *) "xB...xCCCx..^",
            /* line */ (const char *) "xE...xxxxx.x ",
            /* line */ (const char *) "xB.........x ",
            /* line */ (const char *) "x$...xxxxxxx ",
@@ -1437,7 +1437,7 @@ void rooms_prefab_exit(Gamep g)
            /* line */ (const char *) "xCCCCCCC..x",
            /* line */ (const char *) "xg...C....x",
            /* line */ (const char *) "xx.xxxx..Ex",
-           /* line */ (const char *) " x.x  xxxxx",
+           /* line */ (const char *) " x.xCCxxxxx",
            /* line */ (const char *) "  ^        ",
            /* end */ nullptr);
 
@@ -1965,7 +1965,7 @@ void rooms_prefab_exit(Gamep g)
 
   room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
            /* line */ (const char *) "        ^      ",
-           /* line */ (const char *) "        .      ",
+           /* line */ (const char *) "       Q.Q     ",
            /* line */ (const char *) "      QQsQQ    ",
            /* line */ (const char *) "   QQQQ=.QQQ   ",
            /* line */ (const char *) "  QQ$..=..TQ   ",
@@ -1977,7 +1977,7 @@ void rooms_prefab_exit(Gamep g)
            /* line */ (const char *) "   Q$..=...$Q  ",
            /* line */ (const char *) "   QQQ.=.QQQQ  ",
            /* line */ (const char *) "     QQsQQ     ",
-           /* line */ (const char *) "       .       ",
+           /* line */ (const char *) "      Q.Q      ",
            /* line */ (const char *) "       ^       ",
            /* end */ nullptr);
 }

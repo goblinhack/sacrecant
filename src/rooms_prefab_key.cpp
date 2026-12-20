@@ -585,8 +585,8 @@ void rooms_prefab_key(Gamep g)
            /* line */ (const char *) "   .......^",
            /* line */ (const char *) "   ....... ",
            /* line */ (const char *) " LL......B ",
-           /* line */ (const char *) "LLkLL  .   ",
-           /* line */ (const char *) "LLLL   .   ",
+           /* line */ (const char *) "LLkLL L.L  ",
+           /* line */ (const char *) "LLLL  L.L  ",
            /* line */ (const char *) "LL     ^   ",
            /* end */ nullptr);
 
@@ -598,8 +598,8 @@ void rooms_prefab_key(Gamep g)
            /* line */ (const char *) "   .......^",
            /* line */ (const char *) "  L....... ",
            /* line */ (const char *) " LL....... ",
-           /* line */ (const char *) " LkLL  .   ",
-           /* line */ (const char *) " LLL   .   ",
+           /* line */ (const char *) " LkLL L.L  ",
+           /* line */ (const char *) " LLL  L.L  ",
            /* line */ (const char *) "       ^   ",
            /* end */ nullptr);
 
@@ -640,8 +640,8 @@ void rooms_prefab_key(Gamep g)
            /* line */ (const char *) "   .......^",
            /* line */ (const char *) "   ....... ",
            /* line */ (const char *) " ..B...... ",
-           /* line */ (const char *) " .k.   .   ",
-           /* line */ (const char *) " ... $ .   ",
+           /* line */ (const char *) " .k.  L.L  ",
+           /* line */ (const char *) " ... $L.L  ",
            /* line */ (const char *) "       ^   ",
            /* end */ nullptr);
 
@@ -653,8 +653,8 @@ void rooms_prefab_key(Gamep g)
            /* line */ (const char *) "   ..CCC.C^",
            /* line */ (const char *) "   ......C ",
            /* line */ (const char *) " .`CCCCCCC ",
-           /* line */ (const char *) " .``   .   ",
-           /* line */ (const char *) " k.`   .   ",
+           /* line */ (const char *) " .``  L.L  ",
+           /* line */ (const char *) " k.`  L.L  ",
            /* line */ (const char *) "       ^   ",
            /* end */ nullptr);
 
@@ -666,8 +666,8 @@ void rooms_prefab_key(Gamep g)
            /* line */ (const char *) "   .CC....^",
            /* line */ (const char *) "   .CCC... ",
            /* line */ (const char *) " .`....... ",
-           /* line */ (const char *) " .``   .   ",
-           /* line */ (const char *) " k.`   .   ",
+           /* line */ (const char *) " .``  L.L  ",
+           /* line */ (const char *) " k.`  L.L  ",
            /* line */ (const char *) "       ^   ",
            /* end */ nullptr);
 
@@ -777,7 +777,7 @@ void rooms_prefab_key(Gamep g)
            /* line */ (const char *) "    Q``..M.Q",
            /* line */ (const char *) "    Q```...Q",
            /* line */ (const char *) "    QsQQQQCQ",
-           /* line */ (const char *) "    Q.Q  CCQ",
+           /* line */ (const char *) "    Q.QCCCCQ",
            /* line */ (const char *) "QQQQQ.QQCCCQ",
            /* line */ (const char *) "Q...Q...C..Q",
            /* line */ (const char *) "Q$..s..CC.kQ",
