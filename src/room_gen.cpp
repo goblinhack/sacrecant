@@ -98,7 +98,7 @@ static void room_gen_dump_console(RoomGen *grid)
   std::println("  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,");
 
   for (int y = 0; y < MAP_SMALL_HEIGHT; y++) {
-    std::print("           /* line */ (const char *) \"");
+    std::print("           /* line */  \"");
     for (auto &x : grid->data) {
       std::print("{}", x[ y ]);
     }
@@ -118,7 +118,7 @@ static void room_gen_dump(RoomGen *grid)
   std::println(grid->out, "  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,");
 
   for (int y = 0; y < MAP_SMALL_HEIGHT; y++) {
-    std::print(grid->out, "           /* line */ (const char *) \"");
+    std::print(grid->out, "           /* line */  \"");
     for (auto &x : grid->data) {
       std::print(grid->out, "{}", x[ y ]);
     }
@@ -138,7 +138,7 @@ static void room_gen_room_only_dump(RoomGen *grid)
   std::println(grid->out, "  room_add(g, CHANCE_NORMAL, NO_FLAGS, __FUNCTION__, __LINE__,");
 
   for (int y = grid->tl.y; y <= grid->br.y; y++) {
-    std::print(grid->out, "           /* line */ (const char *) \"");
+    std::print(grid->out, "           /* line */  \"");
     for (int x = grid->tl.x; x <= grid->br.x; x++) {
       std::print(grid->out, "{}", grid->data[ x ][ y ]);
     }
