@@ -14,14 +14,6 @@ public:
   int8_t x;
   int8_t y;
 
-  MyBpoint() = default;
-
-  //
-  // Map coordinates are deliberately stored as int8_t. Accept ints here so that the
-  // narrowing is explicit and done in one place, rather than at every call site.
-  //
-  constexpr MyBpoint(int bx, int by) : x(static_cast< int8_t >(bx)), y(static_cast< int8_t >(by)) {}
-
   void operator+=(MyBpoint const &b);
   void operator-=(MyBpoint const &b);
   void operator*=(int8_t b);
