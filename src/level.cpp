@@ -881,11 +881,11 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
 //
 // Count things
 //
-[[nodiscard]] auto level_count(Gamep g, Levelsp v, Levelp l, ThingFlagType f, bpoint p) -> int
+[[nodiscard]] auto level_count(Gamep g, Levelsp v, Levelp l, ThingFlagType f, bpoint p) -> uint32_t
 {
   TRACE();
 
-  int count = 0;
+  uint32_t count = 0;
 
   Thingp     me            = nullptr;
   const auto filter_needed = level_flag_filter_needed(g, v, l, f, me);
@@ -921,7 +921,7 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   return count;
 }
 
-[[nodiscard]] auto level_count(Gamep g, Levelsp v, Levelp l, ThingFlagType f, Thingp t) -> int
+[[nodiscard]] auto level_count(Gamep g, Levelsp v, Levelp l, ThingFlagType f, Thingp t) -> uint32_t
 {
   TRACE();
 
