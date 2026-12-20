@@ -88,11 +88,6 @@ static const int MAX_LEVEL_GEN_MIN_MONST_PLACE_TRY              = 100;
 static const int MAX_LEVEL_GEN_MAX_MOB_PER_LEVEL = 4;
 
 //
-// How many times to try to replace part of the dungeon
-//
-static const int MAX_LEVEL_GEN_FRAGMENT_TRIES = 100;
-
-//
 // When adding missing teleports
 //
 static const int MAX_LEVEL_GEN_PLACE_ADDITIONAL_TELEPORT_TRIES = 100;
@@ -101,6 +96,11 @@ static const int MAX_LEVEL_GEN_PLACE_ADDITIONAL_TELEPORT_TRIES = 100;
 // Secret rooms need keys
 //
 static const int MAX_LEVEL_GEN_PLACE_MISSING_KEY_TRIES = 1000;
+
+//
+// How many times to try to replace part of the dungeon
+//
+static const int MAX_LEVEL_GEN_FRAGMENT_TRIES = 200;
 
 //
 // The max amount of fragments to create
@@ -375,6 +375,12 @@ public:
   // These are room coordinates, not map coordinates
   //
   std::vector< bpoint > door_adjacent_tile;
+
+  //
+  // Used in checking reachability
+  //
+  bool walked[ MAP_WIDTH ][ MAP_HEIGHT ]      = {};
+  bool traversable[ MAP_WIDTH ][ MAP_HEIGHT ] = {};
 };
 
 static int                         room_no;
@@ -515,9 +521,118 @@ public:
   std::vector< class FragmentAlt * > fragment_alts;
 };
 
+static void room_dump_con(class Room *r);
+
 static int                             fragment_no;
 static std::vector< class Fragment * > fragments_all;
 static std::vector< class Fragment * > fragments_curr;
+
+//
+// A tile we can cross with difficulty?
+//
+[[nodiscard]] static auto level_char_is_hazard(char c) -> bool
+{
+  switch (c) {
+    case CHARMAP_CHASM :      return true;
+    case CHARMAP_CHASM_50 :   return true;
+    case CHARMAP_DEEP_WATER : return true;
+    case CHARMAP_LAVA :       return true;
+  }
+  return false;
+}
+
+//
+// Has to be a tile you could walk or swim on
+//
+// Need to include chasms as we use this in pathing entrance to exit and that might involve a jump
+//
+[[nodiscard]] static auto level_char_is_traversable(char c) -> bool
+{
+  switch (c) {
+    case CHARMAP_BARREL :        return true;
+    case CHARMAP_BRAZIER :       return true;
+    case CHARMAP_BRIDGE :        return true;
+    case CHARMAP_CHASM :         return true;
+    case CHARMAP_CHASM_50 :      return true;
+    case CHARMAP_CORRIDOR :      return true;
+    case CHARMAP_DEEP_WATER :    return true;
+    case CHARMAP_DIRT :          return true;
+    case CHARMAP_DOOR_LOCKED :   return true;
+    case CHARMAP_DOOR_SECRET :   return true;
+    case CHARMAP_MAGIC_WALL :    return true;
+    case CHARMAP_DOOR_UNLOCKED : return true;
+    case CHARMAP_ENTRANCE :      return true;
+    case CHARMAP_EXIT :          return true;
+    case CHARMAP_FIRE :          return true;
+    case CHARMAP_FLOOR :         return true;
+    case CHARMAP_FLOOR_50 :      return true;
+    case CHARMAP_FOLIAGE :       return true;
+    case CHARMAP_FUNGUS :        return true;
+    case CHARMAP_GRASS :         return true;
+    case CHARMAP_JOIN :          return true;
+    case CHARMAP_KEY :           return true;
+    case CHARMAP_LAVA :          return true;
+    case CHARMAP_OBSIDIAN :      return true;
+    case CHARMAP_MOB1 :          return true;
+    case CHARMAP_MOB2 :          return true;
+    case CHARMAP_MONST1 :        return true;
+    case CHARMAP_MONST2 :        return true;
+    case CHARMAP_RUBBLE :        return true;
+    case CHARMAP_SPIDERWEB :     return true;
+    case CHARMAP_REEDS :         return true;
+    case CHARMAP_SMOKE :         return true;
+    case CHARMAP_STEAM :         return true;
+    case CHARMAP_TELEPORT :      return true;
+    case CHARMAP_TRAP :          return true;
+    case CHARMAP_TREASURE :      return true;
+    case CHARMAP_WATER :         return true;
+    case CHARMAP_WEAPON :        return true;
+    case CHARMAP_TEMPLE :        return true;
+    case CHARMAP_SPELL_STONE :   return true;
+  }
+  return false;
+}
+
+[[nodiscard]] static auto level_char_is_replaceable_by_walls(LevelGen *lg, int x, int y, char c) -> bool
+{
+  if (lg->data[ x ][ y ].room != nullptr) {
+    return false;
+  }
+
+  switch (c) {
+    case CHARMAP_EMPTY :   return true;
+    case CHARMAP_FOLIAGE : return true;
+    case CHARMAP_FUNGUS :  return true;
+    case CHARMAP_GRASS :   return true;
+    case CHARMAP_JOIN :    return true;
+    case CHARMAP_WATER :   return true;
+  }
+  return false;
+}
+
+//
+// A tile we don't want to replace with fragments?
+//
+[[nodiscard]] static auto level_char_is_tile_blocked_for_fragments(char c) -> bool
+{
+  switch (c) {
+    case CHARMAP_BORDER :        return true;
+    case CHARMAP_BRIDGE :        return true;
+    case CHARMAP_DOOR_LOCKED :   return true;
+    case CHARMAP_DOOR_SECRET :   return true;
+    case CHARMAP_MAGIC_WALL :    return true;
+    case CHARMAP_DOOR_UNLOCKED : return true;
+    case CHARMAP_ENTRANCE :      return true;
+    case CHARMAP_EXIT :          return true;
+    case CHARMAP_KEY :           return true;
+    case CHARMAP_TELEPORT :      return true;
+    case CHARMAP_TRAP :          return true;
+    case CHARMAP_VAULT :         return true;
+    case CHARMAP_TEMPLE :        return true;
+    case CHARMAP_SPELL_STONE :   return true;
+  }
+  return false;
+}
 
 //
 // Read a room char
@@ -569,6 +684,91 @@ static void room_scan(class Room *r)
         }
         if (room_char(r, x, y + 1) != CHARMAP_EMPTY) {
           r->door_adjacent_tile.push_back(bpoint(x, y + 1));
+        }
+      }
+    }
+  }
+}
+
+//
+// Recursive flood fill walkable tiles from the room entrance
+//
+static void room_mark_tiles_on_path_entrance_to_exit(class Room *r, int x, int y)
+{
+  //
+  // Already walked?
+  //
+  if (r->walked[ x ][ y ]) {
+    return;
+  }
+  r->walked[ x ][ y ] = true;
+
+  auto c = room_char(r, x, y);
+
+  if (! level_char_is_traversable(c)) {
+    return;
+  }
+
+  r->traversable[ x ][ y ] = true;
+
+  if (x > 0) {
+    room_mark_tiles_on_path_entrance_to_exit(r, x - 1, y);
+  }
+  if (x < r->width - 1) {
+    room_mark_tiles_on_path_entrance_to_exit(r, x + 1, y);
+  }
+  if (y > 0) {
+    room_mark_tiles_on_path_entrance_to_exit(r, x, y - 1);
+  }
+  if (y < r->height - 1) {
+    room_mark_tiles_on_path_entrance_to_exit(r, x, y + 1);
+  }
+}
+
+//
+// Check if the room is traversable
+//
+static void room_check_is_traversable(class Room *r)
+{
+  TRACE();
+
+  memset(r->walked, 0, SIZEOF(r->walked));
+  memset(r->traversable, 0, SIZEOF(r->traversable));
+
+  for (int y = 0; y < r->height; y++) {
+    for (int x = 0; x < r->width; x++) {
+      auto c = room_char(r, x, y);
+
+      switch (c) {
+        case CHARMAP_JOIN :
+        case CHARMAP_TELEPORT :
+          if (level_char_is_traversable(c)) {
+            room_mark_tiles_on_path_entrance_to_exit(r, x, y);
+          }
+          break;
+      }
+    }
+  }
+
+  for (int y = 0; y < r->height; y++) {
+    for (int x = 0; x < r->width; x++) {
+      auto c = room_char(r, x, y);
+
+      if (level_char_is_traversable(c)) {
+        if (level_char_is_hazard(c)) {
+          continue;
+        }
+
+        if (! r->walked[ x ][ y ]) {
+          con("room has unwalked tile at %d,%d in room @ %s:%d", x, y, r->file, r->line);
+          room_dump_con(r);
+          return;
+        }
+
+        if (! r->traversable[ x ][ y ]) {
+          con("room has unreachable tile at %d,%d in room @ %s:%d", x, y, r->file, r->line);
+          room_dump_con(r);
+          return;
         }
       }
     }
@@ -639,183 +839,6 @@ static auto room_flip_horiz(class Room *r) -> class Room *
   room_scan(n);
 
   return n;
-}
-
-//
-// Has to be a tile you could walk or swim on
-//
-// Need to include chasms as we use this in pathing entrance to exit and that might involve a jump
-//
-[[nodiscard]] static auto level_char_is_traversable(char c) -> bool
-{
-  switch (c) {
-    case CHARMAP_BARREL :             return true;
-    case CHARMAP_BORDER :             return false;
-    case CHARMAP_BRAZIER :            return true;
-    case CHARMAP_BRIDGE :             return true;
-    case CHARMAP_CHASM :              return true;
-    case CHARMAP_CHASM_50 :           return true;
-    case CHARMAP_CORRIDOR :           return true;
-    case CHARMAP_DEEP_WATER :         return true;
-    case CHARMAP_DIRT :               return true;
-    case CHARMAP_DOOR_LOCKED :        return true;
-    case CHARMAP_DOOR_SECRET :        return true;
-    case CHARMAP_MAGIC_WALL :         return true;
-    case CHARMAP_DOOR_UNLOCKED :      return true;
-    case CHARMAP_EMPTY :              return false;
-    case CHARMAP_ENTRANCE :           return true;
-    case CHARMAP_EXIT :               return true;
-    case CHARMAP_FIRE :               return true;
-    case CHARMAP_FLOOR :              return true;
-    case CHARMAP_FLOOR_50 :           return true;
-    case CHARMAP_FOLIAGE :            return true;
-    case CHARMAP_FUNGUS :             return true;
-    case CHARMAP_GRASS :              return true;
-    case CHARMAP_JOIN :               return true;
-    case CHARMAP_KEY :                return true;
-    case CHARMAP_LAVA :               return true;
-    case CHARMAP_OBSIDIAN :           return true;
-    case CHARMAP_MOB1 :               return true;
-    case CHARMAP_MOB2 :               return true;
-    case CHARMAP_MONST1 :             return true;
-    case CHARMAP_MONST2 :             return true;
-    case CHARMAP_PILLAR :             return false;
-    case CHARMAP_RUBBLE :             return true;
-    case CHARMAP_SPIDERWEB :          return true;
-    case CHARMAP_REEDS :              return true;
-    case CHARMAP_ROCK :               return false;
-    case CHARMAP_SMOKE :              return true;
-    case CHARMAP_STEAM :              return true;
-    case CHARMAP_TELEPORT :           return true;
-    case CHARMAP_TRAP :               return true;
-    case CHARMAP_TREASURE :           return true;
-    case CHARMAP_VAULT :              return false;
-    case CHARMAP_WALL :               return false;
-    case CHARMAP_WALL_DO_NOT_REMOVE : return false;
-    case CHARMAP_WATER :              return true;
-    case CHARMAP_WEAPON :             return true;
-    case CHARMAP_TEMPLE :             return true;
-    case CHARMAP_SPELL_STONE :        return true;
-    case CHARMAP_WILDCARD :           return false;
-  }
-  return false;
-}
-
-[[nodiscard]] static auto level_char_is_replaceable_by_walls(LevelGen *lg, int x, int y, char c) -> bool
-{
-  if (lg->data[ x ][ y ].room != nullptr) {
-    return false;
-  }
-
-  switch (c) {
-    case CHARMAP_BARREL :             return false;
-    case CHARMAP_BORDER :             return false;
-    case CHARMAP_BRAZIER :            return false;
-    case CHARMAP_BRIDGE :             return false;
-    case CHARMAP_CHASM :              return false;
-    case CHARMAP_CHASM_50 :           return false;
-    case CHARMAP_CORRIDOR :           return false;
-    case CHARMAP_DEEP_WATER :         return false;
-    case CHARMAP_DIRT :               return false;
-    case CHARMAP_DOOR_LOCKED :        return false;
-    case CHARMAP_DOOR_SECRET :        return false;
-    case CHARMAP_MAGIC_WALL :         return false;
-    case CHARMAP_DOOR_UNLOCKED :      return false;
-    case CHARMAP_EMPTY :              return true;
-    case CHARMAP_ENTRANCE :           return false;
-    case CHARMAP_EXIT :               return false;
-    case CHARMAP_FIRE :               return false;
-    case CHARMAP_FLOOR :              return false;
-    case CHARMAP_FLOOR_50 :           return false;
-    case CHARMAP_FOLIAGE :            return true;
-    case CHARMAP_FUNGUS :             return true;
-    case CHARMAP_GRASS :              return true;
-    case CHARMAP_JOIN :               return true;
-    case CHARMAP_KEY :                return false;
-    case CHARMAP_LAVA :               return false;
-    case CHARMAP_OBSIDIAN :           return false;
-    case CHARMAP_MOB1 :               return false;
-    case CHARMAP_MOB2 :               return false;
-    case CHARMAP_MONST1 :             return false;
-    case CHARMAP_MONST2 :             return false;
-    case CHARMAP_PILLAR :             return false;
-    case CHARMAP_RUBBLE :             return false;
-    case CHARMAP_SPIDERWEB :          return false;
-    case CHARMAP_REEDS :              return false;
-    case CHARMAP_ROCK :               return false;
-    case CHARMAP_SMOKE :              return false;
-    case CHARMAP_STEAM :              return false;
-    case CHARMAP_TELEPORT :           return false;
-    case CHARMAP_TRAP :               return false;
-    case CHARMAP_TREASURE :           return false;
-    case CHARMAP_VAULT :              return false;
-    case CHARMAP_WALL :               return false;
-    case CHARMAP_WALL_DO_NOT_REMOVE : return false;
-    case CHARMAP_WATER :              return true;
-    case CHARMAP_WEAPON :             return false;
-    case CHARMAP_TEMPLE :             return false;
-    case CHARMAP_SPELL_STONE :        return false;
-    case CHARMAP_WILDCARD :           return false;
-  }
-  return false;
-}
-
-//
-// A tile we don't want to replace with fragments?
-//
-[[nodiscard]] static auto level_char_is_tile_blocked_for_fragments(char c) -> bool
-{
-  switch (c) {
-    case CHARMAP_BARREL :             return false;
-    case CHARMAP_BORDER :             return true;
-    case CHARMAP_BRAZIER :            return false;
-    case CHARMAP_BRIDGE :             return true;
-    case CHARMAP_CHASM :              return false;
-    case CHARMAP_CHASM_50 :           return false;
-    case CHARMAP_CORRIDOR :           return false;
-    case CHARMAP_DEEP_WATER :         return false;
-    case CHARMAP_DIRT :               return false;
-    case CHARMAP_DOOR_LOCKED :        return true;
-    case CHARMAP_DOOR_SECRET :        return true;
-    case CHARMAP_MAGIC_WALL :         return true;
-    case CHARMAP_DOOR_UNLOCKED :      return true;
-    case CHARMAP_EMPTY :              return false;
-    case CHARMAP_ENTRANCE :           return true;
-    case CHARMAP_EXIT :               return true;
-    case CHARMAP_FIRE :               return false;
-    case CHARMAP_FLOOR :              return false;
-    case CHARMAP_FLOOR_50 :           return false;
-    case CHARMAP_FOLIAGE :            return false;
-    case CHARMAP_FUNGUS :             return false;
-    case CHARMAP_GRASS :              return false;
-    case CHARMAP_JOIN :               return false;
-    case CHARMAP_OBSIDIAN :           return false;
-    case CHARMAP_KEY :                return true;
-    case CHARMAP_LAVA :               return false;
-    case CHARMAP_MOB1 :               return false;
-    case CHARMAP_MOB2 :               return false;
-    case CHARMAP_MONST1 :             return false;
-    case CHARMAP_MONST2 :             return false;
-    case CHARMAP_PILLAR :             return false;
-    case CHARMAP_RUBBLE :             return false;
-    case CHARMAP_SPIDERWEB :          return false;
-    case CHARMAP_REEDS :              return false;
-    case CHARMAP_ROCK :               return false;
-    case CHARMAP_SMOKE :              return false;
-    case CHARMAP_STEAM :              return false;
-    case CHARMAP_TELEPORT :           return true;
-    case CHARMAP_TRAP :               return true;
-    case CHARMAP_TREASURE :           return false;
-    case CHARMAP_VAULT :              return true;
-    case CHARMAP_WALL :               return false;
-    case CHARMAP_WALL_DO_NOT_REMOVE : return false;
-    case CHARMAP_WATER :              return false;
-    case CHARMAP_WEAPON :             return false;
-    case CHARMAP_TEMPLE :             return true;
-    case CHARMAP_SPELL_STONE :        return true;
-    case CHARMAP_WILDCARD :           return false;
-  }
-  return false;
 }
 
 //
@@ -1055,79 +1078,87 @@ void room_add(Gamep g, int chance, int room_flags, const char *file, int line, .
   // Sanity check on exits that we have no tiles in the same column or row
   // as an exit; it makes it harder to join rooms together
   //
-  if ((room_flags & ROOM_FLAG_CHECK_EXITS) != 0) {
-    for (int y = 0; y < r->height; y++) {
-      for (int x = 0; x < r->width; x++) {
-        auto c = r->data[ (y * r->width) + x ];
-        if (c == CHARMAP_JOIN) {
-          if ((x == 0) && (y == 0)) {
-            CROAK("room has corner exit @ %s:%d", file, line);
-          }
-          if ((x == 0) && (y == r->height - 1)) {
-            CROAK("room has corner exit @ %s:%d", file, line);
-          }
-          if ((x == r->width - 1) && (y == 0)) {
-            CROAK("room has corner exit @ %s:%d", file, line);
-          }
-          if ((x == r->width - 1) && (y == r->height - 1)) {
-            CROAK("room has corner exit @ %s:%d", file, line);
-          }
-          if (x == 0) {
-            if (! room_tile_is_traversable(r, x + 1, y)) {
-              CROAK("room has left exit but adjacent tile is not traversable @ %s:%d", file, line);
+  IF_DEBUG2
+  {
+    if ((room_flags & ROOM_FLAG_CHECK_EXITS) != 0) {
+      for (int y = 0; y < r->height; y++) {
+        for (int x = 0; x < r->width; x++) {
+          auto c = r->data[ (y * r->width) + x ];
+          if (c == CHARMAP_JOIN) {
+            if ((x == 0) && (y == 0)) {
+              CROAK("room has corner exit @ %s:%d", file, line);
             }
-          }
-          if (x == r->width - 1) {
-            if (! room_tile_is_traversable(r, r->width - 2, y)) {
-              CROAK("room has right exit but adjacent tile is not traversable @ %s:%d", file, line);
+            if ((x == 0) && (y == r->height - 1)) {
+              CROAK("room has corner exit @ %s:%d", file, line);
             }
-          }
-          if (y == 0) {
-            if (! room_tile_is_traversable(r, x, y + 1)) {
-              CROAK("room has up exit but adjacent tile is not traversable @ %s:%d", file, line);
+            if ((x == r->width - 1) && (y == 0)) {
+              CROAK("room has corner exit @ %s:%d", file, line);
             }
-          }
-          if (y == r->height - 1) {
-            if (! room_tile_is_traversable(r, x, r->height - 2)) {
-              CROAK("room has down exit but adjacent tile is not traversable @ %s:%d", file, line);
+            if ((x == r->width - 1) && (y == r->height - 1)) {
+              CROAK("room has corner exit @ %s:%d", file, line);
             }
-          }
-        } else if (c != CHARMAP_EMPTY) {
-          //
-          // Exclude corners
-          //
-          if ((x == 0) && (y == 0)) {
-            continue;
-          }
-          if ((x == 0) && (y == r->height - 1)) {
-            continue;
-          }
-          if ((x == r->width - 1) && (y == 0)) {
-            continue;
-          }
-          if ((x == r->width - 1) && (y == r->height - 1)) {
-            continue;
-          }
+            if (x == 0) {
+              if (! room_tile_is_traversable(r, x + 1, y)) {
+                CROAK("room has left exit but adjacent tile is not traversable @ %s:%d", file, line);
+              }
+            }
+            if (x == r->width - 1) {
+              if (! room_tile_is_traversable(r, r->width - 2, y)) {
+                CROAK("room has right exit but adjacent tile is not traversable @ %s:%d", file, line);
+              }
+            }
+            if (y == 0) {
+              if (! room_tile_is_traversable(r, x, y + 1)) {
+                CROAK("room has up exit but adjacent tile is not traversable @ %s:%d", file, line);
+              }
+            }
+            if (y == r->height - 1) {
+              if (! room_tile_is_traversable(r, x, r->height - 2)) {
+                CROAK("room has down exit but adjacent tile is not traversable @ %s:%d", file, line);
+              }
+            }
+          } else if (c != CHARMAP_EMPTY) {
+            //
+            // Exclude corners
+            //
+            if ((x == 0) && (y == 0)) {
+              continue;
+            }
+            if ((x == 0) && (y == r->height - 1)) {
+              continue;
+            }
+            if ((x == r->width - 1) && (y == 0)) {
+              continue;
+            }
+            if ((x == r->width - 1) && (y == r->height - 1)) {
+              continue;
+            }
 
-          if ((y == 0) && has_exit_up) {
-            CROAK("room has exit up and tiles in same row @ %s:%d", file, line);
-            return;
-          }
-          if ((y == r->height - 1) && has_exit_down) {
-            CROAK("room has exit down and tiles in same row @ %s:%d", file, line);
-            return;
-          }
-          if ((x == 0) && has_exit_left) {
-            CROAK("room has exit left and tiles in same column @ %s:%d", file, line);
-            return;
-          }
-          if ((x == r->width - 1) && has_exit_right) {
-            CROAK("room has exit right and tiles in same column @ %s:%d", file, line);
-            return;
+            if ((y == 0) && has_exit_up) {
+              CROAK("room has exit up and tiles in same row @ %s:%d", file, line);
+              return;
+            }
+            if ((y == r->height - 1) && has_exit_down) {
+              CROAK("room has exit down and tiles in same row @ %s:%d", file, line);
+              return;
+            }
+            if ((x == 0) && has_exit_left) {
+              CROAK("room has exit left and tiles in same column @ %s:%d", file, line);
+              return;
+            }
+            if ((x == r->width - 1) && has_exit_right) {
+              CROAK("room has exit right and tiles in same column @ %s:%d", file, line);
+              return;
+            }
           }
         }
       }
     }
+
+    //
+    // Check if the room is traversable
+    //
+    room_check_is_traversable(r);
   }
 
   //
@@ -1151,6 +1182,29 @@ static auto room_random_get(RoomType room_type) -> class Room *
   }
 
   return room_all[ room_type ][ PCG_RANDOM_RANGE(0, room_all[ room_type ].size()) ];
+}
+
+//
+// Dump a room
+//
+static void room_dump_con(class Room *r)
+{
+  TRACE();
+
+  level_gen_mutex.lock();
+  DBG("LEVELGEN: room %d @ %s:%d", r->id, r->file, r->line);
+  TRACE_INDENT();
+
+  for (int y = 0; y < r->height; y++) {
+    std::string tmp;
+    for (int x = 0; x < r->width; x++) {
+      tmp += r->data[ (y * r->width) + x ];
+    }
+    con("[%s]", tmp.c_str());
+  }
+
+  con("-");
+  level_gen_mutex.unlock();
 }
 
 //
@@ -1962,6 +2016,7 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
         case CHARMAP_BRIDGE :             break;
         case CHARMAP_CHASM :              break;
         case CHARMAP_CHASM_50 :           break;
+        case CHARMAP_DIRT :               break;
         case CHARMAP_CORRIDOR :           break;
         case CHARMAP_DEEP_WATER :         break;
         case CHARMAP_DOOR_LOCKED :        break;
@@ -6046,7 +6101,7 @@ void level_gen_create_levels(Gamep g, Levelsp v)
   }
 
   s->create_time = user_visible_time_ms() - start;
-  DBG("LEVELGEN: level generation completed, took %u ms", s->create_time);
+  log("LEVELGEN: level generation completed, took %u ms", s->create_time);
   TRACE_INDENT();
 
   level_gen_stats_dump(lga);

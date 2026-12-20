@@ -1494,7 +1494,7 @@ void rooms_prefab_entrance(Gamep g)
            /* line */ (const char *) "      Q...Q...x",
            /* line */ (const char *) "      Q...Q.@.x",
            /* line */ (const char *) "      Q...Q...x",
-           /* line */ (const char *) "      Q$..QB.Bx",
+           /* line */ (const char *) "      Q$..sB.Bx",
            /* line */ (const char *) "      QQQQQxxxx",
            /* line */ (const char *) "               ",
            /* end */ nullptr);

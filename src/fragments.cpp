@@ -15,18 +15,42 @@ void fragments_init(Gamep g)
   TRACE();
 
   if (fragment_add(g, CHANCE_COMMON, __FUNCTION__, __LINE__,
-                   /* frag   */ (const char *) "   ",
-                   /* frag   */ (const char *) "   ",
-                   /* frag   */ (const char *) "   ", nullptr)) {
+                   /* frag   */ (const char *) "** ",
+                   /* frag   */ (const char *) "* .",
+                   /* frag   */ (const char *) "** ", nullptr)) {
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) "RR,",
-                           /* alt  */ (const char *) "R,,",
+                           /* alt  */ (const char *) " , ",
+                           /* alt  */ (const char *) ",,,",
+                           /* alt  */ (const char *) " , ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "   ",
+                           /* alt  */ (const char *) ",,,",
+                           /* alt  */ (const char *) "   ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " , ",
+                           /* alt  */ (const char *) " , ",
+                           /* alt  */ (const char *) " , ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " , ",
+                           /* alt  */ (const char *) " ,,",
+                           /* alt  */ (const char *) "   ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "CC,",
+                           /* alt  */ (const char *) "C,,",
                            /* alt  */ (const char *) ",,,", nullptr)) {
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) "fR,",
-                           /* alt  */ (const char *) "Rf,",
+                           /* alt  */ (const char *) "f`,",
+                           /* alt  */ (const char *) "Cf,",
                            /* alt  */ (const char *) ",,,", nullptr)) {
       CROAK("failed to add fragment alt");
     }
@@ -43,21 +67,21 @@ void fragments_init(Gamep g)
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) ",,r",
-                           /* alt  */ (const char *) ",r,",
-                           /* alt  */ (const char *) ",,r", nullptr)) {
-      CROAK("failed to add fragment alt");
-    }
-    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) "R,,",
                            /* alt  */ (const char *) ",,,",
-                           /* alt  */ (const char *) ",,R", nullptr)) {
+                           /* alt  */ (const char *) ",r,",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) "R,,",
-                           /* alt  */ (const char *) ",R,",
-                           /* alt  */ (const char *) ",,R", nullptr)) {
+                           /* alt  */ (const char *) "C,,",
+                           /* alt  */ (const char *) ",,,",
+                           /* alt  */ (const char *) ",,C", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "C``",
+                           /* alt  */ (const char *) "`C`",
+                           /* alt  */ (const char *) "``C", nullptr)) {
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
@@ -79,15 +103,15 @@ void fragments_init(Gamep g)
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) "R~~",
+                           /* alt  */ (const char *) ",~~",
                            /* alt  */ (const char *) "~R~",
-                           /* alt  */ (const char *) "~~R", nullptr)) {
+                           /* alt  */ (const char *) ",~,", nullptr)) {
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) ",fR",
+                           /* alt  */ (const char *) ",f,",
                            /* alt  */ (const char *) ",ff",
-                           /* alt  */ (const char *) "R,,", nullptr)) {
+                           /* alt  */ (const char *) ",,,", nullptr)) {
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
@@ -97,14 +121,20 @@ void fragments_init(Gamep g)
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) " , ",
-                           /* alt  */ (const char *) ",,,",
-                           /* alt  */ (const char *) " , ", nullptr)) {
+                           /* alt  */ (const char *) "CCC",
+                           /* alt  */ (const char *) "C$C",
+                           /* alt  */ (const char *) "CCC", nullptr)) {
       CROAK("failed to add fragment alt");
     }
+  }
+
+  if (fragment_add(g, CHANCE_COMMON, __FUNCTION__, __LINE__,
+                   /* frag   */ (const char *) "** ",
+                   /* frag   */ (const char *) "* ,",
+                   /* frag   */ (const char *) "** ", nullptr)) {
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
                            /* alt  */ (const char *) " , ",
-                           /* alt  */ (const char *) " , ",
+                           /* alt  */ (const char *) ",,,",
                            /* alt  */ (const char *) " , ", nullptr)) {
       CROAK("failed to add fragment alt");
     }
@@ -115,9 +145,225 @@ void fragments_init(Gamep g)
       CROAK("failed to add fragment alt");
     }
     if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
-                           /* alt  */ (const char *) "RRR",
-                           /* alt  */ (const char *) "R$R",
-                           /* alt  */ (const char *) "RRR", nullptr)) {
+                           /* alt  */ (const char *) " , ",
+                           /* alt  */ (const char *) " , ",
+                           /* alt  */ (const char *) " , ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " , ",
+                           /* alt  */ (const char *) " ,,",
+                           /* alt  */ (const char *) "   ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "CC,",
+                           /* alt  */ (const char *) "C,,",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "f`,",
+                           /* alt  */ (const char *) "Cf,",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",,,",
+                           /* alt  */ (const char *) ",f,",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",ff",
+                           /* alt  */ (const char *) "ff,",
+                           /* alt  */ (const char *) "f,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",,,",
+                           /* alt  */ (const char *) ",r,",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "C,,",
+                           /* alt  */ (const char *) ",,,",
+                           /* alt  */ (const char *) ",,C", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "C``",
+                           /* alt  */ (const char *) "`C`",
+                           /* alt  */ (const char *) "``C", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~,",
+                           /* alt  */ (const char *) ",~~",
+                           /* alt  */ (const char *) ",~~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "~,~",
+                           /* alt  */ (const char *) "~~~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "~R~",
+                           /* alt  */ (const char *) "~~~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",~~",
+                           /* alt  */ (const char *) "~R~",
+                           /* alt  */ (const char *) ",~,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",f,",
+                           /* alt  */ (const char *) ",ff",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",r,",
+                           /* alt  */ (const char *) ",rr",
+                           /* alt  */ (const char *) "r,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "CCC",
+                           /* alt  */ (const char *) "C$C",
+                           /* alt  */ (const char *) "CCC", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+  }
+
+  if (fragment_add(g, CHANCE_COMMON, __FUNCTION__, __LINE__,
+                   /* frag   */ (const char *) "** ",
+                   /* frag   */ (const char *) "* ~",
+                   /* frag   */ (const char *) "** ", nullptr)) {
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " ~ ",
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) " ~ ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "   ",
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "   ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " ~ ",
+                           /* alt  */ (const char *) " ~ ",
+                           /* alt  */ (const char *) " ~ ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " ~ ",
+                           /* alt  */ (const char *) " ~~",
+                           /* alt  */ (const char *) "   ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~,",
+                           /* alt  */ (const char *) "~,,",
+                           /* alt  */ (const char *) ",~,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "f`,",
+                           /* alt  */ (const char *) "~f,",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",,,",
+                           /* alt  */ (const char *) ",f,",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",ff",
+                           /* alt  */ (const char *) "ff,",
+                           /* alt  */ (const char *) "f,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "~r~",
+                           /* alt  */ (const char *) "~~~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "C,~",
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "~,C", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~``",
+                           /* alt  */ (const char *) "`~`",
+                           /* alt  */ (const char *) "``~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~,",
+                           /* alt  */ (const char *) ",~~",
+                           /* alt  */ (const char *) ",~~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "~,~",
+                           /* alt  */ (const char *) "~~~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "~R~",
+                           /* alt  */ (const char *) "~~~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",~~",
+                           /* alt  */ (const char *) "~R~",
+                           /* alt  */ (const char *) ",~,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",f,",
+                           /* alt  */ (const char *) ",~f",
+                           /* alt  */ (const char *) ",,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) ",r,",
+                           /* alt  */ (const char *) ",rr",
+                           /* alt  */ (const char *) "r,,", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) " ~ ", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " ~~",
+                           /* alt  */ (const char *) " ~~",
+                           /* alt  */ (const char *) "~~~", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_COMMON, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " ~ ",
+                           /* alt  */ (const char *) "~~~",
+                           /* alt  */ (const char *) "   ", nullptr)) {
       CROAK("failed to add fragment alt");
     }
   }
@@ -245,7 +491,7 @@ void fragments_init(Gamep g)
   if (fragment_add(g, CHANCE_NORMAL, __FUNCTION__, __LINE__,
                    /* frag   */ (const char *) "     ",
                    /* frag   */ (const char *) "     ",
-                   /* frag   */ (const char *) "     ",
+                   /* frag   */ (const char *) "    .",
                    /* frag   */ (const char *) "     ",
                    /* frag   */ (const char *) "     ", nullptr)) {
     if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
@@ -366,6 +612,62 @@ void fragments_init(Gamep g)
                            /* alt  */ (const char *) ".C$C.",
                            /* alt  */ (const char *) ".CCC.",
                            /* alt  */ (const char *) "T....", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+  }
+
+  if (fragment_add(g, CHANCE_NORMAL, __FUNCTION__, __LINE__,
+                   /* frag   */ (const char *) "    x",
+                   /* frag   */ (const char *) "    x",
+                   /* frag   */ (const char *) "    x",
+                   /* frag   */ (const char *) "    x",
+                   /* frag   */ (const char *) "    x", nullptr)) {
+    if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "xxxxx",
+                           /* alt  */ (const char *) "x....",
+                           /* alt  */ (const char *) "x....",
+                           /* alt  */ (const char *) "x....",
+                           /* alt  */ (const char *) "xxxxx", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "xxxxx",
+                           /* alt  */ (const char *) "x$CC.",
+                           /* alt  */ (const char *) "x.CC.",
+                           /* alt  */ (const char *) "x.CC.",
+                           /* alt  */ (const char *) "xxxxx", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "xxxxx",
+                           /* alt  */ (const char *) "x$CC.",
+                           /* alt  */ (const char *) "x.CC.",
+                           /* alt  */ (const char *) "xmCC.",
+                           /* alt  */ (const char *) "xxxxx", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "xxxxx",
+                           /* alt  */ (const char *) "x$`w`",
+                           /* alt  */ (const char *) "x.`w`",
+                           /* alt  */ (const char *) "x``w`",
+                           /* alt  */ (const char *) "xxxxx", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) " ..Cx",
+                           /* alt  */ (const char *) "...C.",
+                           /* alt  */ (const char *) "$.CC.",
+                           /* alt  */ (const char *) "...C.",
+                           /* alt  */ (const char *) " ..Cx", nullptr)) {
+      CROAK("failed to add fragment alt");
+    }
+    if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
+                           /* alt  */ (const char *) "vvvvx",
+                           /* alt  */ (const char *) "v..v.",
+                           /* alt  */ (const char *) "v.CD.",
+                           /* alt  */ (const char *) "v..v.",
+                           /* alt  */ (const char *) "vvvvx", nullptr)) {
       CROAK("failed to add fragment alt");
     }
   }
@@ -507,8 +809,8 @@ void fragments_init(Gamep g)
     if (! fragment_alt_add(g, CHANCE_VV_UNLIKELY, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
                            /* alt  */ (const char *) "vvvvx",
                            /* alt  */ (const char *) "vb$v.",
-                           /* alt  */ (const char *) "v..v.",
-                           /* alt  */ (const char *) "vvvx.",
+                           /* alt  */ (const char *) "v..s.",
+                           /* alt  */ (const char *) "vvvv.",
                            /* alt  */ (const char *) "x....", nullptr)) {
       CROAK("failed to add fragment alt");
     }
@@ -934,8 +1236,8 @@ void fragments_init(Gamep g)
                    /* frag   */ (const char *) " ....", nullptr)) {
     if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
                            /* alt  */ (const char *) "$.   ",
-                           /* alt  */ (const char *) "..|..",
-                           /* alt  */ (const char *) " |...",
+                           /* alt  */ (const char *) "..C..",
+                           /* alt  */ (const char *) " C...",
                            /* alt  */ (const char *) " ....",
                            /* alt  */ (const char *) " ....", nullptr)) {
       CROAK("failed to add fragment alt");
@@ -1055,7 +1357,7 @@ void fragments_init(Gamep g)
     if (! fragment_alt_add(g, CHANCE_NORMAL, ROOM_FLAG_ALL, __FUNCTION__, __LINE__,
                            /* alt  */ (const char *) ".....",
                            /* alt  */ (const char *) ".vvv.",
-                           /* alt  */ (const char *) ".v$v.",
+                           /* alt  */ (const char *) ".s$v.",
                            /* alt  */ (const char *) ".vvv.",
                            /* alt  */ (const char *) ".....", nullptr)) {
       CROAK("failed to add fragment alt");
@@ -1376,7 +1678,7 @@ void fragments_init(Gamep g)
                            /* alt  */ (const char *) "x...x",
                            /* alt  */ (const char *) "v.vvv",
                            /* alt  */ (const char *) "v.v$v",
-                           /* alt  */ (const char *) "v.vvv",
+                           /* alt  */ (const char *) "v.vsv",
                            /* alt  */ (const char *) "x...x", nullptr)) {
       CROAK("failed to add fragment alt");
     }
