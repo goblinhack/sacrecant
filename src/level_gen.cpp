@@ -32,6 +32,7 @@
 #include <map>
 #include <mutex>
 #include <print>
+#include <set>
 #include <string>
 #include <thread>
 #include <unordered_map>
@@ -2282,13 +2283,30 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
 {
   TRACE();
 
-  int tries = 0;
+  int                          tries = 0;
+  std::set< class Fragment * > tried;
+
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
+    //
+    // Get a new fragment
+    //
     auto *f = fragment_random_get(g);
     if (f == nullptr) {
       return;
     }
 
+    //
+    // Don't try the same fragment more than once
+    //
+    if (tried.find(f) != tried.end()) {
+      continue;
+    }
+
+    tried.insert(f);
+
+    //
+    // Find places to put the fragment
+    //
     std::vector< bpoint > cands;
 
     for (int y = 0; y < lg->map_height - f->height; y++) {
@@ -2305,7 +2323,8 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
     }
 
     int place_frag_tries = 0;
-    while (place_frag_tries++ < static_cast< int >(cands.size())) {
+
+    while (place_frag_tries++ < static_cast< int >(cands.size() * 2)) {
       auto  cand = cands[ PCG_RAND() % cands.size() ];
       auto *alt  = fragment_put(lg, f, cand);
       if (alt == nullptr) {
@@ -2318,6 +2337,13 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
         level_gen_dump(lg, fragment_name.c_str());
       }
 
+      break;
+    }
+
+    //
+    // Have we tried all fragments?
+    //
+    if (tried.size() == fragments_all.size()) {
       break;
     }
 
