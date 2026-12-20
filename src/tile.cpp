@@ -657,26 +657,23 @@ void tile_coords(Tilep tile, float *x1, float *y1, float *x2, float *y2)
   }
   return t->delay_ms;
 }
-void tile_delay_ms_set(Tilep t, uint32_t val)
+void tile_delay_ms_set(Tilep t, int val)
 {
   TRACE();
-  t->delay_ms = val;
+  t->delay_ms = static_cast< uint32_t >(val);
 }
 
-void tile_size_set(Tilep t, uint32_t w, uint32_t h)
+void tile_size_set(Tilep t, int w, int h)
 {
   TRACE();
 
-  //
-  // Do the sums as signed ints, as w and h are unsigned and a larger size would wrap around.
-  //
   float const dx = (t->x2 - t->x1) / static_cast< float >(t->pix_width);
-  auto const  cx = static_cast< float >((t->pix_width - static_cast< int >(w)) / 2);
+  auto const  cx = static_cast< float >((t->pix_width - w) / 2);
   t->x1 += cx * dx;
   t->x2 -= cx * dx;
 
   float const dy = (t->y2 - t->y1) / static_cast< float >(t->pix_height);
-  auto const  cy = static_cast< float >((t->pix_height - static_cast< int >(h)) / 2);
+  auto const  cy = static_cast< float >((t->pix_height - h) / 2);
   t->y1 += cy * dy;
   t->y2 -= cy * dy;
 

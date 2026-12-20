@@ -93,8 +93,8 @@ void tile_ascii_bg_color_set(Tilep t, color val);
 void tile_ascii_is_wide_set(Tilep t, bool val);
 
 auto tile_coords(Tilep tile, float *x1, float *y1, float *x2, float *y2) -> void;
-auto tile_size_set(Tilep t, uint32_t w, uint32_t h) -> void;
-auto tile_delay_ms_set(Tilep t, uint32_t val) -> void;
+auto tile_size_set(Tilep t, int w, int h) -> void;
+auto tile_delay_ms_set(Tilep t, int val) -> void;
 auto tile_fini() -> void;
 auto tile_is_alive_on_end_of_anim_set(Tilep t) -> void;
 auto tile_is_cleanup_on_end_of_anim_set(Tilep t) -> void;
