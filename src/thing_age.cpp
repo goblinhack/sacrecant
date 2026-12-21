@@ -34,7 +34,7 @@
     no_thing_pointer();
     return 0;
   }
-  return t->_age += val;
+  return (t->_age = static_cast< int16_t >(t->_age + val));
 }
 
 [[nodiscard]] auto thing_age_decr(Gamep g, Levelsp v, Levelp l, Thingp t, int val) -> int
@@ -48,5 +48,5 @@
   if (t->_age - val <= 0) {
     return t->_age = 0;
   }
-  return t->_age -= val;
+  return (t->_age = static_cast< int16_t >(t->_age - val));
 }

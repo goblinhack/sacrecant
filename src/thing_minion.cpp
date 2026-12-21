@@ -297,7 +297,7 @@
     return ext->_minion_max = THING_MINION_MAX;
   }
 
-  return ext->_minion_max += val;
+  return (ext->_minion_max = static_cast< uint8_t >(ext->_minion_max + val));
 }
 
 [[nodiscard]] auto thing_minion_max_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

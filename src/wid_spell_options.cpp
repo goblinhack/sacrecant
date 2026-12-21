@@ -127,7 +127,7 @@ static void wid_spell_options_key_down_which_spell(Gamep g, Widp w, int index)
   wid_unset_focus(g);
 
   auto options = tp_spell_options_get(thing_tp(wid_spell_option_chosen));
-  if (index >= (int) options.size()) {
+  if (index >= static_cast< int >(options.size())) {
     return;
   }
 

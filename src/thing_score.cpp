@@ -131,7 +131,7 @@ auto thing_score_value_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) ->
     return 0;
   }
 
-  return ext->_score_value += val;
+  return (ext->_score_value = static_cast< int16_t >(ext->_score_value + val));
 }
 
 auto thing_score_value_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

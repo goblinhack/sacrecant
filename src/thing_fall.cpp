@@ -758,7 +758,7 @@ void thing_is_falling_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
     return me->_fall_ms = THING_FALL_ANIM_MS;
   }
 
-  return me->_fall_ms += val;
+  return (me->_fall_ms = static_cast< uint16_t >(me->_fall_ms + val));
 }
 
 [[nodiscard]] auto thing_is_falling_continues(Thingp me) -> bool

@@ -151,13 +151,13 @@ static inline auto operator<<(std::ostream &out, Bits< const char & > const v) -
     uint8_t _b = 0;
     uint8_t _c = 0;
     uint8_t _d = 0;
-    _a         = (static_cast< unsigned int >(v.t) & (0xff000000)) >> 24;
+    _a         = static_cast< uint8_t >((static_cast< unsigned int >(v.t) & (0xff000000)) >> 24);
     out << bits(_a);
-    _b = (v.t & (0x00ff0000)) >> 16;
+    _b = static_cast< uint8_t >((v.t & (0x00ff0000)) >> 16);
     out << bits(_b);
-    _c = (v.t & (0x0000ff00)) >> 8;
+    _c = static_cast< uint8_t >((v.t & (0x0000ff00)) >> 8);
     out << bits(_c);
-    _d = (v.t & (0x000000ff)) >> 0;
+    _d = static_cast< uint8_t >((v.t & (0x000000ff)) >> 0);
     out << bits(_d);
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
     std::cout << "write '" << _a << "'" << std::endl;
@@ -168,9 +168,9 @@ static inline auto operator<<(std::ostream &out, Bits< const char & > const v) -
   } else if (sizeof(char) == 2) {
     uint8_t _a = 0;
     uint8_t _b = 0;
-    _a         = (v.t & (0xff00)) >> 8;
+    _a         = static_cast< uint8_t >((v.t & (0xff00)) >> 8);
     out << bits(_a);
-    _b = (v.t & (0x00ff)) >> 0;
+    _b = static_cast< uint8_t >((v.t & (0x00ff)) >> 0);
     out << bits(_b);
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
     std::cout << "write '" << _a << "'" << std::endl;
@@ -194,13 +194,13 @@ static inline auto operator<<(std::ostream &out, Bits< char & > const v) -> std:
     uint8_t _b = 0;
     uint8_t _c = 0;
     uint8_t _d = 0;
-    _a         = (static_cast< unsigned int >(v.t) & (0xff000000)) >> 24;
+    _a         = static_cast< uint8_t >((static_cast< unsigned int >(v.t) & (0xff000000)) >> 24);
     out << bits(_a);
-    _b = (v.t & (0x00ff0000)) >> 16;
+    _b = static_cast< uint8_t >((v.t & (0x00ff0000)) >> 16);
     out << bits(_b);
-    _c = (v.t & (0x0000ff00)) >> 8;
+    _c = static_cast< uint8_t >((v.t & (0x0000ff00)) >> 8);
     out << bits(_c);
-    _d = (v.t & (0x000000ff)) >> 0;
+    _d = static_cast< uint8_t >((v.t & (0x000000ff)) >> 0);
     out << bits(_d);
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
     std::cout << "write '" << _a << "'" << std::endl;
@@ -211,9 +211,9 @@ static inline auto operator<<(std::ostream &out, Bits< char & > const v) -> std:
   } else if (sizeof(char) == 2) {
     uint8_t _a = 0;
     uint8_t _b = 0;
-    _a         = (v.t & (0xff00)) >> 8;
+    _a         = static_cast< uint8_t >((v.t & (0xff00)) >> 8);
     out << bits(_a);
-    _b = (v.t & (0x00ff)) >> 0;
+    _b = static_cast< uint8_t >((v.t & (0x00ff)) >> 0);
     out << bits(_b);
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
     std::cout << "write '" << _a << "'" << std::endl;

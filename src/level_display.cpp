@@ -52,10 +52,10 @@ static void level_blit_light(Gamep g, Levelsp v, Levelp l, color c)
   thing_display_get_tile_info(g, v, l, bpoint(0, 0), NULL_TP, NULL_THING, tl1, br1, nullptr);
   thing_display_get_tile_info(g, v, l, bpoint(MAP_WIDTH - 1, MAP_HEIGHT - 1), NULL_TP, NULL_THING, tl2, br2, nullptr);
 
-  tl1.x += visible_map_tl_x;
-  tl1.y += visible_map_tl_y;
-  br2.x += visible_map_tl_x;
-  br2.y += visible_map_tl_y;
+  tl1.x = static_cast< short >(tl1.x + visible_map_tl_x);
+  tl1.y = static_cast< short >(tl1.y + visible_map_tl_y);
+  br2.x = static_cast< short >(br2.x + visible_map_tl_x);
+  br2.y = static_cast< short >(br2.y + visible_map_tl_y);
 
   //
   // glScissor coordinates are inverted
@@ -110,10 +110,10 @@ static void level_blit_light_mask(Gamep g, Levelsp v, Levelp l, color c)
   thing_display_get_tile_info(g, v, l, bpoint(0, 0), NULL_TP, NULL_THING, tl1, br1, nullptr);
   thing_display_get_tile_info(g, v, l, bpoint(MAP_WIDTH - 1, MAP_HEIGHT - 1), NULL_TP, NULL_THING, tl2, br2, nullptr);
 
-  tl1.x += visible_map_tl_x;
-  tl1.y += visible_map_tl_y;
-  br2.x += visible_map_tl_x;
-  br2.y += visible_map_tl_y;
+  tl1.x = static_cast< short >(tl1.x + visible_map_tl_x);
+  tl1.y = static_cast< short >(tl1.y + visible_map_tl_y);
+  br2.x = static_cast< short >(br2.x + visible_map_tl_x);
+  br2.y = static_cast< short >(br2.y + visible_map_tl_y);
 
   //
   // glScissor coordinates are inverted

@@ -114,7 +114,7 @@
     return 0;
   }
 
-  return ext->_hearing_threshold += val;
+  return (ext->_hearing_threshold = static_cast< int8_t >(ext->_hearing_threshold + val));
 }
 
 [[nodiscard]] auto thing_hearing_threshold_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -135,5 +135,5 @@
     return ext->_hearing_threshold = 0;
   }
 
-  return ext->_hearing_threshold -= val;
+  return (ext->_hearing_threshold = static_cast< int8_t >(ext->_hearing_threshold - val));
 }

@@ -142,7 +142,7 @@ auto thing_strip_item(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp item, T
       //
       // Collect failed
       //
-      item->_is_worn = old_value;
+      item->_is_worn = old_value & 1U;
 
       auto s = to_string(g, v, l, item);
       THING_DBG(g, v, l, owner, "wield-try: %s (failed, wield request)", s.c_str());
@@ -156,7 +156,7 @@ auto thing_strip_item(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp item, T
       //
       // Drop failed
       //
-      item->_is_worn = old_value;
+      item->_is_worn = old_value & 1U;
 
       auto s = to_string(g, v, l, item);
       THING_DBG(g, v, l, owner, "strip-try: %s (failed, strip request)", s.c_str());

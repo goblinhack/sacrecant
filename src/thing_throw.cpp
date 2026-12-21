@@ -438,7 +438,7 @@ static auto thing_throw_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thing
     return 0;
   }
 
-  return ext->_distance_throw += val;
+  return (ext->_distance_throw = static_cast< int8_t >(ext->_distance_throw + val));
 }
 
 [[nodiscard]] auto thing_distance_throw_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -459,5 +459,5 @@ static auto thing_throw_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thing
     return ext->_distance_throw = 0;
   }
 
-  return ext->_distance_throw -= val;
+  return (ext->_distance_throw = static_cast< int8_t >(ext->_distance_throw - val));
 }

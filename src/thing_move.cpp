@@ -444,7 +444,7 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
     no_thing_pointer();
     return 0;
   }
-  return me->_move_remaining += val;
+  return (me->_move_remaining = static_cast< int16_t >(me->_move_remaining + val));
 }
 
 [[nodiscard]] auto thing_move_remaining_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -458,7 +458,7 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
   if (me->_move_remaining - val <= 0) {
     return me->_move_remaining = 0;
   }
-  return me->_move_remaining -= val;
+  return (me->_move_remaining = static_cast< int16_t >(me->_move_remaining - val));
 }
 
 [[nodiscard]] auto thing_moving_from(Thingp me) -> bpoint

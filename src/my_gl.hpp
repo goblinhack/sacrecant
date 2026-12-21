@@ -71,14 +71,22 @@
   }
 
 //
+// The array buffer is a GLfloat buffer that is also filled with packed GLshort and GLubyte values.
+// That is only safe while each packed push advances the cursor by a whole number of floats, so
+// enforce that here. The casts below go via void * as the alignment is guaranteed by these asserts.
+//
+static_assert((2 * sizeof(GLshort)) % sizeof(GLfloat) == 0, "GL_PUSH_VERTEX must advance by whole floats");
+static_assert((4 * sizeof(GLubyte)) % sizeof(GLfloat) == 0, "GL_PUSH_RGBA must advance by whole floats");
+
+//
 // Push elements onto the array buffer.
 //
 #define GL_PUSH_VERTEX(p, x, y)                                                                                                                 \
   {                                                                                                                                             \
-    auto c = (GLshort *) (p);                                                                                                                   \
+    auto c = static_cast< GLshort * >(static_cast< void * >(p));                                                                                                                   \
     *c++   = x;                                                                                                                                 \
     *c++   = y;                                                                                                                                 \
-    (p)    = (GLfloat *) c;                                                                                                                     \
+    (p)    = static_cast< GLfloat * >(static_cast< void * >(c));                                                                                                                     \
   }
 
 //
@@ -86,12 +94,12 @@
 //
 #define GL_PUSH_RGBA(p, r, g, b, a)                                                                                                             \
   {                                                                                                                                             \
-    auto c = (GLubyte *) (p);                                                                                                                   \
+    auto c = static_cast< GLubyte * >(static_cast< void * >(p));                                                                                                                   \
     *c++   = r;                                                                                                                                 \
     *c++   = g;                                                                                                                                 \
     *c++   = b;                                                                                                                                 \
     *c++   = a;                                                                                                                                 \
-    (p)    = (GLfloat *) c;                                                                                                                     \
+    (p)    = static_cast< GLfloat * >(static_cast< void * >(c));                                                                                                                     \
   }
 
 #define GL_PUSH_VERTEX_SIMPLE(x, y)                                                                                                             \
@@ -144,8 +152,8 @@
 
 ENUM_DEF_H(FBO_ENUM, FboEnum);
 
-#define FBO_ENUM_FIRST ((FboEnum) 0)
-#define FBO_NONE       ((FboEnum) (FBO_ENUM_MAX))
+#define FBO_ENUM_FIRST (static_cast< FboEnum >(0))
+#define FBO_NONE       (static_cast< FboEnum >(FBO_ENUM_MAX))
 
 #define FOR_ALL_FBO(_iter_)                                                                                                                     \
   for (FboEnum _iter_ = FBO_ENUM_FIRST; /* newline */                                                                                           \

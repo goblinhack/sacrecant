@@ -10,7 +10,7 @@
 
 extern Fontp font_ui;
 
-#define FONT_CHAR_MIN ((int) ' ')
+#define FONT_CHAR_MIN (static_cast< int >(' '))
 
 //
 // Extra characters beyond the ascii range

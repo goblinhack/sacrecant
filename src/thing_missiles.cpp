@@ -19,7 +19,7 @@
 
   float s = 0;
   float c = 0;
-  SINCOSF(me->angle, &s, &c);
+  SINCOSF(static_cast< float >(me->angle), &s, &c);
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
@@ -40,7 +40,7 @@
 
   auto delta = fpoint(c * dt * tile_speed, s * dt * tile_speed);
   if ((delta.x == 0) && (delta.y == 0)) {
-    CROAK("no delta for missile sin %f cos %f dt %f tile_speed %f", s, c, dt, tile_speed);
+    CROAK("no delta for missile sin %f cos %f dt %f tile_speed %f", static_cast< double >(s), static_cast< double >(c), static_cast< double >(dt), static_cast< double >(tile_speed));
   }
 
   return delta;
@@ -402,7 +402,7 @@ void thing_dump_missiles(Gamep g, Levelsp v, Levelp l, Thingp me)
     return ext->_missile_count_max = THING_MISSILE_MAX;
   }
 
-  return ext->_missile_count_max += val;
+  return (ext->_missile_count_max = static_cast< uint8_t >(ext->_missile_count_max + val));
 }
 
 [[nodiscard]] auto thing_missile_count_max_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

@@ -105,12 +105,12 @@ static auto level_assign_tiles_for_tp(Gamep g, Levelsp v, Levelp l, const bpoint
   anim_type = -1;
 
 #define BLOCK(a, b, c, d, e, f, g, h, i, _index_)                                                                                               \
-  mask = ((i) << 8) | ((h) << 7) | ((g) << 6) | ((f) << 5) | ((e) << 4) | ((d) << 3) | ((c) << 2) | ((b) << 1) | ((a) << 0);                    \
+  mask = static_cast< uint16_t >(((i) << 8) | ((h) << 7) | ((g) << 6) | ((f) << 5) | ((e) << 4) | ((d) << 3) | ((c) << 2) | ((b) << 1) | ((a) << 0)); \
                                                                                                                                                 \
   if ((mask & omask) == mask) {                                                                                                                 \
-    uint32_t difference = mask ^ omask;                                                                                                         \
+    uint32_t difference = static_cast< uint32_t >(mask ^ omask);                                                                                \
     BITCOUNT(difference);                                                                                                                       \
-    block_type_score = 32 - difference;                                                                                                         \
+    block_type_score = static_cast< uint8_t >(32 - difference);                                                                                 \
     if (block_type_score > best_block_type) {                                                                                                   \
       best_block_type = block_type_score;                                                                                                       \
       anim_type       = _index_;                                                                                                                \

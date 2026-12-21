@@ -110,7 +110,7 @@
     }
   }
 
-  TEST_ASSERT(t, eat_count == (int) items.size(), "did not eat expected item amount");
+  TEST_ASSERT(t, eat_count == static_cast< int >(items.size()), "did not eat expected item amount");
 
   health = thing_health(g, v, l, player);
   TEST_ASSERT(t, health == 10, "expected food to have no impact");

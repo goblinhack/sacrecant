@@ -772,8 +772,8 @@ static void ascii_blit(Gamep g)
             //
             if (compiler_unused) {
               auto centralize = (dh - dw) / 2;
-              tile_tl.y += centralize;
-              tile_br.y += centralize;
+              tile_tl.y = static_cast< short >(tile_tl.y + centralize);
+              tile_br.y = static_cast< short >(tile_br.y + centralize);
             }
           }
 

@@ -459,7 +459,7 @@ ENUM_DEF_H(THING_FLAG_ENUM, ThingFlagType)
 
 ENUM_DEF_H(MAP_Z_DEPTH_ENUM, MapZDepthType)
 
-#define MAP_Z_DEPTH_ENUM_FIRST ((MapZDepthType) 0)
+#define MAP_Z_DEPTH_ENUM_FIRST (static_cast< MapZDepthType >(0))
 
 #define FOR_ALL_MAP_Z_DEPTH(_iter_)                                                                                                             \
   for (MapZDepthType _iter_ = MAP_Z_DEPTH_ENUM_FIRST; /* newline */                                                                             \
@@ -516,7 +516,7 @@ ENUM_DEF_H(BIOME_ENUM, BiomeType)
 
 ENUM_DEF_H(WORN_TYPE_ENUM, WornType)
 
-#define WORN_TYPE_ENUM_FIRST ((WornType) 0)
+#define WORN_TYPE_ENUM_FIRST (static_cast< WornType >(0))
 
 #define FOR_ALL_WORN_TYPES(_iter_)                                                                                                              \
   for (WornType _iter_ = WORN_TYPE_ENUM_FIRST; /* newline */                                                                                    \
@@ -628,7 +628,7 @@ ENUM_DEF_H(THING_ANIM_TYPE_ENUM, ThingAnimType)
 
 ENUM_DEF_H(THING_EVENT_ENUM, ThingEventType)
 
-#define THING_EVENT_ENUM_FIRST ((ThingEventType) 0)
+#define THING_EVENT_ENUM_FIRST (static_cast< ThingEventType >(0))
 
 #define FOR_ALL_THING_EVENT(_iter_)                                                                                                             \
   for (ThingEventType _iter_ = THING_EVENT_ENUM_FIRST; /* newline */                                                                            \
@@ -655,7 +655,7 @@ ENUM_DEF_H(THING_EVENT_ENUM, ThingEventType)
 
 ENUM_DEF_H(THING_STAT_ENUM, ThingStatType)
 
-#define THING_STAT_ENUM_FIRST ((ThingStatType) 0)
+#define THING_STAT_ENUM_FIRST (static_cast< ThingStatType >(0))
 
 #define THING_STAT_DEFAULT 10
 #define THING_STAT_MAX     20
@@ -681,7 +681,7 @@ ENUM_DEF_H(THING_STAT_ENUM, ThingStatType)
 
 ENUM_DEF_H(THING_ENVIRON_ENUM, ThingEnvironType)
 
-#define THING_ENVIRON_ENUM_FIRST ((ThingEnvironType) 0)
+#define THING_ENVIRON_ENUM_FIRST (static_cast< ThingEnvironType >(0))
 
 #define FOR_ALL_THING_ENVIRON(_iter_)                                                                                                           \
   for (ThingEnvironType _iter_ = THING_ENVIRON_ENUM_FIRST; /* newline */                                                                        \

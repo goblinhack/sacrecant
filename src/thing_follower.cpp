@@ -520,7 +520,7 @@ void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
     return ext->_follower_count_max = THING_FOLLOWER_MAX;
   }
 
-  return ext->_follower_count_max += val;
+  return (ext->_follower_count_max = static_cast< uint8_t >(ext->_follower_count_max + val));
 }
 
 [[nodiscard]] auto thing_follower_count_max_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

@@ -105,7 +105,7 @@ void restart(Gamep g, const std::string &restart_arg)
   //
   // Use execv so the environment (DISPLAY, HOME, etc) is inherited, rather than passing an empty one.
   //
-  execv(executable, (char *const *) argv);
+  execv(executable, const_cast< char *const * >(argv));
 
   CROAK("failed to restart");
 }

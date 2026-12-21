@@ -354,10 +354,10 @@ void wid_set_pos(Widp w, spoint tl, spoint br)
   //
   p = w->parent;
   if (p != nullptr) {
-    w->key.tl.x += wid_get_tl_x(p);
-    w->key.tl.y += wid_get_tl_y(p);
-    w->key.br.x += wid_get_tl_x(p);
-    w->key.br.y += wid_get_tl_y(p);
+    w->key.tl.x = static_cast< short >(w->key.tl.x + (wid_get_tl_x(p)));
+    w->key.tl.y = static_cast< short >(w->key.tl.y + (wid_get_tl_y(p)));
+    w->key.br.x = static_cast< short >(w->key.br.x + (wid_get_tl_x(p)));
+    w->key.br.y = static_cast< short >(w->key.br.y + (wid_get_tl_y(p)));
 
     w->key.tl.x -= p->offset.x;
     w->key.tl.y -= p->offset.y;
@@ -701,6 +701,7 @@ void wid_set_prev(Widp w, Widp prev)
 
   if (w == nullptr) [[unlikely]] {
     CROAK("no widget");
+    return; // CROAK may return on a non-main thread
   }
 
   if (w == prev) {
@@ -4373,11 +4374,11 @@ static void wid_children_move_delta_internal(Gamep g, Widp w, int dx, int dy)
     }
   }
 
-  w->key.tl.x += dx;
-  w->key.tl.y += dy;
-  w->key.br.x += dx;
+  w->key.tl.x = static_cast< short >(w->key.tl.x + dx);
+  w->key.tl.y = static_cast< short >(w->key.tl.y + dy);
+  w->key.br.x = static_cast< short >(w->key.br.x + dx);
   wid_tree_detach(w);
-  w->key.br.y += dy;
+  w->key.br.y = static_cast< short >(w->key.br.y + dy);
   wid_tree_attach(w);
 
   for (auto &iter : w->tree2_children_unsorted) {
@@ -4417,10 +4418,10 @@ static void wid_move_delta_internal(Gamep g, Widp w, int dx, int dy)
     }
   }
 
-  w->key.tl.x += dx;
-  w->key.tl.y += dy;
-  w->key.br.x += dx;
-  w->key.br.y += dy;
+  w->key.tl.x = static_cast< short >(w->key.tl.x + dx);
+  w->key.tl.y = static_cast< short >(w->key.tl.y + dy);
+  w->key.br.x = static_cast< short >(w->key.br.x + dx);
+  w->key.br.y = static_cast< short >(w->key.br.y + dy);
   wid_tree_attach(w);
 
   std::vector< Widp > worklist;
@@ -5518,56 +5519,56 @@ void wid_sanity_check(Gamep g)
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_top_level %d", (int) wid_top_level.size());
+      CROAK("widget size getting large for: wid_top_level %d", static_cast< int >(wid_top_level.size()));
     }
     if (std::cmp_greater(wid_global.size(), lim)) {
       for (auto &iter : wid_global) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_global %d", (int) wid_global.size());
+      CROAK("widget size getting large for: wid_global %d", static_cast< int >(wid_global.size()));
     }
     if (std::cmp_greater(wid_top_level2.size(), lim)) {
       for (auto &iter : wid_top_level2) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_top_level2 %d", (int) wid_top_level2.size());
+      CROAK("widget size getting large for: wid_top_level2 %d", static_cast< int >(wid_top_level2.size()));
     }
     if (std::cmp_greater(wid_top_level3.size(), lim)) {
       for (auto &iter : wid_top_level3) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_top_level3 %d", (int) wid_top_level3.size());
+      CROAK("widget size getting large for: wid_top_level3 %d", static_cast< int >(wid_top_level3.size()));
     }
     if (std::cmp_greater(wid_top_level4.size(), lim)) {
       for (auto &iter : wid_top_level4) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_top_level4 %d", (int) wid_top_level4.size());
+      CROAK("widget size getting large for: wid_top_level4 %d", static_cast< int >(wid_top_level4.size()));
     }
     if (std::cmp_greater(wid_tick_top_level.size(), lim)) {
       for (auto &iter : wid_tick_top_level) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_tick_top_level %d", (int) wid_tick_top_level.size());
+      CROAK("widget size getting large for: wid_tick_top_level %d", static_cast< int >(wid_tick_top_level.size()));
     }
     if (std::cmp_greater(wid_pre_tick_top_level.size(), lim)) {
       for (auto &iter : wid_pre_tick_top_level) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_pre_tick_top_level %d", (int) wid_pre_tick_top_level.size());
+      CROAK("widget size getting large for: wid_pre_tick_top_level %d", static_cast< int >(wid_pre_tick_top_level.size()));
     }
     if (std::cmp_greater(wid_post_tick_top_level.size(), lim)) {
       for (auto &iter : wid_post_tick_top_level) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_post_tick_top_level %d", (int) wid_post_tick_top_level.size());
+      CROAK("widget size getting large for: wid_post_tick_top_level %d", static_cast< int >(wid_post_tick_top_level.size()));
     }
   }
 }

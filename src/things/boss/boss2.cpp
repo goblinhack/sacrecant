@@ -303,7 +303,7 @@ static void tp_boss2_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_health_set(tp, "12d8+100");
   tp_hearing_threshold_set(tp, 2); // smaller values => better hearing
   tp_is_immune_to_add(tp, THING_EVENT_WATER_DAMAGE);
-  tp_minion_max_set(tp, (int) tentacle_list.size());
+  tp_minion_max_set(tp, static_cast< int >(tentacle_list.size()));
   tp_multi_tile_tiles_set(tp, multi_tile_tiles);
   tp_name_a_or_an_set(tp, "kraken");
   tp_name_apostrophize_set(tp, "kraken's");

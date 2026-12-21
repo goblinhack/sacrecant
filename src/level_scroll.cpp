@@ -310,11 +310,11 @@ void level_scroll_warp_to_focus(Gamep g, Levelsp v, Levelp l)
   int const zoom = game_map_zoom_get(g, v, l);
 
   v->pixel_map_at = thing_pix_at(target);
-  v->pixel_map_at.x *= zoom;
-  v->pixel_map_at.y *= zoom;
+  v->pixel_map_at.x = static_cast< short >(v->pixel_map_at.x * zoom);
+  v->pixel_map_at.y = static_cast< short >(v->pixel_map_at.y * zoom);
 
-  v->pixel_map_at.x -= game_map_fbo_width_get(g) / 2;
-  v->pixel_map_at.y -= game_map_fbo_height_get(g) / 2;
+  v->pixel_map_at.x = static_cast< short >(v->pixel_map_at.x - (game_map_fbo_width_get(g) / 2));
+  v->pixel_map_at.y = static_cast< short >(v->pixel_map_at.y - (game_map_fbo_height_get(g) / 2));
 
   //
   // Accommodate half the player tile size
@@ -334,8 +334,8 @@ void level_scroll_warp_to_focus(Gamep g, Levelsp v, Levelp l)
         std::swap(br.y, tl.y);
       }
 
-      v->pixel_map_at.x += (br.x - tl.x) / 2;
-      v->pixel_map_at.y += (br.y - tl.y) / 2;
+      v->pixel_map_at.x = static_cast< short >(v->pixel_map_at.x + ((br.x - tl.x) / 2));
+      v->pixel_map_at.y = static_cast< short >(v->pixel_map_at.y + ((br.y - tl.y) / 2));
     }
   }
 

@@ -56,7 +56,7 @@ void blit_init()
   //
   gl_array_size_required = 32 * 1024 * 1024;
 
-  gl_array_buf = static_cast< __typeof__(gl_array_buf) >(MYZALLOC(gl_array_size_required, "GL xy buffer"));
+  gl_array_buf = static_cast< __typeof__(gl_array_buf) >(MYZALLOC(static_cast< int >(gl_array_size_required), "GL xy buffer"));
 
   //
   // Make the end a bit smaller so we have plenty of headroom.

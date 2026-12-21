@@ -66,7 +66,7 @@
     val = 0;
   }
 
-  return me->_submerged_pct += val;
+  return (me->_submerged_pct = static_cast< uint8_t >(me->_submerged_pct + val));
 }
 
 [[nodiscard]] auto thing_submerged_pct_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -85,7 +85,7 @@
   if (me->_submerged_pct - val <= 0) {
     return me->_submerged_pct = 0;
   }
-  return me->_submerged_pct -= val;
+  return (me->_submerged_pct = static_cast< uint8_t >(me->_submerged_pct - val));
 }
 
 //

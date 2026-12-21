@@ -60,7 +60,7 @@ WidPopup::WidPopup(Gamep g, Widp parent, std::string vname, spoint vtl, spoint v
 
   if (title_tile != nullptr) {
     inner_h -= tile_size;
-    inner_tl.y += tile_size;
+    inner_tl.y = static_cast< short >(inner_tl.y + tile_size);
   }
 
   {

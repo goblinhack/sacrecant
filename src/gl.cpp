@@ -603,7 +603,7 @@ void blit_flush_colored_triangle_fan(float *b, const float *e)
 
   static const GLsizei stride = (SIZEOF(GLshort) * NUMBER_DIMENSIONS_PER_COORD_2D) + (SIZEOF(GLubyte) * NUMBER_COMPONENTS_PER_COLOR);
 
-  nvertices = ((char *) e - reinterpret_cast< char * >(b)) / stride;
+  nvertices = (reinterpret_cast< const char * >(e) - reinterpret_cast< const char * >(b)) / stride;
 
   glVertexPointer(NUMBER_DIMENSIONS_PER_COORD_2D, // (x,y)
                   GL_SHORT, stride, b);
@@ -633,7 +633,7 @@ void blit_flush_triangle_fan(float *b, const float *e)
 
   static const GLsizei stride = SIZEOF(GLshort) * NUMBER_DIMENSIONS_PER_COORD_2D;
 
-  nvertices = ((char *) e - reinterpret_cast< char * >(b)) / stride;
+  nvertices = (reinterpret_cast< const char * >(e) - reinterpret_cast< const char * >(b)) / stride;
 
   glVertexPointer(NUMBER_DIMENSIONS_PER_COORD_2D, // (x,y)
                   GL_SHORT, stride, b);

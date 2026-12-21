@@ -122,7 +122,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
 
               auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_darken_idx;
               if (color_darken_value[ idx ] == 0) {
-                color_darken_value[ idx ] = OS_RANDOM_RANGE(0, 40);
+                color_darken_value[ idx ] = static_cast< uint8_t >(OS_RANDOM_RANGE(0, 40));
               }
 
               auto color_darken = color_darken_value[ idx ];
@@ -399,8 +399,8 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
     // All things
     //
     tl = thing_pix_at(t_maybe_null);
-    tl.x *= zoom;
-    tl.y *= zoom;
+    tl.x = static_cast< short >(tl.x * zoom);
+    tl.y = static_cast< short >(tl.y * zoom);
   } else {
     //
     // Cursor
@@ -469,11 +469,11 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
   //
   if (tp_maybe_null != nullptr) {
     if (tp_is_blit_centered(tp_maybe_null)) {
-      tl.x -= (pix_width - dw) / 2;
-      tl.y -= (pix_height - dh) / 2;
+      tl.x = static_cast< short >(tl.x - ((pix_width - dw) / 2));
+      tl.y = static_cast< short >(tl.y - ((pix_height - dh) / 2));
     } else if (tp_is_blit_on_ground(tp_maybe_null)) {
-      tl.x -= (pix_width - dw) / 2;
-      tl.y -= (pix_height - dh);
+      tl.x = static_cast< short >(tl.x - ((pix_width - dw) / 2));
+      tl.y = static_cast< short >(tl.y - ((pix_height - dh)));
     }
   }
 
@@ -521,10 +521,10 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
           auto *owner = thing_hook_owner_get(g, v, l, leader);
           if (owner != nullptr) {
             if (thing_is_boss(owner)) {
-              tl.x -= pix_width;
-              br.x += pix_width;
-              tl.y -= pix_height;
-              br.y += pix_height;
+              tl.x = static_cast< short >(tl.x - pix_width);
+              br.x = static_cast< short >(br.x + pix_width);
+              tl.y = static_cast< short >(tl.y - pix_height);
+              br.y = static_cast< short >(br.y + pix_height);
             }
           }
         }
@@ -1271,8 +1271,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
             fg.b /= 2;
             auto h = br.y - tl.y;
             std::swap(br.y, tl.y);
-            tl.y += h;
-            br.y += h;
+            tl.y = static_cast< short >(tl.y + h);
+            br.y = static_cast< short >(br.y + h);
           }
         }
       }

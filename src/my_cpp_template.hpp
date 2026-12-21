@@ -52,7 +52,7 @@ template < class T, template < typename ELEM, typename ALLOC = std::allocator< E
     return T {}; // do not dereference end() of an empty container
   }
 
-  return *(so + (PCG_RAND() % sz));
+  return *(so + static_cast< std::ptrdiff_t >(PCG_RAND() % sz));
 }
 
 template < class T, template < typename ELEM, typename ALLOC = std::allocator< ELEM > > class C > auto rand_one_of(C< T > &c) -> T
@@ -65,7 +65,7 @@ template < class T, template < typename ELEM, typename ALLOC = std::allocator< E
     return T {}; // do not dereference end() of an empty container
   }
 
-  return *(so + (static_cast< size_t >(rand()) % sz));
+  return *(so + (static_cast< long >(static_cast< size_t >(rand()) % sz)));
 }
 
 #endif

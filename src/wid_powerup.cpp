@@ -84,7 +84,7 @@ static void game_display_powerups_do(Gamep g)
     tile_blit(tile, tl, br, WHITE);
     blit_flush();
 
-    at->y -= powerup_speed[ i ];
+    at->y = static_cast< short >(at->y - (powerup_speed[ i ]));
 
     if (at->y < -100) {
       powerup_set[ i ] = false;

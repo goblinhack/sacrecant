@@ -92,7 +92,7 @@
     }
   }
 
-  TEST_ASSERT(t, threw_count == (int) items.size(), "did not throw expected item amount");
+  TEST_ASSERT(t, threw_count == static_cast< int >(items.size()), "did not throw expected item amount");
 
   //
   // Wait for it to heat up

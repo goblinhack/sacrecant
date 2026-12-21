@@ -163,7 +163,7 @@ static auto thing_carry_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp c
       //
       // Collect failed
       //
-      item->_is_carried = old_value;
+      item->_is_carried = old_value & 1U;
 
       auto s = to_string(g, v, l, item);
       THING_DBG(g, v, l, owner, "carry-try: %s (failed, carry request)", s.c_str());
@@ -182,7 +182,7 @@ static auto thing_carry_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp c
       //
       // Possibly out of slots
       //
-      item->_is_carried = old_value;
+      item->_is_carried = old_value & 1U;
 
       auto s = to_string(g, v, l, item);
       THING_DBG(g, v, l, owner, "carry-try: %s (failed, inventory add)", s.c_str());
@@ -200,7 +200,7 @@ static auto thing_carry_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp c
       //
       // Drop failed
       //
-      item->_is_carried = old_value;
+      item->_is_carried = old_value & 1U;
 
       auto s = to_string(g, v, l, item);
       THING_DBG(g, v, l, owner, "drop-try: %s (failed, drop request)", s.c_str());
@@ -234,7 +234,7 @@ static auto thing_carry_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp c
       //
       // Remove failed
       //
-      item->_is_carried = old_value;
+      item->_is_carried = old_value & 1U;
 
       auto s = to_string(g, v, l, item);
       THING_DBG(g, v, l, owner, "drop-try: %s (failed, inventory remove)", s.c_str());

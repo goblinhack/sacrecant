@@ -191,7 +191,7 @@ static void game_display_skulls_do()
     blit_flush();
     gl_matrix_pop();
 
-    at->y += skull_speed[ i ];
+    at->y = static_cast< short >(at->y + (skull_speed[ i ]));
 
     if (at->y > 200) {
       skull_set[ i ] = false;

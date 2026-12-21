@@ -196,7 +196,7 @@ static bool tp_boss5_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         auto   current_angle_to_target = angle_radians(target_to_origin);
         auto   distance_to_target      = distance(target_real_at, attacker_real_at);
         auto   spread_count            = 0; // how many fireballs either side of the target
-        float  angle_step              = (float) RAD_360 / 32;
+        float  angle_step              = static_cast< float >(RAD_360) / 32;
 
         //
         // A first fireball at the target directly
@@ -207,7 +207,7 @@ static bool tp_boss5_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
           (void) thing_proj_launch_at(g, v, l, attacker, fire_what, p, source_offset);
         }
 
-        for (float angle_delta = angle_step; angle_delta < (float) RAD_360 / 2; angle_delta += angle_step) {
+        for (float angle_delta = angle_step; angle_delta < static_cast< float >(RAD_360) / 2; angle_delta += angle_step) {
           if (spread_count++ > 5) {
             break;
           }

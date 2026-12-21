@@ -32,7 +32,7 @@ void thing_interpolate(Gamep g, Levelsp v, Levelp l, Thingp me, float dt)
   }
 
   if (dt < 0) {
-    CROAK("negative dt %f", dt);
+    CROAK("negative dt %f", static_cast< double >(dt));
   }
 
   //

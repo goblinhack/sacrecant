@@ -30,7 +30,7 @@ static bool tp_sac_blood_pact_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp 
     return true;
   }
 
-  auto to_subtract = (int) floor(e.damage / 2);
+  auto to_subtract = static_cast< int >(floor(e.damage / 2));
 
   if (! to_subtract) {
     to_subtract = 1;

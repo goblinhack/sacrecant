@@ -751,7 +751,7 @@ void Game::init()
   //
   // If no seed is specified, we do want to start from a different seed each time
   //
-  OS_SRAND((uint32_t) std::time(nullptr));
+  OS_SRAND(static_cast< uint32_t >(std::time(nullptr)));
 
   seed_set();
 

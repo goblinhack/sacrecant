@@ -1682,7 +1682,7 @@ void thing_attacked_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint
     return 0;
   }
 
-  return ext->_distance_avoid_target += val;
+  return (ext->_distance_avoid_target = static_cast< int8_t >(ext->_distance_avoid_target + val));
 }
 
 [[nodiscard]] auto thing_distance_avoid_target_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

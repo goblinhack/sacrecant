@@ -573,7 +573,7 @@ struct MyIter {
         if (! is_oob(_at_))                                                                                                                     \
           for (auto _n_ = 0; _n_ < MAP_TP_SLOTS; _n_++)                                                                                         \
             for (AUTO(_slot_) = &(_l_)->tps[ _at_.x ][ _at_.y ][ _n_ ]; _slot_; (_slot_) = nullptr)                                             \
-              for (AUTO(_tp_) = tp_find_optional((_slot_)->tp_id), loop2 = (Tpp) 1; loop2 == (Tpp) 1; loop2 = (Tpp) 0)
+              for (AUTO(_tp_) = tp_find_optional((_slot_)->tp_id), loop2 = reinterpret_cast< Tpp >(1); loop2 == reinterpret_cast< Tpp >(1); loop2 = nullptr)
 
 //
 // For all things on this level

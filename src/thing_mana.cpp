@@ -76,7 +76,7 @@
   }
 
   game_request_to_remake_ui_set(g);
-  ext->_mana += val;
+  ext->_mana = static_cast< int16_t >(ext->_mana + val);
   if (ext->_mana_max != 0) {
     ext->_mana = std::min(ext->_mana_max, ext->_mana);
   }
@@ -103,7 +103,7 @@
     return ext->_mana = 0;
   }
 
-  return ext->_mana -= val;
+  return (ext->_mana = static_cast< int16_t >(ext->_mana - val));
 }
 
 [[nodiscard]] auto thing_mana_max(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
@@ -170,7 +170,7 @@
   }
 
   game_request_to_remake_ui_set(g);
-  return ext->_mana_max += val;
+  return (ext->_mana_max = static_cast< int16_t >(ext->_mana_max + val));
 }
 
 [[nodiscard]] auto thing_mana_max_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -193,7 +193,7 @@
     return ext->_mana_max = 0;
   }
 
-  ext->_mana_max -= val;
+  ext->_mana_max = static_cast< int16_t >(ext->_mana_max - val);
   ext->_mana = std::min(ext->_mana, ext->_mana_max);
 
   return ext->_mana_max;
@@ -296,7 +296,7 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
     return 0;
   }
 
-  return ext->_spell_mana_cost += val;
+  return (ext->_spell_mana_cost = static_cast< uint8_t >(ext->_spell_mana_cost + val));
 }
 
 [[nodiscard]] auto thing_spell_mana_cost_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

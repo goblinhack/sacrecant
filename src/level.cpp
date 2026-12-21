@@ -56,7 +56,7 @@ void level_verify(Gamep g, Levelsp v, Levelp l)
     }
   }
 
-  warn("unknown level pointer %p", (void *) l);
+  warn("unknown level pointer %p", static_cast< void * >(l));
 }
 
 //
@@ -660,7 +660,7 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
     auto at = thing_at(g, v, l, t);
 
     for (auto f = 0; f < THING_FLAG_ENUM_MAX; f++) {
-      l->flag[ at.x ][ at.y ][ f ] |= tp->flag[ f ];
+      l->flag[ at.x ][ at.y ][ f ] = static_cast< uint8_t >(l->flag[ at.x ][ at.y ][ f ] | (tp->flag[ f ]));
     }
   }
 }
@@ -1070,8 +1070,8 @@ void level_bounds_set(Gamep g, Levelsp v, Levelp l)
   bpoint p;
 
   while (true) {
-    p.x = PCG_RANDOM_RANGE(MAP_BORDER, MAP_WIDTH - MAP_BORDER);
-    p.y = PCG_RANDOM_RANGE(MAP_BORDER, MAP_HEIGHT - MAP_BORDER);
+    p.x = static_cast< int8_t >(PCG_RANDOM_RANGE(MAP_BORDER, MAP_WIDTH - MAP_BORDER));
+    p.y = static_cast< int8_t >(PCG_RANDOM_RANGE(MAP_BORDER, MAP_HEIGHT - MAP_BORDER));
     if (is_oob_or_border(p)) {
       continue;
     }

@@ -55,7 +55,7 @@
     return 0;
   }
 
-  return ext->_charge_count += val;
+  return (ext->_charge_count = static_cast< int16_t >(ext->_charge_count + val));
 }
 
 [[nodiscard]] auto thing_charge_count_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -76,5 +76,5 @@
     return ext->_charge_count = 0;
   }
 
-  return ext->_charge_count -= val;
+  return (ext->_charge_count = static_cast< int16_t >(ext->_charge_count - val));
 }

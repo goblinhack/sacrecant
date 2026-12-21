@@ -96,7 +96,7 @@
     }
   }
 
-  TEST_ASSERT(t, use_count == (int) items.size(), "did not use expected item amount");
+  TEST_ASSERT(t, use_count == static_cast< int >(items.size()), "did not use expected item amount");
 
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);

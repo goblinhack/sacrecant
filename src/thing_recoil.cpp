@@ -131,7 +131,7 @@ static auto thing_is_recoil_incr(Gamep g, Levelsp v, Thingp me, int val) -> int
     return 0;
   }
 
-  return ext->_recoil_ms += val;
+  return (ext->_recoil_ms = static_cast< uint8_t >(ext->_recoil_ms + val));
 }
 
 //

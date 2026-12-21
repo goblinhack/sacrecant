@@ -253,7 +253,7 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
     return 0;
   }
 
-  return ext->_spell_cost += val;
+  return (ext->_spell_cost = static_cast< uint8_t >(ext->_spell_cost + val));
 }
 
 [[nodiscard]] auto thing_spell_cost_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

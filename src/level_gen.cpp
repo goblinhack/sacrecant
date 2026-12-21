@@ -1182,7 +1182,7 @@ static auto room_random_get(RoomType room_type) -> class Room *
     CROAK("no rooms of type %d", room_type);
   }
 
-  return room_all[ room_type ][ PCG_RANDOM_RANGE(0, room_all[ room_type ].size()) ];
+  return room_all[ room_type ][ static_cast< size_t >(PCG_RANDOM_RANGE(0, room_all[ room_type ].size())) ];
 }
 
 //
@@ -1759,7 +1759,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *a = f->fragment_alts[ PCG_RANDOM_RANGE(0, f->fragment_alts.size()) ];
+    auto *a = f->fragment_alts[ static_cast< size_t >(PCG_RANDOM_RANGE(0, f->fragment_alts.size())) ];
 
     if (roll < a->chance) {
       return a;
@@ -1783,7 +1783,7 @@ static auto fragment_alt_random_get(LevelGen *lg, Fragment *f, bpoint at) -> cla
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *a = f->fragment_alts[ PCG_RANDOM_RANGE(0, f->fragment_alts.size()) ];
+    auto *a = f->fragment_alts[ static_cast< size_t >(PCG_RANDOM_RANGE(0, f->fragment_alts.size())) ];
 
     bool skip = false;
 
@@ -2123,7 +2123,7 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *f = fragments_all[ PCG_RANDOM_RANGE(0, fragments_all.size()) ];
+    auto *f = fragments_all[ static_cast< size_t >(PCG_RANDOM_RANGE(0, fragments_all.size())) ];
     if (roll < f->chance) {
       return f;
     }
@@ -2554,7 +2554,7 @@ static auto level_random_get(LevelType level_type) -> class LevelFixed *
     return nullptr;
   }
 
-  return level_fixed_all[ level_type ][ PCG_RANDOM_RANGE(0, level_fixed_all[ level_type ].size()) ];
+  return level_fixed_all[ level_type ][ static_cast< size_t >(PCG_RANDOM_RANGE(0, level_fixed_all[ level_type ].size())) ];
 }
 
 //
@@ -2848,7 +2848,7 @@ static void level_gen_stats_dump(LevelGenAll *lga)
   //
   // Return a random door
   //
-  *door_out = lg->doors_not_explored[ PCG_RANDOM_RANGE(0, lg->doors_not_explored.size()) ];
+  *door_out = lg->doors_not_explored[ static_cast< size_t >(PCG_RANDOM_RANGE(0, lg->doors_not_explored.size())) ];
   *room_out = lg->data[ door_out->x ][ door_out->y ].room;
 
   //
@@ -3149,8 +3149,8 @@ static void level_gen_create_remaining_rooms(LevelGenAll *lga, LevelGen *lg)
   }
 
   bpoint at(x, y);
-  at.x -= r->width / 2;
-  at.y -= r->height / 2;
+  at.x = static_cast< int8_t >(at.x - (r->width / 2));
+  at.y = static_cast< int8_t >(at.y - (r->height / 2));
 
   if (! room_can_place_at(lg, r, at)) {
     if (lg->level_arr_idx == 0U) {
@@ -3420,7 +3420,7 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
   //
   // Per thread seed that increments each time we fail. Hopefully this avoids dup levels.
   //
-  uint32_t const seed = (lg->info.seed_base * 1001) + ((level_arr_idx + 1) * LEVEL_ARR_IDX_MAX) + attempt;
+  uint32_t const seed = (lg->info.seed_base * 1001) + static_cast< uint32_t >((level_arr_idx + 1) * LEVEL_ARR_IDX_MAX) + attempt;
   PCG_SRAND(seed);
 
   lg->info.seed_num = seed;

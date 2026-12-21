@@ -12,7 +12,7 @@
 #include "my_sdl_compat.hpp"
 
 #define pixel_ANYw(s, y)              ((y) * ((s)->pitch / SDL_SURFACE_BYTES_PER_PIXEL(s)))
-#define pixel_32bpp(s, x, y)          ((uint32_t *) (s)->pixels + (x) + pixel_ANYw(s, y))
+#define pixel_32bpp(s, x, y)          (static_cast< uint32_t * >((s)->pixels) + (x) + pixel_ANYw(s, y))
 #define PUT_PIXEL_32bpp(s, x, y, rgb) *pixel_32bpp(s, x, y) = rgb
 #define GET_PIXEL_32bpp(s, x, y, rgb) *(rgb) = *pixel_32bpp(s, x, y)
 
@@ -93,7 +93,7 @@ static inline void GET_PIXEL(SDL_Surface *surface, uint16_t x, uint16_t y, color
   GET_PIXEL_32bpp(surface, x, y, &rgb);
 
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
-  col.r = (rgb & 0xff000000) >> 24;
+  col.r = static_cast< uint8_t >((rgb & 0xff000000) >> 24);
   col.g = (rgb & 0x00ff0000) >> 16;
   col.b = (rgb & 0x0000ff00) >> 8;
   col.a = (rgb & 0x000000ff);
@@ -101,7 +101,7 @@ static inline void GET_PIXEL(SDL_Surface *surface, uint16_t x, uint16_t y, color
   col.r = (rgb & 0x000000ff);
   col.g = (rgb & 0x0000ff00) >> 8;
   col.b = (rgb & 0x00ff0000) >> 16;
-  col.a = (rgb & 0xff000000) >> 24;
+  col.a = static_cast< uint8_t >((rgb & 0xff000000) >> 24);
 #endif
 
 #if 0 // needed?

@@ -267,7 +267,7 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
     thing_id_entropy++;
   } while ((thing_id_entropy & ((1U << THING_ENTROPY_BITS) - 1U)) == 0U);
 
-  id.c.entropy = thing_id_entropy;
+  id.c.entropy = thing_id_entropy & ((1U << THING_ENTROPY_BITS) - 1U);
 
   //
   // The thing has the full ID, including entropy
@@ -318,7 +318,7 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
       CROAK("no memory for per-thing debug copy");
     }
     memcpy(tmp, me, sizeof(*me));
-    me                               = (Thingp) tmp;
+    me                               = static_cast< Thingp >(tmp);
     v->thing_body_debug[ arr_index ] = me;
   }
 #endif
@@ -354,8 +354,8 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
     }
 
     ThingIdPacked id        = {};
-    id.b.level_arr_idx      = level_arr_idx;
-    id.b.per_level_thing_id = per_level_id;
+    id.b.level_arr_idx      = level_arr_idx & ((1U << THING_LEVEL_ID_BITS) - 1U);
+    id.b.per_level_thing_id = per_level_id & ((1U << THING_PER_LEVEL_THING_ID_BITS) - 1U);
 
     auto *me = thing_alloc_do(g, v, l, tp, id, needs_ext_memory, needs_dmap_memory, false /* mutex */);
     if (me != nullptr) {
@@ -377,7 +377,7 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
   //
   for (uint32_t arr_index = thing_id_from_end_id - 1; arr_index > 0; arr_index--) {
     ThingIdPacked id = {};
-    id.c.arr_index   = arr_index;
+    id.c.arr_index   = arr_index & ((1U << THING_ARR_INDEX_BITS) - 1U);
 
     auto *me = thing_alloc_do(g, v, l, tp, id, needs_ext_memory, needs_dmap_memory, true /* mutex */);
     if (me != nullptr) {
@@ -404,7 +404,7 @@ void thing_free(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto *o = thing_find(g, v, me->id);
   if (me != o) {
-    CROAK("thing_free: thing mismatch found for id, %p %08" PRIX32 "", (void *) me, me->id);
+    CROAK("thing_free: thing mismatch found for id, %p %08" PRIX32 "", static_cast< void * >(me), me->id);
   }
 
   auto *tp = thing_tp(me);
@@ -438,7 +438,7 @@ void thing_free(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   thing_dmap_free(g, v, l, me);
   thing_ext_free(v, me);
-  memset((void *) me, 0, SIZEOF(*me));
+  memset(static_cast< void * >(me), 0, SIZEOF(*me));
 
 #ifdef ENABLE_PER_THING_MEMORY
   if (memory_test) {

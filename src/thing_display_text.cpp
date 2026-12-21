@@ -124,8 +124,8 @@ void thing_blit_text(Gamep g, Levelsp v, Levelp l, spoint tl, spoint br, std::st
       }
     }
 
-    tl.x += w;
-    br.x += w;
+    tl.x = static_cast< short >(tl.x + w);
+    br.x = static_cast< short >(br.x + w);
     tile = nullptr;
   }
   GLCOLOR(WHITE);

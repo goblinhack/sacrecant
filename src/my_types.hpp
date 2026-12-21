@@ -247,7 +247,7 @@ using TileIndex    = uint16_t;
 using TileTexIndex = uint16_t;
 using AnimIndex    = uint8_t;
 
-#define NULL_THING ((Thingp) nullptr)
-#define NULL_TP    ((Tpp) nullptr)
+#define NULL_THING (static_cast< Thingp >(nullptr))
+#define NULL_TP    (static_cast< Tpp >(nullptr))
 
 #endif // MY_TYPES_HPP
