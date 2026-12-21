@@ -1256,7 +1256,7 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
     return 0;
   }
 
-  return t->_damage_this_tick = val;
+  return t->_damage_this_tick = static_cast< uint8_t >(val);
 }
 
 [[nodiscard]] auto thing_damage_this_tick_incr(Gamep g, Levelsp v, Levelp l, Thingp t, int val) -> int

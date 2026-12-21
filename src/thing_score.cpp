@@ -22,7 +22,7 @@ auto thing_score(Gamep g, Thingp me) -> int
     return 0;
   }
 
-  return ext->score;
+  return static_cast< int >(ext->score);
 }
 
 auto thing_score_set(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -40,7 +40,7 @@ auto thing_score_set(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
   }
 
   game_request_to_remake_ui_set(g);
-  return ext->score = val;
+  return static_cast< int >(ext->score = val);
 }
 
 auto thing_score_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -58,7 +58,7 @@ auto thing_score_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
   }
 
   game_request_to_remake_ui_set(g);
-  return ext->score += val;
+  return static_cast< int >(ext->score += val);
 }
 
 auto thing_score_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -80,7 +80,7 @@ auto thing_score_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
     return ext->score = 0;
   }
 
-  return ext->score -= val;
+  return static_cast< int >(ext->score -= val);
 }
 
 auto thing_score_value(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
@@ -114,7 +114,7 @@ auto thing_score_value_set(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> 
     return 0;
   }
 
-  return ext->_score_value = val;
+  return ext->_score_value = static_cast< int16_t >(val);
 }
 
 auto thing_score_value_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

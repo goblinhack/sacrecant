@@ -151,7 +151,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
               auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_change_idx;
               if (color_change_value[ idx ].val == 0) {
                 color_change_value[ idx ].val         = OS_RANDOM_RANGE(0, 40);
-                color_change_value[ idx ].last_change = game_time_ms_cached() - OS_RANDOM_RANGE(0, 900);
+                color_change_value[ idx ].last_change = static_cast< uint32_t >(game_time_ms_cached() - OS_RANDOM_RANGE(0, 900));
               }
 
               auto color_change = color_change_value[ idx ].val;
@@ -165,7 +165,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
                 col.b -= color_change;
               }
 
-              if (game_time_have_x_hundredths_passed_since(100, color_change_value[ idx ].last_change)) {
+              if (game_time_have_x_hundredths_passed_since(100, static_cast< ts_t >(color_change_value[ idx ].last_change))) {
                 if (OS_RANDOM_RANGE(0, 100) < 5) {
                   color_change_value[ idx ].val = 0;
                 }
@@ -271,7 +271,7 @@ static void thing_display_apply_submerged_pct(Gamep g, spoint &tl, spoint &br, /
   // This is the height of the water tile in pixels
   //
   auto        one_pix_height                   = game_map_single_pix_size_get(g);
-  float const water_tile_full_height_in_pixels = one_pix_height * TILE_HEIGHT;
+  float const water_tile_full_height_in_pixels = static_cast< float >(one_pix_height * TILE_HEIGHT);
 
   //
   // This is how deep the water is in pixels
@@ -287,7 +287,7 @@ static void thing_display_apply_submerged_pct(Gamep g, spoint &tl, spoint &br, /
   //
   // The object is submerged based on the depth of the water e.g. 24% submerged.
   //
-  auto obj_pct_submerged = (water_depth_in_pixels / water_tile_full_height_in_pixels);
+  auto obj_pct_submerged = (static_cast< float >(water_depth_in_pixels) / water_tile_full_height_in_pixels);
 
   //
   // Therefore if the object is taller than the water, we need to scale the pct down.
@@ -363,7 +363,7 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
           FOR_ALL_MAP_POINTS_NO_BREAK(g, v, l, x, y) { tile_rand[ x ][ y ] = OS_RAND(); }
         }
 
-        tile = tp_tiles_get(tp_maybe_null, THING_ANIM_TYPE_IDLE, tile_rand[ p.x ][ p.y ] % ntiles);
+        tile = tp_tiles_get(tp_maybe_null, THING_ANIM_TYPE_IDLE, static_cast< AnimIndex >(tile_rand[ p.x ][ p.y ] % ntiles));
       } else {
         tile = tp_tiles_get(tp_maybe_null, THING_ANIM_TYPE_IDLE, 0);
       }
@@ -405,8 +405,8 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
     //
     // Cursor
     //
-    tl.x = p.x * dw;
-    tl.y = p.y * dh;
+    tl.x = static_cast< short >(p.x * dw);
+    tl.y = static_cast< short >(p.y * dh);
   }
 
   tl -= v->pixel_map_at;
@@ -444,8 +444,8 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
 
       tl.x += pix_width * offset.x;
       tl.y += pix_height * offset.y;
-      br.x = tl.x + pix_width;
-      br.y = tl.y + pix_height;
+      br.x = static_cast< short >(tl.x + pix_width);
+      br.y = static_cast< short >(tl.y + pix_height);
     }
   }
 
@@ -496,8 +496,8 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
   //
   // Update the br coords if we changed the position
   //
-  br.x = tl.x + pix_width;
-  br.y = tl.y + pix_height;
+  br.x = static_cast< short >(tl.x + pix_width);
+  br.y = static_cast< short >(tl.y + pix_height);
 
   if (t_maybe_null != nullptr) {
     //
@@ -632,11 +632,11 @@ static void thing_display_outlined_blit(Gamep g, Tpp tp, const bpoint &p, spoint
   }
 
   if (thing_is_blit_when_obscured_faded(t_maybe_null)) {
-    fg.a = h;
+    fg.a = static_cast< uint8_t >(h);
     thing_display_tile_blit(g, p, tile, x1, y1, x2, y2, tl, br, fbo, fg);
   } else if (thing_is_blit_when_obscured_outline(t_maybe_null)) {
     color c = WHITE;
-    c.a     = h;
+    c.a     = static_cast< uint8_t >(h);
 
     ThingBlitOptions opt = {};
 
@@ -835,13 +835,13 @@ static void thing_display_falling(Gamep g, Levelsp v, Levelp l, const bpoint &p,
   TRACE_DEBUG();
 
   int const fall_height = thing_is_falling(t);
-  int const dh          = static_cast< int >(((0.5F * (static_cast< float >(br.y - tl.y))) / static_cast< float >(500)) * fall_height);
+  int const dh          = static_cast< int >(((0.5F * (static_cast< float >(br.y - tl.y))) / static_cast< float >(500)) * static_cast< float >(fall_height));
 
   auto mid = (tl + br) / static_cast< short >(2);
   blit_flush();
   gl_matrix_push();
   gl_matrix_translate(mid.x, mid.y, 0);
-  float const ang = dh * 10;
+  float const ang = static_cast< float >(dh * 10);
   gl_matrix_rotate(ang, 0.0F, 0.0F, 1.0F);
   gl_matrix_translate(-mid.x, -mid.y, 0);
   thing_display_blit(g, v, l, p, tp, t, tl, br, tile, x1, y1, x2, y2, fbo, fg);
@@ -861,7 +861,7 @@ static void thing_display_rotated(Gamep g, Levelsp v, Levelp l, const bpoint &p,
   blit_flush();
   gl_matrix_push();
   gl_matrix_translate(mid.x, mid.y, 0);
-  float const ang = t->angle * (180.0F / std::numbers::pi_v< float >);
+  float const ang = static_cast< float >(t->angle) * (180.0F / std::numbers::pi_v< float >);
   gl_matrix_rotate(ang, 0.0F, 0.0F, 1.0F);
   gl_matrix_translate(-mid.x, -mid.y, 0);
   thing_display_blit(g, v, l, p, tp, t, tl, br, tile, x1, y1, x2, y2, fbo, fg);
@@ -918,7 +918,7 @@ static void thing_levitating_shadow(Gamep g, const bpoint &p, spoint tl, spoint 
 
   auto const  time_step       = static_cast< float >(game_time_ms_cached());
   float       height          = br.y - tl.y;
-  float const single_pix_size = height / (tile_height(tile) * 4);
+  float const single_pix_size = height / (static_cast< float >(tile_height(tile) * 4));
   auto        offset          = static_cast< int >(height) / 16;
 
   tl.y -= offset;
@@ -926,7 +926,7 @@ static void thing_levitating_shadow(Gamep g, const bpoint &p, spoint tl, spoint 
 
   height *= (float) sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
   height /= 16.0F;
-  height = static_cast< int >(std::floor((height / single_pix_size)) * single_pix_size);
+  height = static_cast< float >(static_cast< int >(std::floor((height / single_pix_size)) * single_pix_size));
 
   tl.y -= static_cast< int >(height);
   br.y -= static_cast< int >(height);
@@ -943,7 +943,7 @@ static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
 
   auto const  time_step       = static_cast< float >(game_time_ms_cached());
   float       height          = br.y - tl.y;
-  float const single_pix_size = height / (tile_height(tile) * 4);
+  float const single_pix_size = height / (static_cast< float >(tile_height(tile) * 4));
   auto        offset          = static_cast< int >(height) / 4;
 
   tl.y -= offset;
@@ -951,7 +951,7 @@ static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
 
   height *= (float) sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
   height /= 8.0F;
-  height = static_cast< int >(std::floor((height / single_pix_size)) * single_pix_size);
+  height = static_cast< float >(static_cast< int >(std::floor((height / single_pix_size)) * single_pix_size));
 
   tl.y -= static_cast< int >(height);
   br.y -= static_cast< int >(height);
@@ -983,7 +983,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
   //
   // Rotate when falling
   //
-  if (t_maybe_null->angle != 0.0) {
+  if (static_cast< double >(t_maybe_null->angle) != 0.0) {
     thing_display_rotated(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1, x2, y2, fbo, fg);
     return;
   }
@@ -1045,7 +1045,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
 
     float a = (static_cast< float >(thing_is_hit(t_maybe_null)) / static_cast< float >(THING_HIT_FLASH_ANIM_MS));
     a *= 255.0F;
-    a = std::min(static_cast< int >(a), 255);
+    a = static_cast< float >(std::min(static_cast< int >(a), 255));
 
     //
     // Fading red outline, invisible inside
@@ -1103,7 +1103,7 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     //
     if (! thing_is_always_hot(t_maybe_null)) {
       color hot_color = ORANGE;
-      hot_color.a     = thing_is_hot(t_maybe_null);
+      hot_color.a     = static_cast< uint8_t >(thing_is_hot(t_maybe_null));
 
       ThingBlitOptions opt = {};
 
@@ -1246,7 +1246,7 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
         if (thing_is_reeds(t_maybe_null)) {
           thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1, x2, y2, fbo, fg);
         } else {
-          thing_display_apply_submerged_pct(g, tl, br, y1, y2, submerged_pct);
+          thing_display_apply_submerged_pct(g, tl, br, y1, y2, static_cast< float >(submerged_pct));
           thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1, x2, y2, fbo, fg);
         }
 
@@ -1286,9 +1286,9 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     static float    tex_y_offset;
     static uint32_t last_flicker {};
 
-    if (game_time_have_x_hundredths_passed_since(THING_LAVA_SCROLL_ANIM_MS, last_flicker)) {
+    if (game_time_have_x_hundredths_passed_since(THING_LAVA_SCROLL_ANIM_MS, static_cast< ts_t >(last_flicker))) {
       tex_y_offset += 1.0F / static_cast< float >(static_cast< int >(MAP_HEIGHT) * static_cast< int >(TILE_HEIGHT));
-      last_flicker = game_time_ms_cached();
+      last_flicker = static_cast< uint32_t >(game_time_ms_cached());
     }
 
     thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1 + tex_y_offset, x2, y2 + tex_y_offset, fbo, fg);
@@ -1334,20 +1334,20 @@ auto thing_to_pixel(Gamep g, Levelsp v, Levelp l, Thingp it) -> spoint
   int const zoom = game_map_zoom_get(g, v, l);
 
   auto        tl_pix_at = thing_pix_at(it);
-  float const tl_px     = ((tl_pix_at.x * zoom) - v->pixel_map_at.x) / static_cast< float >(w);
-  float const tl_py     = ((tl_pix_at.y * zoom) - v->pixel_map_at.y) / static_cast< float >(h);
+  float const tl_px     = (static_cast< float >((tl_pix_at.x * zoom) - v->pixel_map_at.x)) / static_cast< float >(w);
+  float const tl_py     = (static_cast< float >((tl_pix_at.y * zoom) - v->pixel_map_at.y)) / static_cast< float >(h);
 
   auto        br_pix_at = thing_pix_at(it) + spoint(TILE_WIDTH, TILE_HEIGHT);
-  float const br_px     = ((br_pix_at.x * zoom) - v->pixel_map_at.x) / static_cast< float >(w);
-  float const br_py     = ((br_pix_at.y * zoom) - v->pixel_map_at.y) / static_cast< float >(h);
+  float const br_px     = (static_cast< float >((br_pix_at.x * zoom) - v->pixel_map_at.x)) / static_cast< float >(w);
+  float const br_py     = (static_cast< float >((br_pix_at.y * zoom) - v->pixel_map_at.y)) / static_cast< float >(h);
 
   auto px = (tl_px + br_px) / 2;
   auto py = (tl_py + br_py) / 2;
 
   spoint pix;
 
-  pix.x = static_cast< int16_t >(visible_map_tl_x + ((visible_map_br_x - visible_map_tl_x) * px));
-  pix.y = static_cast< int16_t >(visible_map_tl_y + ((visible_map_br_y - visible_map_tl_y) * py));
+  pix.x = static_cast< int16_t >(static_cast< float >(visible_map_tl_x) + ((static_cast< float >(visible_map_br_x - visible_map_tl_x)) * px));
+  pix.y = static_cast< int16_t >(static_cast< float >(visible_map_tl_y) + ((static_cast< float >(visible_map_br_y - visible_map_tl_y)) * py));
 
   //  topcon("%d,%d vs %d,%d\n", pix.x, pix.y, sdl.mouse_x, sdl.mouse_y);
 
@@ -1380,20 +1380,20 @@ auto tile_location_to_pixel(Gamep g, Levelsp v, Levelp l, bpoint at) -> spoint
   int const zoom = game_map_zoom_get(g, v, l);
 
   auto        tl_pix_at = spoint(at.x * TILE_WIDTH, at.y * TILE_HEIGHT);
-  float const tl_px     = ((tl_pix_at.x * zoom) - v->pixel_map_at.x) / static_cast< float >(w);
-  float const tl_py     = ((tl_pix_at.y * zoom) - v->pixel_map_at.y) / static_cast< float >(h);
+  float const tl_px     = (static_cast< float >((tl_pix_at.x * zoom) - v->pixel_map_at.x)) / static_cast< float >(w);
+  float const tl_py     = (static_cast< float >((tl_pix_at.y * zoom) - v->pixel_map_at.y)) / static_cast< float >(h);
 
   auto        br_pix_at = tl_pix_at + spoint(TILE_WIDTH, TILE_HEIGHT);
-  float const br_px     = ((br_pix_at.x * zoom) - v->pixel_map_at.x) / static_cast< float >(w);
-  float const br_py     = ((br_pix_at.y * zoom) - v->pixel_map_at.y) / static_cast< float >(h);
+  float const br_px     = (static_cast< float >((br_pix_at.x * zoom) - v->pixel_map_at.x)) / static_cast< float >(w);
+  float const br_py     = (static_cast< float >((br_pix_at.y * zoom) - v->pixel_map_at.y)) / static_cast< float >(h);
 
   auto px = (tl_px + br_px) / 2;
   auto py = (tl_py + br_py) / 2;
 
   spoint pix;
 
-  pix.x = static_cast< int16_t >(visible_map_tl_x + ((visible_map_br_x - visible_map_tl_x) * px));
-  pix.y = static_cast< int16_t >(visible_map_tl_y + ((visible_map_br_y - visible_map_tl_y) * py));
+  pix.x = static_cast< int16_t >(static_cast< float >(visible_map_tl_x) + ((static_cast< float >(visible_map_br_x - visible_map_tl_x)) * px));
+  pix.y = static_cast< int16_t >(static_cast< float >(visible_map_tl_y) + ((static_cast< float >(visible_map_br_y - visible_map_tl_y)) * py));
 
   //  topcon("%d,%d vs %d,%d\n", pix.x, pix.y, sdl.mouse_x, sdl.mouse_y);
 

@@ -28,7 +28,7 @@
   }
 
   const int   player_speed = thing_speed(g, v, l, player);
-  const float t_speed      = thing_speed(g, v, l, me);
+  const float t_speed      = static_cast< float >(thing_speed(g, v, l, me));
 
   float tile_speed = {};
 
@@ -381,7 +381,7 @@ void thing_dump_missiles(Gamep g, Levelsp v, Levelp l, Thingp me)
     val = THING_MISSILE_MAX;
   }
 
-  return ext->_missile_count_max = val;
+  return ext->_missile_count_max = static_cast< uint8_t >(val);
 }
 
 [[nodiscard]] auto thing_missile_count_max_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

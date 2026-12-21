@@ -81,7 +81,7 @@ bool tp_spell_common_on_cast_do(Gamep g, Levelsp v, Levelp l, Thingp spell, Thin
     // Check the range
     //
     auto target = e.spell_info.target;
-    if (distance(target, user_at) > spell_range) {
+    if (distance(target, user_at) > static_cast< float >(spell_range)) {
       if (thing_is_player(user)) {
         topcon("That tile is out of range for spell '%s'.", string_capitalize_all(thing_name_long(g, v, l, spell)).c_str());
         (void) sound_play(g, "error");
@@ -96,7 +96,7 @@ bool tp_spell_common_on_cast_do(Gamep g, Levelsp v, Levelp l, Thingp spell, Thin
       for (auto dy = -spell_radius; dy <= spell_radius; dy++) {
         bpoint p(target.x + dx, target.y + dy);
         if (! is_oob(p)) {
-          if (distance(p, target) <= spell_radius) {
+          if (distance(p, target) <= static_cast< float >(spell_radius)) {
             if (! fn(g, v, l, spell, user, p, e)) {
               return false;
             }
@@ -119,7 +119,7 @@ bool tp_spell_common_on_cast_do(Gamep g, Levelsp v, Levelp l, Thingp spell, Thin
       for (auto dy = -spell_radius; dy <= spell_radius; dy++) {
         bpoint p(target.x + dx, target.y + dy);
         if (! is_oob(p)) {
-          if (distance(p, target) <= spell_radius) {
+          if (distance(p, target) <= static_cast< float >(spell_radius)) {
             if (! fn(g, v, l, spell, user, p, e)) {
               return false;
             }
@@ -142,7 +142,7 @@ bool tp_spell_common_on_cast_do(Gamep g, Levelsp v, Levelp l, Thingp spell, Thin
         bpoint p(target.x + dx, target.y + dy);
         if (! is_oob(p)) {
           if (p != target) {
-            if (distance(p, target) <= spell_radius) {
+            if (distance(p, target) <= static_cast< float >(spell_radius)) {
               if (! fn(g, v, l, spell, user, p, e)) {
                 return false;
               }

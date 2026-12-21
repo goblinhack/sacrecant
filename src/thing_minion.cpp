@@ -96,8 +96,8 @@
   //
   // Inclusive, so the candidates are symmetric about the goal (-radius .. +radius).
   //
-  target.x = dmap_goal.x - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2);
-  target.y = dmap_goal.y - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2);
+  target.x = static_cast< int8_t >(dmap_goal.x - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2));
+  target.y = static_cast< int8_t >(dmap_goal.y - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2));
 
   if (is_oob_or_border(target)) [[unlikely]] {
     return false;
@@ -216,7 +216,7 @@
     return true;
   }
 
-  if (distance(thing_at(g, v, l, mob), to) > thing_distance_minion_from_mob_max(g, v, l, me)) {
+  if (distance(thing_at(g, v, l, mob), to) > static_cast< float >(thing_distance_minion_from_mob_max(g, v, l, me))) {
     return false;
   }
 
@@ -276,7 +276,7 @@
     val = THING_MINION_MAX;
   }
 
-  return ext->_minion_max = val;
+  return ext->_minion_max = static_cast< uint8_t >(val);
 }
 
 [[nodiscard]] auto thing_minion_max_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -351,5 +351,5 @@
     return 0;
   }
 
-  return ext->_distance_minion_from_mob_max = val;
+  return ext->_distance_minion_from_mob_max = static_cast< int8_t >(val);
 }

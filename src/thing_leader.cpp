@@ -465,7 +465,7 @@ void thing_leader_followers_kill_if_too_far(Gamep g, Levelsp v, Levelp l, Thingp
 
     auto follower_at = thing_at(g, v, l, follower);
 
-    if (distance(leader_at, follower_at) > thing_distance_follower_from_leader_max(g, v, l, follower)) {
+    if (distance(leader_at, follower_at) > static_cast< float >(thing_distance_follower_from_leader_max(g, v, l, follower))) {
       //
       // Try to hold onto the tentacle, but if not, then it's done
       //

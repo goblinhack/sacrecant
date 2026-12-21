@@ -143,8 +143,8 @@ void level_tick_begin_temperature(Gamep g, Levelsp v, Levelp l)
       }
 
       auto       *tp            = thing_tp(t);
-      float const Ta            = thing_temperature(t);
-      float const To            = tp_temperature_initial_get(thing_tp(t));
+      float const Ta            = static_cast< float >(thing_temperature(t));
+      float const To            = static_cast< float >(tp_temperature_initial_get(thing_tp(t)));
       float const heat_capacity = tp_temperature_heat_capacity_get(tp);
       float const diff          = Ta - To;
       float const ndiff         = diff * (1.0F - ((HEAT_CAPACITY_MAX - heat_capacity) / HEAT_CAPACITY_MAX));
@@ -153,15 +153,15 @@ void level_tick_begin_temperature(Gamep g, Levelsp v, Levelp l)
       //
       // No ice yet
       //
-      if (Tn > Ta) {
+      if (static_cast< float >(Tn) > Ta) {
         continue;
       }
 
       //
       // No need to handle return to temperature
       //
-      if (Tn != Ta) {
-        THING_DBG(g, v, l, t, "temperature return Ta %f To %f -> %d degrees", Ta, To, Tn);
+      if (static_cast< float >(Tn) != Ta) {
+        THING_DBG(g, v, l, t, "temperature return Ta %f To %f -> %d degrees", static_cast< double >(Ta), static_cast< double >(To), Tn);
         (void) thing_temperature_set(g, v, l, t, Tn);
       }
     }
@@ -197,8 +197,8 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
   TRACE();
 
   auto       *tpA = thing_tp(a);
-  float const Ta  = thing_temperature(a);
-  float const Tb  = thing_temperature(b);
+  float const Ta  = static_cast< float >(thing_temperature(a));
+  float const Tb  = static_cast< float >(thing_temperature(b));
 
   finalT = static_cast< int >(Ta);
 
@@ -282,7 +282,7 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
   float const dT = Tb - Ta;
   float const d  = 0.01F;
   float const Q  = (K * A * dT) / d;
-  float       m  = thing_weight(a);
+  float       m  = static_cast< float >(thing_weight(a));
 
   //
   // We don't have ice yet
@@ -314,7 +314,7 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
     THING_DBG(g, v, l, a, "a");
     THING_DBG(g, v, l, b, "b");
   }
-  THING_DBG(g, v, l, a, "heat exchange: Ta %f Tb %f dT %f K %f m %f c %f Q %f final dT %f => %d", Ta, Tb, dT, K, m, c, Q, final_dT, finalT);
+  THING_DBG(g, v, l, a, "heat exchange: Ta %f Tb %f dT %f K %f m %f c %f Q %f final dT %f => %d", static_cast< double >(Ta), static_cast< double >(Tb), static_cast< double >(dT), static_cast< double >(K), static_cast< double >(m), static_cast< double >(c), static_cast< double >(Q), static_cast< double >(final_dT), finalT);
 }
 
 void level_thing_pair_temperature_handle(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b, const ThingEvent &e)
@@ -477,8 +477,8 @@ void level_tick_end_temperature(Gamep g, Levelsp v, Levelp l)
     auto sz = static_cast< int >(things.size());
     for (auto i = 0; i < sz; i++) {
       for (auto j = 0; j < sz; j++) {
-        auto *Ti = things[ i ];
-        auto *Tj = things[ j ];
+        auto *Ti = things[ static_cast< size_t >(i) ];
+        auto *Tj = things[ static_cast< size_t >(j) ];
         if (Ti == Tj) {
           continue;
         }

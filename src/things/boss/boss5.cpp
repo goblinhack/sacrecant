@@ -152,7 +152,7 @@ static bool tp_boss5_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         // Get a source
         //
         auto which_source  = PCG_RANDOM_RANGE(0, sources.size());
-        auto source_offset = sources[ which_source ];
+        auto source_offset = sources[ static_cast< size_t >(which_source) ];
 
         //
         // Check it has not fired already

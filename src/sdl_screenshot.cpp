@@ -97,7 +97,7 @@ void sdl_screenshot_do(Gamep g)
   GL_ERROR_CHECK();
 
   std::vector< uint8_t > pixels;
-  pixels.resize(4 * w * h);
+  pixels.resize(static_cast< size_t >(4 * w * h));
 
   glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
   GL_ERROR_CHECK();
@@ -198,7 +198,7 @@ void sdl_fbo_dump(Gamep g, FboEnum fbo, const std::string &name)
   GL_ERROR_CHECK();
 
   std::vector< uint8_t > pixels;
-  pixels.resize(4 * w * h);
+  pixels.resize(static_cast< size_t >(4 * w * h));
 
   glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
   GL_ERROR_CHECK();

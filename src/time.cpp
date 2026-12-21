@@ -24,7 +24,7 @@ static char buf_[ MAXSHORTSTR ];
 
 [[nodiscard]] auto user_visible_time_ms() -> ts_t
 {
-  user_visible_time_now = sdl_compat_get_ticks();
+  user_visible_time_now = static_cast< ts_t >(sdl_compat_get_ticks());
 
   return user_visible_time_now;
 }
@@ -59,7 +59,7 @@ static char buf_[ MAXSHORTSTR ];
   }
 
   buf[ 0 ] = '\0';
-  snprintf(buf, len, "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
+  snprintf(buf, static_cast< size_t >(len), "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
 
   if (buf != nullptr) {
     return buf;
@@ -89,7 +89,7 @@ static char buf_[ MAXSHORTSTR ];
   }
 
   buf[ 0 ] = '\0';
-  snprintf(buf, len, "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
+  snprintf(buf, static_cast< size_t >(len), "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
 
   if (buf != nullptr) {
     return buf;

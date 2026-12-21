@@ -86,7 +86,7 @@ static void thing_jump_truncate(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint 
   const auto how_far_i_want_to_jump = std::floor(distance(curr_at, to));
 
   THING_DBG(g, v, l, me, "curr_at (%d,%d), jump to (%d,%d)", curr_at.x, curr_at.y, to.x, to.y);
-  THING_DBG(g, v, l, me, "how_far_i_want_to_jump %f, how_far_i_can_jump %d", how_far_i_want_to_jump, how_far_i_can_jump);
+  THING_DBG(g, v, l, me, "how_far_i_want_to_jump %f, how_far_i_can_jump %d", static_cast< double >(how_far_i_want_to_jump), how_far_i_can_jump);
   TRACE_INDENT();
 
   //
@@ -99,14 +99,14 @@ static void thing_jump_truncate(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint 
   //
   // Check if trying to jump too far.
   //
-  if (how_far_i_want_to_jump > how_far_i_can_jump) {
+  if (how_far_i_want_to_jump > static_cast< float >(how_far_i_can_jump)) {
     //
     // Yep. Trying to jump too far.
     //
     THING_DBG(g, v, l, me, "trying to jump too far");
     fpoint u = make_fpoint(to) - make_fpoint(curr_at);
     u.unit();
-    u *= how_far_i_can_jump;
+    u *= static_cast< float >(how_far_i_can_jump);
 
     fpoint const fto = make_fpoint(curr_at) + u;
 
@@ -372,7 +372,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
   if (thing_is_wooden_leg(g, v, l, me)) {
     (void) thing_stamina_decr(g, v, l, me, 1);
   } else {
-    auto stamina = static_cast< int >(static_cast< float >(thing_stamina(g, v, l, me)) * 0.9);
+    auto stamina = static_cast< int >(static_cast< double >(static_cast< float >(thing_stamina(g, v, l, me))) * 0.9);
     (void) thing_stamina_set(g, v, l, me, stamina);
   }
 
@@ -490,7 +490,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
     return 0;
   }
 
-  return ext->_distance_jump = val;
+  return ext->_distance_jump = static_cast< int8_t >(val);
 }
 
 [[nodiscard]] auto thing_distance_jump_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

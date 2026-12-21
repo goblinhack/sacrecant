@@ -64,7 +64,7 @@ static auto font_load(const std::string &name) -> Fontp
       break;
     }
 
-    f->u_to_c[ c ] = d;
+    f->u_to_c[ c ] = static_cast< int >(d);
     c++;
     d++;
   }
@@ -111,7 +111,7 @@ static auto font_load(const std::string &name) -> Fontp
     return font_get_tile('?');
   }
 
-  auto index = this->u_to_c[ u ];
+  auto index = this->u_to_c[ static_cast< size_t >(u) ];
 
   if ((index < 0) || (index >= FONT_CHAR_MAX)) {
     if (u == '?') {
@@ -124,7 +124,7 @@ static auto font_load(const std::string &name) -> Fontp
     return font_get_tile('?');
   }
 
-  auto *tile = this->cache[ index ];
+  auto *tile = this->cache[ static_cast< size_t >(index) ];
   if (tile != nullptr) {
     return tile;
   }
@@ -142,7 +142,7 @@ static auto font_load(const std::string &name) -> Fontp
     return font_get_tile('?');
   }
 
-  this->cache[ index ] = tile;
+  this->cache[ static_cast< size_t >(index) ] = tile;
 
   return tile;
 }

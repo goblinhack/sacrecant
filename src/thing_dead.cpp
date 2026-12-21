@@ -776,9 +776,9 @@ void thing_dead(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
       // Hiscore?
       //
       auto score = thing_score(g, me);
-      if (game_is_new_hiscore(g, score)) {
-        topcon(UI_GOOD_FMT_STR "New high score, %s place!" UI_RESET_FMT, game_place_str(g, score));
-        game_add_new_hiscore(g, score, l->level_arr_idx, game_player_name_get(g), death_reason.c_str());
+      if (game_is_new_hiscore(g, static_cast< uint32_t >(score))) {
+        topcon(UI_GOOD_FMT_STR "New high score, %s place!" UI_RESET_FMT, game_place_str(g, static_cast< uint32_t >(score)));
+        game_add_new_hiscore(g, static_cast< uint32_t >(score), l->level_arr_idx, game_player_name_get(g), death_reason.c_str());
       }
 #endif
 

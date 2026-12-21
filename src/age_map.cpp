@@ -19,7 +19,7 @@ void age_map_incr(AgeMap *m, const bpoint &pov, const uint8_t val)
 #endif
 
   if (m != nullptr) {
-    age_map_incr(m, pov.x, pov.y, static_cast< uint8_t >(val));
+    age_map_incr(m, static_cast< uint8_t >(pov.x), static_cast< uint8_t >(pov.y), static_cast< uint8_t >(val));
   }
 }
 
@@ -35,5 +35,5 @@ void age_map_incr(AgeMap *m, const bpoint &pov, const uint8_t val)
     return 0U;
   }
 
-  return age_map_get(m, pov.x, pov.y);
+  return age_map_get(m, static_cast< uint8_t >(pov.x), static_cast< uint8_t >(pov.y));
 }

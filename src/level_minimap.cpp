@@ -369,7 +369,7 @@ static void level_minimap_levels_update(Gamep g, Levelsp v, Levelp l, const bool
         tly--;
         bry--;
 
-        blit(solid_tex_id, tlx, tly, brx, bry, c);
+        blit(solid_tex_id, static_cast< GLshort >(tlx), static_cast< GLshort >(tly), static_cast< GLshort >(brx), static_cast< GLshort >(bry), c);
       }
     }
 

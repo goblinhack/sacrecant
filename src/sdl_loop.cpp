@@ -165,7 +165,7 @@ static auto sdl_loop_iter(Gamep g) -> bool
       auto mouse_down = sdl_mouse_read_position(g);
       if (mouse_down != 0) {
         if (static_cast< bool >(sdl.last_mouse_held_down_when)) {
-          if (game_time_have_x_hundredths_passed_since(50, sdl.last_mouse_held_down_when)) {
+          if (game_time_have_x_hundredths_passed_since(50, static_cast< ts_t >(sdl.last_mouse_held_down_when))) {
             if ((sdl.held_mouse_x != 0) && (sdl.held_mouse_y != 0)) {
               DBG2("SDL: Mouse DOWN: held: Button %d now at (%d,%d) initially at (%d,%d)", mouse_down, sdl.mouse_x, sdl.mouse_y,
                    sdl.held_mouse_x, sdl.held_mouse_y);
@@ -231,15 +231,15 @@ static auto sdl_loop_iter(Gamep g) -> bool
     static uint32_t fps_ts_now;
 
     if (fps_ts_begin == 0U) [[unlikely]] {
-      fps_ts_begin = user_visible_time_ms();
+      fps_ts_begin = static_cast< uint32_t >(user_visible_time_ms());
     }
 
     if ((frames >= 100)) [[unlikely]] {
-      fps_ts_now          = user_visible_time_ms();
+      fps_ts_now          = static_cast< uint32_t >(user_visible_time_ms());
       uint32_t const diff = fps_ts_now - fps_ts_begin;
       if (diff != 0) {
         float const fps = static_cast< float >(frames * ONESEC) / static_cast< float >(diff);
-        con("FPS %f", fps);
+        con("FPS %f", static_cast< double >(fps));
         game_fps_value_set(g, static_cast< int >(fps));
       } else {
         con("FPS calculating...");

@@ -52,7 +52,7 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
       ThingCandAt const cand     = a_cand.second;
       Thingp            obstacle = cand.it;
 
-      THING_DBG(g, v, l, obstacle, "- sort_distance %f prio %u", o_dist, thing_priority(obstacle));
+      THING_DBG(g, v, l, obstacle, "- sort_distance %f prio %u", static_cast< double >(o_dist), thing_priority(obstacle));
     }
   }
 
@@ -80,7 +80,7 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
       auto  o_dist   = a_cand.first;
       auto *obstacle = a_cand.second.it;
 
-      THING_DBG(g, v, l, obstacle, "- sort_distance %f prio %u", o_dist, thing_priority(obstacle));
+      THING_DBG(g, v, l, obstacle, "- sort_distance %f prio %u", static_cast< double >(o_dist), thing_priority(obstacle));
     }
   }
 }
@@ -96,8 +96,8 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
   float const dist          = distance(A_at, B_at);
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, A, "A %f,%f touching_dist %f dist %f ", (float) A_at.x, (float) A_at.y, touching_dist, dist);
-    THING_DBG(g, v, l, B, "B %f,%f", (float) B_at.x, (float) B_at.y);
+    THING_DBG(g, v, l, A, "A %f,%f touching_dist %f dist %f ", static_cast< double >((float) A_at.x), static_cast< double >((float) A_at.y), static_cast< double >(touching_dist), static_cast< double >(dist));
+    THING_DBG(g, v, l, B, "B %f,%f", static_cast< double >((float) B_at.x), static_cast< double >((float) B_at.y));
   }
 
   if (dist >= touching_dist) {
@@ -126,8 +126,8 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
     fpoint const tl(B_at.x, B_at.y);
     fpoint const br(B_at.x + 1, B_at.y + 1);
 
-    THING_DBG(g, v, l, C, "circle %f,%f", (float) C_at.x, (float) C_at.y);
-    THING_DBG(g, v, l, B, "box %f,%f -> %f,%f", tl.x, tl.y, br.x, br.y);
+    THING_DBG(g, v, l, C, "circle %f,%f", static_cast< double >((float) C_at.x), static_cast< double >((float) C_at.y));
+    THING_DBG(g, v, l, B, "box %f,%f -> %f,%f", static_cast< double >(tl.x), static_cast< double >(tl.y), static_cast< double >(br.x), static_cast< double >(br.y));
   }
 
   fpoint const B0(B_at.x - 0, B_at.y - 0);
@@ -1116,12 +1116,12 @@ void thing_collision_handle_interpolated(Gamep g, Levelsp v, Levelp l, Thingp me
   float const stepx = diff.x / steps;
   float const stepy = diff.y / steps;
 
-  for (auto step = 0; step < steps; step++) {
-    fpoint const interp_at_f(old_at.x + (stepx * step), old_at.y + (stepy * step));
-    bpoint const interp_at = make_bpoint(static_cast< int >(interp_at_f.x), static_cast< int >(interp_at_f.y));
+  for (auto step = 0; static_cast< float >(step) < steps; step++) {
+    fpoint const interp_at_f(old_at.x + (stepx * static_cast< float >(step)), old_at.y + (stepy * static_cast< float >(step)));
+    bpoint const interp_at = make_bpoint(static_cast< int8_t >(static_cast< int >(interp_at_f.x)), static_cast< int8_t >(static_cast< int >(interp_at_f.y)));
 
     if (compiler_unused) {
-      THING_DBG(g, v, l, me, "interp collision at %f,%f step %d", interp_at_f.x, interp_at_f.y, step);
+      THING_DBG(g, v, l, me, "interp collision at %f,%f step %d", static_cast< double >(interp_at_f.x), static_cast< double >(interp_at_f.y), step);
       for (auto dx = -1; dx <= 1; dx++) {
         for (auto dy = -1; dy <= 1; dy++) {
           bpoint collision_at(interp_at.x + dx, interp_at.y + dy);

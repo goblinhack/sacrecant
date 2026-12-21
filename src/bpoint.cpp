@@ -108,7 +108,7 @@ auto unit(const bpoint &p) -> bpoint
 
   o.x = std::min< int8_t >(o.x, 1);
   o.y = std::min< int8_t >(o.y, 1);
-  o.x = std::max< int >(o.x, -1);
-  o.y = std::max< int >(o.y, -1);
+  o.x = static_cast< int8_t >(std::max< int >(o.x, -1));
+  o.y = static_cast< int8_t >(std::max< int >(o.y, -1));
   return o;
 }

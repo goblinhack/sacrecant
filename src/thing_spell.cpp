@@ -236,7 +236,7 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
     return 0;
   }
 
-  return ext->_spell_cost = val;
+  return ext->_spell_cost = static_cast< uint8_t >(val);
 }
 
 [[nodiscard]] auto thing_spell_cost_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -399,7 +399,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
 
   game_request_to_remake_ui_set(g);
 
-  ext->_spell_radius = val;
+  ext->_spell_radius = static_cast< uint8_t >(val);
   if (ext->_spell_radius_max != 0) {
     ext->_spell_radius = std::min(ext->_spell_radius_max, ext->_spell_radius);
   }
@@ -487,7 +487,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
 
   game_request_to_remake_ui_set(g);
 
-  auto new_spell_radius_max = ext->_spell_radius_max = val;
+  auto new_spell_radius_max = ext->_spell_radius_max = static_cast< uint8_t >(val);
 
   if (ext->_spell_radius > new_spell_radius_max) {
     (void) thing_spell_radius_set(g, v, l, me, new_spell_radius_max);
@@ -576,7 +576,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
 
   game_request_to_remake_ui_set(g);
 
-  ext->_spell_range = val;
+  ext->_spell_range = static_cast< uint8_t >(val);
   if (ext->_spell_range_max != 0) {
     ext->_spell_range = std::min(ext->_spell_range_max, ext->_spell_range);
   }
@@ -664,7 +664,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
 
   game_request_to_remake_ui_set(g);
 
-  auto new_spell_range_max = ext->_spell_range_max = val;
+  auto new_spell_range_max = ext->_spell_range_max = static_cast< uint8_t >(val);
 
   if (ext->_spell_range > new_spell_range_max) {
     (void) thing_spell_range_set(g, v, l, me, new_spell_range_max);

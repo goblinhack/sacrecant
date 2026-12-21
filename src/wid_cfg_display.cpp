@@ -327,10 +327,10 @@ static auto wid_cfg_display_find_closest_resolution() -> std::string
     modes[ cand ] = mode;
   }
   for (int i = 0; std::cmp_less(i, cands.size()); ++i) {
-    const auto &cand = cands[ i ];
+    const auto &cand = cands[ static_cast< size_t >(i) ];
     if (current_res == cand) {
       if (i > 0) {
-        chosen = cands[ i - 1 ];
+        chosen = cands[ static_cast< size_t >(i - 1) ];
         log(" - candidate: %s (current)", cand.c_str());
       } else {
         log(" - candidate: %s (at max)", cand.c_str());
@@ -388,10 +388,10 @@ static auto wid_cfg_display_find_closest_resolution() -> std::string
     modes[ cand ] = mode;
   }
   for (int i = 0; std::cmp_less(i, cands.size()); ++i) {
-    const auto &cand = cands[ i ];
+    const auto &cand = cands[ static_cast< size_t >(i) ];
     if (current_res == cand) {
       if (i < static_cast< int >(cands.size()) - 1) {
-        chosen = cands[ i + 1 ];
+        chosen = cands[ static_cast< size_t >(i + 1) ];
         log(" - candidate: %s (current)", cand.c_str());
       } else {
         log(" - candidate: %s (at max)", cand.c_str());

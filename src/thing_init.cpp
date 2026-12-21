@@ -71,7 +71,7 @@
   // *******************************************************************
   // * consider thing_enhance if changing code here
   // *******************************************************************
-  FOR_ALL_THING_STAT(stat) { (void) thing_stat_set(g, v, l, t, stat, tp_stat(tp, stat)); }
+  FOR_ALL_THING_STAT(stat) { (void) thing_stat_set(g, v, l, t, stat, static_cast< uint8_t >(tp_stat(tp, stat))); }
 
   (void) thing_charge_count_set(g, v, l, t, tp_charge_count_get(tp));
   (void) thing_distance_avoid_target_set(g, v, l, t, tp_distance_avoid_target_get(tp));

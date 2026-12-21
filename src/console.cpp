@@ -137,7 +137,7 @@ void term_log(const char *s)
       if (strncmp(s, "bg=", 3) == 0) {
         s += 3;
         bg = term_color_string_to_index(&s);
-        term_puts_fgbg(fg, bg);
+        term_puts_fgbg(static_cast< uint8_t >(fg), static_cast< uint8_t >(bg));
         continue;
       }
       continue;

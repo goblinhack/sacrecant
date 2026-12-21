@@ -50,7 +50,7 @@ static thread_local pcg32_random_t pcg32_global = PCG32_INITIALIZER;
 {
   uint64_t const oldstate   = rng->state;
   rng->state                = (oldstate * 6364136223846793005ULL) + rng->inc;
-  uint32_t const xorshifted = ((oldstate >> 18U) ^ oldstate) >> 27U;
+  uint32_t const xorshifted = static_cast< uint32_t >(((oldstate >> 18U) ^ oldstate) >> 27U);
   uint32_t const rot        = oldstate >> 59U;
   uint32_t const r          = (xorshifted >> rot) | (xorshifted << ((-rot) & 31));
   //  log("r %d", r);

@@ -244,8 +244,8 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
 
   auto queue = [ & ](int label, int x, int y, int which) -> void {
     auto const n  = static_cast< uint16_t >((((x * MAP_HEIGHT) + y) * 2) + which);
-    next[ n ]     = head[ label ];
-    head[ label ] = n;
+    next[ n ]     = head[ static_cast< size_t >(label) ];
+    head[ static_cast< size_t >(label) ] = n;
   };
 
   for (auto y = miny; y <= maxy; y++) {
@@ -257,9 +257,9 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
   }
 
   for (int label = 0; label <= max_label; label++) {
-    while (head[ label ] != none) {
-      auto const n  = head[ label ];
-      head[ label ] = next[ n ];
+    while (head[ static_cast< size_t >(label) ] != none) {
+      auto const n  = head[ static_cast< size_t >(label) ];
+      head[ static_cast< size_t >(label) ] = next[ n ];
 
       auto const cell = n / 2;
       auto const x    = static_cast< int >(cell / MAP_HEIGHT);
@@ -373,11 +373,11 @@ void dmap_process_reverse(Dmap *D, bpoint tl, bpoint br)
   //
   // Need a wall around the dmap or the search will sort of trickle off the map
   //
-  for (y = miny; std::cmp_less_equal(y, maxy); y++) {
+  for (y = static_cast< uint8_t >(miny); std::cmp_less_equal(y, maxy); y++) {
     D->val[ minx ][ y ] = DMAP_IS_WALL;
     D->val[ maxx ][ y ] = DMAP_IS_WALL;
   }
-  for (x = minx; std::cmp_less_equal(x, maxx); x++) {
+  for (x = static_cast< uint8_t >(minx); std::cmp_less_equal(x, maxx); x++) {
     D->val[ x ][ miny ] = DMAP_IS_WALL;
     D->val[ x ][ maxy ] = DMAP_IS_WALL;
   }
@@ -398,8 +398,8 @@ void dmap_process_reverse(Dmap *D, bpoint tl, bpoint br)
   do {
     changed = false;
 
-    for (y = miny; std::cmp_less_equal(y, maxy); y++) {
-      for (x = minx; std::cmp_less_equal(x, maxx); x++) {
+    for (y = static_cast< uint8_t >(miny); std::cmp_less_equal(y, maxy); y++) {
+      for (x = static_cast< uint8_t >(minx); std::cmp_less_equal(x, maxx); x++) {
         if (orig.val[ x ][ y ] == DMAP_IS_WALL) {
           continue;
         }
@@ -515,7 +515,7 @@ static auto dmap_solve_(const Dmap *D, const bpoint start, const std::vector< bp
       auto tx = t.x;
       auto ty = t.y;
 
-      if (walked[ tx ][ ty ]) {
+      if (walked[ static_cast< size_t >(tx) ][ static_cast< size_t >(ty) ]) {
         continue;
       }
 
@@ -569,7 +569,7 @@ static auto dmap_solve_(const Dmap *D, const bpoint start, const std::vector< bp
 
     out.push_back(best);
     at                         = best;
-    walked[ best.x ][ best.y ] = true;
+    walked[ static_cast< size_t >(best.x) ][ static_cast< size_t >(best.y) ] = true;
   }
   return out;
 }

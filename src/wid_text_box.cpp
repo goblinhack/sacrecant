@@ -150,7 +150,7 @@ WidTextBox::WidTextBox(Gamep g, spoint vtl, spoint vbr, Widp vparent, bool horiz
 
   if (wid_vert_scroll == nullptr) {
     if (line_count < height) {
-      text_wid = children[ height - line_count - 1 ];
+      text_wid = children[ static_cast< size_t >(height - line_count - 1) ];
       wid_set_text(text_wid, str);
       line_count++;
       wid_update(g, wid_text_box_container);
@@ -160,7 +160,7 @@ WidTextBox::WidTextBox(Gamep g, spoint vtl, spoint vbr, Widp vparent, bool horiz
     }
   } else {
     if (line_count < scroll_height) {
-      text_wid = children[ scroll_height - line_count - 1 ];
+      text_wid = children[ static_cast< size_t >(scroll_height - line_count - 1) ];
       wid_set_text(text_wid, str);
     } else {
       wid_scroll_text(wid_text_last);

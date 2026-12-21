@@ -258,7 +258,7 @@ static void game_display_title_bg(Gamep g)
     hue = 0;
   }
 
-  fg = color_change_hue(fg, hue);
+  fg = color_change_hue(fg, static_cast< float >(hue));
 
   if (fg.r + fg.g + fg.b < 100) {
     fg = RED;
@@ -267,13 +267,13 @@ static void game_display_title_bg(Gamep g)
   auto bright = static_cast< float >(1.01);
   int  r      = static_cast< int >((static_cast< float >(fg.r)) * bright);
   r           = std::min(r, 255);
-  fg.r        = r;
+  fg.r        = static_cast< uint8_t >(r);
   int green   = static_cast< int >((static_cast< float >(fg.g)) * bright);
   green       = std::min(green, 255);
-  fg.g        = green;
+  fg.g        = static_cast< uint8_t >(green);
   int b       = static_cast< int >((static_cast< float >(fg.b)) * bright);
   b           = std::min(b, 255);
-  fg.b        = b;
+  fg.b        = static_cast< uint8_t >(b);
 
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
@@ -281,10 +281,10 @@ static void game_display_title_bg(Gamep g)
   // Maintain the tile's aspect ratio with the displays
   //
   auto       *tile = tile_find_mand("main_bg");
-  float const tw   = tile_width(tile);
-  float const th   = tile_height(tile);
-  float const h    = game_window_pix_height_get(g);
-  float const w    = tw * (game_window_pix_height_get(g) / th);
+  float const tw   = static_cast< float >(tile_width(tile));
+  float const th   = static_cast< float >(tile_height(tile));
+  float const h    = static_cast< float >(game_window_pix_height_get(g));
+  float const w    = tw * (static_cast< float >(game_window_pix_height_get(g)) / th);
 
   spoint tl(0, 0);
   spoint br(static_cast< int >(w), static_cast< int >(h));
@@ -292,7 +292,7 @@ static void game_display_title_bg(Gamep g)
   //
   // Center the tile
   //
-  auto center = static_cast< int >((game_window_pix_width_get(g) - w) / 2);
+  auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
   tl.x += center;
   br.x += center;
 
@@ -322,10 +322,10 @@ static void game_display_title_fg(Gamep g)
   //
   // Maintain the tile's aspect ratio with the displays
   //
-  float const tw = tile_width(tile);
-  float const th = tile_height(tile);
-  float const h  = game_window_pix_height_get(g);
-  float const w  = tw * (game_window_pix_height_get(g) / th);
+  float const tw = static_cast< float >(tile_width(tile));
+  float const th = static_cast< float >(tile_height(tile));
+  float const h  = static_cast< float >(game_window_pix_height_get(g));
+  float const w  = tw * (static_cast< float >(game_window_pix_height_get(g)) / th);
 
   spoint tl(0, 0);
   spoint br(static_cast< int >(w), static_cast< int >(h));
@@ -333,7 +333,7 @@ static void game_display_title_fg(Gamep g)
   //
   // Center the tile
   //
-  auto center = static_cast< int >((game_window_pix_width_get(g) - w) / 2);
+  auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
   tl.x += center;
   br.x += center;
 
@@ -354,7 +354,7 @@ static void wid_main_menu_tick(Gamep g, Widp w)
   ascii_putf((TERM_WIDTH - msg.size()) / 2, 0, YELLOW, BLACK, "%s", msg.c_str());
 #else
   std::string const msg = "This is the desktop version with bigger dungeons and save game support during level selection.";
-  ascii_putf((TERM_WIDTH - msg.size()) / 2, 0, YELLOW, BLACK, "%s", msg.c_str());
+  ascii_putf(static_cast< int >((TERM_WIDTH - msg.size()) / 2), 0, YELLOW, BLACK, "%s", msg.c_str());
 #endif
 
   if (wid_main_menu_window != nullptr) {
@@ -460,8 +460,8 @@ void wid_main_menu_select(Gamep g)
   spoint const outer_tl((TERM_WIDTH / 2) - (menu_width / 2), (TERM_HEIGHT / 2) - (menu_height / 2));
   spoint       outer_br;
 
-  outer_br.x = outer_tl.x + menu_width + 1;
-  outer_br.y = outer_tl.y + menu_height + 1;
+  outer_br.x = static_cast< short >(outer_tl.x + menu_width + 1);
+  outer_br.y = static_cast< short >(outer_tl.y + menu_height + 1);
 
   wid_main_menu_window = new WidPopup(g, "Main menu", outer_tl, outer_br, nullptr, "nothing", false, false);
 

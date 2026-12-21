@@ -323,7 +323,7 @@ void wid_spell_options_show(Gamep g, Levelsp v, Levelp l, Thingp player, Thingp 
   auto options = tp_spell_options_get(thing_tp(spell));
 
   const int menu_width  = UI_INVENTORY_WIDTH;
-  const int menu_height = options.size() + 9;
+  const int menu_height = static_cast< int >(options.size() + 9);
 
   const auto button_width  = menu_width - 4;
   const auto button_height = 0;

@@ -178,8 +178,8 @@ static void wid_keyboard_update_buttons(Gamep g, Widp w)
       spoint br = {};
       color  c;
 
-      tl.x = x * width;
-      tl.y = y * height;
+      tl.x = static_cast< short >(x * width);
+      tl.y = static_cast< short >(y * height);
 
       br.x = tl.x;
       br.y = tl.y;
@@ -373,7 +373,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
    * Don't process events too soon. Else the menu might not even have
    * appeared.
    */
-  if (game_time_ms() - ctx->created < 100) {
+  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
@@ -419,7 +419,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
    * Don't process events too soon. Else the menu might not even have
    * appeared.
    */
-  if (game_time_ms() - ctx->created < 100) {
+  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
@@ -489,7 +489,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
    * Don't process events too soon. Else the menu might not even have
    * appeared.
    */
-  if (game_time_ms() - ctx->created < 100) {
+  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
@@ -534,7 +534,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
    * Don't process events too soon. Else the menu might not even have
    * appeared.
    */
-  if (game_time_ms() - ctx->created < 100) {
+  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
@@ -608,7 +608,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
   //
   // Don't process events too soon. Else the menu might not even have appeared.
   //
-  if (game_time_ms() - ctx->created < 100) {
+  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
@@ -703,7 +703,7 @@ static void wid_keyboard_tick(Gamep g, Widp w)
 
       color c;
       c   = GREEN;
-      c.g = val;
+      c.g = static_cast< uint8_t >(val);
 
       int mode = 0;
       for (mode = WID_MODE_NORMAL; mode < WID_MODE_LAST; mode++) {
@@ -861,7 +861,7 @@ auto wid_keyboard(Gamep g, const std::string &text, const std::string &title, wi
   wid_raise(g, window);
   wid_set_focus(g, window);
 
-  ctx->created = game_time_ms();
+  ctx->created = static_cast< uint32_t >(game_time_ms());
 
   return window;
 }

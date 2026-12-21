@@ -211,10 +211,10 @@ static void room_gen_keep_largest_chunk(Gamep g, class RoomGen *grid)
   for (y = 0; y < MAP_SMALL_HEIGHT; y++) {
     for (x = 0; x < MAP_SMALL_WIDTH; x++) {
       if (grid->data[ x ][ y ] != CHARMAP_EMPTY) {
-        tl.x = std::min< int >(x, tl.x);
-        tl.y = std::min< int >(y, tl.y);
-        br.x = std::max< int >(x, br.x);
-        br.y = std::max< int >(y, br.y);
+        tl.x = static_cast< int8_t >(std::min< int >(x, tl.x));
+        tl.y = static_cast< int8_t >(std::min< int >(y, tl.y));
+        br.x = static_cast< int8_t >(std::max< int >(x, br.x));
+        br.y = static_cast< int8_t >(std::max< int >(y, br.y));
       }
     }
   }

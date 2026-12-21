@@ -259,7 +259,7 @@ static auto find_one(const std::string &name_alias) -> Sound *
   //
   int count = 0;
   for (const auto &p : already_playing) {
-    if ((p.second.name_alias == name_alias) && (p.second.volume >= volume)) {
+    if ((p.second.name_alias == name_alias) && (static_cast< float >(p.second.volume) >= volume)) {
       count++;
     }
   }

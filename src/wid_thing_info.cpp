@@ -1989,14 +1989,14 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     //
     // Do not divide by zero if the player is currently unable to move.
     //
-    const float player_speed = thing_speed(g, v, l, player);
+    const float player_speed = static_cast< float >(thing_speed(g, v, l, player));
 
     if (player_speed > 0) {
-      auto pct = static_cast< int >((thing_speed(g, v, l, me) / player_speed) * 100.0);
+      auto pct = static_cast< int >((static_cast< double >(thing_speed(g, v, l, me) / player_speed)) * 100.0);
 
-      if (thing_speed(g, v, l, me) > player_speed) {
+      if (static_cast< float >(thing_speed(g, v, l, me)) > player_speed) {
         out = string_append_with_comma(out, std::format("Faster({}%%%)", pct));
-      } else if (thing_speed(g, v, l, me) < player_speed) {
+      } else if (static_cast< float >(thing_speed(g, v, l, me)) < player_speed) {
         out = string_append_with_comma(out, std::format("Slower({}%%%)", pct));
       }
     }
@@ -2124,7 +2124,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
   for (auto i = 1; i <= tp_id_max(); i++) {
 
-    auto *it = tp_find(i);
+    auto *it = tp_find(static_cast< TpId >(i));
     if (it == nullptr) {
       continue;
     }
@@ -2161,7 +2161,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
   for (auto i = 1; i <= tp_id_max(); i++) {
 
-    auto *it = tp_find(i);
+    auto *it = tp_find(static_cast< TpId >(i));
     if (it == nullptr) {
       continue;
     }

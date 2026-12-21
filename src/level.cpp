@@ -996,8 +996,8 @@ void level_bounds_set(Gamep g, Levelsp v, Levelp l)
     v->pixel_map_at.y = std::max< short >(v->pixel_map_at.y, 0);
   }
 
-  v->pixel_max.x = (MAP_WIDTH * dw) - game_map_fbo_width_get(g);
-  v->pixel_max.y = (MAP_HEIGHT * dh) - game_map_fbo_height_get(g);
+  v->pixel_max.x = static_cast< short >((MAP_WIDTH * dw) - game_map_fbo_width_get(g));
+  v->pixel_max.y = static_cast< short >((MAP_HEIGHT * dh) - game_map_fbo_height_get(g));
 
   //
   // Overflow?

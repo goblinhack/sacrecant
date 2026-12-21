@@ -40,7 +40,7 @@
     return 0;
   }
 
-  return me->_speed = val;
+  return me->_speed = static_cast< uint16_t >(val);
 }
 
 [[nodiscard]] auto thing_speed_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

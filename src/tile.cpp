@@ -175,8 +175,8 @@ void tile_load_arr(const char *file, const char *alias, uint32_t width, uint32_t
 
   isize pixel_size;
 
-  pixel_size.w = width;
-  pixel_size.h = height;
+  pixel_size.w = static_cast< short >(width);
+  pixel_size.h = static_cast< short >(height);
 
   while (nargs-- > 0) {
     std::string const name = arr[ idx++ ];
@@ -196,12 +196,12 @@ void tile_load_arr(const char *file, const char *alias, uint32_t width, uint32_t
       // Global array of all tiles
       //
       all_tiles_array.push_back(t);
-      t->global_index = all_tiles_array.size();
+      t->global_index = static_cast< TileIndex >(all_tiles_array.size());
 
       t->name           = name;
-      t->tile_tex_index = idx - 1;
-      t->pix_width      = width;
-      t->pix_height     = height;
+      t->tile_tex_index = static_cast< TileTexIndex >(idx - 1);
+      t->pix_width      = static_cast< int >(width);
+      t->pix_height     = static_cast< int >(height);
       t->tex            = tex;
       t->set_gl_binding(tex_get_gl_binding(tex));
 
@@ -280,12 +280,12 @@ void tile_load_arr(const char *file, const char *alias, uint32_t width, uint32_t
     //
     // Check the whole tile can be read
     //
-    if ((x * width) + (width - 1) >= tex_get_width(tex)) {
+    if ((static_cast< uint32_t >(x) * width) + (width - 1) >= tex_get_width(tex)) {
       x = 0;
       y++;
     }
 
-    if (y * height > tex_get_height(tex)) {
+    if (static_cast< uint32_t >(y) * height > tex_get_height(tex)) {
       if (! name.empty()) {
         CROAK("overflow reading tile arr[%s] for %s", name.c_str(), file);
       } else {
@@ -336,8 +336,8 @@ void tile_load_arr_sprites(const char *file, const char *alias, uint32_t tile_wi
 
   isize pixel_size;
 
-  pixel_size.w = tile_width;
-  pixel_size.h = tile_height;
+  pixel_size.w = static_cast< short >(tile_width);
+  pixel_size.h = static_cast< short >(tile_height);
 
   while (nargs-- > 0) {
     std::string const name = arr[ idx++ ];
@@ -362,12 +362,12 @@ void tile_load_arr_sprites(const char *file, const char *alias, uint32_t tile_wi
       // Global array of all tiles
       //
       all_tiles_array.push_back(t);
-      t->global_index = all_tiles_array.size();
+      t->global_index = static_cast< TileIndex >(all_tiles_array.size());
 
       t->name                       = name;
-      t->tile_tex_index             = idx - 1;
-      t->pix_width                  = tile_width;
-      t->pix_height                 = tile_height;
+      t->tile_tex_index             = static_cast< TileTexIndex >(idx - 1);
+      t->pix_width                  = static_cast< int >(tile_width);
+      t->pix_height                 = static_cast< int >(tile_height);
       t->tex                        = tex;
       t->tex_monochrome             = tex_monochrome;
       t->tex_mask                   = tex_mask;
@@ -460,12 +460,12 @@ void tile_load_arr_sprites(const char *file, const char *alias, uint32_t tile_wi
     //
     // Check the whole tile can be read
     //
-    if ((x * tile_width) + (tile_width - 1) >= tex_get_width(tex)) {
+    if ((static_cast< uint32_t >(x) * tile_width) + (tile_width - 1) >= tex_get_width(tex)) {
       x = 0;
       y++;
     }
 
-    if (y * tile_height > tex_get_height(tex)) {
+    if (static_cast< uint32_t >(y) * tile_height > tex_get_height(tex)) {
       if (! name.empty()) {
         CROAK("overflow reading tile arr[%s]", name.c_str());
       } else {
@@ -512,7 +512,7 @@ void tile_from_fbo(Gamep g, FboEnum fbo)
   // Global array of all tiles
   //
   all_tiles_array.push_back(t);
-  t->global_index = all_tiles_array.size();
+  t->global_index = static_cast< TileIndex >(all_tiles_array.size());
 
   t->name       = name;
   t->pix_width  = w;
@@ -619,7 +619,7 @@ void tile_coords(Tilep tile, float *x1, float *y1, float *x2, float *y2)
   }
 
   if (len != nullptr) {
-    *len = iter - s.begin();
+    *len = static_cast< int >(iter - s.begin());
   }
 
   auto result = all_tiles.find(name);
@@ -1140,15 +1140,15 @@ void tile_blit_outlined(Tilep &tile, float x1, float y1, float x2, float y2, con
     }
 
     if (square) {
-      blit(binding, x1, y2, x2, y1, tl.x - dx, br.y - dy, br.x - dx, tl.y - dy, outline);
-      blit(binding, x1, y2, x2, y1, tl.x + dx, br.y + dy, br.x + dx, tl.y + dy, outline);
-      blit(binding, x1, y2, x2, y1, tl.x - dx, br.y + dy, br.x - dx, tl.y + dy, outline);
-      blit(binding, x1, y2, x2, y1, tl.x + dx, br.y - dy, br.x + dx, tl.y - dy, outline);
+      blit(binding, x1, y2, x2, y1, static_cast< GLshort >(tl.x - dx), static_cast< GLshort >(br.y - dy), static_cast< GLshort >(br.x - dx), static_cast< GLshort >(tl.y - dy), outline);
+      blit(binding, x1, y2, x2, y1, static_cast< GLshort >(tl.x + dx), static_cast< GLshort >(br.y + dy), static_cast< GLshort >(br.x + dx), static_cast< GLshort >(tl.y + dy), outline);
+      blit(binding, x1, y2, x2, y1, static_cast< GLshort >(tl.x - dx), static_cast< GLshort >(br.y + dy), static_cast< GLshort >(br.x - dx), static_cast< GLshort >(tl.y + dy), outline);
+      blit(binding, x1, y2, x2, y1, static_cast< GLshort >(tl.x + dx), static_cast< GLshort >(br.y - dy), static_cast< GLshort >(br.x + dx), static_cast< GLshort >(tl.y - dy), outline);
     }
-    blit(binding, x1, y2, x2, y1, tl.x + dx, br.y, br.x + dx, tl.y, outline);
-    blit(binding, x1, y2, x2, y1, tl.x - dx, br.y, br.x - dx, tl.y, outline);
-    blit(binding, x1, y2, x2, y1, tl.x, br.y + dy, br.x, tl.y + dy, outline);
-    blit(binding, x1, y2, x2, y1, tl.x, br.y - dy, br.x, tl.y - dy, outline);
+    blit(binding, x1, y2, x2, y1, static_cast< GLshort >(tl.x + dx), br.y, static_cast< GLshort >(br.x + dx), tl.y, outline);
+    blit(binding, x1, y2, x2, y1, static_cast< GLshort >(tl.x - dx), br.y, static_cast< GLshort >(br.x - dx), tl.y, outline);
+    blit(binding, x1, y2, x2, y1, tl.x, static_cast< GLshort >(br.y + dy), br.x, static_cast< GLshort >(tl.y + dy), outline);
+    blit(binding, x1, y2, x2, y1, tl.x, static_cast< GLshort >(br.y - dy), br.x, static_cast< GLshort >(tl.y - dy), outline);
   }
 
   binding = tile->gl_binding();

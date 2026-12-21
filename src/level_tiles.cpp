@@ -96,7 +96,7 @@ static auto level_assign_tiles_for_tp(Gamep g, Levelsp v, Levelp l, const bpoint
   uint16_t const H = level_is_same_obj_type_at(g, v, l, bpoint(x, y + 1), tp) ? 1 : 0;
   uint16_t const I = level_is_same_obj_type_at(g, v, l, bpoint(x + 1, y + 1), tp) ? 1 : 0;
 
-  const uint16_t omask = (I << 8) | (H << 7) | (G << 6) | (F << 5) | (E << 4) | (D << 3) | (C << 2) | (B << 1) | (A << 0);
+  const uint16_t omask = static_cast< uint16_t >((I << 8) | (H << 7) | (G << 6) | (F << 5) | (E << 4) | (D << 3) | (C << 2) | (B << 1) | (A << 0));
 
   uint8_t  block_type_score = 0;
   uint8_t  best_block_type  = 0;

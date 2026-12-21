@@ -113,7 +113,7 @@ void color_fini()
   }
 
   if (len != nullptr) {
-    *len = iter - s.begin();
+    *len = static_cast< int >(iter - s.begin());
   }
 
   return out;
@@ -138,7 +138,7 @@ void color_fini()
   }
 
   if (len != nullptr) {
-    *len = iter - s.begin();
+    *len = static_cast< int >(iter - s.begin());
   }
 
   if (out == "reset") {

@@ -33,7 +33,7 @@ void wid_progress_bar_destroy(Gamep g)
 void wid_progress_bar(Gamep g, const std::string &title, float pct)
 {
   VERIFY(MTYPE_GAME, g);
-  DBG("progress bar: %s, %.2f pct", title.c_str(), pct);
+  DBG("progress bar: %s, %.2f pct", title.c_str(), static_cast< double >(pct));
   TRACE();
 
   if (g_opt_robot) {

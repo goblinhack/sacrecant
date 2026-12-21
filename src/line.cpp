@@ -20,9 +20,9 @@
   short const x1 = e.x;
   short const y1 = e.y;
 
-  short const dx  = abs(x1 - x0);
+  short const dx  = static_cast< short >(abs(x1 - x0));
   short const sx  = x0 < x1 ? 1 : -1;
-  short const dy  = -abs(y1 - y0);
+  short const dy  = static_cast< short >(-abs(y1 - y0));
   short const sy  = y0 < y1 ? 1 : -1;
   short       err = dx + dy;
   short       e2  = 0; /* error value e_xy */
@@ -73,9 +73,9 @@
   //
   // Using 8 bit values here led to points going oob, so stick with short
   //
-  short const dx  = abs(x1 - x0);
+  short const dx  = static_cast< short >(abs(x1 - x0));
   short const sx  = x0 < x1 ? 1 : -1;
-  short const dy  = -abs(y1 - y0);
+  short const dy  = static_cast< short >(-abs(y1 - y0));
   short const sy  = y0 < y1 ? 1 : -1;
   short       err = dx + dy;
   short       e2  = 0; /* error value e_xy */

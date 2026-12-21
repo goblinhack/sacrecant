@@ -65,7 +65,7 @@ void gfx_update(Gamep g)
 
   log("SDL: Window:");
   log("SDL: - window pixel size       : %dx%d", game_window_pix_width_get(g), game_window_pix_height_get(g));
-  log("SDL: - aspect ratio            : %f", game_aspect_ratio_get(g));
+  log("SDL: - aspect ratio            : %f", static_cast< double >(game_aspect_ratio_get(g)));
 
   if ((game_window_pix_width_get(g) == 0) || (game_window_pix_height_get(g) == 0)) {
     if (! g_skip_audio_and_gfx) {
@@ -91,7 +91,7 @@ void gfx_update(Gamep g)
 
   log("SDL: Font");
   log("SDL: - pixel size              : %ux%u", font_width, font_height);
-  log("SDL: - aspect ratio            : %f", font_aspect_ratio);
+  log("SDL: - aspect ratio            : %f", static_cast< double >(font_aspect_ratio));
   log("SDL: - onscreen pixel size     : %ux%u", new_font_width, new_font_height);
 
   log("SDL: Terminal                    (try %ux%u min %ux%u max %ux%u font %ux%u) ", TERM_WIDTH, TERM_HEIGHT, TERM_WIDTH_MIN, TERM_HEIGHT_MIN,
@@ -144,7 +144,7 @@ void gfx_update(Gamep g)
 
   log("SDL: Final font");
   log("SDL: - pixel size              : %ux%u", font_width, font_height);
-  log("SDL: - aspect ratio            : %f", font_aspect_ratio);
+  log("SDL: - aspect ratio            : %f", static_cast< double >(font_aspect_ratio));
   log("SDL: - onscreen pixel size     : %ux%u", new_font_width, new_font_height);
 
   game_ascii_pix_width_set(g, font_width);

@@ -45,7 +45,7 @@
 
     for (int x = 0; x < w; x++) {
       auto offset = (w * y) + x;
-      auto c      = found[ offset ];
+      auto c      = found[ static_cast< size_t >(offset) ];
       auto e      = expected[ offset ];
       if (c != e) {
         if (! quiet) {

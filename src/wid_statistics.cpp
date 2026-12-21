@@ -139,7 +139,7 @@ static void wid_statistics_show_defeated(Gamep g, Levelp l, Thingp player)
   int column_count {};
   for (auto i = 1; i <= tp_id_max(); i++) {
 
-    auto *it = tp_find(i);
+    auto *it = tp_find(static_cast< TpId >(i));
     if (it == nullptr) {
       continue;
     }

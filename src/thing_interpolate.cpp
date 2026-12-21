@@ -21,7 +21,7 @@ void thing_interpolate(Gamep g, Levelsp v, Levelp l, Thingp me, float dt)
   auto moving_from = thing_moving_from(me);
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, me, "interpolate from (%d,%d) to (%d,%d) dt %f", moving_from.x, moving_from.y, at.x, at.y, dt);
+    THING_DBG(g, v, l, me, "interpolate from (%d,%d) to (%d,%d) dt %f", moving_from.x, moving_from.y, at.x, at.y, static_cast< double >(dt));
   }
 
   if (moving_from == at) {
@@ -42,12 +42,12 @@ void thing_interpolate(Gamep g, Levelsp v, Levelp l, Thingp me, float dt)
   float const pix_y = static_cast< float >(moving_from.y) + ((static_cast< float >(at.y - moving_from.y)) * dt);
 
   spoint pix_at;
-  pix_at.x = static_cast< int >(pix_x * static_cast< float >(TILE_WIDTH));
-  pix_at.y = static_cast< int >(pix_y * static_cast< float >(TILE_HEIGHT));
+  pix_at.x = static_cast< short >(static_cast< int >(pix_x * static_cast< float >(TILE_WIDTH)));
+  pix_at.y = static_cast< short >(static_cast< int >(pix_y * static_cast< float >(TILE_HEIGHT)));
   thing_pix_at_set(g, v, l, me, pix_at);
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, me, "from (%d,%d) to (%d,%d) dt %f pix_at (%d,%d)", moving_from.x, moving_from.y, at.x, at.y, dt, pix_at.x, pix_at.y);
+    THING_DBG(g, v, l, me, "from (%d,%d) to (%d,%d) dt %f pix_at (%d,%d)", moving_from.x, moving_from.y, at.x, at.y, static_cast< double >(dt), pix_at.x, pix_at.y);
   }
 
   //

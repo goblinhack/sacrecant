@@ -1256,7 +1256,7 @@ auto read_file(const std::string &filename) -> std::vector< char >
     }
     ifs.seekg(0, std::ios::beg);
 
-    std::vector< char > bytes(sz);
+    std::vector< char > bytes(static_cast< size_t >(sz));
     ifs.read(bytes.data(), sz);
     return bytes;
   }
@@ -1285,7 +1285,7 @@ static auto read_lzo_file(const std::string &filename, long *uncompressed_sz) ->
     ifs.read(reinterpret_cast< char * >(uncompressed_sz), sizeof(*uncompressed_sz));
 
     sz -= static_cast< int >(sizeof(*uncompressed_sz));
-    std::vector< char > bytes(sz);
+    std::vector< char > bytes(static_cast< size_t >(sz));
     ifs.read(bytes.data(), sz);
     return bytes;
   }
@@ -1332,7 +1332,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
   }
 
   auto      *data     = vec.data();
-  long const src_size = vec.size();
+  long const src_size = static_cast< long >(vec.size());
 
   //
   // LZ4 and LZO cannot compress better than about 255:1, so a larger claimed size means a corrupt header.
@@ -1347,15 +1347,15 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     return false;
   }
 
-  auto *src = malloc(src_size MALLOC_PAD);
+  auto *src = malloc(static_cast< size_t >(src_size) MALLOC_PAD);
   if (src == nullptr) {
     CROAK("malloc %ld failed", (long) src_size);
   }
-  auto *dst = malloc(dst_size MALLOC_PAD);
+  auto *dst = malloc(static_cast< size_t >(dst_size) MALLOC_PAD);
   if (dst == nullptr) {
     CROAK("malloc %ld failed", (long) dst_size);
   }
-  memcpy(src, data, src_size);
+  memcpy(src, data, static_cast< size_t >(src_size));
 
   if (! game_headers_only) {
     VERIFY(MTYPE_GAME, this);
@@ -1373,7 +1373,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
 #ifdef USE_LZ4
   const auto *which   = "LZ4";
   long        new_len = 0;
-  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), static_cast< char * >(dst), src_size, dst_size);
+  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), static_cast< char * >(dst), static_cast< int >(src_size), static_cast< int >(dst_size));
   if ((new_len >= 0) && (new_len == dst_size))
 #else
   auto     which   = "LZ0";
@@ -1416,7 +1416,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     IF_DEBUG3
     {
       std::cout << "decompressed as ";
-      hexdump(static_cast< const uint8_t * >(dst), dst_size);
+      hexdump(static_cast< const uint8_t * >(dst), static_cast< size_t >(dst_size));
     }
   }
 
@@ -1491,7 +1491,7 @@ auto Game::load(int slot) -> bool
     return false;
   }
 
-  if (! slot_valid[ slot ]) {
+  if (! slot_valid[ static_cast< size_t >(slot) ]) {
     con("no game at that slot.");
     (void) sound_play(this, "error");
     return false;
@@ -1608,7 +1608,7 @@ static auto wid_load_key_up(Gamep g, Widp w, const struct SDL_Keysym *key) -> bo
               case '9' :
                 {
                   int const slot = c - '0';
-                  if (! slot_valid[ slot ]) {
+                  if (! slot_valid[ static_cast< size_t >(slot) ]) {
                     (void) sound_play(g, "error");
                     con("no game at that slot.");
                   } else {
@@ -1745,7 +1745,7 @@ void Game::load_select()
           s += "<empty>";
         }
       }
-      slot_valid[ slot ] = false;
+      slot_valid[ static_cast< size_t >(slot) ] = false;
     } else {
       if (slot == UI_MAX_SAVE_SLOTS - 1) {
         s += "snapshot: " + tmp.save_meta;
@@ -1757,7 +1757,7 @@ void Game::load_select()
       } else {
         wid_set_on_mouse_down(w, wid_load_mouse_down);
       }
-      slot_valid[ slot ] = true;
+      slot_valid[ static_cast< size_t >(slot) ] = true;
     }
     wid_set_int_context(w, slot);
 

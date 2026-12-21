@@ -36,7 +36,7 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
   // Targeting?
   //
   if (game_state(g) == STATE_CHOOSE_THROW_TARGET) {
-    if (distance(p, thing_at(g, v, l, player)) > thing_distance_throw(g, v, l, player)) {
+    if (distance(p, thing_at(g, v, l, player)) > static_cast< float >(thing_distance_throw(g, v, l, player))) {
       //
       // Too far
       //
@@ -60,7 +60,7 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
     if (e) {
       auto spell = e->spell_info.spell;
       if (spell) {
-        if (distance(p, thing_at(g, v, l, player)) > thing_spell_range(g, v, l, spell)) {
+        if (distance(p, thing_at(g, v, l, player)) > static_cast< float >(thing_spell_range(g, v, l, spell))) {
           //
           // Too far
           //

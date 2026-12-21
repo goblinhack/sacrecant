@@ -55,7 +55,7 @@ static bool memory_test = true;
   }
 
   for (auto tries = 0; tries < max_tries; tries++) {
-    ThingExtId ext_id = last_ext_id[ level_arr_idx ] + tries;
+    ThingExtId ext_id = static_cast< ThingExtId >(last_ext_id[ level_arr_idx ] + tries);
     ext_id %= THING_EXT_ID_MAX;
     if (ext_id == 0U) [[unlikely]] {
       continue;
@@ -119,7 +119,7 @@ static void thing_ext_free(Levelsp v, Thingp me)
   }
 
   for (auto tries = 0; tries < max_tries; tries++) {
-    ThingDmapId dmap_id = last_dmap_id[ level_arr_idx ] + tries;
+    ThingDmapId dmap_id = static_cast< ThingDmapId >(last_dmap_id[ level_arr_idx ] + tries);
     dmap_id %= THING_DMAP_ID_MAX;
     if (dmap_id == 0U) [[unlikely]] {
       continue;
@@ -226,7 +226,7 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
     //
     // We safely have this slot
     //
-    me->tp_id = tp_id;
+    me->tp_id = static_cast< uint16_t >(tp_id);
     thing_mutex.unlock();
   } else {
     //
@@ -236,7 +236,7 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
       return nullptr;
     }
 
-    me->tp_id = tp_id;
+    me->tp_id = static_cast< uint16_t >(tp_id);
   }
 
   //

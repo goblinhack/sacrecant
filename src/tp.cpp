@@ -484,7 +484,7 @@ static void tp_assign_id(const std::string &tp_name, int *id_out)
   }
 
   tp_vec.push_back(tp);
-  tp->id = tp_vec.size();
+  tp->id = static_cast< TpId >(tp_vec.size());
 
   //
   // Finalizing is done in tp_fixup

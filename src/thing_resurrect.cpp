@@ -64,7 +64,7 @@
     return 0;
   }
 
-  return ext->_ticks_to_stay_dead = val;
+  return ext->_ticks_to_stay_dead = static_cast< int16_t >(val);
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -135,7 +135,7 @@
     return 0;
   }
 
-  return ext->_ticks_to_stay_dead_initial = val;
+  return ext->_ticks_to_stay_dead_initial = static_cast< int16_t >(val);
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_initial_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

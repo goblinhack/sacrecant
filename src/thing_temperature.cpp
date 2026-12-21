@@ -280,7 +280,7 @@ void tp_temperature_init(Tpp tp)
     THING_DBG(g, v, l, me, "temperature set to %u degrees", val);
   }
 
-  return me->_temperature = val;
+  return me->_temperature = static_cast< int16_t >(val);
 }
 
 [[nodiscard]] auto thing_temperature_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

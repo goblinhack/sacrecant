@@ -54,7 +54,7 @@
 
   game_request_to_remake_ui_set(g);
 
-  ext->_stamina = val;
+  ext->_stamina = static_cast< int16_t >(val);
   if (ext->_stamina_max != 0) {
     ext->_stamina = std::min(ext->_stamina_max, ext->_stamina);
   }
@@ -152,7 +152,7 @@
 
   game_request_to_remake_ui_set(g);
 
-  auto new_stamina_max = ext->_stamina_max = val;
+  auto new_stamina_max = ext->_stamina_max = static_cast< int16_t >(val);
 
   if (ext->_stamina > new_stamina_max) {
     (void) thing_stamina_set(g, v, l, me, new_stamina_max);

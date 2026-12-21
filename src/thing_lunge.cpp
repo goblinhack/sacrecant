@@ -114,7 +114,7 @@ void thing_is_lunging_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
       return;
     }
   }
-  ext->_lunge_ms = static_cast< uint16_t >(val);
+  ext->_lunge_ms = static_cast< uint8_t >(static_cast< uint16_t >(val));
 }
 
 static auto thing_is_lunging_incr(Gamep g, Levelsp v, Thingp me, int val) -> int
@@ -243,13 +243,13 @@ void thing_lunge_modify_position(Gamep g, Levelsp v, Levelp l, Thingp me, spoint
   auto dir  = thing_get_direction(ext->lunge_dir);
   auto pct  = static_cast< float >(ext->_lunge_ms) / static_cast< float >(THING_LUNGE_ANIM_MS);
   auto idxs = ARRAY_SIZE(lunge_amount);
-  auto idx  = static_cast< int >(idxs * pct);
+  auto idx  = static_cast< int >(static_cast< float >(idxs) * pct);
 
   if (idx >= idxs) {
     return;
   }
 
-  float const w = abs(br.x - tl.x);
+  float const w = static_cast< float >(abs(br.x - tl.x));
 
   float const amount = lunge_amount[ idx ];
 

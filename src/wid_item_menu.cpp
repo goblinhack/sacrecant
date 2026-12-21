@@ -627,7 +627,7 @@ void wid_item_menu_select(Gamep g, Levelsp v, Thingp item, bool from_inventory)
   spoint       outer_br;
 
   outer_br.x = outer_tl.x + menu_width + 1;
-  outer_br.y = outer_tl.y + menu_height + 1;
+  outer_br.y = static_cast< short >(outer_tl.y + menu_height + 1);
 
   wid_item_menu_window = new WidPopup(g, "Item menu", outer_tl, outer_br, nullptr, "", false, false);
 

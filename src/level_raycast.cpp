@@ -98,13 +98,13 @@ void Raycast::ray_pixel_add(int16_t index, const spoint p0, const spoint p1)
   RayPixel ray;
   ray.p        = p1;
   ray.distance = DISTANCE_f(p0.x, p0.y, p1.x, p1.y);
-  ray_pixels[ index ].push_back(ray);
+  ray_pixels[ static_cast< size_t >(index) ].push_back(ray);
 }
 
 // http://www.edepot.com/linee.html
 void Raycast::ray_pixel_line_draw(int16_t index, const spoint p0, const spoint p1)
 {
-  ray_pixels[ index ].resize(0);
+  ray_pixels[ static_cast< size_t >(index) ].resize(0);
 
   const spoint start = p0;
   auto         x     = p0.x;
@@ -174,7 +174,7 @@ void Raycast::ray_lengths_precalculate(Gamep g, Levelsp v, Levelp l)
     float cosr = 0;
     float sinr = 0;
     SINCOSF(dr * (float) i, &sinr, &cosr);
-    ray_pixel_line_draw(i, spoint(0, 0),
+    ray_pixel_line_draw(static_cast< int16_t >(i), spoint(0, 0),
                         spoint(static_cast< int >(static_cast< float >(ray_max_length_in_pixels) * cosr),
                                static_cast< int >(static_cast< float >(ray_max_length_in_pixels) * sinr)));
   }
@@ -187,10 +187,10 @@ static void level_raycast_light_tile(const bpoint &tile, ThingPlayerp light, Thi
   //
   // Only apply color to the tile once
   //
-  if (! fov_map_get(&light->is_lit, tile.x, tile.y)) {
-    fov_map_set(&light->is_lit, tile.x, tile.y, 1U);
-    age_map_set(&ext->has_seen, tile.x, tile.y, 1U);
-    fov_map_set(&ext->can_see, tile.x, tile.y, 1U);
+  if (! fov_map_get(&light->is_lit, static_cast< uint8_t >(tile.x), static_cast< uint8_t >(tile.y))) {
+    fov_map_set(&light->is_lit, static_cast< uint8_t >(tile.x), static_cast< uint8_t >(tile.y), 1U);
+    age_map_set(&ext->has_seen, static_cast< uint8_t >(tile.x), static_cast< uint8_t >(tile.y), 1U);
+    fov_map_set(&ext->can_see, static_cast< uint8_t >(tile.x), static_cast< uint8_t >(tile.y), 1U);
   }
 }
 
@@ -303,15 +303,15 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
   };
 
   if (player->light_radius_in_pixels == 0U) {
-    player->light_radius_in_pixels = ray_max_length_in_pixels;
+    player->light_radius_in_pixels = static_cast< uint16_t >(ray_max_length_in_pixels);
   }
 
   //
   // Flicker the light strength?
   //
-  if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, player->last_flicker)) {
-    player->light_radius_in_pixels = ray_max_length_in_pixels - OS_RANDOM_RANGE(0, ray_max_length_in_pixels / 10);
-    player->last_flicker           = game_time_ms_cached();
+  if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, static_cast< ts_t >(player->last_flicker))) {
+    player->light_radius_in_pixels = static_cast< uint16_t >(ray_max_length_in_pixels - OS_RANDOM_RANGE(0, ray_max_length_in_pixels / 10));
+    player->last_flicker           = static_cast< uint32_t >(game_time_ms_cached());
   }
 
   const auto light_radius_in_pixels = player->light_radius_in_pixels;
@@ -337,12 +337,12 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
   //
   for (auto i = 0; i < ray_count; i++) {
     auto          r             = (start_ray + i) % LIGHT_MAX_RAYS_MAX;
-    const int16_t end_of_points = static_cast< uint16_t >(ray_pixels[ r ].size() - 1);
+    const int16_t end_of_points = static_cast< int16_t >(static_cast< uint16_t >(ray_pixels[ r ].size() - 1));
     auto         *ray           = &rays[ r ];
-    auto          ray_pixel     = ray_pixels[ r ].begin();
+    auto          ray_pixel     = ray_pixels[ static_cast< size_t >(r) ].begin();
     int16_t       step          = 0;
-    uint8_t       prev_tile_x   = -1;
-    uint8_t       prev_tile_y   = -1;
+    uint8_t       prev_tile_x   = static_cast< uint8_t >(-1);
+    uint8_t       prev_tile_y   = static_cast< uint8_t >(-1);
 
     for (;; step++) {
       //
@@ -361,8 +361,8 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
 
       int16_t p1x    = light_pos.x + ray_pixel->p.x;
       int16_t p1y    = light_pos.y + ray_pixel->p.y;
-      uint8_t tile_x = p1x / tile_w;
-      uint8_t tile_y = p1y / tile_h;
+      uint8_t tile_x = static_cast< uint8_t >(p1x / tile_w);
+      uint8_t tile_y = static_cast< uint8_t >(p1y / tile_h);
       ray_pixel++;
 
       //
@@ -414,7 +414,7 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
         //
         tp_obs_to_vision = thing_tp(obs_to_vision);
 
-        auto obs_to_vision_penetration_distance = obs_to_vision_start_distance + tp_distance_light_penetration_pixels_get(tp_obs_to_vision);
+        auto obs_to_vision_penetration_distance = obs_to_vision_start_distance + static_cast< float >(tp_distance_light_penetration_pixels_get(tp_obs_to_vision));
 
         //
         // We hit a wall. Keep walking until we exit the wall or we reach the light limit.
@@ -438,8 +438,8 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
 
           p1x    = light_pos.x + ray_pixel->p.x;
           p1y    = light_pos.y + ray_pixel->p.y;
-          tile_x = p1x / tile_w;
-          tile_y = p1y / tile_h;
+          tile_x = static_cast< uint8_t >(p1x / tile_w);
+          tile_y = static_cast< uint8_t >(p1y / tile_h);
           ray_pixel++;
 
           //
@@ -453,8 +453,8 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
           //
           // Oob can happen in custom levels with no edges
           //
-          tile.x = tile_x;
-          tile.y = tile_y;
+          tile.x = static_cast< int8_t >(tile_x);
+          tile.y = static_cast< int8_t >(tile_y);
           if (is_oob(tile)) [[unlikely]] {
             break;
           }
@@ -547,7 +547,7 @@ void Raycast::raycast_render(Gamep g, Levelsp v, Levelp l)
       auto r = (start_ray + i) % LIGHT_MAX_RAYS_MAX;
 
       auto         *ray = &rays[ r ];
-      spoint const &p   = ray_pixels[ r ][ ray->depth_furthest ].p;
+      spoint const &p   = ray_pixels[ static_cast< size_t >(r) ][ static_cast< size_t >(ray->depth_furthest) ].p;
       int16_t const p1x = light_pos.x + p.x;
       int16_t const p1y = light_pos.y + p.y;
       PUSH_POINT(p1x, p1y);
@@ -561,7 +561,7 @@ void Raycast::raycast_render(Gamep g, Levelsp v, Levelp l)
       auto r = (start_ray + i) % LIGHT_MAX_RAYS_MAX;
 
       auto         *ray = &rays[ r ];
-      spoint const &p   = ray_pixels[ r ][ ray->depth_furthest ].p;
+      spoint const &p   = ray_pixels[ static_cast< size_t >(r) ][ static_cast< size_t >(ray->depth_furthest) ].p;
       int16_t const p1x = light_pos.x + p.x;
       int16_t const p1y = light_pos.y + p.y;
       PUSH_POINT(p1x, p1y);
@@ -571,7 +571,7 @@ void Raycast::raycast_render(Gamep g, Levelsp v, Levelp l)
       //
       auto          r   = start_ray;
       auto         *ray = &rays[ r ];
-      spoint const &p   = ray_pixels[ r ][ ray->depth_furthest ].p;
+      spoint const &p   = ray_pixels[ static_cast< size_t >(r) ][ static_cast< size_t >(ray->depth_furthest) ].p;
       int16_t const p1x = light_pos.x + p.x;
       int16_t const p1y = light_pos.y + p.y;
       PUSH_POINT(p1x, p1y);
@@ -642,16 +642,16 @@ void Raycast::render_small_lights(Gamep g, Levelsp v, Levelp l, FboEnum fbo_smal
       auto light_color = tp_light_color(thing_tp(t));
 
       if (t->light_radius_in_pixels == 0U) {
-        t->light_radius_in_pixels = thing_is_light_source(g, v, t) * TILE_WIDTH;
+        t->light_radius_in_pixels = static_cast< uint16_t >(thing_is_light_source(g, v, t) * TILE_WIDTH);
       }
 
       //
       // Flicker the light strength?
       //
       if (thing_is_light_flicker(t)) [[unlikely]] {
-        if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, t->last_flicker)) {
-          t->light_radius_in_pixels = (thing_is_light_source(g, v, t) * TILE_WIDTH) + OS_RANDOM_RANGE(0, 10);
-          t->last_flicker           = game_time_ms_cached();
+        if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, static_cast< ts_t >(t->last_flicker))) {
+          t->light_radius_in_pixels = static_cast< uint16_t >((thing_is_light_source(g, v, t) * TILE_WIDTH) + OS_RANDOM_RANGE(0, 10));
+          t->last_flicker           = static_cast< uint32_t >(game_time_ms_cached());
         }
       }
 

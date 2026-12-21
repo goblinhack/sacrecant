@@ -88,10 +88,10 @@ static void wid_intro1_display(Gamep g)
   //
   // Maintain the tile's aspect ratio with the displays
   //
-  float const tw = tile_width(tile);
-  float const th = tile_height(tile);
-  float const h  = game_window_pix_height_get(g);
-  float const w  = tw * (game_window_pix_height_get(g) / th);
+  float const tw = static_cast< float >(tile_width(tile));
+  float const th = static_cast< float >(tile_height(tile));
+  float const h  = static_cast< float >(game_window_pix_height_get(g));
+  float const w  = tw * (static_cast< float >(game_window_pix_height_get(g)) / th);
 
   spoint tl(0, 0);
   spoint br(static_cast< int >(w), static_cast< int >(h));
@@ -99,7 +99,7 @@ static void wid_intro1_display(Gamep g)
   //
   // Center the tile
   //
-  auto center = static_cast< int >((game_window_pix_width_get(g) - w) / 2);
+  auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
   tl.x += center;
   br.x += center;
 

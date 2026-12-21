@@ -61,7 +61,7 @@ void level_hearing_gen(Gamep g, Levelsp v, Levelp l)
     }
   }
 
-  dmap->val[ end.x ][ end.y ] = DMAP_IS_GOAL_REVERSE - stealth;
+  dmap->val[ end.x ][ end.y ] = static_cast< uint8_t >(DMAP_IS_GOAL_REVERSE - stealth);
 
   if (compiler_unused) {
     log("stealth %d", stealth);

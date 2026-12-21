@@ -68,6 +68,6 @@ static inline auto bitcount(unsigned int w) -> int
   w = (0x00ff00ffLU & w) + (0x00ff00ffLU & (w >> 8));
   w = (0x0000ffffLU & w) + (0x0000ffffLU & (w >> 16));
 
-  return w;
+  return static_cast< int >(w);
 }
 #endif

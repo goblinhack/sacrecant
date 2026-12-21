@@ -114,7 +114,7 @@ void thing_is_recoil_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
       return;
     }
   }
-  ext->_recoil_ms = static_cast< uint16_t >(val);
+  ext->_recoil_ms = static_cast< uint8_t >(static_cast< uint16_t >(val));
 }
 
 static auto thing_is_recoil_incr(Gamep g, Levelsp v, Thingp me, int val) -> int
@@ -234,13 +234,13 @@ void thing_recoil_modify_position(Gamep g, Levelsp v, Levelp l, Thingp me, spoin
   auto dir  = thing_get_direction(ext->recoil_dir);
   auto pct  = static_cast< float >(ext->_recoil_ms) / static_cast< float >(THING_RECOIL_ANIM_MS);
   auto idxs = ARRAY_SIZE(recoil_amount);
-  auto idx  = static_cast< int >(idxs * pct);
+  auto idx  = static_cast< int >(static_cast< float >(idxs) * pct);
 
   if (idx >= idxs) {
     return;
   }
 
-  float const w = abs(br.x - tl.x);
+  float const w = static_cast< float >(abs(br.x - tl.x));
 
   float const amount = recoil_amount[ idx ];
 

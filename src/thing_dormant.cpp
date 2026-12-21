@@ -48,7 +48,7 @@
   //
   thing_anim_init(g, v, l, me, (val > 0) ? THING_ANIM_TYPE_DORMANT : THING_ANIM_TYPE_IDLE);
 
-  return ext->_dormant = val;
+  return ext->_dormant = static_cast< int16_t >(val);
 }
 
 [[nodiscard]] auto thing_dormant_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -126,7 +126,7 @@
     return 0;
   }
 
-  return ext->_dormant_max = val;
+  return ext->_dormant_max = static_cast< int16_t >(val);
 }
 
 [[nodiscard]] auto thing_dormant_max_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

@@ -395,7 +395,7 @@ void thing_mob_minions_kill_if_too_far(Gamep g, Levelsp v, Levelp l, Thingp me)
 
     auto minion_at = thing_at(g, v, l, minion);
 
-    if (distance(mob_at, minion_at) > thing_distance_minion_from_mob_max(g, v, l, minion)) {
+    if (distance(mob_at, minion_at) > static_cast< float >(thing_distance_minion_from_mob_max(g, v, l, minion))) {
       //
       // Try to hold onto the tentacle, but if not, then it's done
       //

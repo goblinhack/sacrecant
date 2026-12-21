@@ -141,7 +141,7 @@ static void thing_hook_sort(Gamep g, Levelsp v, Levelp l, Thingp me)
     }
   }
 
-  new_buffs.count = count;
+  new_buffs.count = static_cast< int8_t >(count);
 
   if (ext->hooks.count != count) {
     thing_dump_buffs(g, v, l, me);

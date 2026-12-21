@@ -384,24 +384,24 @@ static void wid_set_pos_pct(Widp w, fpoint tl, fpoint br)
   wid_tree_detach(w);
 
   if (w->parent == nullptr) {
-    tl.x *= TERM_WIDTH;
-    tl.y *= TERM_HEIGHT;
-    br.x *= TERM_WIDTH;
-    br.y *= TERM_HEIGHT;
+    tl.x *= static_cast< float >(TERM_WIDTH);
+    tl.y *= static_cast< float >(TERM_HEIGHT);
+    br.x *= static_cast< float >(TERM_WIDTH);
+    br.y *= static_cast< float >(TERM_HEIGHT);
   } else {
-    tl.x *= wid_get_width(w->parent);
-    tl.y *= wid_get_height(w->parent);
-    br.x *= wid_get_width(w->parent);
-    br.y *= wid_get_height(w->parent);
+    tl.x *= static_cast< float >(wid_get_width(w->parent));
+    tl.y *= static_cast< float >(wid_get_height(w->parent));
+    br.x *= static_cast< float >(wid_get_width(w->parent));
+    br.y *= static_cast< float >(wid_get_height(w->parent));
   }
 
   tl.x = std::max< float >(tl.x, 0);
   tl.y = std::max< float >(tl.y, 0);
-  if (br.x >= wid_get_width(w->parent)) {
-    br.x = wid_get_width(w->parent) - 1;
+  if (br.x >= static_cast< float >(wid_get_width(w->parent))) {
+    br.x = static_cast< float >(wid_get_width(w->parent) - 1);
   }
-  if (br.y >= wid_get_height(w->parent)) {
-    br.y = wid_get_height(w->parent) - 1;
+  if (br.y >= static_cast< float >(wid_get_height(w->parent))) {
+    br.y = static_cast< float >(wid_get_height(w->parent) - 1);
   }
 
   int key_tl_x = static_cast< int >(tl.x);
@@ -420,10 +420,10 @@ static void wid_set_pos_pct(Widp w, fpoint tl, fpoint br)
     key_br_y += wid_get_tl_y(p);
   }
 
-  w->key.tl.x = static_cast< int >(round(key_tl_x));
-  w->key.tl.y = static_cast< int >(round(key_tl_y));
-  w->key.br.x = static_cast< int >(round(key_br_x));
-  w->key.br.y = static_cast< int >(round(key_br_y));
+  w->key.tl.x = static_cast< short >(static_cast< int >(round(key_tl_x)));
+  w->key.tl.y = static_cast< short >(static_cast< int >(round(key_tl_y)));
+  w->key.br.x = static_cast< short >(static_cast< int >(round(key_br_x)));
+  w->key.br.y = static_cast< short >(static_cast< int >(round(key_br_y)));
 
   wid_tree_attach(w);
 }
@@ -527,16 +527,16 @@ void wid_set_thing_context(Gamep g, Levelsp v, Widp w, Thingp t)
   IF_DEBUG2 { THING_DBG(g, v, l, t, "set wid %p context %p", (void *) w, (void *) t); }
 
   for (auto i = 0; i < UI_MAX_WID_CONTEXT; i++) {
-    auto *cand = thing_find_optional(g, v, w->thing_id_context[ i ]);
+    auto *cand = thing_find_optional(g, v, w->thing_id_context[ static_cast< size_t >(i) ]);
     if (cand == t) {
       return;
     }
   }
 
   for (auto i = 0; i < UI_MAX_WID_CONTEXT; i++) {
-    auto cand = w->thing_id_context[ i ];
+    auto cand = w->thing_id_context[ static_cast< size_t >(i) ];
     if (! static_cast< bool >(cand)) {
-      w->thing_id_context[ i ] = t->id;
+      w->thing_id_context[ static_cast< size_t >(i) ] = t->id;
       return;
     }
   }
@@ -569,9 +569,9 @@ void wid_unset_thing_context(Gamep g, Levelsp v, Widp w, Thingp t)
   }
 
   for (auto i = 0; i < UI_MAX_WID_CONTEXT; i++) {
-    auto *cand = thing_find_optional(g, v, w->thing_id_context[ i ]);
+    auto *cand = thing_find_optional(g, v, w->thing_id_context[ static_cast< size_t >(i) ]);
     if (cand == t) {
-      w->thing_id_context[ i ] = 0;
+      w->thing_id_context[ static_cast< size_t >(i) ] = 0;
       return;
     }
   }
@@ -601,11 +601,11 @@ void wid_unset_thing_context(Gamep g, Levelsp v, Widp w, Thingp t)
     return nullptr;
   }
 
-  if (w->thing_id_context[ which ] == 0U) {
+  if (w->thing_id_context[ static_cast< size_t >(which) ] == 0U) {
     return nullptr;
   }
 
-  return thing_find_optional(g, v, w->thing_id_context[ which ]);
+  return thing_find_optional(g, v, w->thing_id_context[ static_cast< size_t >(which) ]);
 }
 
 void wid_set_tp_context(Gamep g, Widp w, Tpp tp)
@@ -628,16 +628,16 @@ void wid_set_tp_context(Gamep g, Widp w, Tpp tp)
   }
 
   for (auto i = 0; i < UI_MAX_WID_CONTEXT; i++) {
-    auto *cand = w->tp_context[ i ];
+    auto *cand = w->tp_context[ static_cast< size_t >(i) ];
     if (cand == tp) {
       return;
     }
   }
 
   for (auto i = 0; i < UI_MAX_WID_CONTEXT; i++) {
-    auto *cand = w->tp_context[ i ];
+    auto *cand = w->tp_context[ static_cast< size_t >(i) ];
     if (! static_cast< bool >(cand)) {
-      w->tp_context[ i ] = tp;
+      w->tp_context[ static_cast< size_t >(i) ] = tp;
       return;
     }
   }
@@ -665,9 +665,9 @@ void wid_unset_tp_context(Gamep g, Widp w, Tpp tp)
   }
 
   for (auto i = 0; i < UI_MAX_WID_CONTEXT; i++) {
-    auto *cand = w->tp_context[ i ];
+    auto *cand = w->tp_context[ static_cast< size_t >(i) ];
     if (cand == tp) {
-      w->tp_context[ i ] = nullptr;
+      w->tp_context[ static_cast< size_t >(i) ] = nullptr;
       return;
     }
   }
@@ -692,7 +692,7 @@ void wid_unset_tp_context(Gamep g, Widp w, Tpp tp)
     return nullptr;
   }
 
-  return w->tp_context[ which ];
+  return w->tp_context[ static_cast< size_t >(which) ];
 }
 
 void wid_set_prev(Widp w, Widp prev)
@@ -1240,7 +1240,7 @@ static auto wid_get_text_with_cursor(Widp w) -> std::string
   TRACE();
 
   if (! static_cast< bool >(w->received_input)) {
-    w->cursor = static_cast< uint32_t >(w->text.length());
+    w->cursor = static_cast< uint16_t >(static_cast< uint32_t >(w->text.length()));
   }
 
   std::string const t = w->text;
@@ -1349,7 +1349,7 @@ void wid_set_received_input(Widp w, bool val)
 void wid_set_cursor(Widp w, uint32_t val)
 {
   TRACE();
-  w->cursor = val;
+  w->cursor = static_cast< uint16_t >(val);
 }
 
 [[nodiscard]] auto wid_get_width(Widp w) -> int
@@ -1623,7 +1623,7 @@ void wid_set_text_centery(Widp w, bool val)
 void wid_set_tile(int depth, Widp w, Tilep tile)
 {
   TRACE();
-  w->tiles[ depth ] = tile;
+  w->tiles[ static_cast< size_t >(depth) ] = tile;
 }
 
 void wid_set_tilename(int depth, Widp w, const std::string &name)
@@ -1648,7 +1648,7 @@ void wid_set_tilename(int depth, Widp w, const std::string &name)
     CROAK("widget does not exist to set tile %s", name.c_str());
   }
 
-  w->tiles[ depth ] = tile;
+  w->tiles[ static_cast< size_t >(depth) ] = tile;
 }
 
 //
@@ -2387,8 +2387,8 @@ static void wid_destroy_immediate(Gamep g_maybe_null, Widp w)
 
   for (auto x = 0; x < TERM_WIDTH; x++) {
     for (auto y = 0; y < TERM_HEIGHT; y++) {
-      if (wid_on_screen_at[ x ][ y ] == w) {
-        wid_on_screen_at[ x ][ y ] = static_cast< Widp >(nullptr);
+      if (wid_on_screen_at[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ] == w) {
+        wid_on_screen_at[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ] = static_cast< Widp >(nullptr);
       }
     }
   }
@@ -2485,7 +2485,7 @@ void wid_destroy_in(Gamep g, Widp w, uint32_t ms)
     return;
   }
 
-  w->destroy_when = wid_time + ms;
+  w->destroy_when = static_cast< ts_t >(wid_time + ms);
 
   wid_tree4_wids_being_destroyed_insert(w);
 }
@@ -2803,11 +2803,11 @@ static auto wid_new_scroll_bar(Gamep g, Widp parent, const std::string &name, Wi
   wid_get_abs_coords(parent, &ptlx, &ptly, &pbrx, &pbry);
   wid_get_abs_coords(scrollbar_owner, &tlx, &tly, &brx, &bry);
 
-  vert_tl.x = tlx - ptlx + wid_get_width(scrollbar_owner);
+  vert_tl.x = static_cast< short >(tlx - ptlx + wid_get_width(scrollbar_owner));
   vert_br.x = vert_tl.x;
 
-  vert_tl.y = tly - ptly;
-  vert_br.y = tly - ptly + wid_get_height(scrollbar_owner) - 1;
+  vert_tl.y = static_cast< short >(tly - ptly);
+  vert_br.y = static_cast< short >(tly - ptly + wid_get_height(scrollbar_owner) - 1);
 
   Widp pit = wid_new_scroll_pit(parent);
   wid_set_pos(pit, vert_tl, vert_br);
@@ -2866,10 +2866,10 @@ static auto wid_new_scroll_bar(Gamep g, Widp parent, const std::string &name, Wi
   wid_get_abs_coords(parent, &ptlx, &ptly, &pbrx, &pbry);
   wid_get_abs_coords(scrollbar_owner, &tlx, &tly, &brx, &bry);
 
-  horiz_tl.x = tlx - ptlx;
-  horiz_br.x = tlx - ptlx + wid_get_width(scrollbar_owner) - 1;
+  horiz_tl.x = static_cast< short >(tlx - ptlx);
+  horiz_br.x = static_cast< short >(tlx - ptlx + wid_get_width(scrollbar_owner) - 1);
 
-  horiz_tl.y = tly - ptly + wid_get_height(scrollbar_owner);
+  horiz_tl.y = static_cast< short >(tly - ptly + wid_get_height(scrollbar_owner));
   horiz_br.y = horiz_tl.y;
 
   Widp pit = wid_new_scroll_pit(parent);
@@ -3460,8 +3460,8 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
 {
   TRACE();
 
-  float const height           = wid_get_height(owner);
-  float const width            = wid_get_width(owner);
+  float const height           = static_cast< float >(wid_get_height(owner));
+  float const width            = static_cast< float >(wid_get_width(owner));
   float       child_height     = 0;
   float       child_width      = 0;
   float       scrollbar_width  = 0;
@@ -3491,21 +3491,21 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
       wid_get_tl_x_tl_y_br_x_br_y(child, &tl_x, &tl_y, &br_x, &br_y);
 
       if (first) {
-        minx  = tl_x;
-        miny  = tl_y;
-        maxx  = br_x;
-        maxy  = br_y;
+        minx  = static_cast< float >(tl_x);
+        miny  = static_cast< float >(tl_y);
+        maxx  = static_cast< float >(br_x);
+        maxy  = static_cast< float >(br_y);
         first = false;
         continue;
       }
 
-      minx = std::min< float >(tl_x, minx);
+      minx = std::min< float >(static_cast< float >(tl_x), minx);
 
-      miny = std::min< float >(tl_y, miny);
+      miny = std::min< float >(static_cast< float >(tl_y), miny);
 
-      maxx = std::max< float >(br_x, maxx);
+      maxx = std::max< float >(static_cast< float >(br_x), maxx);
 
-      maxy = std::max< float >(br_y, maxy);
+      maxy = std::max< float >(static_cast< float >(br_y), maxy);
     }
   }
 
@@ -3515,10 +3515,10 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
   int pbr_y = 0;
   wid_get_tl_x_tl_y_br_x_br_y(owner, &ptl_x, &ptl_y, &pbr_x, &pbr_y);
 
-  minx -= ptl_x;
-  miny -= ptl_y;
-  maxx -= ptl_x;
-  maxy -= ptl_y;
+  minx -= static_cast< float >(ptl_x);
+  miny -= static_cast< float >(ptl_y);
+  maxx -= static_cast< float >(ptl_x);
+  maxy -= static_cast< float >(ptl_y);
 
   child_width  = maxx - minx + 1;
   child_height = maxy - miny + 1;
@@ -3535,8 +3535,8 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
 
   if (owner->scrollbar_vert != nullptr) {
     if (wid_get_moveable_vert(scrollbar)) {
-      trough_height    = wid_get_height(owner->scrollbar_vert->parent);
-      scrollbar_height = static_cast< int >(trough_height * (height / child_height));
+      trough_height    = static_cast< float >(wid_get_height(owner->scrollbar_vert->parent));
+      scrollbar_height = static_cast< float >(static_cast< int >(trough_height * (height / child_height)));
 
       if (trough_height - scrollbar_height == 0.0F) {
         pct = 0.0F;
@@ -3545,14 +3545,14 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
             / ((trough_height - scrollbar_height));
       }
 
-      owner->offset.y = static_cast< int >(-miny);
+      owner->offset.y = static_cast< short >(static_cast< int >(-miny));
       owner->offset.y -= static_cast< int >((pct * (child_height - height)));
 
       float const n       = (static_cast< float >(wid_get_tl_y(scrollbar->parent))) + (pct * ((trough_height - scrollbar_height)));
-      scrollbar->key.tl.y = static_cast< int >(ceil(n));
+      scrollbar->key.tl.y = static_cast< short >(static_cast< int >(ceil(n)));
 
       wid_tree_detach(scrollbar);
-      scrollbar->key.br.y = wid_get_tl_y(scrollbar) + static_cast< int >(scrollbar_height) - 1;
+      scrollbar->key.br.y = static_cast< short >(wid_get_tl_y(scrollbar) + static_cast< int >(scrollbar_height) - 1);
       wid_tree_attach(scrollbar);
 
       wid_set_mode(scrollbar, WID_MODE_ACTIVE);
@@ -3561,23 +3561,23 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
 
   if (owner->scrollbar_horiz != nullptr) {
     if (wid_get_moveable_horiz(scrollbar)) {
-      trough_width    = wid_get_width(owner->scrollbar_horiz->parent);
-      scrollbar_width = static_cast< int >(trough_width * (width / child_width));
+      trough_width    = static_cast< float >(wid_get_width(owner->scrollbar_horiz->parent));
+      scrollbar_width = static_cast< float >(static_cast< int >(trough_width * (width / child_width)));
 
       if (trough_width - scrollbar_width == 0.0F) {
         pct = 0.0F;
       } else {
-        pct = (wid_get_tl_x(scrollbar) - wid_get_tl_x(scrollbar->parent)) / (trough_width - scrollbar_width);
+        pct = (static_cast< float >(wid_get_tl_x(scrollbar) - wid_get_tl_x(scrollbar->parent))) / (trough_width - scrollbar_width);
       }
 
-      owner->offset.x = static_cast< int >(-minx);
+      owner->offset.x = static_cast< short >(static_cast< int >(-minx));
       owner->offset.x -= static_cast< int >(pct * (child_width - width));
 
       float const n       = (static_cast< float >(wid_get_tl_x(scrollbar->parent))) + (pct * ((trough_width - scrollbar_width)));
-      scrollbar->key.tl.x = static_cast< int >(ceil(n));
+      scrollbar->key.tl.x = static_cast< short >(static_cast< int >(ceil(n)));
 
       wid_tree_detach(scrollbar);
-      scrollbar->key.br.x = wid_get_tl_x(scrollbar) + static_cast< int >(scrollbar_width) - 1;
+      scrollbar->key.br.x = static_cast< short >(wid_get_tl_x(scrollbar) + static_cast< int >(scrollbar_width) - 1);
       wid_tree_attach(scrollbar);
 
       wid_set_mode(scrollbar, WID_MODE_ACTIVE);
@@ -3589,8 +3589,8 @@ void wid_get_children_size(Widp owner, int *w, int *h)
 {
   TRACE();
 
-  float const height       = wid_get_height(owner);
-  float const width        = wid_get_width(owner);
+  float const height       = static_cast< float >(wid_get_height(owner));
+  float const width        = static_cast< float >(wid_get_width(owner));
   float       child_height = 0;
   float       child_width  = 0;
   float       miny         = 0;
@@ -3613,21 +3613,21 @@ void wid_get_children_size(Widp owner, int *w, int *h)
     int const tmaxy = wid_get_br_y(child) - wid_get_tl_y(child->parent);
 
     if (first) {
-      minx  = tminx;
-      miny  = tminy;
-      maxx  = tmaxx;
-      maxy  = tmaxy;
+      minx  = static_cast< float >(tminx);
+      miny  = static_cast< float >(tminy);
+      maxx  = static_cast< float >(tmaxx);
+      maxy  = static_cast< float >(tmaxy);
       first = 0u;
       continue;
     }
 
-    minx = std::min< float >(tminx, minx);
+    minx = std::min< float >(static_cast< float >(tminx), minx);
 
-    miny = std::min< float >(tminy, miny);
+    miny = std::min< float >(static_cast< float >(tminy), miny);
 
-    maxx = std::max< float >(tmaxx, maxx);
+    maxx = std::max< float >(static_cast< float >(tmaxx), maxx);
 
-    maxy = std::max< float >(tmaxy, maxy);
+    maxy = std::max< float >(static_cast< float >(tmaxy), maxy);
   }
 
   child_width  = maxx - minx;
@@ -3827,7 +3827,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
 
   if (! static_cast< bool >(w->received_input)) {
     wid_set_received_input(w);
-    w->cursor = static_cast< uint32_t >(origtext.length());
+    w->cursor = static_cast< uint16_t >(static_cast< uint32_t >(origtext.length()));
   }
 
   if (origtext.empty()) {
@@ -3852,7 +3852,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
           }
 
           wid_set_text(w, history[ g_history_walk ]);
-          w->cursor = static_cast< uint32_t >(wid_get_text(w).length());
+          w->cursor = static_cast< uint16_t >(static_cast< uint32_t >(wid_get_text(w).length()));
           break;
 
         case 'n' :
@@ -3862,12 +3862,12 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
           }
 
           wid_set_text(w, history[ g_history_walk ]);
-          w->cursor = static_cast< uint32_t >(wid_get_text(w).length());
+          w->cursor = static_cast< uint16_t >(static_cast< uint32_t >(wid_get_text(w).length()));
           break;
 
         case 'a' : w->cursor = 0; break;
 
-        case 'e' : w->cursor = origlen; break;
+        case 'e' : w->cursor = static_cast< uint16_t >(origlen); break;
       }
       break;
 
@@ -3905,7 +3905,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
 
           if (! updatedtext.empty()) {
             wid_set_text(w, updatedtext);
-            w->cursor = updatedtext.length();
+            w->cursor = static_cast< uint16_t >(updatedtext.length());
           }
           return true;
 
@@ -3934,7 +3934,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
 
             if (! updatedtext.empty()) {
               wid_set_text(w, updatedtext);
-              w->cursor = updatedtext.length();
+              w->cursor = static_cast< uint16_t >(updatedtext.length());
             }
 
             history[ g_history_at ] = updatedtext;
@@ -3979,7 +3979,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
               continue;
             }
 
-            w->cursor = static_cast< uint32_t >(wid_get_text(w).length());
+            w->cursor = static_cast< uint16_t >(static_cast< uint32_t >(wid_get_text(w).length()));
             break;
           }
           break;
@@ -3999,14 +3999,14 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
               continue;
             }
 
-            w->cursor = static_cast< uint32_t >(wid_get_text(w).length());
+            w->cursor = static_cast< uint16_t >(static_cast< uint32_t >(wid_get_text(w).length()));
             break;
           }
           break;
 
         case SDLK_HOME : w->cursor = 0; break;
 
-        case SDLK_END :  w->cursor = origlen; break;
+        case SDLK_END :  w->cursor = static_cast< uint16_t >(origlen); break;
 
         default :
           {
@@ -4021,7 +4021,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
 
                   if (! updatedtext.empty()) {
                     wid_set_text(w, updatedtext);
-                    w->cursor = updatedtext.length();
+                    w->cursor = static_cast< uint16_t >(updatedtext.length());
                   }
                   return true;
                 }
@@ -4156,7 +4156,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
 {
   TRACE();
 
-  auto *w = wid_on_screen_at[ x ][ y ];
+  auto *w = wid_on_screen_at[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
   if (w == nullptr) [[unlikely]] {
     return nullptr;
   }
@@ -4453,10 +4453,10 @@ void wid_resize(Gamep g, Widp w, int width, int height)
   wid_tree_detach(w);
 
   if (width != -1) {
-    w->key.br.x = w->key.tl.x + width;
+    w->key.br.x = static_cast< short >(w->key.tl.x + width);
   }
   if (height != -1) {
-    w->key.br.y = w->key.tl.y + height;
+    w->key.br.y = static_cast< short >(w->key.tl.y + height);
   }
 
   wid_tree_attach(w);
@@ -4470,8 +4470,8 @@ void wid_move_delta_pct(Gamep g, Widp w, float dx, float dy)
     dx *= static_cast< float >(TERM_WIDTH);
     dy *= static_cast< float >(TERM_HEIGHT);
   } else {
-    dx *= wid_get_width(w->parent);
-    dy *= wid_get_height(w->parent);
+    dx *= static_cast< float >(wid_get_width(w->parent));
+    dy *= static_cast< float >(wid_get_height(w->parent));
   }
 
   wid_move_delta_internal(g, w, static_cast< int >(dx), static_cast< int >(dy));
@@ -4537,8 +4537,8 @@ void wid_move_to_vert_pct(Gamep g, Widp w, float pct)
 {
   TRACE();
 
-  float const pheight = wid_get_br_y(w->parent) - wid_get_tl_y(w->parent);
-  float const at      = (wid_get_tl_y(w) - wid_get_tl_y(w->parent)) / pheight;
+  float const pheight = static_cast< float >(wid_get_br_y(w->parent) - wid_get_tl_y(w->parent));
+  float const at      = (static_cast< float >(wid_get_tl_y(w) - wid_get_tl_y(w->parent))) / pheight;
   float const delta   = (pct - at) * pheight;
 
   wid_move_delta(g, w, 0, static_cast< int >(delta));
@@ -4548,8 +4548,8 @@ void wid_move_to_horiz_pct(Gamep g, Widp w, float pct)
 {
   TRACE();
 
-  float const pwidth = wid_get_br_x(w->parent) - wid_get_tl_x(w->parent);
-  float const at     = (wid_get_tl_x(w) - wid_get_tl_x(w->parent)) / pwidth;
+  float const pwidth = static_cast< float >(wid_get_br_x(w->parent) - wid_get_tl_x(w->parent));
+  float const at     = (static_cast< float >(wid_get_tl_x(w) - wid_get_tl_x(w->parent))) / pwidth;
   float const delta  = (pct - at) * pwidth;
 
   wid_move_delta(g, w, static_cast< int >(delta), 0);
@@ -4673,10 +4673,10 @@ void wid_joy_button(Gamep g, int x, int y)
   int                                        b       = 0;
 
   for (b = 0; b < SDL_MAX_BUTTONS; b++) {
-    if (static_cast< bool >(sdl.joy_buttons[ b ])) {
-      if (game_time_have_x_tenths_passed_since(2, ts[ b ])) {
+    if (static_cast< bool >(sdl.joy_buttons[ static_cast< size_t >(b) ])) {
+      if (game_time_have_x_tenths_passed_since(2, ts[ static_cast< size_t >(b) ])) {
         changed = 1;
-        ts[ b ] = user_visible_time_ms();
+        ts[ static_cast< size_t >(b) ] = user_visible_time_ms();
       }
     }
   }
@@ -5149,10 +5149,10 @@ void wid_get_abs_coords(Widp w, int *tlx, int *tly, int *brx, int *bry)
     p = p->parent;
   }
 
-  w->abs_tl.x = *tlx;
-  w->abs_tl.y = *tly;
-  w->abs_br.x = *brx;
-  w->abs_br.y = *bry;
+  w->abs_tl.x = static_cast< short >(*tlx);
+  w->abs_tl.y = static_cast< short >(*tly);
+  w->abs_br.x = static_cast< short >(*brx);
+  w->abs_br.y = static_cast< short >(*bry);
 }
 
 //
@@ -5337,10 +5337,10 @@ static void wid_display(Gamep g, Widp w, uint8_t disable_scissor, uint8_t *updat
   spoint tl = {};
   spoint br = {};
 
-  tl.x = otlx;
-  tl.y = otly;
-  br.x = otlx + wid_width;
-  br.y = otly + wid_height;
+  tl.x = static_cast< short >(otlx);
+  tl.y = static_cast< short >(otly);
+  br.x = static_cast< short >(otlx + wid_width);
+  br.y = static_cast< short >(otly + wid_height);
 
   box_args w_box_args = {};
   w_box_args.x        = tl.x;
@@ -5387,7 +5387,7 @@ static void wid_display(Gamep g, Widp w, uint8_t disable_scissor, uint8_t *updat
 
     for (auto x = clip_tlx; x < clip_brx; x++) {
       for (auto y = clip_tly; y < clip_bry; y++) {
-        wid_on_screen_at[ x ][ y ] = w;
+        wid_on_screen_at[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ] = w;
       }
     }
   }
@@ -5423,7 +5423,7 @@ static void wid_display(Gamep g, Widp w, uint8_t disable_scissor, uint8_t *updat
         //
         x = ((owidth - width) / 2) + otlx;
 
-        uint32_t const c_width = static_cast< int >(width / static_cast< float >(text.length()));
+        uint32_t const c_width = static_cast< uint32_t >(static_cast< int >(width / static_cast< float >(text.length())));
 
         x -= (w->cursor - (text.length() / 2)) * c_width;
       } else if (wid_get_text_lhs(w)) {
@@ -5809,12 +5809,12 @@ void wid_move_to_pct(Gamep g, Widp w, float x, float y)
     x *= static_cast< float >(TERM_WIDTH);
     y *= static_cast< float >(TERM_HEIGHT);
   } else {
-    x *= wid_get_width(w->parent);
-    y *= wid_get_height(w->parent);
+    x *= static_cast< float >(wid_get_width(w->parent));
+    y *= static_cast< float >(wid_get_height(w->parent));
   }
 
-  float const dx = x - wid_get_tl_x(w);
-  float const dy = y - wid_get_tl_y(w);
+  float const dx = x - static_cast< float >(wid_get_tl_x(w));
+  float const dy = y - static_cast< float >(wid_get_tl_y(w));
 
   wid_move_delta(g, w, static_cast< int >(dx), static_cast< int >(dy));
 }
@@ -5911,9 +5911,9 @@ static void wid_log_(Widp w, const char *fmt, va_list args)
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLONGSTR);
   len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, MAXLONGSTR - len, "WID [%p/%s]: ", (void *) w, to_string(w).c_str());
+  snprintf(buf + len, static_cast< size_t >(static_cast< size_t >(MAXLONGSTR - len)), "WID [%p/%s]: ", (void *) w, to_string(w).c_str());
   len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, MAXLONGSTR - len, fmt, args);
+  vsnprintf(buf + len, static_cast< size_t >(static_cast< size_t >(MAXLONGSTR - len)), fmt, args);
 
   putf(MY_STDOUT, buf);
 }

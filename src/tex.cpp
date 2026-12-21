@@ -47,7 +47,7 @@ public:
 
     if (gl_surface_binding != 0) {
       GLuint tmp = 0;
-      tmp        = gl_surface_binding;
+      tmp        = static_cast< GLuint >(gl_surface_binding);
       glDeleteTextures(1, &tmp);
       gl_surface_binding = 0;
     }
@@ -184,7 +184,7 @@ static auto load_image(const std::string &filename) -> SDL_Surface *
     return nullptr;
   }
 
-  memcpy(surf->pixels, image_data, comp * x * y);
+  memcpy(surf->pixels, image_data, static_cast< size_t >(comp * x * y));
 
   if ((comp == 2) || (comp == 3)) {
     SDL_Surface *old_surf = surf;
@@ -257,7 +257,7 @@ static void load_images(SDL_Surface **surf1_out, const std::string &filename)
     return;
   }
 
-  memcpy(surf1->pixels, image_data, comp * x * y);
+  memcpy(surf1->pixels, image_data, static_cast< size_t >(comp * x * y));
 
   if ((comp == 2) || (comp == 3)) {
     SDL_Surface *old_surf = surf1;
@@ -353,21 +353,21 @@ static auto tex_create_masks_from_surface(SDL_Surface *src, const std::string &f
   amask = 0xff000000;
 #endif
 
-  uint32_t const src_width  = src->w;
-  uint32_t const src_height = src->h;
+  uint32_t const src_width  = static_cast< uint32_t >(src->w);
+  uint32_t const src_height = static_cast< uint32_t >(src->h);
   uint32_t       src_x      = 0;
   uint32_t       src_y      = 0;
 
-  SDL_Surface *dst_monochrome = sdl_compat_create_rgb_surface(src_width, src_height, 32, rmask, gmask, bmask, amask);
+  SDL_Surface *dst_monochrome = sdl_compat_create_rgb_surface(static_cast< int >(src_width), static_cast< int >(src_height), 32, rmask, gmask, bmask, amask);
   NEWPTR(MTYPE_SDL, dst_monochrome, "SDL_CreateRGBSurface17");
 
-  SDL_Surface *dst_mask = sdl_compat_create_rgb_surface(src_width, src_height, 32, rmask, gmask, bmask, amask);
+  SDL_Surface *dst_mask = sdl_compat_create_rgb_surface(static_cast< int >(src_width), static_cast< int >(src_height), 32, rmask, gmask, bmask, amask);
   NEWPTR(MTYPE_SDL, dst_mask, "SDL_CreateRGBSurface18");
 
-  SDL_Surface *dst_outline_w_black_inside = sdl_compat_create_rgb_surface(src_width, src_height, 32, rmask, gmask, bmask, amask);
+  SDL_Surface *dst_outline_w_black_inside = sdl_compat_create_rgb_surface(static_cast< int >(src_width), static_cast< int >(src_height), 32, rmask, gmask, bmask, amask);
   NEWPTR(MTYPE_SDL, dst_outline_w_black_inside, "SDL_CreateRGBSurface19");
 
-  SDL_Surface *dst_outline_w_invis_inside = sdl_compat_create_rgb_surface(src_width, src_height, 32, rmask, gmask, bmask, amask);
+  SDL_Surface *dst_outline_w_invis_inside = sdl_compat_create_rgb_surface(static_cast< int >(src_width), static_cast< int >(src_height), 32, rmask, gmask, bmask, amask);
   NEWPTR(MTYPE_SDL, dst_outline_w_invis_inside, "SDL_CreateRGBSurface19");
 
   color const col_white(255, 255, 255, 255);
@@ -377,24 +377,24 @@ static auto tex_create_masks_from_surface(SDL_Surface *src, const std::string &f
   for (src_y = 0; src_y < src_height; src_y++) {
     for (src_x = 0; src_x < src_width; src_x++) {
       color col_orig;
-      GET_PIXEL(src, src_x, src_y, col_orig);
+      GET_PIXEL(src, static_cast< uint16_t >(src_x), static_cast< uint16_t >(src_y), col_orig);
 
       //
       // Solid black for the monster body and white pixels to replace any black outline_w_black_inside
       //
       if ((col_orig.a == 255) && (col_orig.r == 0) && (col_orig.g == 0) && (col_orig.b == 0)) {
-        PUT_PIXEL(dst_outline_w_black_inside, src_x, src_y, col_white);
+        PUT_PIXEL(dst_outline_w_black_inside, static_cast< uint16_t >(src_x), static_cast< uint16_t >(src_y), col_white);
       } else if (col_orig.a != 0U) {
-        PUT_PIXEL(dst_outline_w_black_inside, src_x, src_y, col_black);
+        PUT_PIXEL(dst_outline_w_black_inside, static_cast< uint16_t >(src_x), static_cast< uint16_t >(src_y), col_black);
       }
 
       //
       // Empty pixels for the monster body and white pixels to replace any black outline_w_black_inside
       //
       if ((col_orig.a == 255) && (col_orig.r == 0) && (col_orig.g == 0) && (col_orig.b == 0)) {
-        PUT_PIXEL(dst_outline_w_invis_inside, src_x, src_y, col_white);
+        PUT_PIXEL(dst_outline_w_invis_inside, static_cast< uint16_t >(src_x), static_cast< uint16_t >(src_y), col_white);
       } else if (col_orig.a != 0U) {
-        PUT_PIXEL(dst_outline_w_invis_inside, src_x, src_y, col_none);
+        PUT_PIXEL(dst_outline_w_invis_inside, static_cast< uint16_t >(src_x), static_cast< uint16_t >(src_y), col_none);
       }
 
       //
@@ -410,7 +410,7 @@ static auto tex_create_masks_from_surface(SDL_Surface *src, const std::string &f
         col_monochrome.r /= UI_LIGHT_BACKGROUND;
         col_monochrome.g /= UI_LIGHT_BACKGROUND;
 
-        PUT_PIXEL(dst_monochrome, src_x, src_y, col_monochrome);
+        PUT_PIXEL(dst_monochrome, static_cast< uint16_t >(src_x), static_cast< uint16_t >(src_y), col_monochrome);
       }
 
       //
@@ -422,7 +422,7 @@ static auto tex_create_masks_from_surface(SDL_Surface *src, const std::string &f
         col_mask.g     = 255;
         col_mask.b     = 255;
         col_mask.a     = 255;
-        PUT_PIXEL(dst_mask, src_x, src_y, col_mask);
+        PUT_PIXEL(dst_mask, static_cast< uint16_t >(src_x), static_cast< uint16_t >(src_y), col_mask);
       }
     }
   }
@@ -579,9 +579,9 @@ void tex_load_sprites(Texp *tex, Texp *tex_monochrome, Texp *tex_mask, // newlin
     CROAK("texture insert surface name '%s' failed", name.c_str());
   }
 
-  t->width              = surface->w;
-  t->height             = surface->h;
-  t->gl_surface_binding = gl_surface_binding;
+  t->width              = static_cast< uint32_t >(surface->w);
+  t->height             = static_cast< uint32_t >(surface->h);
+  t->gl_surface_binding = static_cast< int >(gl_surface_binding);
   t->surface            = surface;
 
   return t;
@@ -609,9 +609,9 @@ void tex_load_sprites(Texp *tex, Texp *tex_monochrome, Texp *tex_mask, // newlin
     return nullptr;
   }
 
-  t->width              = w;
-  t->height             = h;
-  t->gl_surface_binding = g_fbo_tex_id[ fbo ];
+  t->width              = static_cast< uint32_t >(w);
+  t->height             = static_cast< uint32_t >(h);
+  t->gl_surface_binding = static_cast< int >(g_fbo_tex_id[ fbo ]);
   t->surface            = nullptr;
 
   return t;
@@ -702,7 +702,7 @@ void tex_load_sprites(Texp *tex, Texp *tex_monochrome, Texp *tex_mask, // newlin
   }
 
   if (len != nullptr) {
-    *len = iter - s.begin();
+    *len = static_cast< int >(iter - s.begin());
   }
 
   if (iter == s.end()) {

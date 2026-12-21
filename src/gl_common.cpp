@@ -111,7 +111,7 @@ void gl_init_fbo(Gamep g, FboEnum fbo)
     //
     // If no change in size then do not reset the FBO
     //
-    if (g_fbo_size[ i ] == isize(tex_width, tex_height)) {
+    if (g_fbo_size[ i ] == isize(static_cast< short >(tex_width), static_cast< short >(tex_height))) {
       DBG("GL: no change in size for FBO %u, %ux%u", i, tex_width, tex_height);
 
       //
@@ -132,8 +132,8 @@ void gl_init_fbo(Gamep g, FboEnum fbo)
       DBG("GL: init FBO %u, %ux%u", i, tex_width, tex_height);
     }
 
-    gl_init_fbo_(i, &g_render_buf_id[ i ], &g_fbo_id[ i ], &g_fbo_tex_id[ i ], tex_width, tex_height);
-    g_fbo_size[ i ] = isize(tex_width, tex_height);
+    gl_init_fbo_(i, &g_render_buf_id[ i ], &g_fbo_id[ i ], &g_fbo_tex_id[ i ], static_cast< GLuint >(tex_width), static_cast< GLuint >(tex_height));
+    g_fbo_size[ i ] = isize(static_cast< short >(tex_width), static_cast< short >(tex_height));
 
     gl_enter_2d_mode(g, tex_width, tex_height);
     blit_fbo_bind(i);
@@ -171,7 +171,7 @@ void gl_fini_fbo(Gamep g)
 
     fbo_get_size(g, i, tex_width, tex_height);
 
-    gl_fini_fbo_(&g_render_buf_id[ i ], &g_fbo_id[ i ], &g_fbo_tex_id[ i ], tex_width, tex_height);
+    gl_fini_fbo_(&g_render_buf_id[ i ], &g_fbo_id[ i ], &g_fbo_tex_id[ i ], static_cast< GLuint >(tex_width), static_cast< GLuint >(tex_height));
 
     g_fbo_size[ i ] = isize(0, 0);
   }

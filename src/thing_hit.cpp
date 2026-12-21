@@ -53,7 +53,7 @@ void thing_is_hit_set(Gamep g, Levelsp v, Levelp l, Thingp t, int val)
     }
   }
 
-  t->_is_hit = val;
+  t->_is_hit = static_cast< uint8_t >(val);
 }
 
 [[nodiscard]] auto thing_is_hit_incr(Gamep g, Levelsp v, Levelp l, Thingp t, int val) -> int

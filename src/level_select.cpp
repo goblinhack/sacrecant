@@ -377,7 +377,7 @@ void level_select_assign_levels_to_grid(Gamep g, Levelsp v)
   for (int y = 0; y < LEVEL_GRID_DOWN; y++) {
     for (int x = 0; x < LEVEL_GRID_ACROSS; x++) {
       if (s->data[ x ][ y ].is_set != 0U) {
-        auto *l = game_level_get(g, v, n);
+        auto *l = game_level_get(g, v, static_cast< LevelArrIdx >(n));
         if (l == nullptr) [[unlikely]] {
           CROAK("ran out of levels to assign to grid, %u", n);
         }
@@ -448,7 +448,7 @@ static auto level_select_count_levels(LevelSelect *s) -> int
 
   LevelSelect const *s             = &v->level_select;
   auto               level_arr_idx = LEVEL_ARR_IDX_LEVEL_SELECT;
-  auto              *level_select  = game_level_get(g, v, level_arr_idx);
+  auto              *level_select  = game_level_get(g, v, static_cast< LevelArrIdx >(level_arr_idx));
 
   auto  *player       = thing_player(g);
   Levelp player_level = thing_player_level(g);
@@ -777,9 +777,9 @@ void level_select_update_grid_tiles(Gamep g, Levelsp v)
   TRACE_INDENT();
 
   auto  level_arr_idx = LEVEL_ARR_IDX_LEVEL_SELECT;
-  auto *l             = game_level_get(g, v, level_arr_idx);
+  auto *l             = game_level_get(g, v, static_cast< LevelArrIdx >(level_arr_idx));
 
-  level_init(g, v, l, level_arr_idx);
+  level_init(g, v, l, static_cast< LevelArrIdx >(level_arr_idx));
   l->info.seed_num = game_seed_num_get(g);
 
   (void) level_select_map_set(g, v);

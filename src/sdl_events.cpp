@@ -67,7 +67,7 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
 
   auto button = sdl_compat_get_mouse_state(&mx, &my);
   if ((x == nullptr) || (y == nullptr)) {
-    return button;
+    return static_cast< int >(button);
   }
 
   if (compiler_unused) {
@@ -92,8 +92,8 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
     my += py;
   }
 
-  fx = mx;
-  fy = my;
+  fx = static_cast< float >(mx);
+  fy = static_cast< float >(my);
 
   int w1 {};
   int h1 {};
@@ -102,7 +102,7 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
 
   sdl_get_drawable_size(&w1, &h1);
   if ((w1 == 0) || (h1 == 0)) {
-    return button;
+    return static_cast< int >(button);
   }
 
   if (compiler_unused) {
@@ -111,7 +111,7 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
 
   SDL_GetWindowSize(sdl.window, &w2, &h2);
   if ((w2 == 0) || (h2 == 0)) {
-    return button;
+    return static_cast< int >(button);
   }
 
   if (compiler_unused) {
@@ -132,7 +132,7 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
     con("%dx%d %dx%d mouse %d,%d final", w1, h1, w2, h2, *x, *y);
   }
 
-  return button;
+  return static_cast< int >(button);
 }
 
 void sdl_warp_mouse(int x, int y)
@@ -142,8 +142,8 @@ void sdl_warp_mouse(int x, int y)
   float fx {};
   float fy {};
 
-  fx = x;
-  fy = y;
+  fx = static_cast< float >(x);
+  fy = static_cast< float >(y);
 
   int w1 {};
   int h1 {};
@@ -323,7 +323,7 @@ static void __attribute__((noinline)) sdl_event_mousemotion(Gamep g, SDL_Event *
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down = sdl_mouse_read_position(g);
+  sdl.mouse_down = static_cast< uint32_t >(sdl_mouse_read_position(g));
   int        mx  = 0;
   int        my  = 0;
   static int last_mx;
@@ -357,8 +357,8 @@ static void __attribute__((noinline)) sdl_event_mousedown(Gamep g, SDL_Event *ev
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down                = sdl_mouse_read_position(g);
-  sdl.last_mouse_held_down_when = game_time_ms();
+  sdl.mouse_down                = static_cast< uint32_t >(sdl_mouse_read_position(g));
+  sdl.last_mouse_held_down_when = static_cast< uint32_t >(game_time_ms());
   sdl.held_mouse_x              = sdl.mouse_x;
   sdl.held_mouse_y              = sdl.mouse_y;
 
@@ -367,10 +367,10 @@ static void __attribute__((noinline)) sdl_event_mousedown(Gamep g, SDL_Event *ev
 
   auto now             = game_time_ms();
   wid_mouse_visible    = true;
-  wid_mouse_two_clicks = (now - sdl.mouse_down_when < UI_MOUSE_DOUBLE_CLICK);
+  wid_mouse_two_clicks = (static_cast< uint32_t >(now) - sdl.mouse_down_when < UI_MOUSE_DOUBLE_CLICK);
 
   wid_mouse_down(g, event->button.button, sdl.mouse_x, sdl.mouse_y);
-  sdl.mouse_down_when = now;
+  sdl.mouse_down_when = static_cast< uint32_t >(now);
 }
 
 static void __attribute__((noinline)) sdl_event_mouseup(Gamep g, SDL_Event *event)
@@ -378,7 +378,7 @@ static void __attribute__((noinline)) sdl_event_mouseup(Gamep g, SDL_Event *even
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down                = sdl_mouse_read_position(g);
+  sdl.mouse_down                = static_cast< uint32_t >(sdl_mouse_read_position(g));
   sdl.last_mouse_held_down_when = 0;
   sdl.held_mouse_x              = 0;
   sdl.held_mouse_y              = 0;
@@ -487,8 +487,8 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
           sdl.wheel_y = -sdl.wheel_y;
         }
 
-        sdl.wheel_x = static_cast< int >(static_cast< float >(sdl.wheel_x) * accel);
-        sdl.wheel_y = static_cast< int >(static_cast< float >(sdl.wheel_y) * accel);
+        sdl.wheel_x = static_cast< int >(static_cast< double >(static_cast< float >(sdl.wheel_x)) * accel);
+        sdl.wheel_y = static_cast< int >(static_cast< double >(static_cast< float >(sdl.wheel_y)) * accel);
 
         wid_mouse_visible = true;
         sdl.mouse_tick++;
@@ -820,7 +820,7 @@ void sdl_key_repeat_events(Gamep g)
       // This allows for smoother movement in that we are ready to move as soon as the
       // player finishes the previous move.
       //
-      auto fast_repeat_allowed = thing_is_moving(player) && (player->thing_dt > 0.9);
+      auto fast_repeat_allowed = thing_is_moving(player) && (static_cast< double >(player->thing_dt) > 0.9);
       if (fire) {
         //
         // But firing should not be as quick as moving.

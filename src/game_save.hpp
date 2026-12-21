@@ -625,7 +625,7 @@ auto Game::save(const std::string &file_to_save) -> bool
       wid_progress_bar(this, "Allocating src buffer...", 0.5F);
     }
 
-    src = malloc(src_size MALLOC_PAD);
+    src = malloc(static_cast< size_t >(src_size) MALLOC_PAD);
     if (src == nullptr) {
       CROAK("malloc %d failed", (int) src_size);
     }
@@ -643,7 +643,7 @@ auto Game::save(const std::string &file_to_save) -> bool
 #else
   long const dst_capacity = src_size;
 #endif
-  auto *dst = malloc(dst_capacity MALLOC_PAD);
+  auto *dst = malloc(static_cast< size_t >(dst_capacity) MALLOC_PAD);
   if (dst == nullptr) {
     CROAK("malloc %d failed", (int) dst_capacity);
   }
@@ -653,7 +653,7 @@ auto Game::save(const std::string &file_to_save) -> bool
       wid_progress_bar(this, "Copying data...", 0.7F);
     }
 
-    memcpy(src, data.c_str(), src_size);
+    memcpy(src, data.c_str(), static_cast< size_t >(src_size));
   } else {
     src = (void *) data.c_str();
   }
@@ -662,7 +662,7 @@ auto Game::save(const std::string &file_to_save) -> bool
     IF_DEBUG3
     { //
       std::cout << "before compression ";
-      hexdump(static_cast< const uint8_t * >(src), src_size);
+      hexdump(static_cast< const uint8_t * >(src), static_cast< size_t >(src_size));
     }
   }
 
@@ -681,7 +681,7 @@ auto Game::save(const std::string &file_to_save) -> bool
 
 #ifdef USE_LZ4
   const auto *which = "LZ4";
-  dst_size          = LZ4_compress_default(static_cast< const char * >(src), static_cast< char * >(dst), src_size, dst_capacity);
+  dst_size          = LZ4_compress_default(static_cast< const char * >(src), static_cast< char * >(dst), static_cast< int >(src_size), static_cast< int >(dst_capacity));
   if (dst_size != 0)
 #else
   auto which  = "LZ0";
@@ -730,7 +730,7 @@ auto Game::save(const std::string &file_to_save) -> bool
     IF_DEBUG3
     { //
       std::cout << "after compression ";
-      hexdump(static_cast< const uint8_t * >(dst), dst_size);
+      hexdump(static_cast< const uint8_t * >(dst), static_cast< size_t >(dst_size));
     }
   }
 
@@ -766,7 +766,7 @@ auto Game::save(const std::string &file_to_save) -> bool
   //
   // Check the writes, else a full disk gives a truncated save that is reported as saved.
   //
-  bool write_ok = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1) && (fwrite(dst, dst_size, 1, ofile) == 1);
+  bool write_ok = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1) && (fwrite(dst, static_cast< size_t >(dst_size), 1, ofile) == 1);
   if (fclose(ofile) != 0) {
     write_ok = false;
   }

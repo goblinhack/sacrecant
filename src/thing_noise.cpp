@@ -68,7 +68,7 @@
     return 0;
   }
 
-  ext->_noise = val;
+  ext->_noise = static_cast< int8_t >(val);
 
   return thing_noise(g, v, l, me);
 }

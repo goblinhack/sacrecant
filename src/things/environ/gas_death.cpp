@@ -83,7 +83,7 @@ static void tp_gas_death_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
 
       auto n = thing_spawn(g, v, l, tp_first(is_gas_death), p);
       if (n) {
-        float old_lifespan  = thing_lifespan(g, v, l, me);
+        float old_lifespan  = static_cast< float >(thing_lifespan(g, v, l, me));
         float new_lifespan  = old_lifespan * 0.9f;
         int   new_lifespani = (int) ceilf(new_lifespan);
         if (new_lifespani == 0) {

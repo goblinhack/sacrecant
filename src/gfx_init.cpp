@@ -1192,7 +1192,7 @@ static void gfx_ui_init_lava()
   if (! g_opt_tests && ! g_opt_do_level_gen) {
     auto *tex = tex_find("lava");
     if (tex != nullptr) {
-      glBindTexture(GL_TEXTURE_2D, tex_get_gl_binding(tex));
+      glBindTexture(GL_TEXTURE_2D, static_cast< GLuint >(tex_get_gl_binding(tex)));
       glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
       glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     }

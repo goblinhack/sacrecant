@@ -46,13 +46,13 @@ void game_popup_text_add(Gamep g, int x, int y, const std::string &text, color c
         //
         // Don't merge popups that are fading out
         //
-        if (game_time_have_x_ms_passed_since(POPUP_DURATION_MS / 4, i->created)) {
+        if (game_time_have_x_ms_passed_since(POPUP_DURATION_MS / 4, static_cast< ts_t >(i->created))) {
           continue;
         }
 
         auto value2 = std::stoi(i->text);
         i->text     = std::to_string(value1 + value2);
-        i->created  = user_visible_time_ms_cached();
+        i->created  = static_cast< uint32_t >(user_visible_time_ms_cached());
         i->fg       = c;
         i->y_offset = 0;
         return;
@@ -78,7 +78,7 @@ void game_popup_text_add(Gamep g, int x, int y, const std::string &text, color c
   auto *l        = game_popups_get(g, x, y);
   auto *popup    = new GamePopup;
   popup->text    = text;
-  popup->created = user_visible_time_ms_cached();
+  popup->created = static_cast< uint32_t >(user_visible_time_ms_cached());
   popup->fg      = c;
   l->push_front(popup);
 }
@@ -97,7 +97,7 @@ void game_popups_age(Gamep g)
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
 
-      if ((*present)[ x ][ y ].all.empty()) {
+      if ((*present)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all.empty()) {
         continue;
       }
 
@@ -106,7 +106,7 @@ void game_popups_age(Gamep g)
       //
       std::list< GamePopup * > out;
       for (auto *i : *game_popups_get(g, x, y)) {
-        if (! game_time_have_x_ms_passed_since(POPUP_DURATION_MS, i->created)) {
+        if (! game_time_have_x_ms_passed_since(POPUP_DURATION_MS, static_cast< ts_t >(i->created))) {
           out.push_back(i);
         } else {
           delete i;
@@ -132,7 +132,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
 
-      if ((*present)[ x ][ y ].all.empty()) {
+      if ((*present)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all.empty()) {
         continue;
       }
 
@@ -163,7 +163,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         // Make the text look a bit more squarish
         //
         auto dx = br.x - tl.x;
-        br.x    = tl.x + static_cast< int >((static_cast< float >(dx) * 0.7));
+        br.x    = static_cast< short >(tl.x + static_cast< int >((static_cast< float >(dx) * 0.7)));
 
         //
         // Fade out and raise the text up with a percentage
@@ -172,7 +172,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         // Clamp, as the age check that removes popups uses a different clock. An age past 100% would make the alpha below go negative and wrap.
         //
         float const pct
-            = std::min(1.0F, static_cast< float >(user_visible_time_ms_cached() - i->created) / static_cast< float >(POPUP_DURATION_MS));
+            = std::min(1.0F, static_cast< float >(static_cast< uint32_t >(user_visible_time_ms_cached()) - i->created) / static_cast< float >(POPUP_DURATION_MS));
 
         //
         // Fade out
@@ -180,8 +180,8 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         color fg = i->fg;
         color bg = BLACK;
 
-        fg.a = 255 - static_cast< int >(255.0 * pct / 2);
-        bg.a = 255 - static_cast< int >(255.0 * pct);
+        fg.a = static_cast< uint8_t >(255 - static_cast< int >(255.0 * pct / 2));
+        bg.a = static_cast< uint8_t >(255 - static_cast< int >(255.0 * pct));
 
         //
         // Rise up
@@ -199,7 +199,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         tl.y -= i->y_offset;
         br.y -= i->y_offset;
 
-        br.y = tl.y + (tile_height / 2);
+        br.y = static_cast< short >(tl.y + (tile_height / 2));
 
         if (debug) {
           con("popup: %s %u..%u last %u...%u", i->text.c_str(), tl.y, br.y, last_tl.y, last_br.y);
@@ -210,7 +210,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         //
         while (((tl.y >= last_tl.y) && (tl.y <= last_br.y)) || ((br.y >= last_tl.y) && (br.y <= last_br.y))) {
           auto offset = 1;
-          i->y_offset += offset;
+          i->y_offset += static_cast< uint32_t >(offset);
           tl.y -= offset;
           br.y -= offset;
 
@@ -270,7 +270,7 @@ void game_popups_clear(Gamep g)
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
 
-      if ((*present)[ x ][ y ].all.empty()) {
+      if ((*present)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all.empty()) {
         continue;
       }
 

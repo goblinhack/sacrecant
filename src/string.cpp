@@ -366,7 +366,7 @@ void string_replace(std::string &input, const std::string &pattern, const std::s
   *s += (t - tmp);
 
   if (len != nullptr) {
-    *len = t - tmp;
+    *len = static_cast< int >(t - tmp);
   }
 
   Tpp tp = tp_find_mand(tmp);

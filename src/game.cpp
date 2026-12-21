@@ -957,19 +957,19 @@ void game_save_config(Gamep g)
 [[nodiscard]] auto game_popups_get(Gamep g, int x, int y) -> std::list< GamePopup * > *
 {
   TRACE_DEBUG();
-  return &g->popups[ x ][ y ].all;
+  return &g->popups[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all;
 }
 
 void game_popups_set(Gamep g, int x, int y, std::list< GamePopup * > &l)
 {
   TRACE_DEBUG();
-  g->popups[ x ][ y ].all = l;
+  g->popups[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all = l;
 }
 
 [[nodiscard]] auto game_popups_present(Gamep g, int x, int y) -> bool
 {
   TRACE_DEBUG();
-  return ! g->popups[ x ][ y ].all.empty();
+  return ! g->popups[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all.empty();
 }
 
 void Game::seed_clear()
@@ -1031,7 +1031,7 @@ void Game::seed_set(const char *maybe_seed)
   // If a number, use that as the seed, else convert the string to hash number
   //
   char *p         = nullptr; // NOLINT
-  config.seed_num = strtol(config.seed_name.c_str(), &p, 10);
+  config.seed_num = static_cast< uint32_t >(strtol(config.seed_name.c_str(), &p, 10));
   if (*p != 0) {
     //
     // Conversion failed, not a number
@@ -3960,7 +3960,7 @@ static void game_map_zoom_old_set(Gamep g, int val)
   int visible_map_br_y = 0;
   game_visible_map_pix_get(g, &visible_map_tl_x, &visible_map_tl_y, &visible_map_br_x, &visible_map_br_y);
 
-  float const map_pix_width = visible_map_br_x - visible_map_tl_x;
+  float const map_pix_width = static_cast< float >(visible_map_br_x - visible_map_tl_x);
 
   float zoom = map_pix_width / static_cast< float >(TILE_WIDTH) / static_cast< float >(MAP_TILES_ACROSS_DEF);
 

@@ -168,20 +168,20 @@ static void thing_throw_truncate(Gamep g, Levelsp v, Levelp l, Thingp thrower, b
   const auto how_far_i_want_to_throw = std::floor(distance(curr_at, to));
 
   THING_DBG(g, v, l, thrower, "curr_at (%d,%d), throw to (%d,%d)", curr_at.x, curr_at.y, to.x, to.y);
-  THING_DBG(g, v, l, thrower, "how_far_i_want_to_throw %f, how_far_i_can_throw %d", how_far_i_want_to_throw, how_far_i_can_throw);
+  THING_DBG(g, v, l, thrower, "how_far_i_want_to_throw %f, how_far_i_can_throw %d", static_cast< double >(how_far_i_want_to_throw), how_far_i_can_throw);
   TRACE_INDENT();
 
   //
   // Check if trying to throw too far.
   //
-  if (how_far_i_want_to_throw > how_far_i_can_throw) {
+  if (how_far_i_want_to_throw > static_cast< float >(how_far_i_can_throw)) {
     //
     // Yep. Trying to throw too far.
     //
     THING_DBG(g, v, l, thrower, "trying to throw too far");
     fpoint u = make_fpoint(to) - make_fpoint(curr_at);
     u.unit();
-    u *= how_far_i_can_throw;
+    u *= static_cast< float >(how_far_i_can_throw);
 
     fpoint const fto = make_fpoint(curr_at) + u;
 
@@ -421,7 +421,7 @@ static auto thing_throw_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thing
     return 0;
   }
 
-  return ext->_distance_throw = val;
+  return ext->_distance_throw = static_cast< int8_t >(val);
 }
 
 [[nodiscard]] auto thing_distance_throw_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

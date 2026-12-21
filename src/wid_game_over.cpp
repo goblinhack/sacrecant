@@ -107,7 +107,7 @@ static void game_display_flames_tiles(int w, int h)
       g = std::min(g, 255);
       b = std::min(b, 255);
 
-      color cn(r, g, b, 255);
+      color cn(static_cast< uint8_t >(r), static_cast< uint8_t >(g), static_cast< uint8_t >(b), 255);
 
       //
       // Gradiated flames
@@ -400,7 +400,7 @@ static void game_display_flames_change(int w, int h)
                     / 10;
         int const a = 255;
 
-        bg2[ x ][ y ] = color(r, g, b, a);
+        bg2[ x ][ y ] = color(static_cast< uint8_t >(r), static_cast< uint8_t >(g), static_cast< uint8_t >(b), a);
       }
     }
   }
@@ -440,21 +440,21 @@ static void game_display_game_over(Gamep g)
 
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-  float       w = game_window_pix_width_get(g);
-  float const h = game_window_pix_height_get(g);
+  float       w = static_cast< float >(game_window_pix_width_get(g));
+  float const h = static_cast< float >(game_window_pix_height_get(g));
 
   auto *tile_bg = tile_find_mand("game_over_bg");
   auto *tile_fg = tile_find_mand("game_over_fg");
 
-  float const tw = tile_width(tile_bg);
-  float const th = tile_height(tile_bg);
+  float const tw = static_cast< float >(tile_width(tile_bg));
+  float const th = static_cast< float >(tile_height(tile_bg));
 
   w = (h * tw) / th;
 
   spoint tl(0, 0);
   spoint br(static_cast< int >(w), static_cast< int >(h));
 
-  auto center = static_cast< int >((game_window_pix_width_get(g) - w) / 2);
+  auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
   tl.x += center;
   br.x += center;
 

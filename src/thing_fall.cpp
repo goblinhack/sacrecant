@@ -55,8 +55,8 @@ static auto thing_choose_nearby_landing_spot(Gamep g, Levelsp v, Levelp l, Thing
 
         bpoint where;
 
-        where.x = at.x + dx;
-        where.y = at.y + dy;
+        where.x = static_cast< int8_t >(at.x + dx);
+        where.y = static_cast< int8_t >(at.y + dy);
 
         if (is_oob(where)) {
           continue;

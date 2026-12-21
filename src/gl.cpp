@@ -25,7 +25,7 @@ void MessageCallback(GLenum /*source*/, GLenum type, GLuint id, GLenum severity,
 }
 // NOLINTEND
 
-void gl_matrix_mode(int mode) { glMatrixMode(mode); }
+void gl_matrix_mode(int mode) { glMatrixMode(static_cast< GLenum >(mode)); }
 
 void gl_matrix_push() { glPushMatrix(); }
 
@@ -35,7 +35,7 @@ void gl_matrix_identity() { glLoadIdentity(); }
 
 void gl_matrix_ortho(float left, float right, float bottom, float top, float near_val, float far_val)
 {
-  glOrtho(left, right, bottom, top, near_val, far_val);
+  glOrtho(static_cast< GLdouble >(left), static_cast< GLdouble >(right), static_cast< GLdouble >(bottom), static_cast< GLdouble >(top), static_cast< GLdouble >(near_val), static_cast< GLdouble >(far_val));
 }
 
 void gl_matrix_translate(float x, float y, float z) { glTranslatef(x, y, z); }
@@ -332,7 +332,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
 #ifdef GLES_BUILD
   glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, tex_width, tex_height, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, nullptr);
 #else
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, tex_width, tex_height, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, static_cast< GLsizei >(tex_width), static_cast< GLsizei >(tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
 #endif
   GL_ERROR_CHECK();
   glBindTexture(GL_TEXTURE_2D, 0);
@@ -357,7 +357,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   GL_ERROR_CHECK();
 
   DBG2("DesktopOpenGL: - glRenderbufferStorage_EXT");
-  glRenderbufferStorage_EXT(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, tex_width, tex_height);
+  glRenderbufferStorage_EXT(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, static_cast< GLsizei >(tex_width), static_cast< GLsizei >(tex_height));
   GL_ERROR_CHECK();
 
   DBG2("DesktopOpenGL: - glBindRenderbuffer_EXT");
@@ -559,19 +559,19 @@ void blit_flush()
 
   nvertices = (reinterpret_cast< char * >(bufp) - reinterpret_cast< char * >(gl_array_buf)) / NUMBER_BYTES_PER_VERTEX_2D;
 
-  glBindTexture(GL_TEXTURE_2D, buf_tex);
+  glBindTexture(GL_TEXTURE_2D, static_cast< GLuint >(buf_tex));
 
   glTexCoordPointer(NUMBER_DIMENSIONS_PER_COORD_2D, // (u,v)
-                    GL_FLOAT, NUMBER_BYTES_PER_VERTEX_2D, gl_array_buf);
+                    GL_FLOAT, static_cast< GLsizei >(NUMBER_BYTES_PER_VERTEX_2D), gl_array_buf);
 
   glVertexPointer(NUMBER_DIMENSIONS_PER_COORD_2D, // (x,y)
-                  GL_SHORT, NUMBER_BYTES_PER_VERTEX_2D,
+                  GL_SHORT, static_cast< GLsizei >(NUMBER_BYTES_PER_VERTEX_2D),
                   (reinterpret_cast< char * >(gl_array_buf))
                       + (static_cast< ptrdiff_t >(SIZEOF(GLfloat) * // skip (u,v)
                                                   NUMBER_DIMENSIONS_PER_COORD_2D)));
 
   glColorPointer(NUMBER_COMPONENTS_PER_COLOR, // (r,g,b,a)
-                 GL_UNSIGNED_BYTE, NUMBER_BYTES_PER_VERTEX_2D,
+                 GL_UNSIGNED_BYTE, static_cast< GLsizei >(NUMBER_BYTES_PER_VERTEX_2D),
                  (reinterpret_cast< char * >(gl_array_buf))
                      + (static_cast< ptrdiff_t >(SIZEOF(GLshort) * // skip (x,y)
                                                  NUMBER_DIMENSIONS_PER_COORD_2D))

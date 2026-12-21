@@ -135,7 +135,7 @@ public:
 void Astar::add_to_open(Node *n)
 {
   auto  p = n->at;
-  auto *o = &state[ p.x ][ p.y ];
+  auto *o = &state[ static_cast< size_t >(p.x) ][ static_cast< size_t >(p.y) ];
   if (*o == ASTAR_OPEN) {
     thing_err(g, v, l, me, "already in open");
     return;
@@ -155,7 +155,7 @@ void Astar::add_to_open(Node *n)
 void Astar::add_to_closed(Node *n)
 {
   auto  p = n->at;
-  auto *o = &state[ p.x ][ p.y ];
+  auto *o = &state[ static_cast< size_t >(p.x) ][ static_cast< size_t >(p.y) ];
   if (*o == ASTAR_CLOSED) {
     thing_err(g, v, l, me, "already in closed");
     return;
@@ -167,7 +167,7 @@ void Astar::add_to_closed(Node *n)
 void Astar::remove_from_open(Node *n)
 {
   auto  p = n->at;
-  auto *o = &state[ p.x ][ p.y ];
+  auto *o = &state[ static_cast< size_t >(p.x) ][ static_cast< size_t >(p.y) ];
   if (*o != ASTAR_OPEN) {
     thing_err(g, v, l, me, "not in open");
     return;
@@ -195,7 +195,7 @@ void Astar::remove_from_open(Node *n)
     // Skip entries for nodes that have since been closed or given a better cost.
     //
     auto *n = e.node;
-    if ((state[ n->at.x ][ n->at.y ] == ASTAR_OPEN) && (n->cost.tiebreak == e.tiebreak)) {
+    if ((state[ static_cast< size_t >(n->at.x) ][ static_cast< size_t >(n->at.y) ] == ASTAR_OPEN) && (n->cost.tiebreak == e.tiebreak)) {
       return n;
     }
   }
@@ -210,7 +210,7 @@ void Astar::remove_from_open(Node *n)
   // to the end point, and sometimes a diagonal move is closer.
   //
   // Euclidean
-  return sort_distance(dst, at);
+  return static_cast< Cost >(sort_distance(dst, at));
   //
   // Chebyshev for octagonal movement
   // return std::max(abs(dst.x - at.x), abs(dst.y - at.y));
@@ -218,7 +218,7 @@ void Astar::remove_from_open(Node *n)
 
 [[nodiscard]] auto Astar::node_init(const bpoint next_hop, Nodecost cost) -> Node *
 {
-  auto *n = &nodes[ next_hop.x ][ next_hop.y ];
+  auto *n = &nodes[ static_cast< size_t >(next_hop.x) ][ static_cast< size_t >(next_hop.y) ];
 
   n->at   = next_hop;
   n->cost = cost;
@@ -236,7 +236,7 @@ void Astar::eval_neighbor(Node *current, const bpoint &delta)
   //
   // If in the closed set already, ignore.
   //
-  auto const next_state = state[ next_hop.x ][ next_hop.y ];
+  auto const next_state = state[ static_cast< size_t >(next_hop.x) ][ static_cast< size_t >(next_hop.y) ];
   if (next_state == ASTAR_CLOSED) {
     return;
   }
@@ -263,7 +263,7 @@ void Astar::eval_neighbor(Node *current, const bpoint &delta)
     return;
   }
 
-  Node *neighbor = &nodes[ next_hop.x ][ next_hop.y ];
+  Node *neighbor = &nodes[ static_cast< size_t >(next_hop.x) ][ static_cast< size_t >(next_hop.y) ];
   if (cost < neighbor->cost.cost) {
     auto ncost = Nodecost(cost);
     remove_from_open(neighbor);
@@ -305,12 +305,12 @@ void Astar::init()
     return true;
   }
 
-  if (can_move_to_possible_cached_set[ to.x ][ to.y ] == 0U) {
-    can_move_to_possible_cached_set[ to.x ][ to.y ]    = 1U;
-    return can_move_to_possible_cached[ to.x ][ to.y ] = thing_can_move_to_possible(g, v, l, me, to, true);
+  if (can_move_to_possible_cached_set[ static_cast< size_t >(to.x) ][ static_cast< size_t >(to.y) ] == 0U) {
+    can_move_to_possible_cached_set[ static_cast< size_t >(to.x) ][ static_cast< size_t >(to.y) ]    = 1U;
+    return can_move_to_possible_cached[ static_cast< size_t >(to.x) ][ static_cast< size_t >(to.y) ] = thing_can_move_to_possible(g, v, l, me, to, true);
   }
 
-  return can_move_to_possible_cached[ to.x ][ to.y ];
+  return can_move_to_possible_cached[ static_cast< size_t >(to.x) ][ static_cast< size_t >(to.y) ];
 }
 
 [[nodiscard]] auto Astar::can_move_to_cost(const bpoint &to) -> int16_t
@@ -319,8 +319,8 @@ void Astar::init()
     return 0;
   }
 
-  if (can_move_to_cost_cached_set[ to.x ][ to.y ] == 0U) {
-    can_move_to_cost_cached_set[ to.x ][ to.y ] = 1U;
+  if (can_move_to_cost_cached_set[ static_cast< size_t >(to.x) ][ static_cast< size_t >(to.y) ] == 0U) {
+    can_move_to_cost_cached_set[ static_cast< size_t >(to.x) ][ static_cast< size_t >(to.y) ] = 1U;
     int16_t cost                                = 0;
 
     switch (thing_assess_tile(g, v, l, to, me)) {
@@ -349,10 +349,10 @@ void Astar::init()
       }
     }
 
-    return can_move_to_cost_cached[ to.x ][ to.y ] = cost;
+    return can_move_to_cost_cached[ static_cast< size_t >(to.x) ][ static_cast< size_t >(to.y) ] = cost;
   }
 
-  return can_move_to_cost_cached[ to.x ][ to.y ];
+  return can_move_to_cost_cached[ static_cast< size_t >(to.x) ][ static_cast< size_t >(to.y) ];
 }
 
 [[nodiscard]] auto Astar::solve(bool allow_diagonal) -> std::vector< bpoint >

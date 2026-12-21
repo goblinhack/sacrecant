@@ -49,7 +49,7 @@ void wid_notice(const std::string &s)
   auto   m = TERM_WIDTH / 2;
   auto   n = TERM_HEIGHT / 2;
   spoint tl(0, 0);
-  spoint br(s.size() + 3, 8);
+  spoint br(static_cast< int >(s.size() + 3), 8);
   spoint offset(m, n);
   offset.x -= s.size() / 2;
   tl += offset;

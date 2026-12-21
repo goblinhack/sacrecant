@@ -45,11 +45,11 @@ void thing_blit_text(Gamep g, Levelsp v, Levelp l, spoint tl, spoint br, std::st
   tl.x -= pix_w / 2;
   tl.x += ow / 2;
 
-  br.x = tl.x + w;
-  br.y = tl.y + h;
+  br.x = static_cast< short >(tl.x + w);
+  br.y = static_cast< short >(tl.y + h);
 
   tl.y += oh / 2;
-  br.y = tl.y + h;
+  br.y = static_cast< short >(tl.y + h);
 
   //
   // A %tp= or %tile= applies to the character that follows, so remember it until we draw that.

@@ -757,7 +757,7 @@ static auto wid_mouse_motion_handler(int x, int y, int wheelx, int wheely) -> Wi
 
   Widp w {};
 
-  w = wid_on_screen_at[ x ][ y ];
+  w = wid_on_screen_at[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
   if (w != nullptr) {
     if (static_cast< bool >(w->hidden)) {
       return nullptr;
@@ -835,7 +835,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
     // Over a new wid.
     //
 
-    while ((w != nullptr) && ! wid_mouse_over_begin(g, w, x, y, relx, rely, wheelx, wheely)) {
+    while ((w != nullptr) && ! wid_mouse_over_begin(g, w, static_cast< uint32_t >(x), static_cast< uint32_t >(y), relx, rely, wheelx, wheely)) {
       w = w->parent;
     }
 
@@ -856,7 +856,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
 
     w = wid_mouse_motion_handler(x, y, wheelx, wheely);
     if (w != nullptr) {
-      if (wid_mouse_over_begin(g, w, x, y, relx, rely, wheelx, wheely)) {
+      if (wid_mouse_over_begin(g, w, static_cast< uint32_t >(x), static_cast< uint32_t >(y), relx, rely, wheelx, wheely)) {
         over = 1U;
       }
 

@@ -1025,7 +1025,7 @@ void room_add(Gamep g, int chance, int room_flags, const char *file, int line, .
   r->line      = line;
   r->width     = room_width;
   r->height    = room_height;
-  r->flags     = room_flags;
+  r->flags     = static_cast< uint32_t >(room_flags);
   r->data      = static_cast< char * >(MYZALLOC(room_width * room_height, "room data"));
 
   //
@@ -1736,7 +1736,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
   //
   int i = 0;
   for (auto *c : fragments_curr) {
-    c->fragment_alts.push_back(fragment_alts_curr[ i++ ]);
+    c->fragment_alts.push_back(fragment_alts_curr[ static_cast< size_t >(i++) ]);
   }
 
   return true;
@@ -2571,7 +2571,7 @@ static auto level_n_get(LevelType level_type, int n) -> class LevelFixed *
 
   auto max = level_fixed_all[ level_type ].size();
 
-  return level_fixed_all[ level_type ][ n % max ];
+  return level_fixed_all[ level_type ][ static_cast< size_t >(n) % max ];
 }
 
 //
@@ -3496,7 +3496,7 @@ static auto level_proc_gen_create_rooms(Gamep g, LevelGenAll *lga, LevelArrIdx l
     // Start with a fresh level each try
     //
     delete lg;
-    lg = level_gen_new_class(g, level_arr_idx, level_gen_tries);
+    lg = level_gen_new_class(g, level_arr_idx, static_cast< uint32_t >(level_gen_tries));
 
     if (! add_blob_set) {
       add_blob     = d100() < LEVEL_BLOB_GEN_PROB;
@@ -4861,7 +4861,7 @@ static void level_gen_add_missing_keys(class LevelGen *lg)
       //
       if (cands[ q ].size() > max_count) {
         max_count    = cands[ q ].size();
-        max_quadrant = q;
+        max_quadrant = static_cast< size_t >(q);
       }
     }
   }
@@ -5639,9 +5639,9 @@ static void level_gen_extend_bridges(Gamep g, class LevelGenAll *lga, class Leve
       case BIOME_ENUM_MAX :   level_type = LEVEL_TYPE_TREASURE1; break;
     }
 
-    auto which = lg->info.seed_base + lga->treasure_level_idx[ lg->level_arr_idx ];
+    auto which = lg->info.seed_base + static_cast< uint32_t >(lga->treasure_level_idx[ lg->level_arr_idx ]);
 
-    fixed_level = level_n_get(level_type, which);
+    fixed_level = level_n_get(level_type, static_cast< int >(which));
     if (fixed_level == nullptr) {
       ERR("no treasure boss level \"%s\" level %u created", LevelType_to_string(level_type).c_str(), lg->level_arr_idx);
       return false;
@@ -6049,14 +6049,14 @@ void level_gen_create_levels(Gamep g, Levelsp v)
   // Establish some random treasure levels
   //
   for (auto treasure_level_idx = 0, level_arr_idx = 0; level_arr_idx < (int) lga->is_treasure_level.size(); level_arr_idx++) {
-    if (level_type_is_boss_level(level_arr_idx)) {
+    if (level_type_is_boss_level(static_cast< LevelArrIdx >(level_arr_idx))) {
       continue;
     }
 
     if (level_arr_idx > 5) {
       if (d100() < 10) {
-        lga->is_treasure_level[ level_arr_idx ]  = true;
-        lga->treasure_level_idx[ level_arr_idx ] = treasure_level_idx++;
+        lga->is_treasure_level[ static_cast< size_t >(level_arr_idx) ]  = true;
+        lga->treasure_level_idx[ static_cast< size_t >(level_arr_idx) ] = treasure_level_idx++;
       }
     }
   }
@@ -6077,27 +6077,27 @@ void level_gen_create_levels(Gamep g, Levelsp v)
 #else
   std::vector< std::thread > threads;
 
-  threads.reserve(max_threads);
+  threads.reserve(static_cast< size_t >(max_threads));
   for (auto level_arr_idx = 0; level_arr_idx < max_threads; level_arr_idx++) {
     threads.emplace_back(level_gen_create_fixed_or_proc_gen_level, g, lga, level_arr_idx);
   }
 
   v->is_generating_levels = true;
   for (auto level_arr_idx = 0; level_arr_idx < max_threads; level_arr_idx++) {
-    threads[ level_arr_idx ].join();
+    threads[ static_cast< size_t >(level_arr_idx) ].join();
   }
   v->is_generating_levels = false;
 #endif
 
   for (auto level_arr_idx = 0; level_arr_idx < max_threads; level_arr_idx++) {
-    auto *lg = lga->levels_generated[ level_arr_idx ];
+    auto *lg = lga->levels_generated[ static_cast< size_t >(level_arr_idx) ];
     if (lg != nullptr) {
       IF_DEBUG2 { level_gen_dump(lg, "created levels"); }
       delete (lg);
     }
   }
 
-  s->create_time = user_visible_time_ms() - start;
+  s->create_time = static_cast< uint32_t >(user_visible_time_ms() - start);
   log("LEVELGEN: level generation completed, took %u ms", s->create_time);
   TRACE_INDENT();
 

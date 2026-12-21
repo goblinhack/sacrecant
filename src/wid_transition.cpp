@@ -46,8 +46,8 @@ static void wid_transition_display(Gamep g)
 
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-  float       w = game_window_pix_width_get(g);
-  float const h = game_window_pix_height_get(g);
+  float       w = static_cast< float >(game_window_pix_width_get(g));
+  float const h = static_cast< float >(game_window_pix_height_get(g));
 
   auto *tile = tile_find_mand("transition");
 
@@ -68,20 +68,20 @@ static void wid_transition_display(Gamep g)
     }
   }
 
-  float const tw = tile_width(tile);
-  float const th = tile_height(tile);
+  float const tw = static_cast< float >(tile_width(tile));
+  float const th = static_cast< float >(tile_height(tile));
 
   w = (h * tw) / th;
 
   spoint tl(0, 0);
   spoint br(static_cast< int >(w), static_cast< int >(h));
 
-  auto center = static_cast< int >((game_window_pix_width_get(g) - w) / 2);
+  auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
   tl.x += center;
   br.x += center;
 
   const int   duration_total = 2000;
-  float const zoomed         = (user_visible_time_ms() - wid_transition_window_created_ms) / static_cast< float >(duration_total);
+  float const zoomed         = (static_cast< float >(user_visible_time_ms() - wid_transition_window_created_ms)) / static_cast< float >(duration_total);
 
   int const zoom_w_amount = static_cast< int >(zoomed * w);
 
@@ -96,8 +96,8 @@ static void wid_transition_display(Gamep g)
   float const new_width  = br.x - tl.x;
   float const new_height = (new_width / tw) * th;
 
-  tl.y = static_cast< int >(h / 2) - static_cast< int >(new_height / 2);
-  br.y = static_cast< int >(h / 2) + static_cast< int >(new_height / 2);
+  tl.y = static_cast< short >(static_cast< int >(h / 2) - static_cast< int >(new_height / 2));
+  br.y = static_cast< short >(static_cast< int >(h / 2) + static_cast< int >(new_height / 2));
 
   if ((tl.x > br.x) || (tl.y > br.y)) {
     wid_transition_destroy(g);
@@ -105,8 +105,8 @@ static void wid_transition_display(Gamep g)
   }
 
   spoint mid;
-  mid.x = game_window_pix_width_get(g) / 2;
-  mid.y = game_window_pix_height_get(g) / 2;
+  mid.x = static_cast< short >(game_window_pix_width_get(g) / 2);
+  mid.y = static_cast< short >(game_window_pix_height_get(g) / 2);
 
   blit_flush();
   gl_matrix_push();
@@ -118,7 +118,7 @@ static void wid_transition_display(Gamep g)
   blit_flush();
   gl_matrix_pop();
 
-  if (game_time_have_x_ms_passed_since(duration_total, wid_transition_window_created_ms)) {
+  if (game_time_have_x_ms_passed_since(duration_total, static_cast< ts_t >(wid_transition_window_created_ms))) {
     wid_transition_destroy(g);
   }
 }
@@ -136,7 +136,7 @@ void wid_transition_select(Gamep g)
     return;
   }
 
-  wid_transition_window_created_ms = user_visible_time_ms();
+  wid_transition_window_created_ms = static_cast< uint32_t >(user_visible_time_ms());
 
   con("Intro transition menu: select");
   TRACE();

@@ -183,7 +183,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
     return nullptr;
   }
 
-  if ((len > 0) && ! static_cast< bool >(fread(buffer, len, 1, file))) {
+  if ((len > 0) && ! static_cast< bool >(fread(buffer, static_cast< size_t >(len), 1, file))) {
     std::println(MY_STDERR, "failed to read file \"{}\": {}", filename, strerror(errno));
     MYFREE(buffer);
     fclose(file);
@@ -223,7 +223,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
   // An empty buffer is not an error, but fwrite of nothing returns zero objects written.
   //
   if (len > 0) {
-    rc = fwrite(buffer, len, 1, file);
+    rc = fwrite(buffer, static_cast< size_t >(len), 1, file);
 
     /*
      * Check written one object.

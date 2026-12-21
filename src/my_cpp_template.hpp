@@ -47,7 +47,7 @@ template < class T, template < typename ELEM, typename ALLOC = std::allocator< E
   auto so = c.begin();
   auto eo = c.end();
 
-  size_t const sz = eo - so;
+  size_t const sz = static_cast< size_t >(eo - so);
   if (! sz) {
     return T {}; // do not dereference end() of an empty container
   }
@@ -60,12 +60,12 @@ template < class T, template < typename ELEM, typename ALLOC = std::allocator< E
   auto so = c.begin();
   auto eo = c.end();
 
-  size_t const sz = eo - so;
+  size_t const sz = static_cast< size_t >(eo - so);
   if (! sz) {
     return T {}; // do not dereference end() of an empty container
   }
 
-  return *(so + (rand() % sz));
+  return *(so + (static_cast< size_t >(rand()) % sz));
 }
 
 #endif
