@@ -211,10 +211,10 @@ static void room_gen_keep_largest_chunk(Gamep g, class RoomGen *grid)
   for (y = 0; y < MAP_SMALL_HEIGHT; y++) {
     for (x = 0; x < MAP_SMALL_WIDTH; x++) {
       if (grid->data[ x ][ y ] != CHARMAP_EMPTY) {
-        tl.x = static_cast< int8_t >(std::min< int >(x, tl.x));
-        tl.y = static_cast< int8_t >(std::min< int >(y, tl.y));
-        br.x = static_cast< int8_t >(std::max< int >(x, br.x));
-        br.y = static_cast< int8_t >(std::max< int >(y, br.y));
+        tl.x = (int8_t) (std::min< int >(x, tl.x));
+        tl.y = (int8_t) (std::min< int >(y, tl.y));
+        br.x = (int8_t) (std::max< int >(x, br.x));
+        br.y = (int8_t) (std::max< int >(y, br.y));
       }
     }
   }
@@ -286,8 +286,8 @@ static void room_gen_draw_circle(RoomGen *grid, int x, int y, int radius, char v
   int i = 0;
   int j = 0;
 
-  for (i = std::max(0, x - radius - 1); i < std::max(static_cast< int >(MAP_SMALL_WIDTH), x + radius); i++) {
-    for (j = std::max(0, y - radius - 1); j < std::max(static_cast< int >(MAP_SMALL_HEIGHT), y + radius); j++) {
+  for (i = std::max(0, x - radius - 1); i < std::max((int) (MAP_SMALL_WIDTH), x + radius); i++) {
+    for (j = std::max(0, y - radius - 1); j < std::max((int) (MAP_SMALL_HEIGHT), y + radius); j++) {
       if (((i - x) * (i - x)) + ((j - y) * (j - y)) < (radius * radius) + radius) {
         bpoint const p(i, j);
         if (is_oob(p)) [[unlikely]] {

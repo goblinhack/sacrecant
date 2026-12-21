@@ -39,9 +39,9 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
    * If the file is on disk and is newer than the program, use that in
    * preference.
    */
-  if (static_cast< bool >(file_exists(filename))) {
+  if ((bool) (file_exists(filename))) {
     if (strstr(filename, "data/") != nullptr) {
-      if (static_cast< bool >(file_exists_and_is_newer_than(filename, g_exec_full_path_and_name.c_str()))) {
+      if ((bool) (file_exists_and_is_newer_than(filename, g_exec_full_path_and_name.c_str()))) {
         out = file_io_read_if_exists(filename, outlen);
         if (out != nullptr) {
           file_log("READ: read file %s (newer than exec)", filename);
@@ -49,7 +49,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
         }
       }
 
-      if (static_cast< bool >(file_exists_and_is_newer_than(filename, ".o/file.o"))) {
+      if ((bool) (file_exists_and_is_newer_than(filename, ".o/file.o"))) {
         out = file_io_read_if_exists(filename, outlen);
         if (out != nullptr) {
           file_log("READ: read file %s (newer than build)", filename);
@@ -57,7 +57,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
         }
       }
 
-      if (static_cast< bool >(file_exists_and_is_newer_than(filename, "src/.o/file.o"))) {
+      if ((bool) (file_exists_and_is_newer_than(filename, "src/.o/file.o"))) {
         out = file_io_read_if_exists(filename, outlen);
         if (out != nullptr) {
           file_log("READ: read file %s (newer than src build)", filename);
@@ -76,22 +76,22 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
   if (! g_exec_dir.empty()) {
     alt_filename = g_exec_dir + filename;
 
-    if (static_cast< bool >(file_exists(alt_filename.c_str()))) {
-      if (static_cast< bool >(file_exists_and_is_newer_than(alt_filename.c_str(), g_exec_full_path_and_name.c_str()))) {
+    if ((bool) (file_exists(alt_filename.c_str()))) {
+      if ((bool) (file_exists_and_is_newer_than(alt_filename.c_str(), g_exec_full_path_and_name.c_str()))) {
         out = file_io_read_if_exists(alt_filename.c_str(), outlen);
         if (out != nullptr) {
           return out;
         }
       }
 
-      if (static_cast< bool >(file_exists_and_is_newer_than(alt_filename.c_str(), ".o/file.o"))) {
+      if ((bool) (file_exists_and_is_newer_than(alt_filename.c_str(), ".o/file.o"))) {
         out = file_io_read_if_exists(alt_filename.c_str(), outlen);
         if (out != nullptr) {
           return out;
         }
       }
 
-      if (static_cast< bool >(file_exists_and_is_newer_than(alt_filename.c_str(), "src/.o/file.o"))) {
+      if ((bool) (file_exists_and_is_newer_than(alt_filename.c_str(), "src/.o/file.o"))) {
         out = file_io_read_if_exists(alt_filename.c_str(), outlen);
         if (out != nullptr) {
           return out;
@@ -168,7 +168,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
     fclose(file);
     return nullptr;
   }
-  len = static_cast< int >(file_size);
+  len = (int) (file_size);
 
   if (fseek(file, 0, SEEK_SET) != 0) {
     std::println(MY_STDERR, "failed to seek begin of file \"{}\": {}", filename, strerror(errno));
@@ -176,14 +176,14 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
     return nullptr;
   }
 
-  buffer = static_cast< uint8_t * >(MYMALLOC(len + SIZEOF((char) '\0'), "file read"));
+  buffer = (uint8_t *) (MYMALLOC(len + SIZEOF((char) '\0'), "file read"));
   if (buffer == nullptr) {
     std::println(MY_STDERR, "failed to alloc mem for file \"{}\": {}", filename, strerror(errno));
     fclose(file);
     return nullptr;
   }
 
-  if ((len > 0) && ! static_cast< bool >(fread(buffer, static_cast< size_t >(len), 1, file))) {
+  if ((len > 0) && ! (bool) (fread(buffer, (size_t) (len), 1, file))) {
     std::println(MY_STDERR, "failed to read file \"{}\": {}", filename, strerror(errno));
     MYFREE(buffer);
     fclose(file);
@@ -223,7 +223,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
   // An empty buffer is not an error, but fwrite of nothing returns zero objects written.
   //
   if (len > 0) {
-    rc = fwrite(buffer, static_cast< size_t >(len), 1, file);
+    rc = fwrite(buffer, (size_t) (len), 1, file);
 
     /*
      * Check written one object.
@@ -280,7 +280,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
 {
   TRACE();
 
-  if (static_cast< bool >(file_exists(filename))) {
+  if ((bool) (file_exists(filename))) {
     return file_io_read(filename, out_len);
   }
 
@@ -297,7 +297,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
   struct stat buf {};
 
   if (stat(filename, &buf) >= 0) {
-    return static_cast< int >(buf.st_size);
+    return (int) (buf.st_size);
   }
 
   return -1;
@@ -310,7 +310,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
 {
   TRACE();
 
-  if (! static_cast< bool >(file_exists(filename))) {
+  if (! (bool) (file_exists(filename))) {
     return 0;
   }
 
@@ -328,7 +328,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
 {
   TRACE();
 
-  if (! static_cast< bool >(file_exists(filename))) {
+  if (! (bool) (file_exists(filename))) {
     return 0;
   }
 
@@ -386,7 +386,7 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
 
   delta = difftime(buf1.st_mtime, buf2.st_mtime);
 
-  return static_cast< uint8_t >(delta > 0);
+  return (uint8_t) (delta > 0);
 }
 
 void file_log(const char *fmt, ...)

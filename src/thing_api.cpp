@@ -21,7 +21,7 @@
     no_thing_pointer();
     return 0;
   }
-  return static_cast< int >(t->_weight);
+  return (int) (t->_weight);
 }
 
 [[nodiscard]] auto thing_weight_set(Gamep g, Levelsp v, Levelp l, Thingp t, uint32_t val) -> int
@@ -38,7 +38,7 @@
     return 0;
   }
 
-  return static_cast< int >(t->_weight = val);
+  return (int) (t->_weight = val);
 }
 
 [[nodiscard]] auto thing_is_on_map(Thingp t) -> bool
@@ -3506,7 +3506,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return 0;
   }
-  return t->_variant = static_cast< uint8_t >(val);
+  return t->_variant = (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_priority(Thingp t) -> ThingPriorityType

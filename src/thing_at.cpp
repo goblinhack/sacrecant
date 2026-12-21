@@ -62,7 +62,7 @@ void thing_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &val)
   //
   if (thing_is_player(me)) {
     if (compiler_unused) {
-      THING_DBG(g, v, l, me, "tile at %f,%f -> %f,%f", static_cast< double >(me->_at.x), static_cast< double >(me->_at.y), static_cast< double >(valf.x), static_cast< double >(valf.y));
+      THING_DBG(g, v, l, me, "tile at %f,%f -> %f,%f", (double) (me->_at.x), (double) (me->_at.y), (double) (valf.x), (double) (valf.y));
     }
 
     if (me->_at != valf) {
@@ -99,7 +99,7 @@ void thing_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const fpoint &val)
   if (compiler_unused) {
     if (thing_is_player(me)) {
       if (compiler_unused) {
-        THING_DBG(g, v, l, me, "tile at %f,%f -> %f,%f", static_cast< double >(me->_at.x), static_cast< double >(me->_at.y), static_cast< double >(val.x), static_cast< double >(val.y));
+        THING_DBG(g, v, l, me, "tile at %f,%f -> %f,%f", (double) (me->_at.x), (double) (me->_at.y), (double) (val.x), (double) (val.y));
       }
 
       if (me->_at != val) {

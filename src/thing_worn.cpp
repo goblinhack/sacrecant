@@ -123,7 +123,7 @@ auto thing_strip_item(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp item, T
     return false;
   }
 
-  if (item->_is_worn == static_cast< int >(val)) {
+  if (item->_is_worn == (int) (val)) {
     auto s = to_string(g, v, l, item);
     THING_DBG(g, v, l, owner, "wield-try: %s (failed, already worn)", s.c_str());
     return true;
@@ -188,7 +188,7 @@ auto thing_strip_item(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp item, T
     return nullptr;
   }
 
-  if (! static_cast< bool >(ext->worn_id[ w ])) {
+  if (! (bool) (ext->worn_id[ w ])) {
     return nullptr;
   }
 

@@ -63,7 +63,7 @@ auto angle_radians(const fpoint &p) -> float
     if (p.y > 0) {
       return theta;
     }
-    return static_cast< float > RAD_360 + theta;
+    return (float)  RAD_360 + theta;
   }
   return std::numbers::pi_v< float > - theta;
 }

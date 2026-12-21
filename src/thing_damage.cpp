@@ -1256,7 +1256,7 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
     return 0;
   }
 
-  return t->_damage_this_tick = static_cast< uint8_t >(val);
+  return t->_damage_this_tick = (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_damage_this_tick_incr(Gamep g, Levelsp v, Levelp l, Thingp t, int val) -> int
@@ -1273,7 +1273,7 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
   // per tick damage cap and so allow far more damage than intended.
   //
   const int max_val = std::numeric_limits< decltype(t->_damage_this_tick) >::max();
-  const int total   = std::clamp(static_cast< int >(t->_damage_this_tick) + val, 0, max_val);
+  const int total   = std::clamp((int) (t->_damage_this_tick) + val, 0, max_val);
 
   return t->_damage_this_tick = static_cast< decltype(t->_damage_this_tick) >(total);
 }
@@ -1287,7 +1287,7 @@ void thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
     return 0;
   }
 
-  if (static_cast< int >(t->_damage_this_tick) - val <= 0) {
+  if ((int) (t->_damage_this_tick) - val <= 0) {
     return t->_damage_this_tick = 0;
   }
 

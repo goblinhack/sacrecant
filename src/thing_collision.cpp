@@ -52,7 +52,7 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
       ThingCandAt const cand     = a_cand.second;
       Thingp            obstacle = cand.it;
 
-      THING_DBG(g, v, l, obstacle, "- sort_distance %f prio %u", static_cast< double >(o_dist), thing_priority(obstacle));
+      THING_DBG(g, v, l, obstacle, "- sort_distance %f prio %u", (double) (o_dist), thing_priority(obstacle));
     }
   }
 
@@ -80,7 +80,7 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
       auto  o_dist   = a_cand.first;
       auto *obstacle = a_cand.second.it;
 
-      THING_DBG(g, v, l, obstacle, "- sort_distance %f prio %u", static_cast< double >(o_dist), thing_priority(obstacle));
+      THING_DBG(g, v, l, obstacle, "- sort_distance %f prio %u", (double) (o_dist), thing_priority(obstacle));
     }
   }
 }
@@ -96,8 +96,8 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
   float const dist          = distance(A_at, B_at);
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, A, "A %f,%f touching_dist %f dist %f ", static_cast< double >((float) A_at.x), static_cast< double >((float) A_at.y), static_cast< double >(touching_dist), static_cast< double >(dist));
-    THING_DBG(g, v, l, B, "B %f,%f", static_cast< double >((float) B_at.x), static_cast< double >((float) B_at.y));
+    THING_DBG(g, v, l, A, "A %f,%f touching_dist %f dist %f ", (double) ((float) A_at.x), (double) ((float) A_at.y), (double) (touching_dist), (double) (dist));
+    THING_DBG(g, v, l, B, "B %f,%f", (double) ((float) B_at.x), (double) ((float) B_at.y));
   }
 
   if (dist >= touching_dist) {
@@ -126,8 +126,8 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
     fpoint const tl(B_at.x, B_at.y);
     fpoint const br(B_at.x + 1, B_at.y + 1);
 
-    THING_DBG(g, v, l, C, "circle %f,%f", static_cast< double >((float) C_at.x), static_cast< double >((float) C_at.y));
-    THING_DBG(g, v, l, B, "box %f,%f -> %f,%f", static_cast< double >(tl.x), static_cast< double >(tl.y), static_cast< double >(br.x), static_cast< double >(br.y));
+    THING_DBG(g, v, l, C, "circle %f,%f", (double) ((float) C_at.x), (double) ((float) C_at.y));
+    THING_DBG(g, v, l, B, "box %f,%f -> %f,%f", (double) (tl.x), (double) (tl.y), (double) (br.x), (double) (br.y));
   }
 
   fpoint const B0(B_at.x - 0, B_at.y - 0);
@@ -309,21 +309,21 @@ static auto thing_collision_check(Gamep g, Levelsp v, Levelp l, Thingp me, const
     if (thing_is_collision_circle_small(obstacle)) {
       collision = thing_collision_check_circle_small_circle_small(g, v, l, me, interp_at_f, obstacle, o_at);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
     if (thing_is_collision_circle_large(obstacle)) {
       collision = thing_collision_check_circle_small_circle_large(g, v, l, me, interp_at_f, obstacle, o_at);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
     if (thing_is_collision_square(obstacle)) {
       collision = thing_collision_check_circle_small_square(g, v, l, me, interp_at_f, obstacle, o_at);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
@@ -333,21 +333,21 @@ static auto thing_collision_check(Gamep g, Levelsp v, Levelp l, Thingp me, const
     if (thing_is_collision_circle_small(obstacle)) {
       collision = thing_collision_check_circle_small_circle_large(g, v, l, me, interp_at_f, obstacle, o_at);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
     if (thing_is_collision_circle_large(obstacle)) {
       collision = thing_collision_check_circle_large_circle_large(g, v, l, me, interp_at_f, obstacle, o_at);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
     if (thing_is_collision_square(obstacle)) {
       collision = thing_collision_check_circle_large_square(g, v, l, me, interp_at_f, obstacle, o_at);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
@@ -357,21 +357,21 @@ static auto thing_collision_check(Gamep g, Levelsp v, Levelp l, Thingp me, const
     if (thing_is_collision_circle_small(obstacle)) {
       collision = thing_collision_check_circle_small_square(g, v, l, obstacle, o_at, me, interp_at_f);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
     if (thing_is_collision_circle_large(obstacle)) {
       collision = thing_collision_check_circle_large_square(g, v, l, obstacle, o_at, me, interp_at_f);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
     if (thing_is_collision_square(obstacle)) {
       collision = thing_collision_check_square_square(o_at, interp_at_f);
       if (compiler_unused) {
-        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, static_cast< int >(collision));
+        THING_DBG(g, v, l, obstacle, "cand coll %d collision=%d", __LINE__, (int) (collision));
       }
       return collision;
     }
@@ -653,7 +653,7 @@ void thing_collision_handle_reset(void)
 {
   TRACE_DEBUG();
 
-  uint64_t const p = (static_cast< uint64_t >(obstacle->id) << 32) | me->id;
+  uint64_t const p = ((uint64_t) (obstacle->id) << 32) | me->id;
   if (collided.contains(p)) {
     return true;
   }
@@ -1116,12 +1116,12 @@ void thing_collision_handle_interpolated(Gamep g, Levelsp v, Levelp l, Thingp me
   float const stepx = diff.x / steps;
   float const stepy = diff.y / steps;
 
-  for (auto step = 0; static_cast< float >(step) < steps; step++) {
-    fpoint const interp_at_f(old_at.x + (stepx * static_cast< float >(step)), old_at.y + (stepy * static_cast< float >(step)));
-    bpoint const interp_at = make_bpoint(static_cast< int8_t >(static_cast< int >(interp_at_f.x)), static_cast< int8_t >(static_cast< int >(interp_at_f.y)));
+  for (auto step = 0; (float) (step) < steps; step++) {
+    fpoint const interp_at_f(old_at.x + (stepx * (float) (step)), old_at.y + (stepy * (float) (step)));
+    bpoint const interp_at = make_bpoint((int8_t) ((int) (interp_at_f.x)), (int8_t) ((int) (interp_at_f.y)));
 
     if (compiler_unused) {
-      THING_DBG(g, v, l, me, "interp collision at %f,%f step %d", static_cast< double >(interp_at_f.x), static_cast< double >(interp_at_f.y), step);
+      THING_DBG(g, v, l, me, "interp collision at %f,%f step %d", (double) (interp_at_f.x), (double) (interp_at_f.y), step);
       for (auto dx = -1; dx <= 1; dx++) {
         for (auto dy = -1; dy <= 1; dy++) {
           bpoint collision_at(interp_at.x + dx, interp_at.y + dy);

@@ -28,15 +28,15 @@ void tp_log_(Tpp tp, const char *fmt, va_list args)
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
 
   IF_DEBUG
   {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "[%-70s]: %*s", tp_name(tp).c_str(), g_callframes_indent, "");
-    len = static_cast< int >(strlen(buf));
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "[%-70s]: %*s", tp_name(tp).c_str(), g_callframes_indent, "");
+    len = (int) (strlen(buf));
   }
 
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 }
@@ -77,11 +77,11 @@ void tp_die_(Tpp tp, const char *fmt, va_list args)
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", tp_name(tp).c_str());
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", tp_name(tp).c_str());
 
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   CROAK("%s", buf);
 }
@@ -108,11 +108,11 @@ void tp_con_(Tpp tp, const char *fmt, va_list args)
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", tp_name(tp).c_str());
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", tp_name(tp).c_str());
 
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 
@@ -142,9 +142,9 @@ void tp_err_(Tpp tp, const char *fmt, va_list args)
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", tp_name(tp).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", tp_name(tp).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   ERR("%s", buf);
 }

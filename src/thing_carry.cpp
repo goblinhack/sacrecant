@@ -141,7 +141,7 @@ static auto thing_carry_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp c
     return false;
   }
 
-  if (item->_is_carried == static_cast< int >(val)) {
+  if (item->_is_carried == (int) (val)) {
     auto s = to_string(g, v, l, item);
     THING_DBG(g, v, l, owner, "carry-try: %s (failed, already carried)", s.c_str());
     return true;

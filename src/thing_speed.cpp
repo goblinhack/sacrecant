@@ -40,7 +40,7 @@
     return 0;
   }
 
-  return me->_speed = static_cast< uint16_t >(val);
+  return me->_speed = (uint16_t) (val);
 }
 
 [[nodiscard]] auto thing_speed_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -54,7 +54,7 @@
   //
   // _speed is unsigned and narrow; clamp rather than wrap round to a tiny value.
   //
-  const int sum = static_cast< int >(me->_speed) + val;
+  const int sum = (int) (me->_speed) + val;
   if (sum < 0) {
     return me->_speed = 0;
   }
@@ -72,7 +72,7 @@
     no_thing_pointer();
     return 0;
   }
-  if (static_cast< int >(me->_speed) - val <= 0) {
+  if ((int) (me->_speed) - val <= 0) {
     return me->_speed = 0;
   }
   return me->_speed -= val;

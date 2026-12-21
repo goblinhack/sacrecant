@@ -74,7 +74,7 @@ static void level_blit_light(Gamep g, Levelsp v, Levelp l, color c)
   // Blit the entire light map, scaled to the pixel size of the zoomed in mode
   //
   blit_init();
-  blit(static_cast< int >(g_fbo_tex_id[ FBO_MAP_LIGHT ]), 0, 1, 1, 0, tl1.x, tl1.y, br2.x, br2.y, c);
+  blit((int) (g_fbo_tex_id[ FBO_MAP_LIGHT ]), 0, 1, 1, 0, tl1.x, tl1.y, br2.x, br2.y, c);
   blit_flush();
 
   // sdl_fbo_dump(g, FBO_MAP_LIGHT_MASK, "FBO_MAP_LIGHT_MASK");
@@ -132,7 +132,7 @@ static void level_blit_light_mask(Gamep g, Levelsp v, Levelp l, color c)
   // Blit the entire light map, scaled to the pixel size of the zoomed in mode
   //
   blit_init();
-  blit(static_cast< int >(g_fbo_tex_id[ FBO_MAP_LIGHT_MASK ]), 0, 1, 1, 0, tl1.x, tl1.y, br2.x, br2.y, c);
+  blit((int) (g_fbo_tex_id[ FBO_MAP_LIGHT_MASK ]), 0, 1, 1, 0, tl1.x, tl1.y, br2.x, br2.y, c);
   blit_flush();
 
   // sdl_fbo_dump(g, FBO_MAP_LIGHT_MASK, "FBO_MAP_LIGHT_MASK");
@@ -168,7 +168,7 @@ static void level_display_effect_spell_target(Gamep g, Levelsp v, Levelp l, FboE
             auto radius      = thing_spell_radius(g, v, l, spell);
             auto spell_range = thing_spell_range(g, v, l, spell);
 
-            if (distance(v->cursor_at, thing_at(g, v, l, player)) > static_cast< float >(spell_range)) {
+            if (distance(v->cursor_at, thing_at(g, v, l, player)) > (float) (spell_range)) {
               return;
             }
 
@@ -180,7 +180,7 @@ static void level_display_effect_spell_target(Gamep g, Levelsp v, Levelp l, FboE
                   continue;
                 }
 
-                if (distance(effect, v->cursor_at) > static_cast< float >(radius)) {
+                if (distance(effect, v->cursor_at) > (float) (radius)) {
                   continue;
                 }
 
@@ -652,7 +652,7 @@ static void level_display_fbo_do(Gamep g, Levelsp v, Levelp level_above, Levelp 
     MapZDepthType depth;
   };
 
-  constexpr int row_max    = static_cast< int >(MAP_WIDTH) * static_cast< int >(MAP_THING_SLOTS);
+  constexpr int row_max    = (int) (MAP_WIDTH) * (int) (MAP_THING_SLOTS);
   const bool    monochrome =                       //
       (fbo == FBO_MAP_ASCII_PREVIOUSLY_SEEN_BG) || //
       (fbo == FBO_MAP_ASCII_PREVIOUSLY_SEEN_FG) || //
@@ -1082,10 +1082,10 @@ void level_display(Gamep g, Levelsp v, Levelp l)
   // Do we need to update the frame buffer as rapidly as the event loop?
   //
   static uint32_t update {};
-  if (! game_time_have_x_hundredths_passed_since(2, static_cast< ts_t >(update))) {
+  if (! game_time_have_x_hundredths_passed_since(2, (ts_t) (update))) {
     return;
   }
-  update = static_cast< uint32_t >(game_time_ms());
+  update = (uint32_t) (game_time_ms());
 
   //
   // Set later
@@ -1136,9 +1136,9 @@ void level_display(Gamep g, Levelsp v, Levelp l)
   // Light flicker
   //
   static uint32_t last_flicker {};
-  if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, static_cast< ts_t >(last_flicker))) {
+  if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, (ts_t) (last_flicker))) {
     level_raycast(g, v, l);
-    last_flicker = static_cast< uint32_t >(game_time_ms_cached());
+    last_flicker = (uint32_t) (game_time_ms_cached());
   }
 }
 

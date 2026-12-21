@@ -172,7 +172,7 @@ static Ptrcheck                                      *ringbuf_base[ MTYPE_MAX ];
 static auto local_zalloc(int size) -> void *
 {
   void *p = nullptr; // NOLINT
-  p       = calloc(1, static_cast< size_t >(size));
+  p       = calloc(1, (size_t) (size));
   return p;
 }
 
@@ -186,7 +186,7 @@ static auto ptr2hash(hash_t *hash_table, void *ptr) -> hash_elem_t **
   //
   // Knock lower 2 bits off of pointer - these are always 0.
   //
-  slot = static_cast< int >((((uintptr_t) (ptr)) >> 2) % static_cast< uintptr_t >(hash_table->hash_size));
+  slot = (int) ((((uintptr_t) (ptr)) >> 2) % (uintptr_t) (hash_table->hash_size));
 
   return &hash_table->elements[ slot ];
 }
@@ -347,7 +347,7 @@ static auto ptrcheck_describe_pointer(int mtype, const void *ptr) -> Ptrcheck *
         h = ENABLE_PTRCHECK_HISTORY - 1;
       }
 
-      auto *H = pc->last_seen[ static_cast< size_t >(h) ];
+      auto *H = pc->last_seen[ (size_t) (h) ];
       if (H != nullptr) {
         std::println(stderr, "PTRCHECK: Last seen at [{}] at {}:{} line {} at {}", j, H->file, H->func, H->line, H->ts);
         std::print(stderr, "{}", H->bt);
@@ -399,7 +399,7 @@ static auto ptrcheck_describe_pointer(int mtype, const void *ptr) -> Ptrcheck *
           h = ENABLE_PTRCHECK_HISTORY - 1;
         }
 
-        auto *H = pc->last_seen[ static_cast< size_t >(h) ];
+        auto *H = pc->last_seen[ (size_t) (h) ];
         if (H != nullptr) {
           std::println(stderr, "PTRCHECK: {} last seen at [{}] at {}:{} line {} at {}\n{}", ptr, i, H->file, H->func, H->line, H->ts, H->bt);
         }
@@ -461,9 +461,9 @@ static auto ptrcheck_verify_pointer(int mtype, const void *ptr, const char *func
 #ifdef ENABLE_PTRCHECK_HISTORY
     IF_DEBUG
     {
-      auto *l = pc->last_seen[ static_cast< size_t >(pc->last_seen_at) ];
+      auto *l = pc->last_seen[ (size_t) (pc->last_seen_at) ];
       if (l == nullptr) [[unlikely]] {
-        l = pc->last_seen[ static_cast< size_t >(pc->last_seen_at) ] = new PtrcheckHistory();
+        l = pc->last_seen[ (size_t) (pc->last_seen_at) ] = new PtrcheckHistory();
       }
       l->file = file;
       l->func = func;
@@ -680,7 +680,7 @@ auto ptrcheck_verify(int mtype, const void *ptr, const char *func, const char *f
 
   ptrcheck_mutex.unlock();
 
-  return static_cast< int >(ret);
+  return (int) (ret);
 }
 
 //
@@ -722,7 +722,7 @@ void ptrcheck_leak_print(int mtype)
           h = ENABLE_PTRCHECK_HISTORY - 1;
         }
 
-        auto *H = pc->last_seen[ static_cast< size_t >(h) ];
+        auto *H = pc->last_seen[ (size_t) (h) ];
         if (H != nullptr) {
           std::println(stderr, "PTRCHECK: Last seen at [{}] at {}:{} line {} at {}\n{}", j, H->file, H->func, H->line, H->ts, H->bt);
         }

@@ -254,7 +254,7 @@ void thing_mob_dead(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e)
       continue;
     }
 
-    if (! static_cast< bool >(minion_ext->mob_id)) {
+    if (! (bool) (minion_ext->mob_id)) {
       thing_err(g, v, l, mob, "mob found detached minion: %s", to_string(g, v, l, minion).c_str());
       return false;
     }
@@ -395,7 +395,7 @@ void thing_mob_minions_kill_if_too_far(Gamep g, Levelsp v, Levelp l, Thingp me)
 
     auto minion_at = thing_at(g, v, l, minion);
 
-    if (distance(mob_at, minion_at) > static_cast< float >(thing_distance_minion_from_mob_max(g, v, l, minion))) {
+    if (distance(mob_at, minion_at) > (float) (thing_distance_minion_from_mob_max(g, v, l, minion))) {
       //
       // Try to hold onto the tentacle, but if not, then it's done
       //

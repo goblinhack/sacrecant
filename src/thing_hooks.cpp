@@ -141,7 +141,7 @@ static void thing_hook_sort(Gamep g, Levelsp v, Levelp l, Thingp me)
     }
   }
 
-  new_buffs.count = static_cast< int8_t >(count);
+  new_buffs.count = (int8_t) (count);
 
   if (ext->hooks.count != count) {
     thing_dump_buffs(g, v, l, me);
@@ -317,7 +317,7 @@ static void thing_hook_sort(Gamep g, Levelsp v, Levelp l, Thingp me)
       continue;
     }
 
-    if (! static_cast< bool >(hook_ext->hook_owner_id)) {
+    if (! (bool) (hook_ext->hook_owner_id)) {
       thing_err(g, v, l, me, "found detached hook: %s", to_string(g, v, l, hook).c_str());
       return false;
     }

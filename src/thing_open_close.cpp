@@ -25,7 +25,7 @@
     return false;
   }
 
-  if (t->_is_open == static_cast< int >(val)) {
+  if (t->_is_open == (int) (val)) {
     return true;
   }
   t->_is_open = val;

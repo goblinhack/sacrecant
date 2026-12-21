@@ -398,8 +398,8 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto   real_at = thing_real_at(g, v, l, me);
   spoint pix_at;
-  pix_at.x = static_cast< short >(static_cast< int >(real_at.x * static_cast< float >(TILE_WIDTH)));
-  pix_at.y = static_cast< short >(static_cast< int >(real_at.y * static_cast< float >(TILE_HEIGHT)));
+  pix_at.x = (short) ((int) (real_at.x * (float) (TILE_WIDTH)));
+  pix_at.y = (short) ((int) (real_at.y * (float) (TILE_HEIGHT)));
   thing_pix_at_set(g, v, l, me, pix_at);
 
   //
@@ -433,7 +433,7 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
     no_thing_pointer();
     return 0;
   }
-  return me->_move_remaining = static_cast< int16_t >(val);
+  return me->_move_remaining = (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_move_remaining_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

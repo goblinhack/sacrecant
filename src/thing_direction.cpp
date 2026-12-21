@@ -34,7 +34,7 @@ void thing_is_moving_set(Gamep g, Levelsp v, Levelp l, Thingp t, bool val)
     return;
   }
 
-  if (t->_is_moving == static_cast< int >(val)) {
+  if (t->_is_moving == (int) (val)) {
     return;
   }
   t->_is_moving = val;
@@ -254,7 +254,7 @@ auto thing_dir_from_delta(Gamep g, Levelsp v, Levelp l, Thingp me, const fpoint 
 {
   TRACE();
   auto delta = to - thing_real_at(g, v, l, me);
-  return thing_dir_from_delta(g, v, l, me, static_cast< int >(delta.x), static_cast< int >(delta.y));
+  return thing_dir_from_delta(g, v, l, me, (int) (delta.x), (int) (delta.y));
 }
 
 //
@@ -364,8 +364,8 @@ void thing_set_dir_from_target(Gamep g, Levelsp v, Levelp l, Thingp me, const bp
     fpoint dir = thing_missile_get_direction(g, v, l, me);
     bpoint dir_out;
 
-    dir.x = static_cast< float >(static_cast< int >(std::round(dir.x)));
-    dir.y = static_cast< float >(static_cast< int >(std::round(dir.y)));
+    dir.x = (float) ((int) (std::round(dir.x)));
+    dir.y = (float) ((int) (std::round(dir.y)));
 
     if (dir.x > 0) {
       dir_out.x = 1;

@@ -68,7 +68,7 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
   //
   auto        pulse = THING_IS_HOT_PULSE_ANIM_MS; // ms
   float const mid   = pulse / 2;
-  auto const  n     = static_cast< float >(game_time_ms_cached() % pulse);
+  auto const  n     = (float) (game_time_ms_cached() % pulse);
   float       i     = 0;
   uint8_t     a     = 0;
 
@@ -87,7 +87,7 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
   i = std::max< float >(i, 0);
   i = std::min< float >(i, 255);
 
-  a = static_cast< uint8_t >(i);
+  a = (uint8_t) (i);
 
   me->_is_hot = (a / 2) + 120;
 }

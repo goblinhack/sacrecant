@@ -38,18 +38,18 @@ void thing_blit_text(Gamep g, Levelsp v, Levelp l, spoint tl, spoint br, std::st
   auto h  = br.y - tl.y;
   auto oh = h;
 
-  w = static_cast< int >((static_cast< float >(w)) / static_cast< float >(POPUP_TEXT_SCALE_ACROSS));
-  h = static_cast< int >((static_cast< float >(h)) / static_cast< float >(POPUP_TEXT_SCALE_DOWN));
+  w = (int) (((float) (w)) / (float) (POPUP_TEXT_SCALE_ACROSS));
+  h = (int) (((float) (h)) / (float) (POPUP_TEXT_SCALE_DOWN));
 
   auto pix_w = w * len;
   tl.x -= pix_w / 2;
   tl.x += ow / 2;
 
-  br.x = static_cast< short >(tl.x + w);
-  br.y = static_cast< short >(tl.y + h);
+  br.x = (short) (tl.x + w);
+  br.y = (short) (tl.y + h);
 
   tl.y += oh / 2;
-  br.y = static_cast< short >(tl.y + h);
+  br.y = (short) (tl.y + h);
 
   //
   // A %tp= or %tile= applies to the character that follows, so remember it until we draw that.

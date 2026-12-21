@@ -64,7 +64,7 @@
     return 0;
   }
 
-  return ext->_ticks_to_stay_dead = static_cast< int16_t >(val);
+  return ext->_ticks_to_stay_dead = (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -98,7 +98,7 @@
     return 0;
   }
 
-  if (static_cast< int >(ext->_ticks_to_stay_dead) - val <= 0) {
+  if ((int) (ext->_ticks_to_stay_dead) - val <= 0) {
     return ext->_ticks_to_stay_dead = 0;
   }
   return ext->_ticks_to_stay_dead -= val;
@@ -135,7 +135,7 @@
     return 0;
   }
 
-  return ext->_ticks_to_stay_dead_initial = static_cast< int16_t >(val);
+  return ext->_ticks_to_stay_dead_initial = (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_initial_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -169,7 +169,7 @@
     return 0;
   }
 
-  if (static_cast< int >(ext->_ticks_to_stay_dead_initial) - val <= 0) {
+  if ((int) (ext->_ticks_to_stay_dead_initial) - val <= 0) {
     return ext->_ticks_to_stay_dead_initial = 0;
   }
   return ext->_ticks_to_stay_dead_initial -= val;

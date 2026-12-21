@@ -30,7 +30,7 @@ WidPopup::~WidPopup()
 //
 WidPopup::WidPopup(Gamep g, std::string vname, spoint vtl, spoint vbr, Tilep vtitle_tile, std::string vbackground, bool horiz_scroll,
                    bool vert_scoll, int scroll_height)
-    : WidPopup(g, static_cast< Widp >(nullptr), std::move(vname), vtl, vbr, vtitle_tile, std::move(vbackground), horiz_scroll, vert_scoll,
+    : WidPopup(g, (Widp) (nullptr), std::move(vname), vtl, vbr, vtitle_tile, std::move(vbackground), horiz_scroll, vert_scoll,
                scroll_height)
 {
   TRACE();

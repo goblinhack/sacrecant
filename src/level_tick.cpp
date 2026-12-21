@@ -73,7 +73,7 @@ static void level_tick_ok_to_end_check(Gamep g, Levelsp v, Levelp l)
     return;
   }
 
-  if (static_cast< uint32_t >(! worklist.empty()) != 0U) {
+  if ((uint32_t) (! worklist.empty()) != 0U) {
     l->tick_wait_on_things = true;
   }
 
@@ -335,7 +335,7 @@ static void level_tick(Gamep g, Levelsp v, Levelp l, bool tick_begin_requested)
 //
 static void level_tick_check_running_time(Gamep g, Levelsp v, Levelp l)
 {
-  if (static_cast< double >(v->time_step) >= 1.0) {
+  if ((double) (v->time_step) >= 1.0) {
     //
     // Tick has surpassed its time
     //
@@ -382,7 +382,7 @@ static void level_tick_body(Gamep g, Levelsp v, Levelp l, float dt, bool tick_is
   TRACE();
 
   if (dt < 0) {
-    warn("negative dt %f for tick", static_cast< double >(dt));
+    warn("negative dt %f for tick", (double) (dt));
     return;
   }
 
@@ -409,11 +409,11 @@ static void level_tick_body(Gamep g, Levelsp v, Levelp l, float dt, bool tick_is
     return;
   }
 
-  const float player_speed = static_cast< float >(thing_speed(g, v, l, player));
+  const float player_speed = (float) (thing_speed(g, v, l, player));
 
   if (compiler_unused) {
     if (level_is_player_level(g, v, l)) {
-      LEVEL_DBG(g, v, l, "time_step %f v->last_time_step %f dt %f", static_cast< double >(v->time_step), static_cast< double >(v->last_time_step), static_cast< double >(dt));
+      LEVEL_DBG(g, v, l, "time_step %f v->last_time_step %f dt %f", (double) (v->time_step), (double) (v->last_time_step), (double) (dt));
     }
   }
 
@@ -437,7 +437,7 @@ static void level_tick_body(Gamep g, Levelsp v, Levelp l, float dt, bool tick_is
       continue;
     }
 
-    float t_speed = static_cast< float >(thing_speed(g, v, l, t));
+    float t_speed = (float) (thing_speed(g, v, l, t));
     if (t_speed == 0) {
       t_speed = player_speed;
     }
@@ -461,7 +461,7 @@ static void level_tick_body(Gamep g, Levelsp v, Levelp l, float dt, bool tick_is
       t->thing_dt += dt * t_speed;
     }
 
-    if (tick_is_about_to_end || (static_cast< double >(t->thing_dt) >= 1.0)) {
+    if (tick_is_about_to_end || ((double) (t->thing_dt) >= 1.0)) {
       t->thing_dt = 1.0;
     }
 
@@ -469,12 +469,12 @@ static void level_tick_body(Gamep g, Levelsp v, Levelp l, float dt, bool tick_is
 
     if (compiler_unused) {
       THING_DBG(g, v, l, t, "level dt %f old_thing_dt %f thing_dt %f thing_dt_change %f speed %f v %f",
-                static_cast< double >(dt),              //
-                static_cast< double >(old_thing_dt),    //
-                static_cast< double >(t->thing_dt),     //
-                static_cast< double >(thing_dt_change), //
-                static_cast< double >(t_speed),         //
-                static_cast< double >(player_speed)     //
+                (double) (dt),              //
+                (double) (old_thing_dt),    //
+                (double) (t->thing_dt),     //
+                (double) (thing_dt_change), //
+                (double) (t_speed),         //
+                (double) (player_speed)     //
       );
     }
 
@@ -489,7 +489,7 @@ static void level_tick_body(Gamep g, Levelsp v, Levelp l, float dt, bool tick_is
       thing_interpolate(g, v, l, t, t->thing_dt);
     }
 
-    if (tick_is_about_to_end || (static_cast< double >(t->thing_dt) >= 1.0)) {
+    if (tick_is_about_to_end || ((double) (t->thing_dt) >= 1.0)) {
       if (compiler_unused) {
         THING_DBG(g, v, l, t, "call move finish as tick about to end");
       }
@@ -504,7 +504,7 @@ static void level_tick_body(Gamep g, Levelsp v, Levelp l, float dt, bool tick_is
       //
       // See if this monster can move again this tick
       //
-      if (! tick_is_about_to_end && (static_cast< double >(v->time_step) < 1.0)) {
+      if (! tick_is_about_to_end && ((double) (v->time_step) < 1.0)) {
         thing_monst_event_loop(g, v, l, t);
       }
     }
@@ -595,7 +595,7 @@ static void level_tick_worklist(Gamep g, Levelsp v)
     return;
   }
 
-  auto sz = static_cast< int >(worklist.size());
+  auto sz = (int) (worklist.size());
   if (worklist.empty()) {
     return;
   }
@@ -918,10 +918,10 @@ static void level_tick_update_frame_counter(Levelsp v)
   auto            t = game_time_ms();
 
   if (level_ts_begin == 0U) [[unlikely]] {
-    level_ts_begin = static_cast< uint32_t >(t);
+    level_ts_begin = (uint32_t) (t);
   }
 
-  level_ts_now = static_cast< uint32_t >(t);
+  level_ts_now = (uint32_t) (t);
   v->frame += level_ts_now - level_ts_begin;
   level_ts_begin = level_ts_now;
 }
@@ -946,7 +946,7 @@ void level_tick_reset_frame_counter(Gamep g)
 
   if (compiler_unused) {
     log("Reset frame counter, tick %u: tick-count %u time_step %f last_time_step %f frame %u frame_begin %u", v->tick, v->level_ticking_count,
-        static_cast< double >(v->time_step), static_cast< double >(v->last_time_step), v->frame, v->frame_begin);
+        (double) (v->time_step), (double) (v->last_time_step), v->frame, v->frame_begin);
   }
 }
 
@@ -963,14 +963,14 @@ static void level_tick_time_step(Gamep g, Levelsp v, Levelp current_level)
   auto duration_ms = TICK_DURATION_MS;
 
   v->last_time_step = v->time_step;
-  v->time_step      = (static_cast< float >(v->frame - v->frame_begin)) / static_cast< float >(duration_ms);
+  v->time_step      = ((float) (v->frame - v->frame_begin)) / (float) (duration_ms);
   v->time_step      = std::min< float >(v->time_step, 1.0F);
 
   IF_DEBUG3
   { //
     if (level_is_player_level(g, v, current_level)) {
       LEVEL_DBG(g, v, current_level, "Tick %u: tick-count %u time_step %f last_time_step %f frame %u frame_begin %u", v->tick,
-                v->level_ticking_count, static_cast< double >(v->time_step), static_cast< double >(v->last_time_step), v->frame, v->frame_begin);
+                v->level_ticking_count, (double) (v->time_step), (double) (v->last_time_step), v->frame, v->frame_begin);
     }
   }
 }

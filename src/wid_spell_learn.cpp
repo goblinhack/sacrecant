@@ -384,9 +384,9 @@ static void wid_player_update_spell_selections(Gamep g, Levelsp v, Levelp l, Thi
     // Add spell shortcut
     //
     if (index >= 26) {
-      s += static_cast< char >('A' + index - 26);
+      s += (char) ('A' + index - 26);
     } else {
-      s += static_cast< char >('a' + index);
+      s += (char) ('a' + index);
     }
 
     s += ") ";

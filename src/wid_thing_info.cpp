@@ -788,7 +788,7 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
 //
 [[nodiscard]] static auto wid_thing_info_line_bar(int width) -> std::string
 {
-  return std::string(static_cast< size_t >(std::clamp(width - 3, 0, static_cast< int >(MAXSHORTSTR) - 1)), ' '); // NOLINT
+  return std::string((size_t) (std::clamp(width - 3, 0, (int) (MAXSHORTSTR) - 1)), ' '); // NOLINT
 }
 
 //
@@ -839,7 +839,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   h      = std::max(h, 0);
 
   std::string const health_str = std::to_string(h) + "/" + std::to_string(health_max);
-  wid_thing_info_overlay(line_bar, static_cast< size_t >(std::max(width - static_cast< int >(health_str.size()) - 3, 0)), health_str);
+  wid_thing_info_overlay(line_bar, (size_t) (std::max(width - (int) (health_str.size()) - 3, 0)), health_str);
 
   //
   // "Health         a/b"
@@ -850,8 +850,8 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
-  int health_how_much = static_cast< int >((static_cast< float >(thing_health(g, v, l, me)) / static_cast< float >(health_max))
-                                           * (static_cast< float > UI_STAT_BAR_STEPS - 1));
+  int health_how_much = (int) (((float) (thing_health(g, v, l, me)) / (float) (health_max))
+                                           * ((float)  UI_STAT_BAR_STEPS - 1));
   health_how_much     = std::min(health_how_much, UI_STAT_BAR_STEPS - 1);
   health_how_much     = std::max(health_how_much, 0);
   auto icon           = "stat_bar." + std::to_string(health_how_much + 1);
@@ -897,7 +897,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   h      = std::max(h, 0);
 
   std::string const mana_str = std::to_string(h) + "/" + std::to_string(mana_max);
-  wid_thing_info_overlay(line_bar, static_cast< size_t >(std::max(width - static_cast< int >(mana_str.size()) - 3, 0)), mana_str);
+  wid_thing_info_overlay(line_bar, (size_t) (std::max(width - (int) (mana_str.size()) - 3, 0)), mana_str);
 
   //
   // "Mana         a/b"
@@ -908,8 +908,8 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
-  int mana_how_much = static_cast< int >((static_cast< float >(thing_mana(g, v, l, me)) / static_cast< float >(mana_max))
-                                         * (static_cast< float > UI_STAT_BAR_STEPS - 1));
+  int mana_how_much = (int) (((float) (thing_mana(g, v, l, me)) / (float) (mana_max))
+                                         * ((float)  UI_STAT_BAR_STEPS - 1));
   mana_how_much     = std::min(mana_how_much, UI_STAT_BAR_STEPS - 1);
   mana_how_much     = std::max(mana_how_much, 0);
   auto icon         = "stat_bar." + std::to_string(mana_how_much + 1);
@@ -967,7 +967,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   stamina      = std::max(stamina, 0);
 
   std::string const stamina_str = std::to_string(stamina) + "/" + std::to_string(stamina_max);
-  wid_thing_info_overlay(line_bar, static_cast< size_t >(std::max(width - static_cast< int >(stamina_str.size()) - 3, 0)), stamina_str);
+  wid_thing_info_overlay(line_bar, (size_t) (std::max(width - (int) (stamina_str.size()) - 3, 0)), stamina_str);
 
   //
   // "Stamina        a/b"
@@ -979,7 +979,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   }
 
   int stamina_how_much
-      = static_cast< int >((static_cast< float >(stamina) / static_cast< float >(stamina_max)) * (static_cast< float > UI_STAT_BAR_STEPS - 1));
+      = (int) (((float) (stamina) / (float) (stamina_max)) * ((float)  UI_STAT_BAR_STEPS - 1));
   stamina_how_much = std::min(stamina_how_much, UI_STAT_BAR_STEPS - 1);
   stamina_how_much = std::max(stamina_how_much, 0);
   auto icon        = "stat_bar." + std::to_string(stamina_how_much + 1);
@@ -1028,7 +1028,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   stealth          = std::max(stealth, 0);
 
   std::string const stealth_str = std::to_string(stealth) + "/" + std::to_string(stealth_max);
-  wid_thing_info_overlay(line_bar, static_cast< size_t >(std::max(width - static_cast< int >(stealth_str.size()) - 3, 0)), stealth_str);
+  wid_thing_info_overlay(line_bar, (size_t) (std::max(width - (int) (stealth_str.size()) - 3, 0)), stealth_str);
 
   //
   // "Stealth        a/b"
@@ -1040,7 +1040,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   }
 
   int stealth_how_much
-      = static_cast< int >((static_cast< float >(stealth) / static_cast< float >(stealth_max)) * (static_cast< float > UI_STAT_BAR_STEPS - 1));
+      = (int) (((float) (stealth) / (float) (stealth_max)) * ((float)  UI_STAT_BAR_STEPS - 1));
   stealth_how_much = std::min(stealth_how_much, UI_STAT_BAR_STEPS - 1);
   stealth_how_much = std::max(stealth_how_much, 0);
   auto icon        = "stat_bar." + std::to_string(stealth_how_much + 1);
@@ -1989,14 +1989,14 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     //
     // Do not divide by zero if the player is currently unable to move.
     //
-    const float player_speed = static_cast< float >(thing_speed(g, v, l, player));
+    const float player_speed = (float) (thing_speed(g, v, l, player));
 
     if (player_speed > 0) {
-      auto pct = static_cast< int >((static_cast< double >(thing_speed(g, v, l, me) / player_speed)) * 100.0);
+      auto pct = (int) (((double) (thing_speed(g, v, l, me) / player_speed)) * 100.0);
 
-      if (static_cast< float >(thing_speed(g, v, l, me)) > player_speed) {
+      if ((float) (thing_speed(g, v, l, me)) > player_speed) {
         out = string_append_with_comma(out, std::format("Faster({}%%%)", pct));
-      } else if (static_cast< float >(thing_speed(g, v, l, me)) < player_speed) {
+      } else if ((float) (thing_speed(g, v, l, me)) < player_speed) {
         out = string_append_with_comma(out, std::format("Slower({}%%%)", pct));
       }
     }
@@ -2124,7 +2124,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
   for (auto i = 1; i <= tp_id_max(); i++) {
 
-    auto *it = tp_find(static_cast< TpId >(i));
+    auto *it = tp_find((TpId) (i));
     if (it == nullptr) {
       continue;
     }
@@ -2161,7 +2161,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
 
   for (auto i = 1; i <= tp_id_max(); i++) {
 
-    auto *it = tp_find(static_cast< TpId >(i));
+    auto *it = tp_find((TpId) (i));
     if (it == nullptr) {
       continue;
     }
@@ -2618,8 +2618,8 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
       //
       int lifespan_how_much = UI_STAT_BAR_STEPS - 1;
       if (lifespan_max > 0) {
-        lifespan_how_much = static_cast< int >((static_cast< float >(thing_lifespan(g, v, l, buff)) / static_cast< float >(lifespan_max))
-                                               * (static_cast< float > UI_STAT_BAR_STEPS - 1));
+        lifespan_how_much = (int) (((float) (thing_lifespan(g, v, l, buff)) / (float) (lifespan_max))
+                                               * ((float)  UI_STAT_BAR_STEPS - 1));
       }
       lifespan_how_much = std::min(lifespan_how_much, UI_STAT_BAR_STEPS - 1);
       lifespan_how_much = std::max(lifespan_how_much, 0);
@@ -2690,8 +2690,8 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
       //
       int lifespan_how_much = UI_STAT_BAR_STEPS - 1;
       if (lifespan_max > 0) {
-        lifespan_how_much = static_cast< int >((static_cast< float >(thing_lifespan(g, v, l, buff)) / static_cast< float >(lifespan_max))
-                                               * (static_cast< float > UI_STAT_BAR_STEPS - 1));
+        lifespan_how_much = (int) (((float) (thing_lifespan(g, v, l, buff)) / (float) (lifespan_max))
+                                               * ((float)  UI_STAT_BAR_STEPS - 1));
       }
       lifespan_how_much = std::min(lifespan_how_much, UI_STAT_BAR_STEPS - 1);
       lifespan_how_much = std::max(lifespan_how_much, 0);

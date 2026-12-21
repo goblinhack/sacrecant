@@ -70,7 +70,7 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
   const short xy             = matrix_table[ octant ][ 1 ];
   const short yx             = matrix_table[ octant ][ 2 ];
   const short yy             = matrix_table[ octant ][ 3 ];
-  const short radius_squared = static_cast< short >(ctx.max_radius * ctx.max_radius);
+  const short radius_squared = (short) (ctx.max_radius * ctx.max_radius);
 
   if (view_slope_high < view_slope_low) {
     return; // View is invalid.
@@ -117,15 +117,15 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
         if (thing_is_player(ctx.me)) {
           auto *light = thing_player_struct(ctx.g);
           if (light != nullptr) {
-            fov_map_set(&light->is_lit, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y), 1U);
+            fov_map_set(&light->is_lit, (uint8_t) (p.x), (uint8_t) (p.y), 1U);
           }
         }
 
         //
         // Can see tile. If not seen already, light it
         //
-        if (! fov_map_get(ctx.can_see_tile, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y))) {
-          fov_map_set(ctx.can_see_tile, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y), 1U);
+        if (! fov_map_get(ctx.can_see_tile, (uint8_t) (p.x), (uint8_t) (p.y))) {
+          fov_map_set(ctx.can_see_tile, (uint8_t) (p.x), (uint8_t) (p.y), 1U);
 
           //
           // Per tile can see callback check
@@ -147,7 +147,7 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
         //
         // Has seen this tile
         //
-        age_map_incr(ctx.has_seen_tile, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y), 1U);
+        age_map_incr(ctx.has_seen_tile, (uint8_t) (p.x), (uint8_t) (p.y), 1U);
       }
     }
 
@@ -331,12 +331,12 @@ void level_fov(const FovContext &ctx)
         default :
         case THING_DIR_NONE :
           for (auto octant = 0; octant < 8; ++octant) {
-            level_fov_do(static_cast< short >(octant), ctx);
+            level_fov_do((short) (octant), ctx);
           }
       }
     } else {
       for (auto octant = 0; octant < 8; ++octant) {
-        level_fov_do(static_cast< short >(octant), ctx);
+        level_fov_do((short) (octant), ctx);
       }
     }
   } else {
@@ -344,7 +344,7 @@ void level_fov(const FovContext &ctx)
     // Lighting only
     //
     for (auto octant = 0; octant < 8; ++octant) {
-      level_fov_do(static_cast< short >(octant), ctx);
+      level_fov_do((short) (octant), ctx);
     }
   }
 
@@ -352,15 +352,15 @@ void level_fov(const FovContext &ctx)
     if (thing_is_player(ctx.me)) {
       auto *light = thing_player_struct(ctx.g);
       if (light != nullptr) {
-        fov_map_set(&light->is_lit, static_cast< uint8_t >(ctx.pov.x), static_cast< uint8_t >(ctx.pov.y), 1U);
+        fov_map_set(&light->is_lit, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y), 1U);
       }
     }
 
     //
     // If not seen already, light it
     //
-    if (! fov_map_get(ctx.can_see_tile, static_cast< uint8_t >(ctx.pov.x), static_cast< uint8_t >(ctx.pov.y))) {
-      fov_map_set(ctx.can_see_tile, static_cast< uint8_t >(ctx.pov.x), static_cast< uint8_t >(ctx.pov.y), 1U);
+    if (! fov_map_get(ctx.can_see_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y))) {
+      fov_map_set(ctx.can_see_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y), 1U);
 
       //
       // Per tile can see callback check
@@ -372,6 +372,6 @@ void level_fov(const FovContext &ctx)
   }
 
   if (ctx.has_seen_tile != nullptr) {
-    age_map_incr(ctx.has_seen_tile, static_cast< uint8_t >(ctx.pov.x), static_cast< uint8_t >(ctx.pov.y), 1U);
+    age_map_incr(ctx.has_seen_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y), 1U);
   }
 }

@@ -315,7 +315,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
       continue;
     }
 
-    if (! static_cast< bool >(follower_ext->leader_id)) {
+    if (! (bool) (follower_ext->leader_id)) {
       thing_err(g, v, l, leader, "leader found detached follower: %s", to_string(g, v, l, follower).c_str());
       return false;
     }
@@ -465,7 +465,7 @@ void thing_leader_followers_kill_if_too_far(Gamep g, Levelsp v, Levelp l, Thingp
 
     auto follower_at = thing_at(g, v, l, follower);
 
-    if (distance(leader_at, follower_at) > static_cast< float >(thing_distance_follower_from_leader_max(g, v, l, follower))) {
+    if (distance(leader_at, follower_at) > (float) (thing_distance_follower_from_leader_max(g, v, l, follower))) {
       //
       // Try to hold onto the tentacle, but if not, then it's done
       //

@@ -98,7 +98,7 @@ static void sound_finished(int channel)
 #ifdef USE_SDL3
 static void sound_track_stopped(void *userdata, MIX_Track * /*track*/)
 {
-  sound_finished(static_cast< int >(reinterpret_cast< intptr_t >(userdata)));
+  sound_finished((int) (reinterpret_cast< intptr_t >(userdata)));
 }
 #endif
 
@@ -113,7 +113,7 @@ static void sound_track_stopped(void *userdata, MIX_Track * /*track*/)
       SDL_ClearError();
       return false;
     }
-    MIX_SetTrackStoppedCallback(tracks[ c ], sound_track_stopped, reinterpret_cast< void * >(static_cast< intptr_t >(c)));
+    MIX_SetTrackStoppedCallback(tracks[ c ], sound_track_stopped, reinterpret_cast< void * >((intptr_t) (c)));
   }
 #else
   Mix_AllocateChannels(max_channels);
@@ -247,7 +247,7 @@ static auto find_one(const std::string &name_alias) -> Sound *
     return false;
   }
 
-  float volume = m->volume * scale * ((static_cast< float >(game_sound_volume_get(g))) / (static_cast< float >(MIX_MAX_VOLUME)));
+  float volume = m->volume * scale * (((float) (game_sound_volume_get(g))) / ((float) (MIX_MAX_VOLUME)));
   volume *= MIX_MAX_VOLUME;
 
   if (volume <= 0) {
@@ -259,7 +259,7 @@ static auto find_one(const std::string &name_alias) -> Sound *
   //
   int count = 0;
   for (const auto &p : already_playing) {
-    if ((p.second.name_alias == name_alias) && (static_cast< float >(p.second.volume) >= volume)) {
+    if ((p.second.name_alias == name_alias) && ((float) (p.second.volume) >= volume)) {
       count++;
     }
   }
@@ -285,36 +285,36 @@ static auto find_one(const std::string &name_alias) -> Sound *
     auto            *track = tracks[ chan ];
     SDL_PropertiesID props = SDL_CreateProperties();
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_LOOPS_NUMBER, loops);
-    if (! MIX_SetTrackAudio(track, m->chunk) || ! MIX_SetTrackGain(track, volume / static_cast< float >(MIX_MAX_VOLUME))
+    if (! MIX_SetTrackAudio(track, m->chunk) || ! MIX_SetTrackGain(track, volume / (float) (MIX_MAX_VOLUME))
         || ! MIX_PlayTrack(track, props)) {
       chan = -1;
     }
     SDL_DestroyProperties(props);
   }
 #else
-  Mix_VolumeChunk(m->chunk, static_cast< int >(volume));
+  Mix_VolumeChunk(m->chunk, (int) (volume));
 
   auto chan = Mix_PlayChannel(-1, m->chunk, loops);
 #endif
   if (chan == -1) {
     if (me != nullptr) {
-      THING_DBG(g, v, l, me, "could not play sound %s volume %d channel %d: %s", name_alias.c_str(), static_cast< int >(volume), chan,
+      THING_DBG(g, v, l, me, "could not play sound %s volume %d channel %d: %s", name_alias.c_str(), (int) (volume), chan,
                 Mix_GetError());
     } else {
-      DBG("could not play sound %s volume %d channel %d: %s", name_alias.c_str(), static_cast< int >(volume), chan, Mix_GetError());
+      DBG("could not play sound %s volume %d channel %d: %s", name_alias.c_str(), (int) (volume), chan, Mix_GetError());
     }
     return false;
   }
 
   Playing p;
   p.name_alias            = m->name_alias;
-  p.volume                = static_cast< int >(volume);
+  p.volume                = (int) (volume);
   already_playing[ chan ] = p;
 
   if (me != nullptr) {
-    THING_DBG(g, v, l, me, "play sound %s volume %d channel %d", name_alias.c_str(), static_cast< int >(volume), chan);
+    THING_DBG(g, v, l, me, "play sound %s volume %d channel %d", name_alias.c_str(), (int) (volume), chan);
   } else {
-    DBG("play sound %s volume %d channel %d", name_alias.c_str(), static_cast< int >(volume), chan);
+    DBG("play sound %s volume %d channel %d", name_alias.c_str(), (int) (volume), chan);
   }
 
   return true;

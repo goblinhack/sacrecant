@@ -758,7 +758,7 @@ void wid_temple_sacrifice_select(Gamep g, Levelsp v, Levelp l, Thingp player)
       auto *w = wid_new_square_button(g, wid_temple_sacrifice_select_window, "Key");
 
       std::string s;
-      s += static_cast< char >('a' + wid_sacrifice_index);
+      s += (char) ('a' + wid_sacrifice_index);
       s += ')';
 
       spoint const tl(3, y_at);
@@ -908,7 +908,7 @@ void wid_temple_sacrifice_select(Gamep g, Levelsp v, Levelp l, Thingp player)
         auto *w = wid_new_square_button(g, wid_temple_sacrifice_select_window, "Key");
 
         std::string s;
-        s += static_cast< char >('A' + wid_boost_index);
+        s += (char) ('A' + wid_boost_index);
         s += ')';
 
         spoint const tl(3, y_at);

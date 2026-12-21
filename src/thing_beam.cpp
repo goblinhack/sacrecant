@@ -42,7 +42,7 @@ static auto thing_beam_weapon_truncate(const fpoint &from, fpoint &to) -> float
 
 auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, const fpoint target, const fpoint offset) -> bool
 {
-  THING_DBG(g, v, l, me, "fire beam weapon at @%f,%f offset %f,%f", static_cast< double >(target.x), static_cast< double >(target.y), static_cast< double >(offset.x), static_cast< double >(offset.y));
+  THING_DBG(g, v, l, me, "fire beam weapon at @%f,%f offset %f,%f", (double) (target.x), (double) (target.y), (double) (offset.x), (double) (offset.y));
   TRACE_INDENT();
 
   //
@@ -60,7 +60,7 @@ auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what
   fpoint fbeam_at = thing_real_at(g, v, l, me) + offset;
 
   auto distance = thing_beam_weapon_truncate(fbeam_at, to);
-  THING_DBG(g, v, l, me, "distance to fire: %f", static_cast< double >(distance));
+  THING_DBG(g, v, l, me, "distance to fire: %f", (double) (distance));
 
   auto delta = to - fbeam_at;
   if ((delta.x == 0) && (delta.y == 0)) {
@@ -87,16 +87,16 @@ auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what
   const float avoid_gaps_in_tiles  = 0.94F;
   int         index {};
 
-  for (auto step = 0; static_cast< float >(step) < beam_target_distance; step++) {
+  for (auto step = 0; (float) (step) < beam_target_distance; step++) {
     THING_DBG(g, v, l, me, "beam component, step %d", step);
 
     if (compiler_unused) {
-      thing_topcon(g, v, l, me, "%f,%f step %d", static_cast< double >((float) fbeam_at.x), static_cast< double >((float) fbeam_at.y), step);
+      thing_topcon(g, v, l, me, "%f,%f step %d", (double) ((float) fbeam_at.x), (double) ((float) fbeam_at.y), step);
     }
 
     ThingEvent e {};
     e.reason        = "missile spawn";
-    e.missile_index = static_cast< uint8_t >(index++);
+    e.missile_index = (uint8_t) (index++);
 
     auto *beam_weapon = thing_spawn_missile(g, v, l, me, what, fbeam_at, &e);
     if (beam_weapon == nullptr) {
@@ -108,7 +108,7 @@ auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what
       thing_on_use_weapon(g, v, l, beam_weapon, me, target);
     }
 
-    beam_weapon->angle = static_cast< f16 >(angle);
+    beam_weapon->angle = (f16) (angle);
 
     //
     // Special handling for teleporting of a beam weapon
@@ -122,7 +122,7 @@ auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what
     //
     // Anything in the way of the beam?
     //
-    bool last           = (static_cast< float >(step) == beam_target_distance - 1);
+    bool last           = ((float) (step) == beam_target_distance - 1);
     auto beam_weapon_at = thing_at(g, v, l, beam_weapon);
 
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, beam_weapon_at)
@@ -148,7 +148,7 @@ auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what
       beam_weapon->anim_index = THING_BEAM_WEAPON_TILES_MAX - 1;
       break;
     }
-    beam_weapon->anim_index = static_cast< AnimIndex >(step);
+    beam_weapon->anim_index = (AnimIndex) (step);
 
     //
     // Set up the next fragment

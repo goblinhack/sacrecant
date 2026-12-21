@@ -55,12 +55,12 @@ void sdl_screenshot_do(Gamep g)
   //
   // OpenGL ES only guarantees reading back GL_RGBA/GL_UNSIGNED_BYTE, so read that and drop the alpha.
   //
-  std::vector< uint8_t > rgba(4 * static_cast< size_t >(w) * static_cast< size_t >(h));
+  std::vector< uint8_t > rgba(4 * (size_t) (w) * (size_t) (h));
   glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
   GL_ERROR_CHECK();
 
-  std::vector< uint8_t > pixels(3 * static_cast< size_t >(w) * static_cast< size_t >(h));
-  for (size_t i = 0, n = static_cast< size_t >(w) * static_cast< size_t >(h); i < n; i++) {
+  std::vector< uint8_t > pixels(3 * (size_t) (w) * (size_t) (h));
+  for (size_t i = 0, n = (size_t) (w) * (size_t) (h); i < n; i++) {
     pixels[ (i * 3) + 0 ] = rgba[ (i * 4) + 0 ];
     pixels[ (i * 3) + 1 ] = rgba[ (i * 4) + 1 ];
     pixels[ (i * 3) + 2 ] = rgba[ (i * 4) + 2 ];
@@ -97,7 +97,7 @@ void sdl_screenshot_do(Gamep g)
   GL_ERROR_CHECK();
 
   std::vector< uint8_t > pixels;
-  pixels.resize(static_cast< size_t >(4 * w * h));
+  pixels.resize((size_t) (4 * w * h));
 
   glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
   GL_ERROR_CHECK();
@@ -150,7 +150,7 @@ void sdl_fbo_load(Gamep g, FboEnum fbo, const std::vector< uint8_t > &pixels)
   gl_matrix_mode(GL_MATRIX_PROJECTION);
   gl_matrix_push();
   gl_matrix_identity();
-  gl_matrix_ortho(0, static_cast< float >(w), static_cast< float >(h), 0, -1.0F, 1.0F);
+  gl_matrix_ortho(0, (float) (w), (float) (h), 0, -1.0F, 1.0F);
   gl_matrix_mode(GL_MATRIX_MODELVIEW);
   gl_matrix_push();
   gl_matrix_identity();
@@ -160,7 +160,7 @@ void sdl_fbo_load(Gamep g, FboEnum fbo, const std::vector< uint8_t > &pixels)
   //
   glBlendFunc(GL_ONE, GL_ZERO);
   blit_init();
-  blit(static_cast< int >(tex), 0.0F, 1.0F, 1.0F, 0.0F, 0, 0, static_cast< GLshort >(w), static_cast< GLshort >(h), WHITE);
+  blit((int) (tex), 0.0F, 1.0F, 1.0F, 0.0F, 0, 0, (GLshort) (w), (GLshort) (h), WHITE);
   blit_flush();
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
@@ -198,7 +198,7 @@ void sdl_fbo_dump(Gamep g, FboEnum fbo, const std::string &name)
   GL_ERROR_CHECK();
 
   std::vector< uint8_t > pixels;
-  pixels.resize(static_cast< size_t >(4 * w * h));
+  pixels.resize((size_t) (4 * w * h));
 
   glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
   GL_ERROR_CHECK();

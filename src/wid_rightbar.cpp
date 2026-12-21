@@ -296,7 +296,7 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> bool
     //
     // Boss level?
     //
-    if (level_type_is_boss_level(static_cast< LevelArrIdx >(num))) {
+    if (level_type_is_boss_level((LevelArrIdx) (num))) {
       s = std::format("{}:{} Seed:{}", bs, "boss", game_seed_name_get(g));
     } else {
       s = std::format("{}:L{} Seed:{}", bs, num, game_seed_name_get(g));

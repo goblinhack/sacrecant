@@ -141,7 +141,7 @@ static bool tp_boss1_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         // Pick the offset only now, after avoiding an eyestalk that already fired. It used to be read before
         // that loop, so a re-rolled eyestalk was ignored and both beams could come from the same one.
         //
-        auto eyestalk_offset = eyestalks[ static_cast< size_t >(which_eyestalk) ];
+        auto eyestalk_offset = eyestalks[ (size_t) (which_eyestalk) ];
         if (thing_is_dir_left(attacker) || thing_is_dir_tl(attacker) || thing_is_dir_bl(attacker)) {
           eyestalk_offset.x = -eyestalk_offset.x; // mirror. This was a swap of x with itself, which did nothing
         }

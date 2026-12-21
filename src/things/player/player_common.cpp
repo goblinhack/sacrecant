@@ -337,11 +337,11 @@ void tp_player_level_enter(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   switch (level_to_biome(g, v, l)) {
-    case BIOME_DUNGEON :    (void) sound_play(g, v, l, "dungeon_ambience", static_cast< float >(scale), loops); break;
-    case BIOME_BOGLAND :    (void) sound_play(g, v, l, "bogland_ambience", static_cast< float >(scale), loops); break;
-    case BIOME_NETHERVOID : (void) sound_play(g, v, l, "nethervoid_ambience", static_cast< float >(scale), loops); break;
-    case BIOME_GRAVEYARD :  (void) sound_play(g, v, l, "graveyard_ambience", static_cast< float >(scale), loops); break;
-    case BIOME_UNDERHELL :  (void) sound_play(g, v, l, "underhell_ambience", static_cast< float >(scale), loops); break;
+    case BIOME_DUNGEON :    (void) sound_play(g, v, l, "dungeon_ambience", (float) (scale), loops); break;
+    case BIOME_BOGLAND :    (void) sound_play(g, v, l, "bogland_ambience", (float) (scale), loops); break;
+    case BIOME_NETHERVOID : (void) sound_play(g, v, l, "nethervoid_ambience", (float) (scale), loops); break;
+    case BIOME_GRAVEYARD :  (void) sound_play(g, v, l, "graveyard_ambience", (float) (scale), loops); break;
+    case BIOME_UNDERHELL :  (void) sound_play(g, v, l, "underhell_ambience", (float) (scale), loops); break;
     default :               ERR("unhandled biome"); break;
   }
 

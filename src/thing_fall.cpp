@@ -55,8 +55,8 @@ static auto thing_choose_nearby_landing_spot(Gamep g, Levelsp v, Levelp l, Thing
 
         bpoint where;
 
-        where.x = static_cast< int8_t >(at.x + dx);
-        where.y = static_cast< int8_t >(at.y + dy);
+        where.x = (int8_t) (at.x + dx);
+        where.y = (int8_t) (at.y + dy);
 
         if (is_oob(where)) {
           continue;
@@ -725,18 +725,18 @@ void thing_is_falling_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
     //
     // Start falling if not doing do
     //
-    if (static_cast< bool >(me->_fall_ms)) {
+    if ((bool) (me->_fall_ms)) {
       return;
     }
   } else {
     //
     // Stop falling
     //
-    if (! static_cast< bool >(me->_fall_ms)) {
+    if (! (bool) (me->_fall_ms)) {
       return;
     }
   }
-  me->_fall_ms = static_cast< uint16_t >(val);
+  me->_fall_ms = (uint16_t) (val);
 
   if (val) {
     thing_on_fall_begin(g, v, l, me);
@@ -782,7 +782,7 @@ void thing_is_falling_continues_set(Gamep g, Levelsp v, Levelp l, Thingp me, boo
     return;
   }
 
-  if (me->_is_falling_continues == static_cast< int >(val)) {
+  if (me->_is_falling_continues == (int) (val)) {
     return;
   }
   me->_is_falling_continues = val;

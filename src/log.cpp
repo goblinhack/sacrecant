@@ -68,15 +68,15 @@ void log_(const char *fmt, va_list args)
   int len  = 0;
 
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
 
   IF_DEBUG
   {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "[%-70s]: %s%*s", "", "", g_callframes_indent, "");
-    len = static_cast< int >(strlen(buf));
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "[%-70s]: %s%*s", "", "", g_callframes_indent, "");
+    len = (int) (strlen(buf));
   }
 
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 }
@@ -100,8 +100,8 @@ static void warn_(const char *fmt, va_list args)
   int len  = 0;
 
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 
@@ -128,13 +128,13 @@ static void con_(const char *fmt, va_list args)
   int len  = 0;
 
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
   if (fmt != nullptr) {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "CON: ");
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "CON: ");
   }
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
   if (fmt != nullptr) {
-    vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+    vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
   }
 
   putf(MY_STDOUT, buf);
@@ -187,20 +187,20 @@ static void croak_handle(bool clean, const char *fmt, va_list args)
   int  len                    = 0;
 
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
 
   if (! g_opt_test_current.empty()) {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "test %s: ", g_opt_test_current.c_str());
-    len = static_cast< int >(strlen(buf));
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "test %s: ", g_opt_test_current.c_str());
+    len = (int) (strlen(buf));
   }
 
   if (clean) {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "EXITED: ");
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "EXITED: ");
   } else {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "FATAL ERROR: ");
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "FATAL ERROR: ");
   }
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   if (clean) {
     std::println(stderr, "{}", buf);
@@ -236,16 +236,16 @@ static void err_handle(Gamep g, const char *fmt, va_list args)
   int len  = 0;
 
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
 
   if (! g_opt_test_current.empty()) {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "test %s: ", g_opt_test_current.c_str());
-    len = static_cast< int >(strlen(buf));
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "test %s: ", g_opt_test_current.c_str());
+    len = (int) (strlen(buf));
   }
 
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "ERROR: ");
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "ERROR: ");
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   error_message(g, buf);
 }
@@ -314,9 +314,9 @@ static void topcon_(const char *fmt, va_list args)
 
   get_timestamp(ts, SIZEOF(ts)); // the buffer is only MAXLOGSTR / 2
   snprintf(buf, SIZEOF(buf) - 1, "%s", ts);
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
   if (fmt != nullptr) {
-    vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+    vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
   }
 
   putf(MY_STDOUT, buf);

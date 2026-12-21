@@ -158,7 +158,7 @@ static void               wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx,
 static void wid_keyboard_update_buttons(Gamep g, Widp w)
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
 
   int const width  = 7;
@@ -178,8 +178,8 @@ static void wid_keyboard_update_buttons(Gamep g, Widp w)
       spoint br = {};
       color  c;
 
-      tl.x = static_cast< short >(x * width);
-      tl.y = static_cast< short >(y * height);
+      tl.x = (short) (x * width);
+      tl.y = (short) (y * height);
 
       br.x = tl.x;
       br.y = tl.y;
@@ -207,7 +207,7 @@ static void wid_keyboard_update_buttons(Gamep g, Widp w)
 static void wid_keyboard_event(Gamep g, Widp w, int focusx, int focusy, const SDL_Keysym *key_in)
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
 
   const char *add = nullptr;
@@ -256,7 +256,7 @@ static void wid_keyboard_event(Gamep g, Widp w, int focusx, int focusy, const SD
     for (x = 0; x < WID_KEYBOARD_ACROSS; x++) {
       for (y = 0; y < WID_KEYBOARD_DOWN; y++) {
         char const c = key_char[ y ][ x ];
-        if (static_cast< int >(c) == static_cast< int >(key_in->sym)) {
+        if ((int) (c) == (int) (key_in->sym)) {
           focusx = x;
           focusy = y;
           break;
@@ -366,14 +366,14 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
 [[nodiscard]] static auto wid_keyboard_parent_key_down(Gamep g, Widp w, const SDL_Keysym *key) -> bool
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
 
   /*
    * Don't process events too soon. Else the menu might not even have
    * appeared.
    */
-  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
+  if ((uint32_t) (game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
@@ -411,7 +411,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
 [[nodiscard]] static auto wid_keyboard_parent_joy_button(Gamep g, Widp w, int x, int y) -> bool
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
   int ret = 0;
 
@@ -419,54 +419,54 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
    * Don't process events too soon. Else the menu might not even have
    * appeared.
    */
-  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
+  if ((uint32_t) (game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_A ])) {
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_A ])) {
     (ctx->selected)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_B ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_B ])) {
     (ctx->cancelled)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_X ])) {
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_Y ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_X ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_Y ])) {
     (ctx->selected)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_TOP_LEFT ])) {
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_TOP_RIGHT ])) {
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT_STICK_DOWN ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_TOP_LEFT ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_TOP_RIGHT ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT_STICK_DOWN ])) {
     (ctx->selected)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT_STICK_DOWN ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT_STICK_DOWN ])) {
     (ctx->selected)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_START ])) {
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT_FIRE ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_START ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT_FIRE ])) {
     (ctx->selected)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT_FIRE ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT_FIRE ])) {
     (ctx->selected)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_XBOX ])) {
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_BACK ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_XBOX ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_BACK ])) {
     (ctx->cancelled)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
   }
 
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_UP ])) {
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_UP ])) {
     wid_keyboard_focus_up(g, ctx);
     ret = 1;
   }
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_DOWN ])) {
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_DOWN ])) {
     wid_keyboard_focus_down(g, ctx);
     ret = 1;
   }
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT ])) {
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT ])) {
     wid_keyboard_focus_left(g, ctx);
     ret = 1;
   }
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT ])) {
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT ])) {
     wid_keyboard_focus_right(g, ctx);
     ret = 1;
   }
@@ -482,14 +482,14 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
 [[nodiscard]] static auto wid_keyboard_button_key_event(Gamep g, Widp w, const SDL_Keysym *key) -> bool
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
 
   /*
    * Don't process events too soon. Else the menu might not even have
    * appeared.
    */
-  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
+  if ((uint32_t) (game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
@@ -526,7 +526,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
 [[nodiscard]] static auto wid_keyboard_button_joy_button_event(Gamep g, Widp w, int x, int y) -> bool
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
   int ret = 0;
 
@@ -534,59 +534,59 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
    * Don't process events too soon. Else the menu might not even have
    * appeared.
    */
-  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
+  if ((uint32_t) (game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_A ])) {
-    ret = static_cast< int >(wid_keyboard_mouse_event(g, w, ctx->focusx, ctx->focusy));
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_B ])) {
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_A ])) {
+    ret = (int) (wid_keyboard_mouse_event(g, w, ctx->focusx, ctx->focusy));
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_B ])) {
     //
     // B cancels, as it does in wid_keyboard_parent_joy_button. This used to submit the text, which
     // duplicated the Y button.
     //
     (ctx->cancelled)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_X ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_X ])) {
     SDL_Keysym key = {};
     key.sym        = SDLK_BACKSPACE;
     (void) wid_keyboard_text_input_key_event(g, ctx->input, &key);
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_Y ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_Y ])) {
     (ctx->selected)(g, ctx->w, wid_get_text(ctx->input));
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_TOP_LEFT ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_TOP_LEFT ])) {
     SDL_Keysym key = {};
     key.sym        = SDLK_LEFT;
     (void) wid_keyboard_text_input_key_event(g, ctx->input, &key);
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_TOP_RIGHT ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_TOP_RIGHT ])) {
     SDL_Keysym key = {};
     key.sym        = SDLK_RIGHT;
     (void) wid_keyboard_text_input_key_event(g, ctx->input, &key);
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT_STICK_DOWN ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT_STICK_DOWN ])) {
     (void) wid_keyboard_mouse_event(g, w, ctx->focusx, ctx->focusy);
     ret = 1;
-  } else if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT_STICK_DOWN ])) {
+  } else if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT_STICK_DOWN ])) {
     (void) wid_keyboard_mouse_event(g, w, ctx->focusx, ctx->focusy);
     ret = 1;
   }
 
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_START ])) {}
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_XBOX ])) {}
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_BACK ])) {}
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_UP ])) {}
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_DOWN ])) {}
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT ])) {}
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT ])) {}
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT_FIRE ])) {
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_START ])) {}
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_XBOX ])) {}
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_BACK ])) {}
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_UP ])) {}
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_DOWN ])) {}
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT ])) {}
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT ])) {}
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_LEFT_FIRE ])) {
     SDL_Keysym key = {};
     key.sym        = SDLK_BACKSPACE;
     (void) wid_receive_input(g, ctx->input, &key);
     ret = 1;
   }
-  if (static_cast< bool >(sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT_FIRE ])) {
+  if ((bool) (sdl.joy_buttons[ SDL_JOY_BUTTON_RIGHT_FIRE ])) {
     (void) wid_keyboard_mouse_event(g, w, ctx->focusx, ctx->focusy);
     ret = 1;
   }
@@ -602,13 +602,13 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
 [[nodiscard]] static auto wid_keyboard_text_input_key_event(Gamep g, Widp w, const SDL_Keysym *key) -> bool
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
 
   //
   // Don't process events too soon. Else the menu might not even have appeared.
   //
-  if (static_cast< uint32_t >(game_time_ms()) - ctx->created < 100) {
+  if ((uint32_t) (game_time_ms()) - ctx->created < 100) {
     return false;
   }
 
@@ -634,7 +634,7 @@ static void wid_keyboard_set_focus(Gamep g, wid_keyboard_ctx *ctx, int focusx, i
 static void wid_keyboard_destroy(Gamep g, Widp w)
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
 
   wid_set_void_context(w, nullptr);
@@ -646,7 +646,7 @@ static void wid_keyboard_destroy(Gamep g, Widp w)
 static void wid_keyboard_tick(Gamep g, Widp w)
 {
   TRACE();
-  auto *ctx = static_cast< wid_keyboard_ctx * >(wid_get_void_context(w));
+  auto *ctx = (wid_keyboard_ctx *) (wid_get_void_context(w));
   VERIFY(MTYPE_MISC, ctx);
 
   static int       val;
@@ -681,11 +681,11 @@ static void wid_keyboard_tick(Gamep g, Widp w)
 
       int mode = 0;
       for (mode = WID_MODE_NORMAL; mode < WID_MODE_LAST; mode++) {
-        wid_set_mode(b, static_cast< wid_mode >(mode));
+        wid_set_mode(b, (wid_mode) (mode));
         wid_set_color(b, WID_COLOR_TEXT_FG, c);
       }
 
-      wid_set_mode(w, static_cast< wid_mode >(WID_MODE_NORMAL));
+      wid_set_mode(w, (wid_mode) (WID_MODE_NORMAL));
     }
   }
 
@@ -703,15 +703,15 @@ static void wid_keyboard_tick(Gamep g, Widp w)
 
       color c;
       c   = GREEN;
-      c.g = static_cast< uint8_t >(val);
+      c.g = (uint8_t) (val);
 
       int mode = 0;
       for (mode = WID_MODE_NORMAL; mode < WID_MODE_LAST; mode++) {
-        wid_set_mode(b, static_cast< wid_mode >(mode));
+        wid_set_mode(b, (wid_mode) (mode));
         wid_set_color(b, WID_COLOR_TEXT_FG, c);
       }
 
-      wid_set_mode(w, static_cast< wid_mode >(WID_MODE_NORMAL));
+      wid_set_mode(w, (wid_mode) (WID_MODE_NORMAL));
     }
   }
 }
@@ -726,7 +726,7 @@ auto wid_keyboard(Gamep g, const std::string &text, const std::string &title, wi
    * Create a context to hold button info so we can update it when the focus
    * changes
    */
-  wid_keyboard_ctx *ctx = static_cast< wid_keyboard_ctx * >(MYZALLOC(SIZEOF(*ctx), "widget keyboard"));
+  wid_keyboard_ctx *ctx = (wid_keyboard_ctx *) (MYZALLOC(SIZEOF(*ctx), "widget keyboard"));
   ctx->focusx           = -1;
   ctx->focusy           = -1;
   ctx->cancelled        = cancelled;
@@ -792,7 +792,7 @@ auto wid_keyboard(Gamep g, const std::string &text, const std::string &title, wi
     wid_set_on_key_down(w, wid_keyboard_text_input_key_event);
     wid_set_void_context(w, ctx);
 
-    if (static_cast< bool >(max_len)) {
+    if ((bool) (max_len)) {
       wid_set_text_max_len(w, max_len);
     }
 
@@ -861,7 +861,7 @@ auto wid_keyboard(Gamep g, const std::string &text, const std::string &title, wi
   wid_raise(g, window);
   wid_set_focus(g, window);
 
-  ctx->created = static_cast< uint32_t >(game_time_ms());
+  ctx->created = (uint32_t) (game_time_ms());
 
   return window;
 }

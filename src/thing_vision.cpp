@@ -173,7 +173,7 @@ void thing_vision_reset(Gamep g, Levelsp v, Levelp l, Thingp t)
     return false;
   }
 
-  return static_cast< uint32_t >(fov_map_get(&ext->can_see, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y))) != 0U;
+  return (uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U;
 }
 
 void thing_can_see_dump(Gamep g, Levelsp v, Levelp l, Thingp t)
@@ -211,12 +211,12 @@ void thing_can_see_dump(Gamep g, Levelsp v, Levelp l, Thingp t)
         continue;
       }
 
-      if (static_cast< uint32_t >(fov_map_get(&ext->can_see, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y))) != 0U) {
+      if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U) {
         debug += "*";
         continue;
       }
 
-      if (static_cast< uint32_t >(age_map_get(&ext->has_seen, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y))) != 0U) {
+      if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U) {
         debug += "o";
         continue;
       }
@@ -254,7 +254,7 @@ void thing_has_seen_dump(Gamep g, Levelsp v, Levelp l, Thingp t)
         continue;
       }
 
-      if (static_cast< uint32_t >(age_map_get(&ext->has_seen, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y))) != 0U) {
+      if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U) {
         debug += "*";
         continue;
       }
@@ -370,7 +370,7 @@ void thing_vision_calculate(Gamep g, Levelsp v, Levelp l, Thingp me)
     return 0;
   }
 
-  return ext->_distance_vision = static_cast< int8_t >(val);
+  return ext->_distance_vision = (int8_t) (val);
 }
 
 [[nodiscard]] auto thing_distance_vision_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -404,7 +404,7 @@ void thing_vision_calculate(Gamep g, Levelsp v, Levelp l, Thingp me)
     return 0;
   }
 
-  if (static_cast< int >(ext->_distance_vision) - val <= 0) {
+  if ((int) (ext->_distance_vision) - val <= 0) {
     return ext->_distance_vision = 0;
   }
 

@@ -99,7 +99,7 @@ void level_init(Gamep g, Levelsp v, Levelp l, LevelArrIdx n)
   // NOTE: if we use "new" here, the initialization is visibly slower.
   // DO NOT USE C++ classes or types
   //
-  v = static_cast< Levelsp >(MYZALLOC(SIZEOF(*v), "v"));
+  v = (Levelsp) (MYZALLOC(SIZEOF(*v), "v"));
   if (v == nullptr) [[unlikely]] {
     return nullptr;
   }
@@ -235,7 +235,7 @@ void level_is_completed_by_player_falling(Gamep g, Levelsp v, Levelp l)
     // Enter level selection
     //
     DBG("level change to %u (level select)", level_arr_idx);
-  } else if ((level_arr_idx > s->level_count) && (static_cast< bool >(s->level_count))) {
+  } else if ((level_arr_idx > s->level_count) && ((bool) (s->level_count))) {
     //
     // Jump to the last real level
     //
@@ -996,8 +996,8 @@ void level_bounds_set(Gamep g, Levelsp v, Levelp l)
     v->pixel_map_at.y = std::max< short >(v->pixel_map_at.y, 0);
   }
 
-  v->pixel_max.x = static_cast< short >((MAP_WIDTH * dw) - game_map_fbo_width_get(g));
-  v->pixel_max.y = static_cast< short >((MAP_HEIGHT * dh) - game_map_fbo_height_get(g));
+  v->pixel_max.x = (short) ((MAP_WIDTH * dw) - game_map_fbo_width_get(g));
+  v->pixel_max.y = (short) ((MAP_HEIGHT * dh) - game_map_fbo_height_get(g));
 
   //
   // Overflow?
@@ -1027,8 +1027,8 @@ void level_bounds_set(Gamep g, Levelsp v, Levelp l)
   tmp_maxx += clipping_border;
   tmp_maxy += clipping_border;
 
-  tmp_maxx = std::min(tmp_maxx, static_cast< int >(MAP_WIDTH));
-  tmp_maxy = std::min(tmp_maxy, static_cast< int >(MAP_HEIGHT));
+  tmp_maxx = std::min(tmp_maxx, (int) (MAP_WIDTH));
+  tmp_maxy = std::min(tmp_maxy, (int) (MAP_HEIGHT));
 
   v->minx = tmp_minx;
   v->miny = tmp_miny;

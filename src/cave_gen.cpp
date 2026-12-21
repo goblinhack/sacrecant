@@ -31,7 +31,7 @@ void cave_dump(Gamep g, Cave *c)
   for (y = 0; y < MAP_HEIGHT; y++) {
     std::print("|");
     for (x = 0; x < MAP_WIDTH; x++) {
-      if (static_cast< bool >(c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ])) {
+      if ((bool) (c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ])) {
         std::print("x");
       } else {
         std::print(" ");
@@ -132,7 +132,7 @@ static void cave_generation(Cave *c, int fill_prob, uint8_t r1, uint8_t r2, int 
 void cave_create(Gamep g, Cave *c, uint32_t fill_prob, uint8_t r1, uint8_t r2, int map_generations)
 {
   for (auto gen = 0; gen < map_generations; gen++) {
-    cave_generation(c, static_cast< int >(fill_prob), r1, r2, gen);
+    cave_generation(c, (int) (fill_prob), r1, r2, gen);
     memcpy(c->curr, c->prev, SIZEOF(c->prev));
     memset(c->prev, 0, SIZEOF(c->prev));
   }
@@ -146,7 +146,7 @@ void cave_create(Gamep g, Cave *c, uint32_t fill_prob, uint8_t r1, uint8_t r2, i
   //
   // Already walked?
   //
-  if (static_cast< bool >(c->blob.id[ x ][ y ])) {
+  if ((bool) (c->blob.id[ x ][ y ])) {
     return size;
   }
   c->blob.id[ x ][ y ] = id;
@@ -155,7 +155,7 @@ void cave_create(Gamep g, Cave *c, uint32_t fill_prob, uint8_t r1, uint8_t r2, i
   // If nothing here, stop the recurse
   //
   auto i = c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ];
-  if (! static_cast< bool >(i)) {
+  if (! (bool) (i)) {
     return size;
   }
 
@@ -164,16 +164,16 @@ void cave_create(Gamep g, Cave *c, uint32_t fill_prob, uint8_t r1, uint8_t r2, i
   //
   size += i;
   if (x > 0) {
-    size = static_cast< uint16_t >(cave_generation_fill_blob_cand(g, c, x - 1, y, size, id));
+    size = (uint16_t) (cave_generation_fill_blob_cand(g, c, x - 1, y, size, id));
   }
   if (x < MAP_WIDTH - 1) {
-    size = static_cast< uint16_t >(cave_generation_fill_blob_cand(g, c, x + 1, y, size, id));
+    size = (uint16_t) (cave_generation_fill_blob_cand(g, c, x + 1, y, size, id));
   }
   if (y > 0) {
-    size = static_cast< uint16_t >(cave_generation_fill_blob_cand(g, c, x, y - 1, size, id));
+    size = (uint16_t) (cave_generation_fill_blob_cand(g, c, x, y - 1, size, id));
   }
   if (y < MAP_HEIGHT - 1) {
-    size = static_cast< uint16_t >(cave_generation_fill_blob_cand(g, c, x, y + 1, size, id));
+    size = (uint16_t) (cave_generation_fill_blob_cand(g, c, x, y + 1, size, id));
   }
 
   return size;
@@ -203,16 +203,16 @@ void cave_generation_keep_largest_blob(Gamep g, Cave *c)
   //
   for (x = MAP_LEVEL_BLOB_CENTERING; x < MAP_WIDTH - MAP_LEVEL_BLOB_CENTERING; x++) {
     for (y = MAP_LEVEL_BLOB_CENTERING; y < MAP_HEIGHT - MAP_LEVEL_BLOB_CENTERING; y++) {
-      if ((static_cast< bool >(c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ]))
-          && (! static_cast< bool >(c->blob.id[ x ][ y ]))) {
+      if (((bool) (c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ]))
+          && (! (bool) (c->blob.id[ x ][ y ]))) {
         //
         // Flood fill and get the size of this blob
         //
         auto size = cave_generation_fill_blob_cand(g, c, x, y, 0, id++);
         if (size > c->blob.largest_size) {
           c->blob.largest_size = size;
-          c->blob.largest_at_x = static_cast< uint8_t >(x);
-          c->blob.largest_at_y = static_cast< uint8_t >(y);
+          c->blob.largest_at_x = (uint8_t) (x);
+          c->blob.largest_at_y = (uint8_t) (y);
         }
       }
     }
@@ -221,7 +221,7 @@ void cave_generation_keep_largest_blob(Gamep g, Cave *c)
   //
   // If we found a large blob, then erase all other tiles
   //
-  if (! static_cast< bool >(c->blob.largest_size)) {
+  if (! (bool) (c->blob.largest_size)) {
     return;
   }
 
@@ -257,11 +257,11 @@ void cave_generation_center_blob(Gamep g, Cave *c)
   //
   for (y = 0; y < MAP_HEIGHT; y++) {
     for (x = 0; x < MAP_WIDTH; x++) {
-      if (static_cast< bool >(c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ])) {
-        tl.x = static_cast< short >(std::min< int >(x, tl.x));
-        tl.y = static_cast< short >(std::min< int >(y, tl.y));
-        br.x = static_cast< short >(std::max< int >(x, br.x));
-        br.y = static_cast< short >(std::max< int >(y, br.y));
+      if ((bool) (c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ])) {
+        tl.x = (short) (std::min< int >(x, tl.x));
+        tl.y = (short) (std::min< int >(y, tl.y));
+        br.x = (short) (std::max< int >(x, br.x));
+        br.y = (short) (std::max< int >(y, br.y));
       }
     }
   }
@@ -316,7 +316,7 @@ void cave_generation_center_blob(Gamep g, Cave *c)
         continue;
       }
 
-      if (static_cast< bool >(c->prev[ ox ][ oy ])) {
+      if ((bool) (c->prev[ ox ][ oy ])) {
         c->curr[ nx ][ ny ] = 1;
       }
     }

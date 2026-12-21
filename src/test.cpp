@@ -533,7 +533,7 @@ void tests_run(Gamep g)
       tp_fini();
 
       auto elapsed  = sdl_compat_get_ticks() - started;
-      auto how_long = std::format("(took {:.2f} secs, {} ms)", static_cast< double >(static_cast< float >(elapsed)) / 1000.0, elapsed);
+      auto how_long = std::format("(took {:.2f} secs, {} ms)", (double) ((float) (elapsed)) / 1000.0, elapsed);
 
       //
       // Print the timestamp
@@ -614,7 +614,7 @@ void tests_run(Gamep g)
     exit(1);
   } else {
     auto elapsed = sdl_compat_get_ticks() - started_tests;
-    con("Results: %d tests passed, took %.2f secs %u ms", passed, static_cast< double >(static_cast< float >(elapsed)) / 1000.0, elapsed);
+    con("Results: %d tests passed, took %.2f secs %u ms", passed, (double) ((float) (elapsed)) / 1000.0, elapsed);
     term_log("%%fg=green$All tests passed%%fg=reset$\n");
     DIE_CLEAN("done");
   }

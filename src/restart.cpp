@@ -46,7 +46,7 @@ void restart(Gamep g, const std::string &restart_arg)
   // Copy arguments and append any we need
   //
   for (i = 1; i < g_argc; i++) {
-    if (argc >= (static_cast< int >(MAXSHORTSTR) - 2)) {
+    if (argc >= ((int) (MAXSHORTSTR) - 2)) {
       break; // leave room for the restart arg and the terminating null
     }
     if (strstr(g_argv[ i ], "-restart") != nullptr) {

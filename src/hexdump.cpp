@@ -48,7 +48,7 @@ void hexdump(const uint8_t *addr, size_t len)
 
   std::cout << std::dec << len << " bytes:" << '\n';
 
-  if (! static_cast< bool >(len)) {
+  if (! (bool) (len)) {
     return;
   }
 
@@ -76,13 +76,13 @@ void hexdump(const uint8_t *addr, size_t len)
       x = 0;
     }
 
-    if ((static_cast< bool >(x)) && (((i % (HEX_DUMP_WIDTH / 2))) == 0)) {
+    if (((bool) (x)) && (((i % (HEX_DUMP_WIDTH / 2))) == 0)) {
       std::cout << " ";
     }
 
     skipping_blanks = 0;
 
-    std::cout << " " << std::setfill('0') << std::setw(2) << std::hex << static_cast< int >(pc[ i ]);
+    std::cout << " " << std::setfill('0') << std::setw(2) << std::hex << (int) (pc[ i ]);
 
     if ((pc[ i ] < ' ') || (pc[ i ] > '~')) {
       buf[ i % HEX_DUMP_WIDTH ] = '.';
@@ -93,7 +93,7 @@ void hexdump(const uint8_t *addr, size_t len)
     buf[ (i % HEX_DUMP_WIDTH) + 1 ] = '\0';
   }
 
-  if (! static_cast< bool >(buf[ 0 ])) {
+  if (! (bool) (buf[ 0 ])) {
     if (skipping_blanks != 0) {
       std::cout << "  *\n";
     }
@@ -103,7 +103,7 @@ void hexdump(const uint8_t *addr, size_t len)
 
   while ((i % HEX_DUMP_WIDTH) != 0) {
     std::cout << "   ";
-    if ((static_cast< bool >(i)) && (((i % (HEX_DUMP_WIDTH / 2))) == 0)) {
+    if (((bool) (i)) && (((i % (HEX_DUMP_WIDTH / 2))) == 0)) {
       std::cout << " ";
     }
 

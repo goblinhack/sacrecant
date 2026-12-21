@@ -60,7 +60,7 @@ void sdl_display(Gamep g)
   // platforms a 1ms sleep can last far longer). Only yield the cpu when vsync is off.
   //
   if (! gfx_vsync_enable_get(g)) {
-    SDL_Delay(static_cast< Uint32 >(game_sdl_delay_get(g)));
+    SDL_Delay((Uint32) (game_sdl_delay_get(g)));
   }
 
   //
@@ -131,7 +131,7 @@ static inline void sdl_list_video_size()
   for (i = 0; i < sdl_compat_num_display_modes(); ++i) {
     SDL_DisplayMode mode;
     sdl_compat_get_display_mode(i, &mode);
-    DBG("+ SDL video            : %dx%d available, ratio %f", mode.w, mode.h, static_cast< double >((static_cast< float >(mode.w)) / (static_cast< float >(mode.h))));
+    DBG("+ SDL video            : %dx%d available, ratio %f", mode.w, mode.h, (double) (((float) (mode.w)) / ((float) (mode.h))));
   }
 }
 

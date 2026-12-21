@@ -173,6 +173,69 @@ tidy:
 	$(SCRIPT_DIR)/splat "level_is_\([a-z0-9_]*\)(g, v, l, p) != nullptr" "level_is_\1_bool(g, v, l, p)" "*pp" do
 	$(SCRIPT_DIR)/splat "empty() != 0u" "empty()" "*pp" do
 	$(SCRIPT_DIR)/splat "level_is_\([a-z0-9_]*\)(g, v, l, \(.*\)) != nullptr" "level_is_\1_bool(g, v, l, \2)" "*pp" do
+	$(SCRIPT_DIR)/splat "static_cast< AnimIndex >" "(AnimIndex) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< bool >" "(bool) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< char \* >" "(char \*) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< char >" "(char) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< const uint8_t \* >" "(const uint8_t \*) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< const void \* >" "(const void \*) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< Cost >" "(Cost) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< double >" "(double) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< f16 >" "(f16) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< FboEnum >" "(FboEnum) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< float >" "(float) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< Gamep >" "(Gamep) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< GLdouble >" "(GLdouble) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< GLenum >" "(GLenum) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< GLshort >" "(GLshort) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< GLsizei >" "(GLsizei) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< GLsizeiptr >" "(GLsizeiptr) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< GLuint >" "(GLuint) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< int \* >" "(int \*) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< int >" "(int) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< int16_t >" "(int16_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< int8_t >" "(int8_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< intptr_t >" "(intptr_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< is_join_enum >" "(is_join_enum) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< LevelArrIdx >" "(LevelArrIdx) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< Levelsp >" "(Levelsp) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< long >" "(long) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< MapZDepthType >" "(MapZDepthType) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< my_size_t >" "(my_size_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< ptrdiff_t >" "(ptrdiff_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< SDL_Keycode >" "(SDL_Keycode) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< SDL_Scancode >" "(SDL_Scancode) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< short >" "(short) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< size_t >" "(size_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< ThingAnimType >" "(ThingAnimType) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< ThingDmapId >" "(ThingDmapId) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< ThingEnvironType >" "(ThingEnvironType) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< ThingEventType >" "(ThingEventType) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< ThingExtId >" "(ThingExtId) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< Thingp >" "(Thingp) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< ThingStatType >" "(ThingStatType) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< TileIndex >" "(TileIndex) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< TileTexIndex >" "(TileTexIndex) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< TpId >" "(TpId) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< Tpp >" "(Tpp) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< ts_t >" "(ts_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< Uint16 >" "(Uint16) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< uint16_t >" "(uint16_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< Uint32 >" "(Uint32) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< uint32_t \* >" "(uint32_t \*) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< uint32_t >" "(uint32_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< uint64_t >" "(uint64_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< uint8_t \* >" "(uint8_t \*) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< uint8_t >" "(uint8_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< uintptr_t >" "(uintptr_t) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< unsigned char >" "(unsigned char) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< unsigned int >" "(unsigned int) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< void \* >" "(void \*) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< wid_keyboard_ctx \* >" "(wid_keyboard_ctx \*) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< wid_mode >" "(wid_mode) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< Widp >" "(Widp) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast< WornType >" "(WornType) " "*cpp" do
+	$(SCRIPT_DIR)/splat "static_cast<void \*>" "(void \*) " "*cpp" do
 	$(SCRIPT_DIR)/splat-del "include.*SDL" "*cpp" do 
 	@echo "Done"
 

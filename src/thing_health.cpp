@@ -38,7 +38,7 @@
 
   game_request_to_remake_ui_set(g);
 
-  me->_health = static_cast< int16_t >(val);
+  me->_health = (int16_t) (val);
   if (me->_health_max != 0) {
     me->_health = std::min(me->_health_max, me->_health);
   }
@@ -71,7 +71,7 @@
     return 0;
   }
 
-  if (static_cast< int >(me->_health) - val <= 0) {
+  if ((int) (me->_health) - val <= 0) {
     game_request_to_remake_ui_set(g);
     return me->_health = 0;
   }
@@ -106,7 +106,7 @@
 
   game_request_to_remake_ui_set(g);
 
-  auto new_health_max = me->_health_max = static_cast< int16_t >(val);
+  auto new_health_max = me->_health_max = (int16_t) (val);
 
   if (me->_health > new_health_max) {
     (void) thing_health_set(g, v, l, me, new_health_max);
@@ -139,7 +139,7 @@
     return 0;
   }
 
-  if (static_cast< int >(me->_health_max) - val <= 0) {
+  if ((int) (me->_health_max) - val <= 0) {
     game_request_to_remake_ui_set(g);
     return me->_health_max = 0;
   }

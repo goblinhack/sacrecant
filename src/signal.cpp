@@ -52,7 +52,7 @@ static void debug_crash_handler(int sig)
   HMODULE module = GetModuleHandleA(nullptr);
   GetModuleFileNameA(module, prog_name, max_path);
 #elif defined __linux__
-  int ret = static_cast< int >(readlink("/proc/self/exe", prog_name, max_path - 1));
+  int ret = (int) (readlink("/proc/self/exe", prog_name, max_path - 1));
   if (ret == -1) {
     ERR("debug_crash_handler: read process name failed");
     return;

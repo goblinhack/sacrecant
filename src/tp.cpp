@@ -343,7 +343,7 @@ void no_tp_pointer()
 auto tp_id_max() -> int
 {
   TRACE();
-  return static_cast< int >(tp_vec.size());
+  return (int) (tp_vec.size());
 }
 
 [[nodiscard]] auto tp_find_mand(const std::string &val) -> Tpp
@@ -484,7 +484,7 @@ static void tp_assign_id(const std::string &tp_name, int *id_out)
   }
 
   tp_vec.push_back(tp);
-  tp->id = static_cast< TpId >(tp_vec.size());
+  tp->id = (TpId) (tp_vec.size());
 
   //
   // Finalizing is done in tp_fixup
@@ -867,7 +867,7 @@ void tp_damage_set(Tpp tp, ThingEventType stat, const std::string &val)
 
   for (auto v = 0; v < THING_EVENT_ENUM_MAX; v++) {
     if (tp->damage[ v ].initialized) {
-      cands.push_back(static_cast< ThingEventType >(v));
+      cands.push_back((ThingEventType) (v));
     }
   }
 
@@ -1047,7 +1047,7 @@ void tp_tiles_push_back(Tpp tp, ThingAnimType val, Tilep tile)
     no_tp_pointer();
     return 0;
   }
-  return static_cast< int >(tp->tiles[ val ].size());
+  return (int) (tp->tiles[ val ].size());
 }
 
 [[nodiscard]] auto tp_multi_tile_tiles_get(Tpp tp) -> std::vector< bpoint >
@@ -1363,7 +1363,7 @@ void tp_monst_group_add(Tpp tp, ThingMonstGroup val)
     return;
   }
 
-  if (static_cast< int >(val) >= static_cast< int >(MONST_GROUP_ENUM_MAX)) {
+  if ((int) (val) >= (int) (MONST_GROUP_ENUM_MAX)) {
     tp_err(tp, "bad value in tp for %s, %d", __FUNCTION__, val);
     return;
   }
@@ -1528,7 +1528,7 @@ void tp_is_immune_to_add(Tpp tp, ThingEventType val)
     return;
   }
 
-  if (static_cast< int >(val) >= static_cast< int >(THING_EVENT_ENUM_MAX)) {
+  if ((int) (val) >= (int) (THING_EVENT_ENUM_MAX)) {
     tp_err(tp, "bad value in tp for %s, %d", __FUNCTION__, val);
     return;
   }
@@ -1548,7 +1548,7 @@ void tp_is_immune_to_add(Tpp tp, ThingEventType val)
     return false;
   }
 
-  if (static_cast< int >(val) >= static_cast< int >(THING_EVENT_ENUM_MAX)) {
+  if ((int) (val) >= (int) (THING_EVENT_ENUM_MAX)) {
     tp_err(tp, "bad value in tp for %s, %d", __FUNCTION__, val);
     return false;
   }
@@ -1564,7 +1564,7 @@ void tp_is_resistant_to_add(Tpp tp, ThingEventType val)
     return;
   }
 
-  if (static_cast< int >(val) >= static_cast< int >(THING_EVENT_ENUM_MAX)) {
+  if ((int) (val) >= (int) (THING_EVENT_ENUM_MAX)) {
     tp_err(tp, "bad value in tp for %s, %d", __FUNCTION__, val);
     return;
   }
@@ -1584,7 +1584,7 @@ void tp_is_resistant_to_add(Tpp tp, ThingEventType val)
     return false;
   }
 
-  if (static_cast< int >(val) >= static_cast< int >(THING_EVENT_ENUM_MAX)) {
+  if ((int) (val) >= (int) (THING_EVENT_ENUM_MAX)) {
     tp_err(tp, "bad value in tp for %s, %d", __FUNCTION__, val);
     return false;
   }
@@ -1600,7 +1600,7 @@ void tp_is_prone_to_add(Tpp tp, ThingEventType val)
     return;
   }
 
-  if (static_cast< int >(val) >= static_cast< int >(THING_EVENT_ENUM_MAX)) {
+  if ((int) (val) >= (int) (THING_EVENT_ENUM_MAX)) {
     tp_err(tp, "bad value in tp for %s, %d", __FUNCTION__, val);
     return;
   }
@@ -1620,7 +1620,7 @@ void tp_is_prone_to_add(Tpp tp, ThingEventType val)
     return false;
   }
 
-  if (static_cast< int >(val) >= static_cast< int >(THING_EVENT_ENUM_MAX)) {
+  if ((int) (val) >= (int) (THING_EVENT_ENUM_MAX)) {
     tp_err(tp, "bad value in tp for %s, %d", __FUNCTION__, val);
     return false;
   }

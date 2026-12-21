@@ -14,7 +14,7 @@
 {
   TRACE();
 
-  void *ptr = calloc(1, static_cast< size_t >(size)); // NOLINT
+  void *ptr = calloc(1, (size_t) (size)); // NOLINT
 
   if (ptr == nullptr) [[unlikely]] {
     CROAK("no memory, %s:%s:%u, size %u", file, func, line, size);
@@ -35,7 +35,7 @@
 {
   TRACE();
 
-  void *ptr = malloc(static_cast< size_t >(size)); // NOLINT
+  void *ptr = malloc((size_t) (size)); // NOLINT
 
   if (ptr == nullptr) [[unlikely]] {
     CROAK("no memory, %s:%s:%u", file, func, line);

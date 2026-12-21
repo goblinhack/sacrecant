@@ -204,7 +204,7 @@ static auto thing_move_path_confirmed(Gamep g, Levelsp v, Levelp l, Thingp me, c
 
   IF_DEBUG2
   {
-    THING_DBG(g, v, l, me, "apply path size: %d", static_cast< int >(move_path.size()));
+    THING_DBG(g, v, l, me, "apply path size: %d", (int) (move_path.size()));
     for (auto p : move_path) {
       THING_DBG(g, v, l, me, " - path: (%d,%d)", p.x, p.y);
     }
@@ -213,7 +213,7 @@ static auto thing_move_path_confirmed(Gamep g, Levelsp v, Levelp l, Thingp me, c
   for (auto p : move_path) {
     ext->move_path.points[ index ].x = p.x;
     ext->move_path.points[ index ].y = p.y;
-    ext->move_path.size              = static_cast< uint8_t >(++index);
+    ext->move_path.size              = (uint8_t) (++index);
     if (index >= ARRAY_SIZE(ext->move_path.points)) {
       break;
     }

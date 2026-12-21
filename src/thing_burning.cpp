@@ -154,7 +154,7 @@ void thing_is_burning_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
     val = false;
   }
 
-  if (me->_is_burning == static_cast< int >(val)) {
+  if (me->_is_burning == (int) (val)) {
     return;
   }
 

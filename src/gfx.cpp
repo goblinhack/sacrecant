@@ -35,7 +35,7 @@ void gfx_update(Gamep g)
   //
   // Display ratio
   //
-  game_aspect_ratio_set(g, static_cast< float >(game_window_pix_width_get(g)) / static_cast< float >(game_window_pix_height_get(g)));
+  game_aspect_ratio_set(g, (float) (game_window_pix_width_get(g)) / (float) (game_window_pix_height_get(g)));
 
   TERM_WIDTH  = game_ui_term_width_get(g);
   TERM_HEIGHT = game_ui_term_height_get(g);
@@ -61,11 +61,11 @@ void gfx_update(Gamep g)
 
   int  font_width        = UI_FONT_WIDTH;
   int  font_height       = UI_FONT_HEIGHT;
-  auto font_aspect_ratio = static_cast< float >(font_height) / static_cast< float >(font_width);
+  auto font_aspect_ratio = (float) (font_height) / (float) (font_width);
 
   log("SDL: Window:");
   log("SDL: - window pixel size       : %dx%d", game_window_pix_width_get(g), game_window_pix_height_get(g));
-  log("SDL: - aspect ratio            : %f", static_cast< double >(game_aspect_ratio_get(g)));
+  log("SDL: - aspect ratio            : %f", (double) (game_aspect_ratio_get(g)));
 
   if ((game_window_pix_width_get(g) == 0) || (game_window_pix_height_get(g) == 0)) {
     if (! g_skip_audio_and_gfx) {
@@ -82,7 +82,7 @@ void gfx_update(Gamep g)
     new_font_height++;
   }
 
-  int new_font_width = static_cast< int >(static_cast< float >(new_font_height) / font_aspect_ratio);
+  int new_font_width = (int) ((float) (new_font_height) / font_aspect_ratio);
   if ((new_font_width & 1) != 0) {
     new_font_width++;
   }
@@ -91,7 +91,7 @@ void gfx_update(Gamep g)
 
   log("SDL: Font");
   log("SDL: - pixel size              : %ux%u", font_width, font_height);
-  log("SDL: - aspect ratio            : %f", static_cast< double >(font_aspect_ratio));
+  log("SDL: - aspect ratio            : %f", (double) (font_aspect_ratio));
   log("SDL: - onscreen pixel size     : %ux%u", new_font_width, new_font_height);
 
   log("SDL: Terminal                    (try %ux%u min %ux%u max %ux%u font %ux%u) ", TERM_WIDTH, TERM_HEIGHT, TERM_WIDTH_MIN, TERM_HEIGHT_MIN,
@@ -144,7 +144,7 @@ void gfx_update(Gamep g)
 
   log("SDL: Final font");
   log("SDL: - pixel size              : %ux%u", font_width, font_height);
-  log("SDL: - aspect ratio            : %f", static_cast< double >(font_aspect_ratio));
+  log("SDL: - aspect ratio            : %f", (double) (font_aspect_ratio));
   log("SDL: - onscreen pixel size     : %ux%u", new_font_width, new_font_height);
 
   game_ascii_pix_width_set(g, font_width);
@@ -187,12 +187,12 @@ void gfx_update(Gamep g)
   int const map_w = visible_map_br_x - visible_map_tl_x;
   int const map_h = visible_map_br_y - visible_map_tl_y;
 
-  int const max_fbo_w = static_cast< int >(TILE_WIDTH) * static_cast< int >(MAP_WIDTH);
-  int const max_fbo_h = static_cast< int >(TILE_HEIGHT) * static_cast< int >(MAP_HEIGHT);
+  int const max_fbo_w = (int) (TILE_WIDTH) * (int) (MAP_WIDTH);
+  int const max_fbo_h = (int) (TILE_HEIGHT) * (int) (MAP_HEIGHT);
 
-  double const map_w_h_ratio = static_cast< double >(map_w) / static_cast< double >(map_h);
+  double const map_w_h_ratio = (double) (map_w) / (double) (map_h);
   int          fbo_w         = TILE_WIDTH * game_tiles_visible_across_get(g);
-  int          fbo_h         = static_cast< int >(ceil(static_cast< float >(fbo_w) / static_cast< float >(map_w_h_ratio)));
+  int          fbo_h         = (int) (ceil((float) (fbo_w) / (float) (map_w_h_ratio)));
 
   fbo_w = std::min(fbo_w, max_fbo_w);
   fbo_h = std::min(fbo_h, max_fbo_h);
@@ -232,14 +232,14 @@ void gfx_update(Gamep g)
     //
     // Used in outlines.
     //
-    game_map_single_pix_size_set(g, static_cast< int >(ceil(static_cast< float >(map_w) / static_cast< float >(fbo_w))));
+    game_map_single_pix_size_set(g, (int) (ceil((float) (map_w) / (float) (fbo_w))));
   }
 
   //
   // The map within the game fbo. Use the height of the screen so the width is pixel perfect.
   //
-  int const tiles_across = static_cast< int >(ceil(static_cast< float >(game_map_fbo_width_get(g)) / static_cast< float >(TILE_WIDTH * zoom)));
-  int const tiles_down   = static_cast< int >(ceil(static_cast< float >(game_map_fbo_height_get(g)) / static_cast< float >(TILE_HEIGHT * zoom)));
+  int const tiles_across = (int) (ceil((float) (game_map_fbo_width_get(g)) / (float) (TILE_WIDTH * zoom)));
+  int const tiles_down   = (int) (ceil((float) (game_map_fbo_height_get(g)) / (float) (TILE_HEIGHT * zoom)));
 
   game_tiles_visible_across_set(g, tiles_across);
   game_tiles_visible_down_set(g, tiles_down);

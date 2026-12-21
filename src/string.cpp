@@ -31,7 +31,7 @@
 [[nodiscard]] auto string_common_matching_len(std::string_view a, std::string_view b) -> size_t
 {
   TRACE();
-  return static_cast< size_t >(std::ranges::mismatch(a, b).in1 - a.begin());
+  return (size_t) (std::ranges::mismatch(a, b).in1 - a.begin());
 }
 
 void string_remove_trailing_chars(std::string &str, const char charToRemove)
@@ -144,7 +144,7 @@ void string_copy(std::span< char > dst, std::string_view src)
      * Read in as much of the line we can up to the line length.
      */
     while (line_len < max_line_len) {
-      auto const pos = static_cast< size_t >(text_iter - text_start);
+      auto const pos = (size_t) (text_iter - text_start);
       if (pos >= text.size()) {
         break;
       }
@@ -206,7 +206,7 @@ void string_copy(std::span< char > dst, std::string_view src)
       break;
     }
 
-    line_len = static_cast< int >(line_end - line_start);
+    line_len = (int) (line_end - line_start);
     auto tmp = std::string(line_start, line_start + line_len);
 
     // printf("OUT [%s] max_line_len %d\n", tmp.c_str(), line_len);
@@ -219,8 +219,8 @@ void string_copy(std::span< char > dst, std::string_view src)
     // word break, which would let a color from the next line leak onto the end of this one.
     //
     {
-      auto       pos     = static_cast< size_t >(line_start - text_start);
-      auto const end_pos = static_cast< size_t >(line_end - text_start);
+      auto       pos     = (size_t) (line_start - text_start);
+      auto const end_pos = (size_t) (line_end - text_start);
       while (pos < end_pos) {
         auto const tok = text_next_token(text, pos);
         if (tok.type == TextTokenType::Fg) {
@@ -281,8 +281,8 @@ void string_copy(std::span< char > dst, std::string_view src)
   bool        word_start = true;
   while (c < e) {
     if (word_start) {
-      if (islower(static_cast< unsigned char >(*c)) != 0) {
-        *c = static_cast< char >(toupper(static_cast< unsigned char >(*c)));
+      if (islower((unsigned char) (*c)) != 0) {
+        *c = (char) (toupper((unsigned char) (*c)));
       }
       word_start = false;
     } else if (*c == ' ') {
@@ -309,8 +309,8 @@ void string_copy(std::span< char > dst, std::string_view src)
   bool        word_start = true;
   while (c < e) {
     if (word_start) {
-      if (islower(static_cast< unsigned char >(*c)) != 0) {
-        *c = static_cast< char >(toupper(static_cast< unsigned char >(*c)));
+      if (islower((unsigned char) (*c)) != 0) {
+        *c = (char) (toupper((unsigned char) (*c)));
       }
       word_start = false;
     }
@@ -366,7 +366,7 @@ void string_replace(std::string &input, const std::string &pattern, const std::s
   *s += (t - tmp);
 
   if (len != nullptr) {
-    *len = static_cast< int >(t - tmp);
+    *len = (int) (t - tmp);
   }
 
   Tpp tp = tp_find_mand(tmp);

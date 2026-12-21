@@ -67,7 +67,7 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
 
   auto button = sdl_compat_get_mouse_state(&mx, &my);
   if ((x == nullptr) || (y == nullptr)) {
-    return static_cast< int >(button);
+    return (int) (button);
   }
 
   if (compiler_unused) {
@@ -92,8 +92,8 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
     my += py;
   }
 
-  fx = static_cast< float >(mx);
-  fy = static_cast< float >(my);
+  fx = (float) (mx);
+  fy = (float) (my);
 
   int w1 {};
   int h1 {};
@@ -102,7 +102,7 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
 
   sdl_get_drawable_size(&w1, &h1);
   if ((w1 == 0) || (h1 == 0)) {
-    return static_cast< int >(button);
+    return (int) (button);
   }
 
   if (compiler_unused) {
@@ -111,28 +111,28 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
 
   SDL_GetWindowSize(sdl.window, &w2, &h2);
   if ((w2 == 0) || (h2 == 0)) {
-    return static_cast< int >(button);
+    return (int) (button);
   }
 
   if (compiler_unused) {
     topcon("window %dx%d", w2, h2);
   }
 
-  fx *= static_cast< float >(w1) / static_cast< float >(w2);
-  fy *= static_cast< float >(h1) / static_cast< float >(h2);
+  fx *= (float) (w1) / (float) (w2);
+  fy *= (float) (h1) / (float) (h2);
 
   if (compiler_unused) {
     con("%dx%d %dx%d mouse %d,%d", w1, h1, w2, h2, *x, *y);
   }
 
-  *x = static_cast< int >(fx);
-  *y = static_cast< int >(fy);
+  *x = (int) (fx);
+  *y = (int) (fy);
 
   if (compiler_unused) {
     con("%dx%d %dx%d mouse %d,%d final", w1, h1, w2, h2, *x, *y);
   }
 
-  return static_cast< int >(button);
+  return (int) (button);
 }
 
 void sdl_warp_mouse(int x, int y)
@@ -142,8 +142,8 @@ void sdl_warp_mouse(int x, int y)
   float fx {};
   float fy {};
 
-  fx = static_cast< float >(x);
-  fy = static_cast< float >(y);
+  fx = (float) (x);
+  fy = (float) (y);
 
   int w1 {};
   int h1 {};
@@ -160,11 +160,11 @@ void sdl_warp_mouse(int x, int y)
     return;
   }
 
-  fx /= static_cast< float >(w1) / static_cast< float >(w2);
-  fy /= static_cast< float >(h1) / static_cast< float >(h2);
+  fx /= (float) (w1) / (float) (w2);
+  fy /= (float) (h1) / (float) (h2);
 
-  x = static_cast< int >(fx);
-  y = static_cast< int >(fy);
+  x = (int) (fx);
+  y = (int) (fy);
 
   SDL_WarpMouseInWindow(sdl.window, x, y);
 }
@@ -323,7 +323,7 @@ static void __attribute__((noinline)) sdl_event_mousemotion(Gamep g, SDL_Event *
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down = static_cast< uint32_t >(sdl_mouse_read_position(g));
+  sdl.mouse_down = (uint32_t) (sdl_mouse_read_position(g));
   int        mx  = 0;
   int        my  = 0;
   static int last_mx;
@@ -340,14 +340,14 @@ static void __attribute__((noinline)) sdl_event_mousemotion(Gamep g, SDL_Event *
   last_mx = mx;
   last_my = my;
 
-  DBG2("SDL: Mouse: Moved to (%d,%d) (rel %d,%d) state %d (actually at (%d,%d))", static_cast< int >(event->motion.x),
-       static_cast< int >(event->motion.y), static_cast< int >(event->motion.xrel), static_cast< int >(event->motion.yrel), sdl.mouse_down, mx,
+  DBG2("SDL: Mouse: Moved to (%d,%d) (rel %d,%d) state %d (actually at (%d,%d))", (int) (event->motion.x),
+       (int) (event->motion.y), (int) (event->motion.xrel), (int) (event->motion.yrel), sdl.mouse_down, mx,
        my);
 
   wid_mouse_visible = true;
   sdl.mouse_tick++;
   if (! processed_mouse_motion_event) {
-    wid_mouse_motion(g, mx, my, static_cast< int >(event->motion.xrel), static_cast< int >(event->motion.yrel), 0, 0);
+    wid_mouse_motion(g, mx, my, (int) (event->motion.xrel), (int) (event->motion.yrel), 0, 0);
     processed_mouse_motion_event = true;
   }
 }
@@ -357,20 +357,20 @@ static void __attribute__((noinline)) sdl_event_mousedown(Gamep g, SDL_Event *ev
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down                = static_cast< uint32_t >(sdl_mouse_read_position(g));
-  sdl.last_mouse_held_down_when = static_cast< uint32_t >(game_time_ms());
+  sdl.mouse_down                = (uint32_t) (sdl_mouse_read_position(g));
+  sdl.last_mouse_held_down_when = (uint32_t) (game_time_ms());
   sdl.held_mouse_x              = sdl.mouse_x;
   sdl.held_mouse_y              = sdl.mouse_y;
 
-  DBG("SDL: Mouse DOWN: button %d pressed at (%d,%d) state %X", event->button.button, static_cast< int >(event->button.x),
-      static_cast< int >(event->button.y), sdl.mouse_down);
+  DBG("SDL: Mouse DOWN: button %d pressed at (%d,%d) state %X", event->button.button, (int) (event->button.x),
+      (int) (event->button.y), sdl.mouse_down);
 
   auto now             = game_time_ms();
   wid_mouse_visible    = true;
-  wid_mouse_two_clicks = (static_cast< uint32_t >(now) - sdl.mouse_down_when < UI_MOUSE_DOUBLE_CLICK);
+  wid_mouse_two_clicks = ((uint32_t) (now) - sdl.mouse_down_when < UI_MOUSE_DOUBLE_CLICK);
 
   wid_mouse_down(g, event->button.button, sdl.mouse_x, sdl.mouse_y);
-  sdl.mouse_down_when = static_cast< uint32_t >(now);
+  sdl.mouse_down_when = (uint32_t) (now);
 }
 
 static void __attribute__((noinline)) sdl_event_mouseup(Gamep g, SDL_Event *event)
@@ -378,13 +378,13 @@ static void __attribute__((noinline)) sdl_event_mouseup(Gamep g, SDL_Event *even
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down                = static_cast< uint32_t >(sdl_mouse_read_position(g));
+  sdl.mouse_down                = (uint32_t) (sdl_mouse_read_position(g));
   sdl.last_mouse_held_down_when = 0;
   sdl.held_mouse_x              = 0;
   sdl.held_mouse_y              = 0;
 
-  DBG("SDL: Mouse UP: button %d released at (%d,%d) state %d", event->button.button, static_cast< int >(event->button.x),
-      static_cast< int >(event->button.y), sdl.mouse_down);
+  DBG("SDL: Mouse UP: button %d released at (%d,%d) state %d", event->button.button, (int) (event->button.x),
+      (int) (event->button.y), sdl.mouse_down);
 
   wid_mouse_up(g, event->button.button, sdl.mouse_x, sdl.mouse_y);
 }
@@ -434,14 +434,14 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
     case SDL_TEXTINPUT :
       {
         sdl.event_count++;
-        DBG("SDL: Keyboard: text input \"%s\" in window %d", event->text.text, static_cast< int >(event->text.windowID));
+        DBG("SDL: Keyboard: text input \"%s\" in window %d", event->text.text, (int) (event->text.windowID));
         break;
       }
     case SDL_MOUSEWHEEL :
       {
         sdl.event_count++;
-        DBG("SDL: Mouse: wheel scrolled %d in x and %d in y in window %d", static_cast< int >(event->wheel.x),
-            static_cast< int >(event->wheel.y), static_cast< int >(event->wheel.windowID));
+        DBG("SDL: Mouse: wheel scrolled %d in x and %d in y in window %d", (int) (event->wheel.x),
+            (int) (event->wheel.y), (int) (event->wheel.windowID));
 
         (void) sdl_mouse_read_position(g);
 
@@ -473,8 +473,8 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
           ts = game_time_ms();
         }
 
-        sdl.wheel_x = static_cast< int >(event->wheel.x);
-        sdl.wheel_y = static_cast< int >(event->wheel.y);
+        sdl.wheel_x = (int) (event->wheel.x);
+        sdl.wheel_y = (int) (event->wheel.y);
 
         //
         // Handle "natural" scrolling direction.
@@ -487,8 +487,8 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
           sdl.wheel_y = -sdl.wheel_y;
         }
 
-        sdl.wheel_x = static_cast< int >(static_cast< double >(static_cast< float >(sdl.wheel_x)) * accel);
-        sdl.wheel_y = static_cast< int >(static_cast< double >(static_cast< float >(sdl.wheel_y)) * accel);
+        sdl.wheel_x = (int) ((double) ((float) (sdl.wheel_x)) * accel);
+        sdl.wheel_y = (int) ((double) ((float) (sdl.wheel_y)) * accel);
 
         wid_mouse_visible = true;
         sdl.mouse_tick++;
@@ -513,7 +513,7 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
         const int joy_axes_alloc = std::max(sdl.joy_naxes, 6);
 
         if (sdl.joy_axes == nullptr) {
-          sdl.joy_axes = static_cast< int * >(MYZALLOC(SIZEOF(int) * joy_axes_alloc, "joy axes"));
+          sdl.joy_axes = (int *) (MYZALLOC(SIZEOF(int) * joy_axes_alloc, "joy axes"));
         }
 
         if ((axis < 0) || (axis >= joy_axes_alloc)) {
@@ -679,7 +679,7 @@ void sdl_key_repeat_events(Gamep g)
     return;
   }
 
-  if ((wid_console_window != nullptr) && (static_cast< bool >(wid_console_window->visible))) {
+  if ((wid_console_window != nullptr) && ((bool) (wid_console_window->visible))) {
     return;
   }
 
@@ -691,72 +691,72 @@ void sdl_key_repeat_events(Gamep g)
   static bool left_held_prev;
   static bool right_held_prev;
 
-  bool fire_held  = static_cast< bool >(state[ sdlk_to_scancode(game_key_fire_get(g)) ]);
-  bool up_held    = static_cast< bool >(state[ sdlk_to_scancode(game_key_move_up_get(g)) ]);
-  bool down_held  = static_cast< bool >(state[ sdlk_to_scancode(game_key_move_down_get(g)) ]);
-  bool left_held  = static_cast< bool >(state[ sdlk_to_scancode(game_key_move_left_get(g)) ]);
-  bool right_held = static_cast< bool >(state[ sdlk_to_scancode(game_key_move_right_get(g)) ]);
+  bool fire_held  = (bool) (state[ sdlk_to_scancode(game_key_fire_get(g)) ]);
+  bool up_held    = (bool) (state[ sdlk_to_scancode(game_key_move_up_get(g)) ]);
+  bool down_held  = (bool) (state[ sdlk_to_scancode(game_key_move_down_get(g)) ]);
+  bool left_held  = (bool) (state[ sdlk_to_scancode(game_key_move_left_get(g)) ]);
+  bool right_held = (bool) (state[ sdlk_to_scancode(game_key_move_right_get(g)) ]);
 
   if (compiler_unused) {
-    DBG("held down: u%d d%d l%d r%d", static_cast< int >(up_held), static_cast< int >(down_held), static_cast< int >(left_held),
-        static_cast< int >(right_held));
+    DBG("held down: u%d d%d l%d r%d", (int) (up_held), (int) (down_held), (int) (left_held),
+        (int) (right_held));
   }
 
   //
   // Keypad stuff is hard-coded.
   //
-  if ((static_cast< bool >(state[ SDL_SCANCODE_KP_5 ])) || (static_cast< bool >(state[ SDL_SCANCODE_KP_ENTER ]))) {
+  if (((bool) (state[ SDL_SCANCODE_KP_5 ])) || ((bool) (state[ SDL_SCANCODE_KP_ENTER ]))) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
     fire_held = true;
   }
-  if (static_cast< bool >(state[ SDL_SCANCODE_KP_1 ])) {
+  if ((bool) (state[ SDL_SCANCODE_KP_1 ])) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
     left_held = true;
     down_held = true;
   }
-  if (static_cast< bool >(state[ SDL_SCANCODE_KP_2 ])) {
+  if ((bool) (state[ SDL_SCANCODE_KP_2 ])) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
     down_held = true;
   }
-  if (static_cast< bool >(state[ SDL_SCANCODE_KP_3 ])) {
+  if ((bool) (state[ SDL_SCANCODE_KP_3 ])) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
     right_held = true;
     down_held  = true;
   }
-  if (static_cast< bool >(state[ SDL_SCANCODE_KP_4 ])) {
+  if ((bool) (state[ SDL_SCANCODE_KP_4 ])) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
     left_held = true;
   }
-  if (static_cast< bool >(state[ SDL_SCANCODE_KP_6 ])) {
+  if ((bool) (state[ SDL_SCANCODE_KP_6 ])) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
     right_held = true;
   }
-  if (static_cast< bool >(state[ SDL_SCANCODE_KP_7 ])) {
+  if ((bool) (state[ SDL_SCANCODE_KP_7 ])) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
     left_held = true;
     up_held   = true;
   }
-  if (static_cast< bool >(state[ SDL_SCANCODE_KP_8 ])) {
+  if ((bool) (state[ SDL_SCANCODE_KP_8 ])) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
     up_held = true;
   }
-  if (static_cast< bool >(state[ SDL_SCANCODE_KP_9 ])) {
+  if ((bool) (state[ SDL_SCANCODE_KP_9 ])) {
     // 7 8 9
     // 4 5 6
     // 1 2 3
@@ -820,7 +820,7 @@ void sdl_key_repeat_events(Gamep g)
       // This allows for smoother movement in that we are ready to move as soon as the
       // player finishes the previous move.
       //
-      auto fast_repeat_allowed = thing_is_moving(player) && (static_cast< double >(player->thing_dt) > 0.9);
+      auto fast_repeat_allowed = thing_is_moving(player) && ((double) (player->thing_dt) > 0.9);
       if (fire) {
         //
         // But firing should not be as quick as moving.

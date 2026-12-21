@@ -37,11 +37,11 @@ void spoint::operator/=(short b)
   y /= b;
 }
 
-auto spoint::length() const -> float { return (static_cast< float >(sqrt((x * x) + (y * y)))); }
+auto spoint::length() const -> float { return ((float) (sqrt((x * x) + (y * y)))); }
 
 void spoint::unit()
 {
-  auto const len = static_cast< short >(sqrt((x * x) + (y * y)));
+  auto const len = (short) (sqrt((x * x) + (y * y)));
   if (len == 0) {
     return; // avoid divide by zero for the zero vector
   }

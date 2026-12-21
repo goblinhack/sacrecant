@@ -15,8 +15,8 @@ void level_anim(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
-  l->ts = static_cast< uint32_t >(game_time_ms());
-  if (! static_cast< bool >(l->last_ts)) {
+  l->ts = (uint32_t) (game_time_ms());
+  if (! (bool) (l->last_ts)) {
     l->last_ts = l->ts;
     return;
   }
@@ -37,30 +37,30 @@ void level_anim(Gamep g, Levelsp v, Levelp l)
       }
     }
 
-    thing_hot_time_step(g, v, l, t, static_cast< int >(time_step));
+    thing_hot_time_step(g, v, l, t, (int) (time_step));
 
     if (tp_is_animated(tp)) {
-      thing_anim_time_step(g, v, l, t, tp, static_cast< int >(time_step));
+      thing_anim_time_step(g, v, l, t, tp, (int) (time_step));
     }
 
     if (thing_is_hit(t) != 0) {
-      thing_hit_time_step(g, v, l, t, static_cast< int >(time_step));
+      thing_hit_time_step(g, v, l, t, (int) (time_step));
     }
 
     if (thing_is_hidden(t) != 0) {
-      thing_hidden_time_step(g, v, l, t, static_cast< int >(time_step));
+      thing_hidden_time_step(g, v, l, t, (int) (time_step));
     }
 
     if (thing_is_falling(t) != 0) {
-      thing_fall_time_step(g, v, l, t, static_cast< int >(time_step));
+      thing_fall_time_step(g, v, l, t, (int) (time_step));
     }
 
     if (thing_is_lunging(g, v, t) != 0) {
-      thing_lunge_time_step(g, v, l, t, static_cast< int >(time_step));
+      thing_lunge_time_step(g, v, l, t, (int) (time_step));
     }
 
     if (thing_is_recoiling(g, v, t) != 0) {
-      thing_recoil_time_step(g, v, l, t, static_cast< int >(time_step));
+      thing_recoil_time_step(g, v, l, t, (int) (time_step));
     }
   }
 }

@@ -96,7 +96,7 @@ static auto level_assign_tiles_for_tp(Gamep g, Levelsp v, Levelp l, const bpoint
   uint16_t const H = level_is_same_obj_type_at(g, v, l, bpoint(x, y + 1), tp) ? 1 : 0;
   uint16_t const I = level_is_same_obj_type_at(g, v, l, bpoint(x + 1, y + 1), tp) ? 1 : 0;
 
-  const uint16_t omask = static_cast< uint16_t >((I << 8) | (H << 7) | (G << 6) | (F << 5) | (E << 4) | (D << 3) | (C << 2) | (B << 1) | (A << 0));
+  const uint16_t omask = (uint16_t) ((I << 8) | (H << 7) | (G << 6) | (F << 5) | (E << 4) | (D << 3) | (C << 2) | (B << 1) | (A << 0));
 
   uint8_t  block_type_score = 0;
   uint8_t  best_block_type  = 0;
@@ -170,7 +170,7 @@ static auto level_assign_tiles_for_tp(Gamep g, Levelsp v, Levelp l, const bpoint
     CROAK("no block type found for %s", tile_name.c_str());
   }
 
-  auto which = tile_name + "." + is_join_enum_to_string(static_cast< is_join_enum >(anim_type));
+  auto which = tile_name + "." + is_join_enum_to_string((is_join_enum) (anim_type));
 
   if (tp_is_animated(tp)) {
     which += ".0";
@@ -190,7 +190,7 @@ static void level_assign_tiles_at(Gamep g, Levelsp v, Levelp l, const bpoint &p)
       auto   which     = level_assign_tiles_for_tp(g, v, l, p, tp, anim_type);
       auto  *tile      = tile_find_mand(which);
       if (tile != nullptr) {
-        slot->anim_type  = static_cast< ThingAnimType >(anim_type);
+        slot->anim_type  = (ThingAnimType) (anim_type);
         slot->anim_index = PCG_RANDOM_RANGE_INCLUSIVE(0, tp_tiles_size(tp, slot->anim_type) - 1);
       }
     }
@@ -205,7 +205,7 @@ static void level_assign_tiles_at(Gamep g, Levelsp v, Levelp l, const bpoint &p)
       auto  *tile      = tile_find_mand(which);
       if (tile != nullptr) {
         it->tile_index        = tile_global_index(tile);
-        it->anim_type         = static_cast< ThingAnimType >(anim_type);
+        it->anim_type         = (ThingAnimType) (anim_type);
         it->anim_index        = PCG_RANDOM_RANGE_INCLUSIVE(0, tp_tiles_size(tp, it->anim_type) - 1);
         it->anim_ms_remaining = PCG_RANDOM_RANGE_INCLUSIVE(0, tile_delay_ms(tile));
       }
@@ -231,7 +231,7 @@ void level_update_tiles(Gamep g, Levelsp v, Levelp l)
 
   for (auto y = 0; y < MAP_HEIGHT; y++) {
     for (auto x = 0; x < MAP_WIDTH; x++) {
-      if (static_cast< bool >(l->is_modified_tile[ x ][ y ])) {
+      if ((bool) (l->is_modified_tile[ x ][ y ])) {
         level_assign_tiles_at(g, v, l, bpoint(x, y));
       }
     }

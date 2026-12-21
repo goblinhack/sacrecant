@@ -23,7 +23,7 @@ static const int RANDOM_NAME_ATTEMPTS_MAX = 1000;
 static auto random_name_clamp(std::string name, int len) -> std::string
 {
   if ((len >= 0) && std::cmp_greater(name.size(), len)) {
-    name.resize(static_cast< size_t >(len));
+    name.resize((size_t) (len));
   }
   return name;
 }
@@ -72,7 +72,7 @@ static auto hash(const char *s) -> uint32_t
   uint32_t hash = 5381;
   uint8_t  c    = 0; // unsigned, so the hash is the same on platforms where char is signed or unsigned
 
-  while ((c = static_cast< uint8_t >(*s++)) != 0) {
+  while ((c = (uint8_t) (*s++)) != 0) {
     hash = ((hash << 5) + hash) + c; /* hash * 33 + c */
   }
 
@@ -82,7 +82,7 @@ static auto hash(const char *s) -> uint32_t
 [[nodiscard]] auto string_to_hash(const std::string &str) -> uint32_t
 {
 #ifdef FANCY_BUT_GIVES_DIFFERENT_RESULTS_ON_DIFFERENT_PLATFORMS
-  return static_cast< uint32_t >(std::hash< std::string > {}(str));
+  return (uint32_t) (std::hash< std::string > {}(str));
 #else
   return hash(str.c_str());
 #endif

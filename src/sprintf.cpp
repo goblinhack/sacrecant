@@ -25,7 +25,7 @@
     return {};
   }
 
-  std::string ret(static_cast< size_t >(len), '\0');
+  std::string ret((size_t) (len), '\0');
   // The buffer has room for the terminating NUL that vsnprintf writes.
   (void) vsnprintf(ret.data(), ret.size() + 1, format, args);
   return ret;

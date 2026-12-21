@@ -209,7 +209,7 @@ static void robot_mode_handler_playing(Gamep g, Robot *robot)
       continue;
     }
 
-    int score = -static_cast< int >(path.size());
+    int score = -(int) (path.size());
 
     if (level_has_seen(g, v, l, p)) {
       score -= 10;
@@ -283,7 +283,7 @@ static void robot_mode_handler_playing(Gamep g, Robot *robot)
       }
 
       int       score = 0;
-      int const dist  = static_cast< int >(distance(p, at) * 10);
+      int const dist  = (int) (distance(p, at) * 10);
 
       FOR_ALL_THINGS_AT_UNSAFE(g, v, l, t, p)
       {
@@ -335,7 +335,7 @@ static void robot_mode_handler_playing(Gamep g, Robot *robot)
         continue;
       }
 
-      int score = -static_cast< int >(path.size());
+      int score = -(int) (path.size());
 
       if (level_has_seen(g, v, l, p)) {
         score -= 10;
@@ -383,7 +383,7 @@ static void robot_mode_handler_playing(Gamep g, Robot *robot)
         continue;
       }
 
-      int score = -static_cast< int >(path.size());
+      int score = -(int) (path.size());
 
       if (level_has_seen(g, v, l, p)) {
         score -= 10;

@@ -82,7 +82,7 @@
     return 0;
   }
 
-  return ext->_keys_carried = static_cast< uint8_t >(val);
+  return ext->_keys_carried = (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_keys_carried_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -116,7 +116,7 @@
     return 0;
   }
 
-  if (static_cast< int >(ext->_keys_carried) - val <= 0) {
+  if ((int) (ext->_keys_carried) - val <= 0) {
     return ext->_keys_carried = 0;
   }
 

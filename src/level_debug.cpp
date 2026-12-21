@@ -130,14 +130,14 @@ static auto levels_histogram(int level_num, int count, int max_count) -> void
   TRACE();
 
   int const   histogram_width = 32;
-  int         pct             = static_cast< int >((static_cast< float >(count) / static_cast< float >(max_count)) * histogram_width);
+  int         pct             = (int) (((float) (count) / (float) (max_count)) * histogram_width);
   std::string s;
 
   while (pct-- > 0) {
     s += '#';
   }
 
-  while (static_cast< int >(s.size()) < histogram_width) {
+  while ((int) (s.size()) < histogram_width) {
     s += '.';
   }
 

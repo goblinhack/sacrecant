@@ -153,8 +153,8 @@
   // Look at tiles surrounding the leader for somewhere to wander to
   //
   // Inclusive, so the candidates are symmetric about the goal (-radius .. +radius).
-  target.x = static_cast< int8_t >(dmap_goal.x - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2));
-  target.y = static_cast< int8_t >(dmap_goal.y - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2));
+  target.x = (int8_t) (dmap_goal.x - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2));
+  target.y = (int8_t) (dmap_goal.y - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, radius * 2));
 
   if (is_oob_or_border(target)) [[unlikely]] {
     return false;
@@ -235,9 +235,9 @@
         continue;
       }
 
-      if (static_cast< uint32_t >(fov_map_get(&ext->can_see, static_cast< uint8_t >(x), static_cast< uint8_t >(y))) != 0U) {
+      if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (x), (uint8_t) (y))) != 0U) {
         score = 2;
-      } else if (static_cast< uint32_t >(age_map_get(&ext->has_seen, static_cast< uint8_t >(x), static_cast< uint8_t >(y))) != 0U) {
+      } else if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (x), (uint8_t) (y))) != 0U) {
         score = 1;
       } else {
         continue;
@@ -279,7 +279,7 @@
 
       auto p = thing_monst_ai_solve(g, v, l, me, at, target);
       if (p.empty()) {
-        THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path)", to_string(g, v, l, cand).c_str(), target.x, target.y, static_cast< double >(best_score));
+        THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path)", to_string(g, v, l, cand).c_str(), target.x, target.y, (double) (best_score));
         continue;
       }
 
@@ -288,27 +288,27 @@
       score -= leader_distance;
 
       THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) (leader dist %f) score %f (best %f)", to_string(g, v, l, cand).c_str(), target.x, target.y,
-                static_cast< double >(leader_distance), static_cast< double >(score), static_cast< double >(best_score));
+                (double) (leader_distance), (double) (score), (double) (best_score));
 
       if (score > best_score) {
 
         if (! thing_move_path_apply(g, v, l, me, p)) {
           THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path to apply)", to_string(g, v, l, cand).c_str(), target.x, target.y,
-                    static_cast< double >(best_score));
+                    (double) (best_score));
           continue;
         }
 
         best_score  = score;
         best_target = target;
         thing_monst_target_set(g, v, l, me, target);
-        THING_DBG(g, v, l, me, "best cand attack: %s (%d,%d) score %f", to_string(g, v, l, cand).c_str(), target.x, target.y, static_cast< double >(best_score));
+        THING_DBG(g, v, l, me, "best cand attack: %s (%d,%d) score %f", to_string(g, v, l, cand).c_str(), target.x, target.y, (double) (best_score));
       }
     }
   }
 
   if (best_score > 0) {
     thing_monst_target_set(g, v, l, me, best_target);
-    THING_DBG(g, v, l, me, "chose leader target: best (%d,%d) score %f", best_target.x, best_target.y, static_cast< double >(best_score));
+    THING_DBG(g, v, l, me, "chose leader target: best (%d,%d) score %f", best_target.x, best_target.y, (double) (best_score));
     return true;
   }
 
@@ -417,7 +417,7 @@
     return true;
   }
 
-  if (distance(thing_at(g, v, l, leader), to) > static_cast< float >(thing_distance_follower_from_leader_max(g, v, l, me))) {
+  if (distance(thing_at(g, v, l, leader), to) > (float) (thing_distance_follower_from_leader_max(g, v, l, me))) {
     return false;
   }
 
@@ -499,7 +499,7 @@ void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
     val = THING_FOLLOWER_MAX;
   }
 
-  return ext->_follower_count_max = static_cast< uint8_t >(val);
+  return ext->_follower_count_max = (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_follower_count_max_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -537,7 +537,7 @@ void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
     return 0;
   }
 
-  if (static_cast< int >(ext->_follower_count_max) - val <= 0) {
+  if ((int) (ext->_follower_count_max) - val <= 0) {
     return ext->_follower_count_max = 0;
   }
   return ext->_follower_count_max -= val;
@@ -574,5 +574,5 @@ void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
     return 0;
   }
 
-  return ext->_distance_follower_from_leader_max = static_cast< int8_t >(val);
+  return ext->_distance_follower_from_leader_max = (int8_t) (val);
 }

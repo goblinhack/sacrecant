@@ -50,7 +50,7 @@
     val = 0;
   }
 
-  return me->_submerged_pct = static_cast< uint8_t >(val);
+  return me->_submerged_pct = (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_submerged_pct_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

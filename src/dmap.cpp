@@ -44,10 +44,10 @@ void dmap_print(const Dmap *D, bpoint at, bpoint tl, bpoint br)
     maxy = tl.y;
   }
 
-  minx = std::max(minx, static_cast< int8_t >(1));
-  miny = std::max(miny, static_cast< int8_t >(1));
-  maxx = std::min(maxx, static_cast< int8_t >(MAP_WIDTH - 2));
-  maxy = std::min(maxy, static_cast< int8_t >(MAP_HEIGHT - 2));
+  minx = std::max(minx, (int8_t) (1));
+  miny = std::max(miny, (int8_t) (1));
+  maxx = std::min(maxx, (int8_t) (MAP_WIDTH - 2));
+  maxy = std::min(maxy, (int8_t) (MAP_HEIGHT - 2));
 
   bool all_walls = false;
 
@@ -218,10 +218,10 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
   maxx--;
   maxy--;
 
-  minx = std::max(minx, static_cast< int8_t >(1));
-  miny = std::max(miny, static_cast< int8_t >(1));
-  maxx = std::min(maxx, static_cast< int8_t >(MAP_WIDTH - 2));
-  maxy = std::min(maxy, static_cast< int8_t >(MAP_HEIGHT - 2));
+  minx = std::max(minx, (int8_t) (1));
+  miny = std::max(miny, (int8_t) (1));
+  maxx = std::min(maxx, (int8_t) (MAP_WIDTH - 2));
+  maxy = std::min(maxy, (int8_t) (MAP_HEIGHT - 2));
 
   //
   // Every step costs 1, so the result is the shortest distance to the nearest goal. Sweeping over the
@@ -232,7 +232,7 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
   // Labels of 253 and over cannot lower any neighbor, so only the labels below that are worth spreading.
   //
   constexpr int  max_label = 252;
-  constexpr auto none      = static_cast< uint16_t >(0xffff);
+  constexpr auto none      = (uint16_t) (0xffff);
 
   //
   // A cell can be queued twice, once with its starting label and once if it is lowered. Entry n is for
@@ -243,9 +243,9 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
   head.fill(none);
 
   auto queue = [ & ](int label, int x, int y, int which) -> void {
-    auto const n  = static_cast< uint16_t >((((x * MAP_HEIGHT) + y) * 2) + which);
-    next[ n ]     = head[ static_cast< size_t >(label) ];
-    head[ static_cast< size_t >(label) ] = n;
+    auto const n  = (uint16_t) ((((x * MAP_HEIGHT) + y) * 2) + which);
+    next[ n ]     = head[ (size_t) (label) ];
+    head[ (size_t) (label) ] = n;
   };
 
   for (auto y = miny; y <= maxy; y++) {
@@ -257,13 +257,13 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
   }
 
   for (int label = 0; label <= max_label; label++) {
-    while (head[ static_cast< size_t >(label) ] != none) {
-      auto const n  = head[ static_cast< size_t >(label) ];
-      head[ static_cast< size_t >(label) ] = next[ n ];
+    while (head[ (size_t) (label) ] != none) {
+      auto const n  = head[ (size_t) (label) ];
+      head[ (size_t) (label) ] = next[ n ];
 
       auto const cell = n / 2;
-      auto const x    = static_cast< int >(cell / MAP_HEIGHT);
-      auto const y    = static_cast< int >(cell % MAP_HEIGHT);
+      auto const x    = (int) (cell / MAP_HEIGHT);
+      auto const y    = (int) (cell % MAP_HEIGHT);
 
       //
       // Lowered since it was queued? Then it is on a later list as well.
@@ -272,7 +272,7 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
         continue;
       }
 
-      auto const lower = static_cast< uint8_t >(label + 1);
+      auto const lower = (uint8_t) (label + 1);
 
       for (int dy = -1; dy <= 1; dy++) {
         for (int dx = -1; dx <= 1; dx++) {
@@ -373,11 +373,11 @@ void dmap_process_reverse(Dmap *D, bpoint tl, bpoint br)
   //
   // Need a wall around the dmap or the search will sort of trickle off the map
   //
-  for (y = static_cast< uint8_t >(miny); std::cmp_less_equal(y, maxy); y++) {
+  for (y = (uint8_t) (miny); std::cmp_less_equal(y, maxy); y++) {
     D->val[ minx ][ y ] = DMAP_IS_WALL;
     D->val[ maxx ][ y ] = DMAP_IS_WALL;
   }
-  for (x = static_cast< uint8_t >(minx); std::cmp_less_equal(x, maxx); x++) {
+  for (x = (uint8_t) (minx); std::cmp_less_equal(x, maxx); x++) {
     D->val[ x ][ miny ] = DMAP_IS_WALL;
     D->val[ x ][ maxy ] = DMAP_IS_WALL;
   }
@@ -390,16 +390,16 @@ void dmap_process_reverse(Dmap *D, bpoint tl, bpoint br)
   maxx--;
   maxy--;
 
-  minx = std::max(minx, static_cast< int8_t >(1));
-  miny = std::max(miny, static_cast< int8_t >(1));
-  maxx = std::min(maxx, static_cast< int8_t >(MAP_WIDTH - 2));
-  maxy = std::min(maxy, static_cast< int8_t >(MAP_HEIGHT - 2));
+  minx = std::max(minx, (int8_t) (1));
+  miny = std::max(miny, (int8_t) (1));
+  maxx = std::min(maxx, (int8_t) (MAP_WIDTH - 2));
+  maxy = std::min(maxy, (int8_t) (MAP_HEIGHT - 2));
 
   do {
     changed = false;
 
-    for (y = static_cast< uint8_t >(miny); std::cmp_less_equal(y, maxy); y++) {
-      for (x = static_cast< uint8_t >(minx); std::cmp_less_equal(x, maxx); x++) {
+    for (y = (uint8_t) (miny); std::cmp_less_equal(y, maxy); y++) {
+      for (x = (uint8_t) (minx); std::cmp_less_equal(x, maxx); x++) {
         if (orig.val[ x ][ y ] == DMAP_IS_WALL) {
           continue;
         }
@@ -515,7 +515,7 @@ static auto dmap_solve_(const Dmap *D, const bpoint start, const std::vector< bp
       auto tx = t.x;
       auto ty = t.y;
 
-      if (walked[ static_cast< size_t >(tx) ][ static_cast< size_t >(ty) ]) {
+      if (walked[ (size_t) (tx) ][ (size_t) (ty) ]) {
         continue;
       }
 
@@ -569,7 +569,7 @@ static auto dmap_solve_(const Dmap *D, const bpoint start, const std::vector< bp
 
     out.push_back(best);
     at                         = best;
-    walked[ static_cast< size_t >(best.x) ][ static_cast< size_t >(best.y) ] = true;
+    walked[ (size_t) (best.x) ][ (size_t) (best.y) ] = true;
   }
   return out;
 }

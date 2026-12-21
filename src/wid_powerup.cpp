@@ -57,9 +57,9 @@ static void game_display_powerups_do(Gamep g)
   int const w = game_window_pix_width_get(g);
   int const h = game_window_pix_height_get(g);
 
-  auto zoomed = (static_cast< float >(user_visible_time_ms() - wid_powerup_window_created_ms)) / static_cast< float >(duration_total);
+  auto zoomed = ((float) (user_visible_time_ms() - wid_powerup_window_created_ms)) / (float) (duration_total);
 
-  if (static_cast< double >(zoomed) < 0.2) {
+  if ((double) (zoomed) < 0.2) {
     if (OS_RANDOM_RANGE(0, 100) < 80) {
       auto s = OS_RANDOM_RANGE(0, max_powerups);
       if (! powerup_set[ s ]) {
@@ -102,7 +102,7 @@ static void wid_powerup_display(Gamep g)
     // Without a player there is nothing to draw, but still honour the timeout. Otherwise the window never
     // goes away and wid_powerup_select refuses to run again.
     //
-    if (game_time_have_x_ms_passed_since(duration_total, static_cast< ts_t >(wid_powerup_window_created_ms))) {
+    if (game_time_have_x_ms_passed_since(duration_total, (ts_t) (wid_powerup_window_created_ms))) {
       wid_powerup_destroy(g);
     }
     return;
@@ -111,8 +111,8 @@ static void wid_powerup_display(Gamep g)
   color const fg = WHITE;
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-  float       w = static_cast< float >(game_window_pix_width_get(g));
-  float const h = static_cast< float >(game_window_pix_height_get(g));
+  float       w = (float) (game_window_pix_width_get(g));
+  float const h = (float) (game_window_pix_height_get(g));
 
   static int frame;
   frame++;
@@ -122,20 +122,20 @@ static void wid_powerup_display(Gamep g)
 
   auto *tile = tile_find_mand("powerup" + std::string(".") + std::to_string(frame));
 
-  float const tw = static_cast< float >(tile_width(tile));
-  float const th = static_cast< float >(tile_height(tile));
+  float const tw = (float) (tile_width(tile));
+  float const th = (float) (tile_height(tile));
 
   w = (h * tw) / th;
 
   spoint tl(0, 0);
-  spoint br(static_cast< int >(w), static_cast< int >(h));
+  spoint br((int) (w), (int) (h));
 
-  auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
+  auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
   tl.x += center;
   br.x += center;
 
-  auto      zoomed        = (static_cast< float >(user_visible_time_ms() - wid_powerup_window_created_ms)) / static_cast< float >(duration_total);
-  int const zoom_w_amount = static_cast< int >(zoomed * w);
+  auto      zoomed        = ((float) (user_visible_time_ms() - wid_powerup_window_created_ms)) / (float) (duration_total);
+  int const zoom_w_amount = (int) (zoomed * w);
 
   tl.x += zoom_w_amount;
   br.x -= zoom_w_amount;
@@ -148,8 +148,8 @@ static void wid_powerup_display(Gamep g)
   float const new_width  = br.x - tl.x;
   float const new_height = (new_width / tw) * th;
 
-  tl.y = static_cast< short >(static_cast< int >(h / 2) - static_cast< int >(new_height / 2));
-  br.y = static_cast< short >(static_cast< int >(h / 2) + static_cast< int >(new_height / 2));
+  tl.y = (short) ((int) (h / 2) - (int) (new_height / 2));
+  br.y = (short) ((int) (h / 2) + (int) (new_height / 2));
 
   if ((tl.x > br.x) || (tl.y > br.y)) {
     wid_powerup_destroy(g);
@@ -176,7 +176,7 @@ static void wid_powerup_display(Gamep g)
     blit_flush();
   }
 
-  if (game_time_have_x_ms_passed_since(duration_total, static_cast< ts_t >(wid_powerup_window_created_ms))) {
+  if (game_time_have_x_ms_passed_since(duration_total, (ts_t) (wid_powerup_window_created_ms))) {
     wid_powerup_destroy(g);
   }
 }
@@ -194,7 +194,7 @@ void wid_powerup_select(Gamep g)
     return;
   }
 
-  wid_powerup_window_created_ms = static_cast< uint32_t >(user_visible_time_ms());
+  wid_powerup_window_created_ms = (uint32_t) (user_visible_time_ms());
 
   con("Intro powerup menu: select");
   TRACE();

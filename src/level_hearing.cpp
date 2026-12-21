@@ -43,10 +43,10 @@ void level_hearing_gen(Gamep g, Levelsp v, Levelp l)
   bpoint dmap_start(end.x - stealth, end.y - stealth);
   bpoint dmap_end(end.x + stealth, end.y + stealth);
 
-  dmap_start.x = std::max(static_cast< int8_t >(0), dmap_start.x);
-  dmap_start.y = std::max(static_cast< int8_t >(0), dmap_start.y);
-  dmap_end.x   = std::min(static_cast< int8_t >(MAP_WIDTH - 1), dmap_end.x);
-  dmap_end.y   = std::min(static_cast< int8_t >(MAP_HEIGHT - 1), dmap_end.y);
+  dmap_start.x = std::max((int8_t) (0), dmap_start.x);
+  dmap_start.y = std::max((int8_t) (0), dmap_start.y);
+  dmap_end.x   = std::min((int8_t) (MAP_WIDTH - 1), dmap_end.x);
+  dmap_end.y   = std::min((int8_t) (MAP_HEIGHT - 1), dmap_end.y);
 
   //
   // dmap_process_reverse treats the end point as inclusive, so do the same here.
@@ -61,7 +61,7 @@ void level_hearing_gen(Gamep g, Levelsp v, Levelp l)
     }
   }
 
-  dmap->val[ end.x ][ end.y ] = static_cast< uint8_t >(DMAP_IS_GOAL_REVERSE - stealth);
+  dmap->val[ end.x ][ end.y ] = (uint8_t) (DMAP_IS_GOAL_REVERSE - stealth);
 
   if (compiler_unused) {
     log("stealth %d", stealth);

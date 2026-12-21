@@ -287,7 +287,7 @@ public:
       return false;
     }
 
-    return static_cast< uint32_t >(fov_map_get(&ext->can_see, static_cast< uint8_t >(x), static_cast< uint8_t >(y))) != 0U;
+    return (uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (x), (uint8_t) (y))) != 0U;
   }
 
 private:
@@ -369,7 +369,7 @@ static void level_minimap_levels_update(Gamep g, Levelsp v, Levelp l, const bool
         tly--;
         bry--;
 
-        blit(solid_tex_id, static_cast< GLshort >(tlx), static_cast< GLshort >(tly), static_cast< GLshort >(brx), static_cast< GLshort >(bry), c);
+        blit(solid_tex_id, (GLshort) (tlx), (GLshort) (tly), (GLshort) (brx), (GLshort) (bry), c);
       }
     }
 

@@ -94,7 +94,7 @@ void thing_is_corpse_set(Gamep g, Levelsp v, Levelp l, Thingp t, bool val)
     return;
   }
 
-  if (t->_is_corpse == static_cast< int >(val)) {
+  if (t->_is_corpse == (int) (val)) {
     return;
   }
   t->_is_corpse = val;

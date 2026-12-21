@@ -54,7 +54,7 @@
     return false;
   }
 
-  if (me->_is_engulfed == static_cast< int >(val)) {
+  if (me->_is_engulfed == (int) (val)) {
     return true;
   }
   me->_is_engulfed = val;

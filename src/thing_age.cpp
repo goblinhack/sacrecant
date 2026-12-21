@@ -23,7 +23,7 @@
     no_thing_pointer();
     return 0;
   }
-  return t->_age = static_cast< int16_t >(val);
+  return t->_age = (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_age_incr(Gamep g, Levelsp v, Levelp l, Thingp t, int val) -> int

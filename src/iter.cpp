@@ -31,7 +31,7 @@ MyIter::MyIter(Gamep g, Levelsp _v, Levelp _l, int *out_iter, const char *_func,
     CROAK("%s:%u exceeded number of iterators", func, line);
   }
 
-  if (static_cast< bool >(l->in_iter[ iter ])) {
+  if ((bool) (l->in_iter[ iter ])) {
     CROAK("%s:%u nested loop for iter %d", func, line, iter);
   }
 
@@ -45,7 +45,7 @@ MyIter::MyIter(Gamep g, Levelsp _v, Levelp _l, int *out_iter, const char *_func,
   //
   // Handle wraparound
   //
-  if (! static_cast< bool >(l->iter[ iter ])) {
+  if (! (bool) (l->iter[ iter ])) {
     l->iter[ iter ]++;
   }
 
@@ -60,7 +60,7 @@ MyIter::~MyIter()
     CROAK("%s:%u using iterator, but not on main thread, thread=%d", func, line, g_thread_id);
   }
 
-  if (! static_cast< bool >(l->in_iter[ iter ])) {
+  if (! (bool) (l->in_iter[ iter ])) {
     CROAK("%s:%u bad loop end for iter %d", func, line, iter);
   }
   l->in_iter[ iter ] = 0U;

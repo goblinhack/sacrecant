@@ -194,7 +194,7 @@ void music_update_volume(Gamep g)
   TRACE();
 #ifdef USE_SDL3
   if (music_track != nullptr) {
-    MIX_SetTrackGain(music_track, static_cast< float >(game_music_volume_get(g)) / static_cast< float >(MIX_MAX_VOLUME));
+    MIX_SetTrackGain(music_track, (float) (game_music_volume_get(g)) / (float) (MIX_MAX_VOLUME));
   }
 #else
   Mix_VolumeMusic(game_music_volume_get(g));

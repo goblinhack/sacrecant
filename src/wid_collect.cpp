@@ -535,7 +535,7 @@ void wid_collect_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vector< 
       auto *w = wid_new_square_button(g, wid_collect_window, "Key");
 
       std::string s;
-      s += static_cast< char >('b' + _n_);
+      s += (char) ('b' + _n_);
       s += ')';
 
       spoint const tl(3, y_at);

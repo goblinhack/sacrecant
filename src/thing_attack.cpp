@@ -639,7 +639,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     return 0;
   }
 
-  return ext->_attack_count_per_tick = static_cast< uint8_t >(val);
+  return ext->_attack_count_per_tick = (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_attack_count_per_tick_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -673,7 +673,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     return 0;
   }
 
-  if (static_cast< int >(ext->_attack_count_per_tick) - val <= 0) {
+  if ((int) (ext->_attack_count_per_tick) - val <= 0) {
     return ext->_attack_count_per_tick = 0;
   }
 

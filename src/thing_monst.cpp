@@ -234,13 +234,13 @@ static auto thing_monst_apply_target_path_if_possible(Gamep g, Levelsp v, Levelp
     return false;
   }
 
-  if (dist > static_cast< float >(v_dist)) {
-    THING_DBG(g, v, l, me, "choose target: player is too far (player %f) (vision %d)", static_cast< double >(dist), v_dist);
+  if (dist > (float) (v_dist)) {
+    THING_DBG(g, v, l, me, "choose target: player is too far (player %f) (vision %d)", (double) (dist), v_dist);
     return false;
   }
 
-  if (dist < static_cast< float >(thing_distance_avoid_target(g, v, l, me))) {
-    THING_DBG(g, v, l, me, "choose target: player is too close (player %f) (vision %d)", static_cast< double >(dist), v_dist);
+  if (dist < (float) (thing_distance_avoid_target(g, v, l, me))) {
+    THING_DBG(g, v, l, me, "choose target: player is too close (player %f) (vision %d)", (double) (dist), v_dist);
     TRACE_INDENT();
 
     //
@@ -498,8 +498,8 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     //
     // Get a valid tile.
     //
-    target.x = static_cast< int8_t >(static_cast< int >(at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
-    target.y = static_cast< int8_t >(static_cast< int >(at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.x = (int8_t) ((int) (at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.y = (int8_t) ((int) (at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
 
     if (is_oob_or_border(target)) {
       continue;
@@ -518,9 +518,9 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
       continue;
     }
 
-    if (static_cast< uint32_t >(fov_map_get(&ext->can_see, static_cast< uint8_t >(target.x), static_cast< uint8_t >(target.y))) != 0U) {
+    if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (target.x), (uint8_t) (target.y))) != 0U) {
       score = 2;
-    } else if (static_cast< uint32_t >(age_map_get(&ext->has_seen, static_cast< uint8_t >(target.x), static_cast< uint8_t >(target.y))) != 0U) {
+    } else if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (target.x), (uint8_t) (target.y))) != 0U) {
       score = 1;
     } else {
       continue;
@@ -556,7 +556,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     score -= distance(at, target);
 
     if (compiler_unused) {
-      THING_DBG(g, v, l, me, "consider target: (%d,%d) score %f", target.x, target.y, static_cast< double >(best_highest_score));
+      THING_DBG(g, v, l, me, "consider target: (%d,%d) score %f", target.x, target.y, (double) (best_highest_score));
     }
 
     if (score < best_highest_score) {
@@ -583,7 +583,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
 
   if (best_highest_score > 0) {
     thing_monst_target_set(g, v, l, me, best_target);
-    THING_DBG(g, v, l, me, "choose target: best (%d,%d) score %f", best_target.x, best_target.y, static_cast< double >(best_highest_score));
+    THING_DBG(g, v, l, me, "choose target: best (%d,%d) score %f", best_target.x, best_target.y, (double) (best_highest_score));
     return true;
   }
 
@@ -648,8 +648,8 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     //
     // Get a valid tile.
     //
-    target.x = static_cast< int8_t >(static_cast< int >(at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
-    target.y = static_cast< int8_t >(static_cast< int >(at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.x = (int8_t) ((int) (at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.y = (int8_t) ((int) (at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
 
     if (is_oob_or_border(target)) {
       continue;
@@ -683,7 +683,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     // If we get here for a minion, make sure the minion stays close to the mob
     //
     if (mob != nullptr) {
-      if (distance(target, thing_at(g, v, l, mob)) >= static_cast< float >(thing_distance_minion_from_mob_max(g, v, l, me))) {
+      if (distance(target, thing_at(g, v, l, mob)) >= (float) (thing_distance_minion_from_mob_max(g, v, l, me))) {
         continue;
       }
     }
@@ -691,12 +691,12 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     //
     // Prefer older tiles, so the monster explores more
     //
-    int score = age_map_get(&ext->has_seen, static_cast< uint8_t >(target.x), static_cast< uint8_t >(target.y)) * 100;
+    int score = age_map_get(&ext->has_seen, (uint8_t) (target.x), (uint8_t) (target.y)) * 100;
 
     //
     // Prefer further away tiles for exploration
     //
-    score += 100 - static_cast< int >(distance(target, at));
+    score += 100 - (int) (distance(target, at));
 
     for (auto *it : thing_attack_cands_get(g, v, l, me, target)) {
       THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
@@ -1494,7 +1494,7 @@ void thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me)
   //
   (void) thing_move_remaining_incr(g, v, l, me, thing_speed(g, v, l, me));
 
-  THING_DBG(g, v, l, me, "monst tick, move_rem %d dt %f", thing_move_remaining(g, v, l, me), static_cast< double >(me->thing_dt));
+  THING_DBG(g, v, l, me, "monst tick, move_rem %d dt %f", thing_move_remaining(g, v, l, me), (double) (me->thing_dt));
   TRACE_INDENT();
 
   auto start = game_time_ms();
@@ -1661,7 +1661,7 @@ void thing_attacked_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint
     return 0;
   }
 
-  return ext->_distance_avoid_target = static_cast< int8_t >(val);
+  return ext->_distance_avoid_target = (int8_t) (val);
 }
 
 [[nodiscard]] auto thing_distance_avoid_target_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -1695,7 +1695,7 @@ void thing_attacked_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint
     return 0;
   }
 
-  if (static_cast< int >(ext->_distance_avoid_target) - val <= 0) {
+  if ((int) (ext->_distance_avoid_target) - val <= 0) {
     return ext->_distance_avoid_target = 0;
   }
   return ext->_distance_avoid_target -= val;

@@ -18,10 +18,10 @@
 HiScores::HiScores()
 {
   TRACE();
-  if (static_cast< int >(hiscores.size()) > HiScore::max) {
+  if ((int) (hiscores.size()) > HiScore::max) {
     hiscores.resize(HiScore::max);
   } else {
-    while (static_cast< int >(hiscores.size()) < HiScore::max) {
+    while ((int) (hiscores.size()) < HiScore::max) {
       hiscores.emplace_back("AAA", "", "",
                             0, // score
                             0  // levels_completed
@@ -42,7 +42,7 @@ void HiScores::add_new_hiscore(Gamep g, uint32_t score, LevelArrIdx level_num, c
 
   while (h != hiscores.end()) {
     if (score > h->score) {
-      hiscores.insert(h, HiScore(hiscore_name, reason, current_date(), static_cast< int >(score), level_num));
+      hiscores.insert(h, HiScore(hiscore_name, reason, current_date(), (int) (score), level_num));
 
       hiscores.resize(HiScore::max);
 

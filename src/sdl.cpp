@@ -405,12 +405,12 @@ void sdl_tick(Gamep g)
   if ((mx != 0) || (my != 0)) {
     ts = game_time_ms();
 
-    accel *= static_cast< float >(UI_SCROLL_JOY_SCALE);
+    accel *= (float) (UI_SCROLL_JOY_SCALE);
 
-    accel = std::min(accel, static_cast< float >(UI_SCROLL_JOY_SCALE_MAX));
+    accel = std::min(accel, (float) (UI_SCROLL_JOY_SCALE_MAX));
 
-    int x = static_cast< int >(static_cast< float >(sdl.mouse_x) + (static_cast< float >(mx) * accel));
-    int y = static_cast< int >(static_cast< float >(sdl.mouse_y) + (static_cast< float >(my) * accel));
+    int x = (int) ((float) (sdl.mouse_x) + ((float) (mx) * accel));
+    int y = (int) ((float) (sdl.mouse_y) + ((float) (my) * accel));
 
     x = std::max(x, 0);
 
@@ -420,7 +420,7 @@ void sdl_tick(Gamep g)
 
     y = std::min(y, game_window_pix_height_get(g) - 1);
 
-    if (static_cast< int >(wid_mouse_visible) != 0) {
+    if ((int) (wid_mouse_visible) != 0) {
       sdl_mouse_warp(g, x, y);
     }
   }

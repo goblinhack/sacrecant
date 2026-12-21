@@ -99,15 +99,15 @@ static void game_display_flames_tiles(int w, int h)
     for (auto y = 0; y < h; y++) {
       auto c = bg[ x ][ y ];
 
-      int r = static_cast< int >(((static_cast< float >(static_cast< int >(c.r)))) * bright);
-      int g = static_cast< int >(((static_cast< float >(static_cast< int >(c.g)))) * bright);
-      int b = static_cast< int >(((static_cast< float >(static_cast< int >(c.b)))) * bright);
+      int r = (int) ((((float) ((int) (c.r)))) * bright);
+      int g = (int) ((((float) ((int) (c.g)))) * bright);
+      int b = (int) ((((float) ((int) (c.b)))) * bright);
 
       r = std::min(r, 255);
       g = std::min(g, 255);
       b = std::min(b, 255);
 
-      color cn(static_cast< uint8_t >(r), static_cast< uint8_t >(g), static_cast< uint8_t >(b), 255);
+      color cn((uint8_t) (r), (uint8_t) (g), (uint8_t) (b), 255);
 
       //
       // Gradiated flames
@@ -177,7 +177,7 @@ static void game_display_skulls_do()
     auto tl = *at;
     auto br = spoint(at->x + OUTLINE_TILE_WIDTH, at->y + OUTLINE_TILE_WIDTH);
 
-    auto mid = (tl + br) / static_cast< short >(2);
+    auto mid = (tl + br) / (short) (2);
 
     gl_matrix_push();
     gl_matrix_translate(mid.x, mid.y, 0);
@@ -386,21 +386,21 @@ static void game_display_flames_change(int w, int h)
         auto c7 = bg[ x ][ y + 1 ];
         auto c8 = bg[ x + 1 ][ y + 1 ];
 
-        int const r = (static_cast< int >(c0.r) + static_cast< int >(c1.r) + static_cast< int >(c2.r) + static_cast< int >(c3.r)
-                       + static_cast< int >(c4.r) + static_cast< int >(c5.r) + static_cast< int >(c6.r) + static_cast< int >(c7.r)
-                       + static_cast< int >(c8.r))
+        int const r = ((int) (c0.r) + (int) (c1.r) + (int) (c2.r) + (int) (c3.r)
+                       + (int) (c4.r) + (int) (c5.r) + (int) (c6.r) + (int) (c7.r)
+                       + (int) (c8.r))
                     / 10;
-        int const g = (static_cast< int >(c0.g) + static_cast< int >(c1.g) + static_cast< int >(c2.g) + static_cast< int >(c3.g)
-                       + static_cast< int >(c4.g) + static_cast< int >(c5.g) + static_cast< int >(c6.g) + static_cast< int >(c7.g)
-                       + static_cast< int >(c8.g))
+        int const g = ((int) (c0.g) + (int) (c1.g) + (int) (c2.g) + (int) (c3.g)
+                       + (int) (c4.g) + (int) (c5.g) + (int) (c6.g) + (int) (c7.g)
+                       + (int) (c8.g))
                     / 10;
-        int const b = (static_cast< int >(c0.b) + static_cast< int >(c1.b) + static_cast< int >(c2.b) + static_cast< int >(c3.b)
-                       + static_cast< int >(c4.b) + static_cast< int >(c5.b) + static_cast< int >(c6.b) + static_cast< int >(c7.b)
-                       + static_cast< int >(c8.b))
+        int const b = ((int) (c0.b) + (int) (c1.b) + (int) (c2.b) + (int) (c3.b)
+                       + (int) (c4.b) + (int) (c5.b) + (int) (c6.b) + (int) (c7.b)
+                       + (int) (c8.b))
                     / 10;
         int const a = 255;
 
-        bg2[ x ][ y ] = color(static_cast< uint8_t >(r), static_cast< uint8_t >(g), static_cast< uint8_t >(b), a);
+        bg2[ x ][ y ] = color((uint8_t) (r), (uint8_t) (g), (uint8_t) (b), a);
       }
     }
   }
@@ -440,21 +440,21 @@ static void game_display_game_over(Gamep g)
 
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-  float       w = static_cast< float >(game_window_pix_width_get(g));
-  float const h = static_cast< float >(game_window_pix_height_get(g));
+  float       w = (float) (game_window_pix_width_get(g));
+  float const h = (float) (game_window_pix_height_get(g));
 
   auto *tile_bg = tile_find_mand("game_over_bg");
   auto *tile_fg = tile_find_mand("game_over_fg");
 
-  float const tw = static_cast< float >(tile_width(tile_bg));
-  float const th = static_cast< float >(tile_height(tile_bg));
+  float const tw = (float) (tile_width(tile_bg));
+  float const th = (float) (tile_height(tile_bg));
 
   w = (h * tw) / th;
 
   spoint tl(0, 0);
-  spoint br(static_cast< int >(w), static_cast< int >(h));
+  spoint br((int) (w), (int) (h));
 
-  auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
+  auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
   tl.x += center;
   br.x += center;
 

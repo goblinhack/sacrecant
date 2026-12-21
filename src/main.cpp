@@ -202,7 +202,7 @@ static void parse_args(int argc, char *argv[])
         //
         // Level number
         //
-        g_level_opt.level_arr_idx = static_cast< LevelArrIdx >(num - 1);
+        g_level_opt.level_arr_idx = (LevelArrIdx) (num - 1);
         g_level_opt.is_set        = true;
       }
 
@@ -311,7 +311,7 @@ static void parse_args(int argc, char *argv[])
         //
         CROAK("specify an integer for parameter, %s", argv[ i ]);
       } else if (num > 0) {
-        g_opt_test_repeat = static_cast< int >(num);
+        g_opt_test_repeat = (int) (num);
       }
 
       i++;

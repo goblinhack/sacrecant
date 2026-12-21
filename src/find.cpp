@@ -66,7 +66,7 @@ static void find_executable()
   // Look in the simplest case first.
   //
   g_exec_full_path_and_name = std::format("{}{}", curr_dir, exec_name);
-  if (static_cast< bool >(file_exists(g_exec_full_path_and_name.c_str()))) {
+  if ((bool) (file_exists(g_exec_full_path_and_name.c_str()))) {
     g_exec_dir = std::string(curr_dir);
     goto cleanup;
   }
@@ -75,7 +75,7 @@ static void find_executable()
   // Try the parent dir.
   //
   g_exec_full_path_and_name = std::format("{}{}", parent_dir, exec_name);
-  if (static_cast< bool >(file_exists(g_exec_full_path_and_name.c_str()))) {
+  if ((bool) (file_exists(g_exec_full_path_and_name.c_str()))) {
     g_exec_dir = std::string(parent_dir);
     goto cleanup;
   }
@@ -89,7 +89,7 @@ static void find_executable()
     std::string        path_element;
     while (std::getline(iss, path_element, PATHSEP_CHAR)) {
       g_exec_full_path_and_name = std::format("{}" DIR_SEP "{}", path_element, exec_name);
-      if (static_cast< bool >(file_exists(g_exec_full_path_and_name.c_str()))) {
+      if ((bool) (file_exists(g_exec_full_path_and_name.c_str()))) {
         g_exec_dir = std::format("{}" DIR_SEP, path_element);
         goto cleanup;
       }

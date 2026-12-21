@@ -25,7 +25,7 @@ void MessageCallback(GLenum /*source*/, GLenum type, GLuint id, GLenum severity,
 }
 // NOLINTEND
 
-void gl_matrix_mode(int mode) { glMatrixMode(static_cast< GLenum >(mode)); }
+void gl_matrix_mode(int mode) { glMatrixMode((GLenum) (mode)); }
 
 void gl_matrix_push() { glPushMatrix(); }
 
@@ -35,7 +35,7 @@ void gl_matrix_identity() { glLoadIdentity(); }
 
 void gl_matrix_ortho(float left, float right, float bottom, float top, float near_val, float far_val)
 {
-  glOrtho(static_cast< GLdouble >(left), static_cast< GLdouble >(right), static_cast< GLdouble >(bottom), static_cast< GLdouble >(top), static_cast< GLdouble >(near_val), static_cast< GLdouble >(far_val));
+  glOrtho((GLdouble) (left), (GLdouble) (right), (GLdouble) (bottom), (GLdouble) (top), (GLdouble) (near_val), (GLdouble) (far_val));
 }
 
 void gl_matrix_translate(float x, float y, float z) { glTranslatef(x, y, z); }
@@ -249,7 +249,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   GL_ERROR_CHECK();
 
   DBG2("DesktopOpenGL: - glGenTextures");
-  if (static_cast< bool >(*fbo_tex_id)) {
+  if ((bool) (*fbo_tex_id)) {
     DBG2("DesktopOpenGL: - glDeleteTextures");
     glDeleteTextures(1, fbo_tex_id);
     GL_ERROR_CHECK();
@@ -260,14 +260,14 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   // Delete the old framebuffer and its renderbuffer, as the GLES version does. This used to pass the
   // framebuffer id to glDeleteRenderbuffers, which deleted nothing, and leaked the old renderbuffer.
   //
-  if (static_cast< bool >(*fbo_id)) {
+  if ((bool) (*fbo_id)) {
     DBG2("DesktopOpenGL: - glDeleteFramebuffers");
     glDeleteFramebuffers_EXT(1, fbo_id);
     GL_ERROR_CHECK();
     *fbo_id = 0;
   }
 
-  if (static_cast< bool >(*render_buf_id)) {
+  if ((bool) (*render_buf_id)) {
     DBG2("DesktopOpenGL: - glDeleteRenderbuffers");
     glDeleteRenderbuffers_EXT(1, render_buf_id);
     GL_ERROR_CHECK();
@@ -332,7 +332,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
 #ifdef GLES_BUILD
   glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, tex_width, tex_height, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, nullptr);
 #else
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, static_cast< GLsizei >(tex_width), static_cast< GLsizei >(tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
 #endif
   GL_ERROR_CHECK();
   glBindTexture(GL_TEXTURE_2D, 0);
@@ -357,7 +357,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   GL_ERROR_CHECK();
 
   DBG2("DesktopOpenGL: - glRenderbufferStorage_EXT");
-  glRenderbufferStorage_EXT(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, static_cast< GLsizei >(tex_width), static_cast< GLsizei >(tex_height));
+  glRenderbufferStorage_EXT(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, (GLsizei) (tex_width), (GLsizei) (tex_height));
   GL_ERROR_CHECK();
 
   DBG2("DesktopOpenGL: - glBindRenderbuffer_EXT");
@@ -401,7 +401,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   //
   DBG2("DesktopOpenGL: - glCheckFramebufferStatus_EXT");
   auto status = glCheckFramebufferStatus_EXT(GL_FRAMEBUFFER);
-  if ((static_cast< bool >(status)) && (status != GL_FRAMEBUFFER_COMPLETE)) {
+  if (((bool) (status)) && (status != GL_FRAMEBUFFER_COMPLETE)) {
     log("DesktopOpenGL: failed to create framebuffer, error: %d/0x%x", status, status);
 
 #ifdef GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT
@@ -444,7 +444,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
     }
 #endif
   }
-  if (! static_cast< bool >(status)) {
+  if (! (bool) (status)) {
     glGetError();
   }
   GL_ERROR_CHECK();
@@ -463,21 +463,21 @@ void gl_fini_fbo_(GLuint *render_buf_id, GLuint *fbo_id, GLuint *fbo_tex_id, GLu
   GL_ERROR_CHECK();
 
   DBG2("DesktopOpenGL: - glGenTextures");
-  if (static_cast< bool >(*fbo_tex_id)) {
+  if ((bool) (*fbo_tex_id)) {
     DBG2("DesktopOpenGL: - glDeleteTextures");
     glDeleteTextures(1, fbo_tex_id);
     GL_ERROR_CHECK();
     *fbo_tex_id = 0;
   }
 
-  if (static_cast< bool >(*fbo_id)) {
+  if ((bool) (*fbo_id)) {
     DBG2("GLES: - glDeleteFramebuffers");
     glDeleteFramebuffers_EXT(1, fbo_id);
     GL_ERROR_CHECK();
     *fbo_id = 0;
   }
 
-  if (static_cast< bool >(*render_buf_id)) {
+  if ((bool) (*render_buf_id)) {
     DBG2("GLES: - glDeleteRenderbuffers");
     glDeleteRenderbuffers_EXT(1, render_buf_id);
     GL_ERROR_CHECK();
@@ -559,30 +559,30 @@ void blit_flush()
 
   nvertices = (reinterpret_cast< char * >(bufp) - reinterpret_cast< char * >(gl_array_buf)) / NUMBER_BYTES_PER_VERTEX_2D;
 
-  glBindTexture(GL_TEXTURE_2D, static_cast< GLuint >(buf_tex));
+  glBindTexture(GL_TEXTURE_2D, (GLuint) (buf_tex));
 
   glTexCoordPointer(NUMBER_DIMENSIONS_PER_COORD_2D, // (u,v)
-                    GL_FLOAT, static_cast< GLsizei >(NUMBER_BYTES_PER_VERTEX_2D), gl_array_buf);
+                    GL_FLOAT, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D), gl_array_buf);
 
   glVertexPointer(NUMBER_DIMENSIONS_PER_COORD_2D, // (x,y)
-                  GL_SHORT, static_cast< GLsizei >(NUMBER_BYTES_PER_VERTEX_2D),
+                  GL_SHORT, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D),
                   (reinterpret_cast< char * >(gl_array_buf))
-                      + (static_cast< ptrdiff_t >(SIZEOF(GLfloat) * // skip (u,v)
+                      + ((ptrdiff_t) (SIZEOF(GLfloat) * // skip (u,v)
                                                   NUMBER_DIMENSIONS_PER_COORD_2D)));
 
   glColorPointer(NUMBER_COMPONENTS_PER_COLOR, // (r,g,b,a)
-                 GL_UNSIGNED_BYTE, static_cast< GLsizei >(NUMBER_BYTES_PER_VERTEX_2D),
+                 GL_UNSIGNED_BYTE, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D),
                  (reinterpret_cast< char * >(gl_array_buf))
-                     + (static_cast< ptrdiff_t >(SIZEOF(GLshort) * // skip (x,y)
+                     + ((ptrdiff_t) (SIZEOF(GLshort) * // skip (x,y)
                                                  NUMBER_DIMENSIONS_PER_COORD_2D))
-                     + (static_cast< ptrdiff_t >(SIZEOF(GLfloat) * // skip (u,v)
+                     + ((ptrdiff_t) (SIZEOF(GLfloat) * // skip (u,v)
                                                  NUMBER_DIMENSIONS_PER_COORD_2D)));
 
 #ifdef DEBUG_BUILD
   GL_ERROR_CHECK();
 #endif
 
-  glDrawArrays(GL_TRIANGLE_STRIP, 0, static_cast< GLsizei >(nvertices));
+  glDrawArrays(GL_TRIANGLE_STRIP, 0, (GLsizei) (nvertices));
   glBindTexture(GL_TEXTURE_2D, 0);
 
   glDisableClientState(GL_TEXTURE_COORD_ARRAY);
@@ -611,11 +611,11 @@ void blit_flush_colored_triangle_fan(float *b, const float *e)
   glColorPointer(NUMBER_COMPONENTS_PER_COLOR, // (r,g,b,a)
                  GL_UNSIGNED_BYTE, stride,
                  (reinterpret_cast< char * >(b))
-                     + (static_cast< ptrdiff_t >(SIZEOF(GLshort) * // skip (x,y)
+                     + ((ptrdiff_t) (SIZEOF(GLshort) * // skip (x,y)
                                                  NUMBER_DIMENSIONS_PER_COORD_2D)));
 
   GL_ERROR_CHECK();
-  glDrawArrays(GL_TRIANGLE_FAN, 0, static_cast< GLsizei >(nvertices));
+  glDrawArrays(GL_TRIANGLE_FAN, 0, (GLsizei) (nvertices));
 
   glDisableClientState(GL_VERTEX_ARRAY);
   glDisableClientState(GL_COLOR_ARRAY);
@@ -639,7 +639,7 @@ void blit_flush_triangle_fan(float *b, const float *e)
                   GL_SHORT, stride, b);
 
   GL_ERROR_CHECK();
-  glDrawArrays(GL_TRIANGLE_FAN, 0, static_cast< GLsizei >(nvertices));
+  glDrawArrays(GL_TRIANGLE_FAN, 0, (GLsizei) (nvertices));
 
   glDisableClientState(GL_VERTEX_ARRAY);
 

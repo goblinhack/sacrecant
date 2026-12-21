@@ -89,45 +89,45 @@ static void wid_intro2_display(Gamep g)
 
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    float       w = static_cast< float >(game_window_pix_width_get(g));
-    float const h = static_cast< float >(game_window_pix_height_get(g));
+    float       w = (float) (game_window_pix_width_get(g));
+    float const h = (float) (game_window_pix_height_get(g));
 
     auto       *tile             = tile_find_mand("intro2");
-    float const tw               = static_cast< float >(tile_width(tile));
-    float const th               = static_cast< float >(tile_height(tile));
+    float const tw               = (float) (tile_width(tile));
+    float const th               = (float) (tile_height(tile));
     const auto  th_single_screen = 384;
 
     w = ceilf((h * tw) / th_single_screen);
 
     spoint tl(0, 0);
-    spoint br(static_cast< int >(w), static_cast< int >((th / th_single_screen) * h));
+    spoint br((int) (w), (int) ((th / th_single_screen) * h));
 
-    auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
+    auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
     tl.x += center;
     br.x += center;
 
     if (wid_intro2_anim_vert_scroll_start == 0U) {
-      wid_intro2_anim_vert_scroll_start = static_cast< uint32_t >(game_time_ms());
+      wid_intro2_anim_vert_scroll_start = (uint32_t) (game_time_ms());
     }
 
     if (wid_intro2_anim_vert_scroll_ticker == 0U) {
-      wid_intro2_anim_vert_scroll_ticker = static_cast< uint32_t >(game_time_ms());
+      wid_intro2_anim_vert_scroll_ticker = (uint32_t) (game_time_ms());
     }
 
     //
     // Small delay before scrolling
     //
-    if (game_time_have_x_hundredths_passed_since(200, static_cast< ts_t >(wid_intro2_anim_vert_scroll_start))) {
-      if (game_time_have_x_hundredths_passed_since(2, static_cast< ts_t >(wid_intro2_anim_vert_scroll_ticker))) {
+    if (game_time_have_x_hundredths_passed_since(200, (ts_t) (wid_intro2_anim_vert_scroll_start))) {
+      if (game_time_have_x_hundredths_passed_since(2, (ts_t) (wid_intro2_anim_vert_scroll_ticker))) {
         wid_intro2_anim_vert_scroll_offset += 2;
-        wid_intro2_anim_vert_scroll_ticker = static_cast< uint32_t >(game_time_ms());
+        wid_intro2_anim_vert_scroll_ticker = (uint32_t) (game_time_ms());
       }
     }
 
     tl.y -= wid_intro2_anim_vert_scroll_offset;
     br.y -= wid_intro2_anim_vert_scroll_offset;
 
-    if (static_cast< float >(wid_intro2_anim_vert_scroll_offset) > h * 3) {
+    if ((float) (wid_intro2_anim_vert_scroll_offset) > h * 3) {
       wid_intro2_anim_vert_scroll_offset = 0;
       wid_intro2_anim_vert_scroll_ticker = 0;
       wid_intro2_anim_vert_scroll_start  = 0;
@@ -143,19 +143,19 @@ static void wid_intro2_display(Gamep g)
 
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    float       w = static_cast< float >(game_window_pix_width_get(g));
-    float const h = static_cast< float >(game_window_pix_height_get(g));
+    float       w = (float) (game_window_pix_width_get(g));
+    float const h = (float) (game_window_pix_height_get(g));
 
     auto       *tile = tile_find_mand("intro3");
-    float const tw   = static_cast< float >(tile_width(tile));
-    float const th   = static_cast< float >(tile_height(tile));
+    float const tw   = (float) (tile_width(tile));
+    float const th   = (float) (tile_height(tile));
 
     w = (h * tw) / th;
 
     spoint tl(0, 0);
-    spoint br(static_cast< int >(w), static_cast< int >(h));
+    spoint br((int) (w), (int) (h));
 
-    auto center = static_cast< int >((static_cast< float >(game_window_pix_width_get(g)) - w) / 2);
+    auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
     tl.x += center;
     br.x += center;
 

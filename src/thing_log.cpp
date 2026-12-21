@@ -26,15 +26,15 @@ static void thing_log_(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, 
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
   if (l != nullptr) {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "[%-70s]: %*s", to_string(g, v, l, t).c_str(), g_callframes_indent, "");
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "[%-70s]: %*s", to_string(g, v, l, t).c_str(), g_callframes_indent, "");
   } else {
-    snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "[%-70s]: %*s", to_string(g, v, t).c_str(), g_callframes_indent, "");
+    snprintf(buf + len, (size_t) (MAXLOGSTR - len), "[%-70s]: %*s", to_string(g, v, t).c_str(), g_callframes_indent, "");
   }
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
 
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 }
@@ -65,11 +65,11 @@ static void thing_log_(Gamep g, Levelsp v, Thingp t, const char *fmt, va_list ar
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "[%-70s]: %*s", to_string(g, v, t).c_str(), g_callframes_indent, "");
-  len = static_cast< int >(strlen(buf));
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "[%-70s]: %*s", to_string(g, v, t).c_str(), g_callframes_indent, "");
+  len = (int) (strlen(buf));
 
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 }
@@ -112,10 +112,10 @@ static void thing_warn_(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt,
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
   wid_console_log(buf);
@@ -141,10 +141,10 @@ static void thing_con_(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, 
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
   putf(MY_STDOUT, buf);
 
   if (! g_opt_tests) {
@@ -171,9 +171,9 @@ static void thing_err_(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, 
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   ERR("%s", buf);
 }
@@ -194,9 +194,9 @@ static void thing_err_(Gamep g, Levelsp v, Thingp t, const char *fmt, va_list ar
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, t).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, t).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   ERR("%s", buf);
 }
@@ -217,9 +217,9 @@ static void thing_croak_(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   CROAK("%s", buf);
 }
@@ -243,10 +243,10 @@ static void thing_topcon_(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fm
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 
@@ -279,10 +279,10 @@ static void thing_botcon_(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fm
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l, t).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   wid_botcon_log(buf);
 }

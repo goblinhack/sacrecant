@@ -72,8 +72,8 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
 
   auto pix_at = thing_pix_at(target) + spoint(TILE_WIDTH / 2, TILE_HEIGHT / 2);
 
-  float const x = (static_cast< float >((pix_at.x * zoom) - v->pixel_map_at.x)) / static_cast< float >(w);
-  float const y = (static_cast< float >((pix_at.y * zoom) - v->pixel_map_at.y)) / static_cast< float >(h);
+  float const x = ((float) ((pix_at.x * zoom) - v->pixel_map_at.x)) / (float) (w);
+  float const y = ((float) ((pix_at.y * zoom) - v->pixel_map_at.y)) / (float) (h);
 
   if (v->scroll_speed == 0U) {
     v->scroll_speed = MAP_SCROLL_SPEED;
@@ -173,48 +173,48 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
   const int max_pixel_scroll_outer_fast = max_pixel_scroll_outer * 2;
 
   if (compiler_unused) {
-    topcon("%f..%f..%f..%f", static_cast< double >(scroll_outer), static_cast< double >(scroll_inner), 1.0 - static_cast< double >(scroll_inner), 1.0 - static_cast< double >(scroll_outer));
+    topcon("%f..%f..%f..%f", (double) (scroll_outer), (double) (scroll_inner), 1.0 - (double) (scroll_inner), 1.0 - (double) (scroll_outer));
   }
-  if (static_cast< double >(x) > 1.0 - static_cast< double >(scroll_outer)) {
-    dx = static_cast< int >((static_cast< double >(x) - (1.0 - static_cast< double >(scroll_outer))) * v->scroll_speed * 2);
+  if ((double) (x) > 1.0 - (double) (scroll_outer)) {
+    dx = (int) (((double) (x) - (1.0 - (double) (scroll_outer))) * v->scroll_speed * 2);
     dx = std::min(dx, max_pixel_scroll_outer_fast);
     dx = std::max(dx, max_pixel_scroll_inner * 2);
     v->pixel_map_at.x += dx;
-  } else if (static_cast< double >(x) > 1.0 - static_cast< double >(scroll_inner)) {
-    dx = static_cast< int >((static_cast< double >(x) - (1.0 - static_cast< double >(scroll_inner))) * v->scroll_speed);
+  } else if ((double) (x) > 1.0 - (double) (scroll_inner)) {
+    dx = (int) (((double) (x) - (1.0 - (double) (scroll_inner))) * v->scroll_speed);
     dx = std::min(dx, max_pixel_scroll_inner);
     v->pixel_map_at.x += dx;
   }
 
   if (x < scroll_outer) {
-    dx = static_cast< int >((scroll_outer - x) * static_cast< float >(v->scroll_speed) * 2);
+    dx = (int) ((scroll_outer - x) * (float) (v->scroll_speed) * 2);
     dx = std::min(dx, max_pixel_scroll_outer_fast);
     dx = std::max(dx, max_pixel_scroll_inner * 2);
     v->pixel_map_at.x -= dx;
   } else if (x < scroll_inner) {
-    dx = static_cast< int >((scroll_inner - x) * static_cast< float >(v->scroll_speed));
+    dx = (int) ((scroll_inner - x) * (float) (v->scroll_speed));
     dx = std::min(dx, max_pixel_scroll_inner);
     v->pixel_map_at.x -= dx;
   }
 
-  if (static_cast< double >(y) > 1.0 - static_cast< double >(scroll_outer)) {
-    dy = static_cast< int >((static_cast< double >(y) - (1.0 - static_cast< double >(scroll_outer))) * v->scroll_speed * 2);
+  if ((double) (y) > 1.0 - (double) (scroll_outer)) {
+    dy = (int) (((double) (y) - (1.0 - (double) (scroll_outer))) * v->scroll_speed * 2);
     dy = std::min(dy, max_pixel_scroll_outer_fast);
     dy = std::max(dy, max_pixel_scroll_inner * 2);
     v->pixel_map_at.y += dy;
-  } else if (static_cast< double >(y) > 1.0 - static_cast< double >(scroll_inner)) {
-    dy = static_cast< int >((static_cast< double >(y) - (1.0 - static_cast< double >(scroll_inner))) * v->scroll_speed);
+  } else if ((double) (y) > 1.0 - (double) (scroll_inner)) {
+    dy = (int) (((double) (y) - (1.0 - (double) (scroll_inner))) * v->scroll_speed);
     dy = std::min(dy, max_pixel_scroll_inner);
     v->pixel_map_at.y += dy;
   }
 
   if (y < scroll_outer) {
-    dy = static_cast< int >((scroll_outer - y) * static_cast< float >(v->scroll_speed) * 2);
+    dy = (int) ((scroll_outer - y) * (float) (v->scroll_speed) * 2);
     dy = std::min(dy, max_pixel_scroll_outer_fast);
     dy = std::max(dy, max_pixel_scroll_inner * 2);
     v->pixel_map_at.y -= dy;
   } else if (y < scroll_inner) {
-    dy = static_cast< int >((scroll_inner - y) * static_cast< float >(v->scroll_speed));
+    dy = (int) ((scroll_inner - y) * (float) (v->scroll_speed));
     dy = std::min(dy, max_pixel_scroll_inner);
     v->pixel_map_at.y -= dy;
   }
@@ -246,13 +246,13 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
 
   if (v->pixel_map_at == pixel_map_at_last) {
     if (v->requested_forced_auto_scroll != 0U) {
-      if (game_time_have_x_tenths_passed_since(5, static_cast< ts_t >(v->requested_forced_auto_scroll))) {
+      if (game_time_have_x_tenths_passed_since(5, (ts_t) (v->requested_forced_auto_scroll))) {
         v->requested_forced_auto_scroll = 0;
         v->scroll_speed                 = MAP_SCROLL_SPEED;
       }
     }
   } else if (v->requested_forced_auto_scroll != 0U) {
-    if (game_time_have_x_secs_passed_since(1, static_cast< ts_t >(v->requested_forced_auto_scroll))) {
+    if (game_time_have_x_secs_passed_since(1, (ts_t) (v->requested_forced_auto_scroll))) {
       v->requested_forced_auto_scroll = 0;
       v->scroll_speed                 = MAP_SCROLL_SPEED;
     }
@@ -284,7 +284,7 @@ void level_forced_auto_scroll(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
-  v->requested_forced_auto_scroll = static_cast< uint32_t >(user_visible_time_ms());
+  v->requested_forced_auto_scroll = (uint32_t) (user_visible_time_ms());
 
   level_bounds_set(g, v, l);
 }

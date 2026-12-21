@@ -321,7 +321,7 @@ void level_cursor_describe(Gamep g, Levelsp v, Levelp l)
 
   botcon_newline();
 
-  if ((static_cast< int >(all_things_description.empty())) != 0) {
+  if (((int) (all_things_description.empty())) != 0) {
     if (compiler_unused) {
       botcon("Nothing here.");
     }
@@ -329,7 +329,7 @@ void level_cursor_describe(Gamep g, Levelsp v, Levelp l)
     return;
   }
 
-  if (static_cast< int >(all_things_description.size()) > UI_BOTCON_WIDTH - 1) {
+  if ((int) (all_things_description.size()) > UI_BOTCON_WIDTH - 1) {
     botcon("Multiple items here.");
     return;
   }

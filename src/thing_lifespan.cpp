@@ -25,7 +25,7 @@
     no_thing_pointer();
     return 0;
   }
-  return me->_lifespan = static_cast< int16_t >(val);
+  return me->_lifespan = (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_lifespan_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -47,7 +47,7 @@
     no_thing_pointer();
     return 0;
   }
-  if (static_cast< int >(me->_lifespan) - val <= 0) {
+  if ((int) (me->_lifespan) - val <= 0) {
     return me->_lifespan = 0;
   }
   return me->_lifespan -= val;
@@ -72,7 +72,7 @@
     no_thing_pointer();
     return 0;
   }
-  return me->_lifespan_initial = static_cast< int16_t >(val);
+  return me->_lifespan_initial = (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_lifespan_initial_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -94,7 +94,7 @@
     no_thing_pointer();
     return 0;
   }
-  if (static_cast< int >(me->_lifespan_initial) - val <= 0) {
+  if ((int) (me->_lifespan_initial) - val <= 0) {
     return me->_lifespan_initial = 0;
   }
   return me->_lifespan_initial -= val;

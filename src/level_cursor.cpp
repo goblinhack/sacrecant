@@ -365,7 +365,7 @@ static auto level_cursor_path_draw_line_attempt(Gamep g, Levelsp v, Levelp l, Th
     return empty;
   }
 
-  IF_DEBUG3 { log("path size %d", static_cast< int >(path_size)); }
+  IF_DEBUG3 { log("path size %d", (int) (path_size)); }
 
   //
   // If we could not reach the target, then the path will just plot the distance from the start, which is not what
@@ -376,7 +376,7 @@ static auto level_cursor_path_draw_line_attempt(Gamep g, Levelsp v, Levelp l, Th
     return empty;
   }
 
-  IF_DEBUG3 { log("attempt %d len %d", attempt, static_cast< int >(p.size())); }
+  IF_DEBUG3 { log("attempt %d len %d", attempt, (int) (p.size())); }
 
   return p;
 }
@@ -446,7 +446,7 @@ auto level_cursor_path_draw_line(Gamep g, Levelsp v, Levelp l, const bpoint &sta
   {
     auto idx = 0;
     for (const auto &pc : paths) {
-      thing_log(g, v, l, player, "path[%d]: cost:%d len:%d", idx++, pc.cost, static_cast< int >(pc.path.size()));
+      thing_log(g, v, l, player, "path[%d]: cost:%d len:%d", idx++, pc.cost, (int) (pc.path.size()));
     }
   }
 
@@ -559,7 +559,7 @@ auto level_cursor_copy_path_to_player(Gamep g, Levelsp v, Levelp l, std::vector<
   }
 
   if (thing_move_path_identical(g, v, l, player, move_path)) {
-    THING_DBG(g, v, l, player, "identical move path, do not apply size: %d", static_cast< int >(move_path.size()));
+    THING_DBG(g, v, l, player, "identical move path, do not apply size: %d", (int) (move_path.size()));
     return false;
   }
 
@@ -568,7 +568,7 @@ auto level_cursor_copy_path_to_player(Gamep g, Levelsp v, Levelp l, std::vector<
   //
   IF_DEBUG2
   { //
-    THING_DBG(g, v, l, player, "apply cursor path size: %d", static_cast< int >(move_path.size()));
+    THING_DBG(g, v, l, player, "apply cursor path size: %d", (int) (move_path.size()));
   }
 
   if (thing_move_path_apply(g, v, l, player, move_path)) {
@@ -621,7 +621,7 @@ static void level_cursor_path_create(Gamep g, Levelsp v, Levelp l)
 
   IF_DEBUG2
   { //
-    THING_DBG(g, v, l, player, "cursor path size: %d", static_cast< int >(cursor_path.size()));
+    THING_DBG(g, v, l, player, "cursor path size: %d", (int) (cursor_path.size()));
   }
 
   for (auto p : cursor_path) {
@@ -695,4 +695,4 @@ auto level_cursor_path_identical(Gamep g, Levelsp v, Levelp l, Thingp player) ->
   return thing_move_path_identical(g, v, l, player, cursor_path);
 }
 
-[[nodiscard]] auto level_cursor_path_size(Gamep g) -> int { return static_cast< int >(cursor_path.size()); }
+[[nodiscard]] auto level_cursor_path_size(Gamep g) -> int { return (int) (cursor_path.size()); }

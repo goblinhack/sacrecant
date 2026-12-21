@@ -124,8 +124,8 @@ void gl_enter_2d_mode(Gamep g)
   }
 
   gl_matrix_ortho(0,                                                // left
-                  static_cast< float >(game_map_fbo_width_get(g)),  // right
-                  static_cast< float >(game_map_fbo_height_get(g)), // bottom
+                  (float) (game_map_fbo_width_get(g)),  // right
+                  (float) (game_map_fbo_height_get(g)), // bottom
                   0,                                                // top
                   -1200.0F, 1200.0F);
   GL_ERROR_CHECK();
@@ -175,8 +175,8 @@ void gl_enter_2d_mode(Gamep g, int w, int h)
   // 2D projection
   //
   gl_matrix_ortho(0,                       // left
-                  static_cast< float >(w), // right
-                  static_cast< float >(h), // bottom
+                  (float) (w), // right
+                  (float) (h), // bottom
                   0,                       // top
                   -1200.0F, 1200.0F);
   GL_ERROR_CHECK();
@@ -232,21 +232,21 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   GL_ERROR_CHECK();
 
   DBG2("GLES: - glGenTextures");
-  if (static_cast< bool >(*fbo_tex_id)) {
+  if ((bool) (*fbo_tex_id)) {
     DBG2("GLES: - glDeleteTextures");
     glDeleteTextures(1, fbo_tex_id);
     GL_ERROR_CHECK();
     *fbo_tex_id = 0;
   }
 
-  if (static_cast< bool >(*fbo_id)) {
+  if ((bool) (*fbo_id)) {
     DBG2("GLES: - glDeleteFramebuffers");
     glDeleteFramebuffers(1, fbo_id);
     GL_ERROR_CHECK();
     *fbo_id = 0;
   }
 
-  if (static_cast< bool >(*render_buf_id)) {
+  if ((bool) (*render_buf_id)) {
     DBG2("GLES: - glDeleteRenderbuffers");
     glDeleteRenderbuffers(1, render_buf_id);
     GL_ERROR_CHECK();
@@ -308,7 +308,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
 
   DBG2("GLES: - glTexImage2D");
 
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, static_cast< GLsizei >(tex_width), static_cast< GLsizei >(tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
                nullptr);
   GL_ERROR_CHECK();
   glBindTexture(GL_TEXTURE_2D, 0);
@@ -326,7 +326,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   GL_ERROR_CHECK();
 
   DBG2("GLES: - glRenderbufferStorage");
-  glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, static_cast< GLsizei >(tex_width), static_cast< GLsizei >(tex_height));
+  glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, (GLsizei) (tex_width), (GLsizei) (tex_height));
   GL_ERROR_CHECK();
 
   DBG2("GLES: - glBindRenderbuffer");
@@ -370,7 +370,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   //
   DBG2("GLES: - glCheckFramebufferStatus");
   auto status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
-  if ((static_cast< bool >(status)) && (status != GL_FRAMEBUFFER_COMPLETE)) {
+  if (((bool) (status)) && (status != GL_FRAMEBUFFER_COMPLETE)) {
     log("GLES: failed to create framebuffer, error: %d/0x%x", status, status);
 
 #ifdef GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT
@@ -413,7 +413,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
     }
 #endif
   }
-  if (! static_cast< bool >(status)) {
+  if (! (bool) (status)) {
     glGetError();
   }
   GL_ERROR_CHECK();
@@ -432,21 +432,21 @@ void gl_fini_fbo_(GLuint *render_buf_id, GLuint *fbo_id, GLuint *fbo_tex_id, GLu
   GL_ERROR_CHECK();
 
   DBG2("GLES: - glGenTextures");
-  if (static_cast< bool >(*fbo_tex_id)) {
+  if ((bool) (*fbo_tex_id)) {
     DBG2("GLES: - glDeleteTextures");
     glDeleteTextures(1, fbo_tex_id);
     GL_ERROR_CHECK();
     *fbo_tex_id = 0;
   }
 
-  if (static_cast< bool >(*fbo_id)) {
+  if ((bool) (*fbo_id)) {
     DBG2("GLES: - glDeleteFramebuffers");
     glDeleteFramebuffers(1, fbo_id);
     GL_ERROR_CHECK();
     *fbo_id = 0;
   }
 
-  if (static_cast< bool >(*render_buf_id)) {
+  if ((bool) (*render_buf_id)) {
     DBG2("GLES: - glDeleteRenderbuffers");
     glDeleteRenderbuffers(1, render_buf_id);
     GL_ERROR_CHECK();
@@ -736,7 +736,7 @@ void gl_shader_init()
   glGetProgramiv(gl_program, GL_LINK_STATUS, &ok);
   if (ok == 0) {
     std::array< char, 1024 > info {};
-    glGetProgramInfoLog(gl_program, static_cast< GLsizei >(info.size()), nullptr, info.data());
+    glGetProgramInfoLog(gl_program, (GLsizei) (info.size()), nullptr, info.data());
     CROAK("GLES: shader link failed: %s", info.data());
   }
 
@@ -825,8 +825,8 @@ static void gl_draw(GLenum mode, int layout, const void *data, GLsizei stride, G
 
   if (! gl_uniforms_valid || (gl_current_color != gl_uniform_color)) {
     constexpr float inv255 = 1.0F / 255.0F;
-    glUniform4f(gl_loc_color, static_cast< float >(gl_current_color[ 0 ]) * inv255, static_cast< float >(gl_current_color[ 1 ]) * inv255,
-                static_cast< float >(gl_current_color[ 2 ]) * inv255, static_cast< float >(gl_current_color[ 3 ]) * inv255);
+    glUniform4f(gl_loc_color, (float) (gl_current_color[ 0 ]) * inv255, (float) (gl_current_color[ 1 ]) * inv255,
+                (float) (gl_current_color[ 2 ]) * inv255, (float) (gl_current_color[ 3 ]) * inv255);
     gl_uniform_color = gl_current_color;
   }
 
@@ -854,7 +854,7 @@ static void gl_draw(GLenum mode, int layout, const void *data, GLsizei stride, G
   glBindVertexArray(gl_vaos[ layout ]);
   glBindBuffer(GL_ARRAY_BUFFER, gl_vbo);
 
-  auto const bytes = static_cast< GLsizeiptr >(stride) * nvertices;
+  auto const bytes = (GLsizeiptr) (stride) * nvertices;
   if (bytes > gl_vbo_capacity) {
     gl_vbo_capacity = 1 << 20; // 1 Mb minimum
     while (gl_vbo_capacity < bytes) {
@@ -920,10 +920,10 @@ void blit_flush()
   }
 
   auto const nvertices
-      = static_cast< GLsizei >((reinterpret_cast< char * >(bufp) - reinterpret_cast< char * >(gl_array_buf)) / NUMBER_BYTES_PER_VERTEX_2D);
+      = (GLsizei) ((reinterpret_cast< char * >(bufp) - reinterpret_cast< char * >(gl_array_buf)) / NUMBER_BYTES_PER_VERTEX_2D);
 
-  gl_draw(GL_TRIANGLE_STRIP, VERTEX_UV_XY_RGBA, gl_array_buf, static_cast< GLsizei >(NUMBER_BYTES_PER_VERTEX_2D), nvertices,
-          static_cast< GLuint >(buf_tex));
+  gl_draw(GL_TRIANGLE_STRIP, VERTEX_UV_XY_RGBA, gl_array_buf, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D), nvertices,
+          (GLuint) (buf_tex));
 
   blit_init();
 }
@@ -934,7 +934,7 @@ void blit_flush_colored_triangle_fan(float *b, const float *e)
 
   static const GLsizei stride = (SIZEOF(GLshort) * NUMBER_DIMENSIONS_PER_COORD_2D) + (SIZEOF(GLubyte) * NUMBER_COMPONENTS_PER_COLOR);
 
-  auto const nvertices = static_cast< GLsizei >((reinterpret_cast< const char * >(e) - reinterpret_cast< char * >(b)) / stride);
+  auto const nvertices = (GLsizei) ((reinterpret_cast< const char * >(e) - reinterpret_cast< char * >(b)) / stride);
 
   gl_draw(GL_TRIANGLE_FAN, VERTEX_XY_RGBA, b, stride, nvertices, 0);
 
@@ -947,7 +947,7 @@ void blit_flush_triangle_fan(float *b, const float *e)
 
   static const GLsizei stride = SIZEOF(GLshort) * NUMBER_DIMENSIONS_PER_COORD_2D;
 
-  auto const nvertices = static_cast< GLsizei >((reinterpret_cast< const char * >(e) - reinterpret_cast< char * >(b)) / stride);
+  auto const nvertices = (GLsizei) ((reinterpret_cast< const char * >(e) - reinterpret_cast< char * >(b)) / stride);
 
   gl_draw(GL_TRIANGLE_FAN, VERTEX_XY, b, stride, nvertices, 0);
 

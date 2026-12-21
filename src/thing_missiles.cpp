@@ -28,12 +28,12 @@
   }
 
   const int   player_speed = thing_speed(g, v, l, player);
-  const float t_speed      = static_cast< float >(thing_speed(g, v, l, me));
+  const float t_speed      = (float) (thing_speed(g, v, l, me));
 
   float tile_speed = {};
 
   if (player_speed > 0) {
-    tile_speed = (t_speed / static_cast< float >(player_speed));
+    tile_speed = (t_speed / (float) (player_speed));
   } else {
     tile_speed = t_speed;
   }
@@ -223,7 +223,7 @@
       return 0;
     }
 
-    if (! static_cast< bool >(missile_ext->fired_by_id)) {
+    if (! (bool) (missile_ext->fired_by_id)) {
       thing_err(g, v, l, me, "found detached missile: %s", to_string(g, v, l, missile).c_str());
       return false;
     }
@@ -381,7 +381,7 @@ void thing_dump_missiles(Gamep g, Levelsp v, Levelp l, Thingp me)
     val = THING_MISSILE_MAX;
   }
 
-  return ext->_missile_count_max = static_cast< uint8_t >(val);
+  return ext->_missile_count_max = (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_missile_count_max_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -419,7 +419,7 @@ void thing_dump_missiles(Gamep g, Levelsp v, Levelp l, Thingp me)
     return 0;
   }
 
-  if (static_cast< int >(ext->_missile_count_max) - val <= 0) {
+  if ((int) (ext->_missile_count_max) - val <= 0) {
     return ext->_missile_count_max = 0;
   }
   return ext->_missile_count_max -= val;

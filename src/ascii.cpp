@@ -126,8 +126,8 @@ void ascii_set_scissors(spoint tl, spoint br)
 
 void pixel_to_ascii(Gamep g, int *x, int *y)
 {
-  float mx = static_cast< float >(*x);
-  float my = static_cast< float >(*y);
+  float mx = (float) (*x);
+  float my = (float) (*y);
 
   auto w = game_ascii_pix_width_get(g);
   auto h = game_ascii_pix_height_get(g);
@@ -138,15 +138,15 @@ void pixel_to_ascii(Gamep g, int *x, int *y)
     return;
   }
 
-  mx /= static_cast< float >(w);
-  my /= static_cast< float >(h);
+  mx /= (float) (w);
+  my /= (float) (h);
 
-  mx = std::min< float >(mx, static_cast< float >(TERM_WIDTH - 1));
+  mx = std::min< float >(mx, (float) (TERM_WIDTH - 1));
 
-  my = std::min< float >(my, static_cast< float >(TERM_HEIGHT - 1));
+  my = std::min< float >(my, (float) (TERM_HEIGHT - 1));
 
-  *x = static_cast< int >(mx);
-  *y = static_cast< int >(my);
+  *x = (int) (mx);
+  *y = (int) (my);
 
   // topcon("%d,%d", *x, *y);
 }
@@ -183,16 +183,16 @@ void ascii_clip_rect(int *x0, int *y0, int *x1, int *y1)
   *y1 = std::min(*y1, TERM_HEIGHT);
 
   if (scissors_enabled) {
-    *x0 = std::max(*x0, static_cast< int >(scissors_tl.x));
-    *y0 = std::max(*y0, static_cast< int >(scissors_tl.y));
-    *x1 = std::min(*x1, static_cast< int >(scissors_br.x) + 1); // the scissors are inclusive
-    *y1 = std::min(*y1, static_cast< int >(scissors_br.y) + 1);
+    *x0 = std::max(*x0, (int) (scissors_tl.x));
+    *y0 = std::max(*y0, (int) (scissors_tl.y));
+    *x1 = std::min(*x1, (int) (scissors_br.x) + 1); // the scissors are inclusive
+    *y1 = std::min(*y1, (int) (scissors_br.y) + 1);
   }
 }
 
 [[nodiscard]] auto ascii_is_empty(int x, int y) -> bool
 {
-  AsciiCell const *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  AsciiCell const *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   for (auto depth = 0; depth < TILE_LAYER_ENUM_MAX; depth++) {
     if (cell->tile[ depth ] != nullptr) {
@@ -211,7 +211,7 @@ void ascii_set(int depth, int x, int y, color col)
     return;
   }
 
-  AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   cell->color_tl[ depth ] = col;
   cell->color_tr[ depth ] = col;
@@ -229,7 +229,7 @@ void ascii_set_context(int x, int y, void *context)
     return;
   }
 
-  AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   cell->context = context;
 }
@@ -240,7 +240,7 @@ void ascii_set_context(int x, int y, void *context)
     return nullptr;
   }
 
-  AsciiCell const *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  AsciiCell const *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   return cell->context;
 }
@@ -251,7 +251,7 @@ void ascii_set(int depth, int x, int y, const Texp tex, float tx, float ty, floa
     return;
   }
 
-  AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   cell->ch[ depth ]  = 0;
   cell->tex[ depth ] = tex;
@@ -267,7 +267,7 @@ void ascii_set(int depth, int x, int y, const Tilep tile)
     return;
   }
 
-  AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   cell->ch[ depth ]   = 0;
   cell->tile[ depth ] = tile;
@@ -283,7 +283,7 @@ void ascii_set(int depth, int x, int y, const Tilep tile, char ch)
     return;
   }
 
-  AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   cell->ch[ depth ]   = ch;
   cell->tile[ depth ] = tile;
@@ -299,7 +299,7 @@ void ascii_set(int depth, int x, int y, const Tilep tile, float tx, float ty, fl
     return;
   }
 
-  AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   cell->ch[ depth ]   = 0;
   cell->tile[ depth ] = tile;
@@ -317,8 +317,8 @@ void ascii_putf_internal2(int x, int y, color fg, color bg, const std::string &t
   int   bg_set = 0;
 
   if (compiler_unused) {
-    std::println("ascii_putf_internal2 [{}]/{} scissors x {} y {} scissors {} {} {} {} {:d}", text, static_cast< int >(text.size()), x, y,
-                 scissors_tl.x, scissors_tl.y, scissors_br.x, scissors_br.y, static_cast< int >(scissors_enabled));
+    std::println("ascii_putf_internal2 [{}]/{} scissors x {} y {} scissors {} {} {} {} {:d}", text, (int) (text.size()), x, y,
+                 scissors_tl.x, scissors_tl.y, scissors_br.x, scissors_br.y, (int) (scissors_enabled));
   }
 
   //
@@ -406,30 +406,30 @@ void ascii_putf_internal2(int x, int y, color fg, color bg, const std::string &t
     //
     // Use a special char to represent the cursor. A bit of a hack.
     //
-    auto is_cursor = (ch == static_cast< char >(FONT_CHAR_CURSOR));
+    auto is_cursor = (ch == (char) (FONT_CHAR_CURSOR));
     if ((is_cursor)) [[unlikely]] {
       static uint32_t last;
       static bool     first = 1u;
 
       if (first) {
         first = 0u;
-        last  = static_cast< uint32_t >(game_time_ms_cached());
+        last  = (uint32_t) (game_time_ms_cached());
       }
 
       //
       // Allow the cursor to change color. A bit of a hack. Again.
       //
-      if (game_time_have_x_tenths_passed_since(10, static_cast< ts_t >(last))) {
+      if (game_time_have_x_tenths_passed_since(10, (ts_t) (last))) {
         fg   = UI_CURSOR_COLOR;
-        last = static_cast< uint32_t >(game_time_ms_cached());
-      } else if (game_time_have_x_tenths_passed_since(5, static_cast< ts_t >(last))) {
+        last = (uint32_t) (game_time_ms_cached());
+      } else if (game_time_have_x_tenths_passed_since(5, (ts_t) (last))) {
         fg = UI_CURSOR_COLOR;
       } else {
         fg = UI_CURSOR_OTHER_COLOR;
       }
     }
 
-    AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+    AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
     x++;
 
     auto fg_depth = TILE_LAYER_TEXT_FG;
@@ -447,7 +447,7 @@ void ascii_putf_internal2(int x, int y, color fg, color bg, const std::string &t
       //
       auto bg_depth = TILE_LAYER_TEXT_BG;
 
-      if ((static_cast< bool >(bg.r)) || (static_cast< bool >(bg.g)) || (static_cast< bool >(bg.b)) || (static_cast< bool >(bg.a))) {
+      if (((bool) (bg.r)) || ((bool) (bg.g)) || ((bool) (bg.b)) || ((bool) (bg.a))) {
         static Tilep block_tile;
         if (block_tile == nullptr) [[unlikely]] {
           block_tile = tile_find_mand(FONT_TILENAME_BLOCK_STR);
@@ -634,15 +634,15 @@ static void ascii_blit(Gamep g)
     tile_x = 0;
     for (x = 0; x < TERM_WIDTH; x++) {
 
-      AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+      AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
       spoint tile_tl = {};
       spoint tile_br = {};
 
-      tile_tl.x = static_cast< short >(tile_x);
-      tile_tl.y = static_cast< short >(tile_y);
-      tile_br.x = static_cast< short >(tile_x + dw);
-      tile_br.y = static_cast< short >(tile_y + dh);
+      tile_tl.x = (short) (tile_x);
+      tile_tl.y = (short) (tile_y);
+      tile_br.x = (short) (tile_x + dw);
+      tile_br.y = (short) (tile_y + dh);
 
 #ifdef ENABLE_UI_ASCII_MOUSE
       //
@@ -693,15 +693,15 @@ static void ascii_blit(Gamep g)
     tile_x = 0;
     for (x = 0; x < TERM_WIDTH; x++) {
 
-      AsciiCell *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+      AsciiCell *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
       spoint tile_tl = {};
       spoint tile_br = {};
 
-      tile_tl.x = static_cast< short >(tile_x);
-      tile_tl.y = static_cast< short >(tile_y);
-      tile_br.x = static_cast< short >(tile_x + dw);
-      tile_br.y = static_cast< short >(tile_y + dh);
+      tile_tl.x = (short) (tile_x);
+      tile_tl.y = (short) (tile_y);
+      tile_br.x = (short) (tile_x + dw);
+      tile_br.y = (short) (tile_y + dh);
 
       {
         auto  depth = TILE_LAYER_BOX_BG;
@@ -743,15 +743,15 @@ static void ascii_blit(Gamep g)
   for (y = 0; y < TERM_HEIGHT; y++) {
     tile_x = 0;
     for (x = 0; x < TERM_WIDTH; x++) {
-      AsciiCell const *cell = &(*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+      AsciiCell const *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
       spoint tile_tl = {};
       spoint tile_br = {};
 
-      tile_tl.x = static_cast< short >(tile_x);
-      tile_tl.y = static_cast< short >(tile_y);
-      tile_br.x = static_cast< short >(tile_x + dw);
-      tile_br.y = static_cast< short >(tile_y + dh);
+      tile_tl.x = (short) (tile_x);
+      tile_tl.y = (short) (tile_y);
+      tile_br.x = (short) (tile_x + dw);
+      tile_br.y = (short) (tile_y + dh);
 
       //
       // Foreground
@@ -765,7 +765,7 @@ static void ascii_blit(Gamep g)
           // As the font is not square, if showing a non square tile, then make it so
           //
           if (tile_width(tile) != UI_FONT_WIDTH) {
-            tile_br.x = static_cast< short >(tile_x + dh);
+            tile_br.x = (short) (tile_x + dh);
 
             //
             // Looks better without
@@ -826,7 +826,7 @@ void ascii_clear_display()
 
   for (auto y = 0; y < TERM_HEIGHT; y++) {
     for (auto x = 0; x < TERM_WIDTH; x++) {
-      (*cells)[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ] = {};
+      (*cells)[ (size_t) (x) ][ (size_t) (y) ] = {};
     }
   }
 }
@@ -863,7 +863,7 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
       for (auto x = 0; x < MAX_UI_SIZE; x++) {
         for (auto y = 0; y < MAX_UI_SIZE; y++) {
           std::string const name               = "ui." + std::to_string(styles) + "," + std::to_string(x) + "," + std::to_string(y);
-          tiles[ ui_type ][ static_cast< size_t >(styles) ][ static_cast< size_t >(x) ][ static_cast< size_t >(y) ] = tile_find_mand(name);
+          tiles[ ui_type ][ (size_t) (styles) ][ (size_t) (x) ][ (size_t) (y) ] = tile_find_mand(name);
         }
       }
     }
@@ -875,13 +875,13 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
   }
 
   {
-    float const dx = static_cast< float >(1.0) / ((static_cast< float >(x2)) - (static_cast< float >(x1)) + 1);
-    float const dy = static_cast< float >(1.0) / ((static_cast< float >(y2)) - (static_cast< float >(y1)) + 1);
+    float const dx = (float) (1.0) / (((float) (x2)) - ((float) (x1)) + 1);
+    float const dy = (float) (1.0) / (((float) (y2)) - ((float) (y1)) + 1);
 
     for (auto x = x1; x <= x2; x++) {
       for (auto y = y1; y <= y2; y++) {
-        float const tx = (static_cast< float >(x) - static_cast< float >(x1)) * dx;
-        float const ty = (static_cast< float >(y) - static_cast< float >(y1)) * dy;
+        float const tx = ((float) (x) - (float) (x1)) * dx;
+        float const ty = ((float) (y) - (float) (y1)) * dy;
 
         {
           auto depth = TILE_LAYER_BOX_BG;
@@ -927,13 +927,13 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
     auto y = y1;
     for (auto x = x1; x <= x2; x++) {
       if (style >= 0) {
-        ascii_set(TILE_LAYER_TEXT_BG, x, y, tiles[ ui_type ][ static_cast< size_t >(style) ][ static_cast< size_t >(ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ 0 ]);
+        ascii_set(TILE_LAYER_TEXT_BG, x, y, tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ 0 ]);
       }
       ascii_set(TILE_LAYER_TEXT_BG, x, y, col_bg);
     }
     if (style >= 0) {
-      ascii_set(TILE_LAYER_TEXT_BG, x1, y, tiles[ ui_type ][ static_cast< size_t >(style) ][ 0 ][ 0 ]);
-      ascii_set(TILE_LAYER_TEXT_BG, x2, y, tiles[ ui_type ][ static_cast< size_t >(style) ][ MAX_UI_SIZE - 1 ][ 0 ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x1, y, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ 0 ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x2, y, tiles[ ui_type ][ (size_t) (style) ][ MAX_UI_SIZE - 1 ][ 0 ]);
     }
     return;
   }
@@ -945,13 +945,13 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
     auto x = x1;
     for (auto y = y1; y <= y2; y++) {
       if (style >= 0) {
-        ascii_set(TILE_LAYER_TEXT_BG, x, y, tiles[ ui_type ][ static_cast< size_t >(style) ][ 0 ][ static_cast< size_t >(ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
+        ascii_set(TILE_LAYER_TEXT_BG, x, y, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
       }
       ascii_set(TILE_LAYER_TEXT_BG, x, y, col_bg);
     }
     if (style >= 0) {
-      ascii_set(TILE_LAYER_TEXT_BG, x, y1, tiles[ ui_type ][ static_cast< size_t >(style) ][ 0 ][ 0 ]);
-      ascii_set(TILE_LAYER_TEXT_BG, x, y2, tiles[ ui_type ][ static_cast< size_t >(style) ][ 0 ][ MAX_UI_SIZE - 1 ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x, y1, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ 0 ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x, y2, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ MAX_UI_SIZE - 1 ]);
     }
     return;
   }
@@ -960,7 +960,7 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
     for (auto x = x1; x <= x2; x++) {
       ascii_set_context(x, y, context);
       if (style >= 0) {
-        ascii_set(TILE_LAYER_TEXT_BG, x, y, tiles[ ui_type ][ static_cast< size_t >(style) ][ static_cast< size_t >(ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ static_cast< size_t >(ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
+        ascii_set(TILE_LAYER_TEXT_BG, x, y, tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
       }
       ascii_set(TILE_LAYER_TEXT_BG, x, y, col_bg);
     }
@@ -968,23 +968,23 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
 
   for (auto x = x1 + 1; x <= x2 - 1; x++) {
     if (style >= 0) {
-      ascii_set(TILE_LAYER_TEXT_BG, x, y1, tiles[ ui_type ][ static_cast< size_t >(style) ][ static_cast< size_t >(ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ 0 ]);
-      ascii_set(TILE_LAYER_TEXT_BG, x, y2, tiles[ ui_type ][ static_cast< size_t >(style) ][ static_cast< size_t >(ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ MAX_UI_SIZE - 1 ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x, y1, tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ 0 ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x, y2, tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ MAX_UI_SIZE - 1 ]);
     }
   }
 
   for (auto y = y1 + 1; y <= y2 - 1; y++) {
     if (style >= 0) {
-      ascii_set(TILE_LAYER_TEXT_BG, x1, y, tiles[ ui_type ][ static_cast< size_t >(style) ][ 0 ][ static_cast< size_t >(ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
-      ascii_set(TILE_LAYER_TEXT_BG, x2, y, tiles[ ui_type ][ static_cast< size_t >(style) ][ MAX_UI_SIZE - 1 ][ static_cast< size_t >(ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x1, y, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x2, y, tiles[ ui_type ][ (size_t) (style) ][ MAX_UI_SIZE - 1 ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
     }
   }
 
   if (style >= 0) {
-    ascii_set(TILE_LAYER_TEXT_BG, x1, y1, tiles[ ui_type ][ static_cast< size_t >(style) ][ 0 ][ 0 ]);
-    ascii_set(TILE_LAYER_TEXT_BG, x2, y2, tiles[ ui_type ][ static_cast< size_t >(style) ][ MAX_UI_SIZE - 1 ][ MAX_UI_SIZE - 1 ]);
-    ascii_set(TILE_LAYER_TEXT_BG, x2, y1, tiles[ ui_type ][ static_cast< size_t >(style) ][ MAX_UI_SIZE - 1 ][ 0 ]);
-    ascii_set(TILE_LAYER_TEXT_BG, x1, y2, tiles[ ui_type ][ static_cast< size_t >(style) ][ 0 ][ MAX_UI_SIZE - 1 ]);
+    ascii_set(TILE_LAYER_TEXT_BG, x1, y1, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ 0 ]);
+    ascii_set(TILE_LAYER_TEXT_BG, x2, y2, tiles[ ui_type ][ (size_t) (style) ][ MAX_UI_SIZE - 1 ][ MAX_UI_SIZE - 1 ]);
+    ascii_set(TILE_LAYER_TEXT_BG, x2, y1, tiles[ ui_type ][ (size_t) (style) ][ MAX_UI_SIZE - 1 ][ 0 ]);
+    ascii_set(TILE_LAYER_TEXT_BG, x1, y2, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ MAX_UI_SIZE - 1 ]);
   }
 }
 

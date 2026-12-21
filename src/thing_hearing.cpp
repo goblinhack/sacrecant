@@ -60,7 +60,7 @@
     THING_DBG(g, v, l, me, "tile dmap value         : %d", noise);
     THING_DBG(g, v, l, me, " actual_noise           : %d", actual_noise);
     THING_DBG(g, v, l, me, " thing_hearing_threshold: %d", thing_hearing_threshold(g, v, l, me));
-    THING_DBG(g, v, l, me, " can hear               : %d", static_cast< int >(actual_noise >= thing_hearing_threshold(g, v, l, me)));
+    THING_DBG(g, v, l, me, " can hear               : %d", (int) (actual_noise >= thing_hearing_threshold(g, v, l, me)));
   }
 
   return actual_noise >= thing_hearing_threshold(g, v, l, me);
@@ -97,7 +97,7 @@
     return 0;
   }
 
-  return ext->_hearing_threshold = static_cast< int8_t >(val);
+  return ext->_hearing_threshold = (int8_t) (val);
 }
 
 [[nodiscard]] auto thing_hearing_threshold_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -131,7 +131,7 @@
     return 0;
   }
 
-  if (static_cast< int >(ext->_hearing_threshold) - val <= 0) {
+  if ((int) (ext->_hearing_threshold) - val <= 0) {
     return ext->_hearing_threshold = 0;
   }
 

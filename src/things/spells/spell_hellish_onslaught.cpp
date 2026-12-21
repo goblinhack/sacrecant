@@ -76,7 +76,7 @@ static bool tp_spell_hellish_onslaught_on_cast_per_tile(Gamep g, Levelsp v, Leve
       auto explosion = thing_spawn(g, v, l, tp_first(is_explosion), p, &e);
       if (explosion) {
         auto spell_stat = thing_stat(g, v, l, spell, THING_STAT_DMG);
-        (void) thing_stat_set(g, v, l, explosion, THING_STAT_DMG, static_cast< uint8_t >(spell_stat));
+        (void) thing_stat_set(g, v, l, explosion, THING_STAT_DMG, (uint8_t) (spell_stat));
       }
     }
   }
@@ -125,7 +125,7 @@ static auto tp_spell_hellish_onslaught_on_upgrade_do(Gamep g, Levelsp v, Levelp 
     THING_DBG(g, v, l, me, "upgrade damage");
     TRACE_INDENT();
     auto spell_stat = thing_stat(g, v, l, me, THING_STAT_DMG);
-    (void) thing_stat_set(g, v, l, me, THING_STAT_DMG, static_cast< uint8_t >(spell_stat + 1));
+    (void) thing_stat_set(g, v, l, me, THING_STAT_DMG, (uint8_t) (spell_stat + 1));
     return true;
   }
 

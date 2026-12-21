@@ -957,19 +957,19 @@ void game_save_config(Gamep g)
 [[nodiscard]] auto game_popups_get(Gamep g, int x, int y) -> std::list< GamePopup * > *
 {
   TRACE_DEBUG();
-  return &g->popups[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all;
+  return &g->popups[ (size_t) (x) ][ (size_t) (y) ].all;
 }
 
 void game_popups_set(Gamep g, int x, int y, std::list< GamePopup * > &l)
 {
   TRACE_DEBUG();
-  g->popups[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all = l;
+  g->popups[ (size_t) (x) ][ (size_t) (y) ].all = l;
 }
 
 [[nodiscard]] auto game_popups_present(Gamep g, int x, int y) -> bool
 {
   TRACE_DEBUG();
-  return ! g->popups[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ].all.empty();
+  return ! g->popups[ (size_t) (x) ][ (size_t) (y) ].all.empty();
 }
 
 void Game::seed_clear()
@@ -1031,7 +1031,7 @@ void Game::seed_set(const char *maybe_seed)
   // If a number, use that as the seed, else convert the string to hash number
   //
   char *p         = nullptr; // NOLINT
-  config.seed_num = static_cast< uint32_t >(strtol(config.seed_name.c_str(), &p, 10));
+  config.seed_num = (uint32_t) (strtol(config.seed_name.c_str(), &p, 10));
   if (*p != 0) {
     //
     // Conversion failed, not a number
@@ -1817,7 +1817,7 @@ void game_tick(Gamep g)
     }
 
     TRACE();
-    if ((! static_cast< bool >(v->level_tick_in_progress_count)) && (! static_cast< bool >(v->level_tick_request_count))) {
+    if ((! (bool) (v->level_tick_in_progress_count)) && (! (bool) (v->level_tick_request_count))) {
       level_log(g, v, l, "Test: tick %u finished, stop waiting", v->tick);
       return true;
     }
@@ -3960,17 +3960,17 @@ static void game_map_zoom_old_set(Gamep g, int val)
   int visible_map_br_y = 0;
   game_visible_map_pix_get(g, &visible_map_tl_x, &visible_map_tl_y, &visible_map_br_x, &visible_map_br_y);
 
-  float const map_pix_width = static_cast< float >(visible_map_br_x - visible_map_tl_x);
+  float const map_pix_width = (float) (visible_map_br_x - visible_map_tl_x);
 
-  float zoom = map_pix_width / static_cast< float >(TILE_WIDTH) / static_cast< float >(MAP_TILES_ACROSS_DEF);
+  float zoom = map_pix_width / (float) (TILE_WIDTH) / (float) (MAP_TILES_ACROSS_DEF);
 
   zoom = std::max< float >(zoom, MAP_ZOOM_DEF);
 
-  if (zoom >= static_cast< float >(MAP_ZOOM_MAX)) {
+  if (zoom >= (float) (MAP_ZOOM_MAX)) {
     zoom = MAP_ZOOM_MAX - 1;
   }
 
-  return static_cast< int >(zoom);
+  return (int) (zoom);
 }
 
 //
@@ -4111,7 +4111,7 @@ void game_map_zoom_best_find(Gamep g)
   log("INIT: - zoom                  : %d", g->config.zoom);
   log("INIT: - zoom default          : %d", g->config.zoom_default);
   log("INIT: - zoom old              : %d", g->config.zoom_old);
-  log("INIT: - zoom set              : %d", static_cast< int >(g->config.zoom_set));
+  log("INIT: - zoom set              : %d", (int) (g->config.zoom_set));
 
   //
   // Try to get a sensible zoom
@@ -4150,7 +4150,7 @@ void game_map_zoom_best_find(Gamep g)
   log("INIT: - zoom                  : %d", g->config.zoom);
   log("INIT: - zoom default          : %d", g->config.zoom_default);
   log("INIT: - zoom old              : %d", g->config.zoom_old);
-  log("INIT: - zoom set              : %d", static_cast< int >(g->config.zoom_set));
+  log("INIT: - zoom set              : %d", (int) (g->config.zoom_set));
   log("INIT: - tiles down            : %d tiles", game_tiles_visible_down_get(g));
 }
 

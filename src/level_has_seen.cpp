@@ -32,7 +32,7 @@
     return false;
   }
 
-  return static_cast< uint32_t >(age_map_get(&ext->has_seen, static_cast< uint8_t >(p.x), static_cast< uint8_t >(p.y))) != 0U;
+  return (uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U;
 }
 
 //
@@ -54,7 +54,7 @@ void level_has_seen_update(Gamep g, Levelsp v, Levelp l)
 
   for (auto x = 0; x < MAP_WIDTH; x++) {
     for (auto y = 0; y < MAP_HEIGHT; y++) {
-      if (static_cast< uint32_t >(age_map_get(&ext->has_seen, static_cast< uint8_t >(x), static_cast< uint8_t >(y))) != 0U) {
+      if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (x), (uint8_t) (y))) != 0U) {
         l->player_has_seen_tile_cache[ x ][ y ] = 1U;
       } else {
         //

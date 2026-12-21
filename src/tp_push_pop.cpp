@@ -53,7 +53,7 @@
   }
 
   auto *n       = &l->tps[ at.x ][ at.y ][ free_slot ];
-  n->tp_id      = static_cast< uint16_t >(tp_id_get(tp));
+  n->tp_id      = (uint16_t) (tp_id_get(tp));
   n->anim_type  = THING_ANIM_TYPE_IDLE;
   n->anim_index = 0;
   return true;

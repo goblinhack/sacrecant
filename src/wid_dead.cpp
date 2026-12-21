@@ -182,9 +182,9 @@ void wid_dead_select(Gamep g, const std::string &reason)
       //
       // A name from a hand edited config can be longer than the grave. Do not let the padding go negative.
       //
-      text.resize(static_cast< size_t >(grave_text_width));
+      text.resize((size_t) (grave_text_width));
     }
-    int const pad     = grave_text_width - static_cast< int >(text.size());
+    int const pad     = grave_text_width - (int) (text.size());
     int       lhs_pad = pad / 2;
     int       rhs_pad = pad - lhs_pad;
 
@@ -263,7 +263,7 @@ void wid_dead_select(Gamep g, const std::string &reason)
     std::vector< std::string > const d = string_split(string_capitalize_all(epitaph), grave_text_width);
 
     for (const auto &text : d) {
-      int const pad     = static_cast< int >(grave_text_width - text.size());
+      int const pad     = (int) (grave_text_width - text.size());
       int       lhs_pad = pad / 2;
       int       rhs_pad = pad - lhs_pad;
 
@@ -291,7 +291,7 @@ void wid_dead_select(Gamep g, const std::string &reason)
     std::vector< std::string > const d = string_split(string_capitalize_all(reason), grave_text_width);
 
     for (const auto &text : d) {
-      int const pad     = static_cast< int >(grave_text_width - text.size());
+      int const pad     = (int) (grave_text_width - text.size());
       int       lhs_pad = pad / 2;
       int       rhs_pad = pad - lhs_pad;
 

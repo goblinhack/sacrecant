@@ -19,7 +19,7 @@ void fov_map_set(FovMap *m, const bpoint &pov, const bool val)
 #endif
 
   if (m != nullptr) {
-    fov_map_set(m, static_cast< uint8_t >(pov.x), static_cast< uint8_t >(pov.y), static_cast< uint8_t >(val));
+    fov_map_set(m, (uint8_t) (pov.x), (uint8_t) (pov.y), (uint8_t) (val));
   }
 }
 
@@ -35,5 +35,5 @@ void fov_map_set(FovMap *m, const bpoint &pov, const bool val)
     return false;
   }
 
-  return fov_map_get(m, static_cast< uint8_t >(pov.x), static_cast< uint8_t >(pov.y));
+  return fov_map_get(m, (uint8_t) (pov.x), (uint8_t) (pov.y));
 }

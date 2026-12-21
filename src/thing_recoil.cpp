@@ -75,7 +75,7 @@ void level_recoil_precalculate(Gamep g)
       auto c = recoil_map[ (48 * y) + x ];
       if (c == 'x') {
         if (recoil_amount[ y ] == 0) {
-          recoil_amount[ y ] = 0.5F * (static_cast< float >(x) / static_cast< float >(48));
+          recoil_amount[ y ] = 0.5F * ((float) (x) / (float) (48));
         }
       }
     }
@@ -103,18 +103,18 @@ void thing_is_recoil_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
     //
     // Start recoil if not doing do
     //
-    if (static_cast< bool >(ext->_recoil_ms)) {
+    if ((bool) (ext->_recoil_ms)) {
       return;
     }
   } else {
     //
     // Stop recoil
     //
-    if (! static_cast< bool >(ext->_recoil_ms)) {
+    if (! (bool) (ext->_recoil_ms)) {
       return;
     }
   }
-  ext->_recoil_ms = static_cast< uint8_t >(static_cast< uint16_t >(val));
+  ext->_recoil_ms = (uint8_t) ((uint16_t) (val));
 }
 
 static auto thing_is_recoil_incr(Gamep g, Levelsp v, Thingp me, int val) -> int
@@ -232,23 +232,23 @@ void thing_recoil_modify_position(Gamep g, Levelsp v, Levelp l, Thingp me, spoin
   }
 
   auto dir  = thing_get_direction(ext->recoil_dir);
-  auto pct  = static_cast< float >(ext->_recoil_ms) / static_cast< float >(THING_RECOIL_ANIM_MS);
+  auto pct  = (float) (ext->_recoil_ms) / (float) (THING_RECOIL_ANIM_MS);
   auto idxs = ARRAY_SIZE(recoil_amount);
-  auto idx  = static_cast< int >(static_cast< float >(idxs) * pct);
+  auto idx  = (int) ((float) (idxs) * pct);
 
   if (idx >= idxs) {
     return;
   }
 
-  float const w = static_cast< float >(abs(br.x - tl.x));
+  float const w = (float) (abs(br.x - tl.x));
 
   float const amount = recoil_amount[ idx ];
 
-  auto off_x = static_cast< float >(dir.x) * w * amount;
-  auto off_y = static_cast< float >(dir.y) * w * amount;
+  auto off_x = (float) (dir.x) * w * amount;
+  auto off_y = (float) (dir.y) * w * amount;
 
-  tl.x += static_cast< short >(off_x);
-  tl.y += static_cast< short >(off_y);
-  br.x += static_cast< short >(off_x);
-  br.y += static_cast< short >(off_y);
+  tl.x += (short) (off_x);
+  tl.y += (short) (off_y);
+  br.x += (short) (off_x);
+  br.y += (short) (off_y);
 }

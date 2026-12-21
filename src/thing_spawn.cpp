@@ -24,7 +24,7 @@ static void thing_is_spawned_set(Thingp me, bool val)
     return;
   }
 
-  if (me->_is_spawned == static_cast< int >(val)) {
+  if (me->_is_spawned == (int) (val)) {
     return;
   }
   me->_is_spawned = val;

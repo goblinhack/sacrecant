@@ -194,7 +194,7 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
 
       cnt = strncmp(command->tokens.args[ t ], input_tokens.args[ t ], strlen(input_tokens.args[ t ]));
 
-      if (slre_match(&command->tokens.regexp[ t ], input_tokens.args[ t ], static_cast< int >(strlen(input_tokens.args[ t ])),
+      if (slre_match(&command->tokens.regexp[ t ], input_tokens.args[ t ], (int) (strlen(input_tokens.args[ t ])),
                      nullptr /* captures */)
           != 0) {
         /*
@@ -227,7 +227,7 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
 
       cnt = strncmp(command->tokens.args[ t ], input_tokens.args[ t ], strlen(input_tokens.args[ t ]));
 
-      if (slre_match(&command->tokens.regexp[ t ], input_tokens.args[ t ], static_cast< int >(strlen(input_tokens.args[ t ])),
+      if (slre_match(&command->tokens.regexp[ t ], input_tokens.args[ t ], (int) (strlen(input_tokens.args[ t ])),
                      nullptr /* captures */)
           != 0) {
         /*
@@ -253,7 +253,7 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
 
       matched_command = command;
 
-      if (static_cast< bool >(show_complete)) {
+      if ((bool) (show_complete)) {
         completes_to.clear();
 
         for (t = 0; t < longest_match; t++) {
@@ -270,7 +270,7 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
 
       tokens_print_to(&command->readable_tokens, match2, SIZEOF(match2));
 
-      if (static_cast< bool >(show_ambiguous)) {
+      if ((bool) (show_ambiguous)) {
         con("  %s -- %s", match, match2);
       }
     } else {
@@ -292,7 +292,7 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
 
           cnt = strncmp(command->tokens.args[ t ], input_tokens.args[ t ], strlen(input_tokens.args[ t ]));
 
-          if (slre_match(&command->tokens.regexp[ t ], input_tokens.args[ t ], static_cast< int >(strlen(input_tokens.args[ t ])),
+          if (slre_match(&command->tokens.regexp[ t ], input_tokens.args[ t ], (int) (strlen(input_tokens.args[ t ])),
                          nullptr /* captures */)
               != 0) {
             /*
@@ -311,7 +311,7 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
           cand_expand_to.clear();
 
           for (t = 0; t < longest_match; t++) {
-            if (static_cast< int >(string_is_regexp(command->tokens.args[ t ])) != 0) {
+            if ((int) (string_is_regexp(command->tokens.args[ t ])) != 0) {
               cand_expand_to += input_tokens.args[ t ];
               cand_expand_to += ' ';
               continue;
@@ -338,7 +338,7 @@ static auto command_matches(Gamep g, const char *input, char *output, uint8_t sh
     }
   }
 
-  if ((static_cast< bool >(execute_command)) && (matched_command != nullptr) && (matches == 1)) {
+  if (((bool) (execute_command)) && (matched_command != nullptr) && (matches == 1)) {
     (*matched_command->callback)(g, &input_tokens, context);
   }
 
@@ -366,7 +366,7 @@ auto command_handle(Gamep g, const char *input, char *expandedtext, uint8_t show
   }
 
   if (matches > 1) {
-    if (static_cast< bool >(show_ambiguous)) {
+    if ((bool) (show_ambiguous)) {
       if (*input != 0) {
         con(">" UI_INFO_FMT_STR "Multiple matches, \"%s\"" UI_RESET_FMT ". Try:", input);
       } else {
@@ -376,7 +376,7 @@ auto command_handle(Gamep g, const char *input, char *expandedtext, uint8_t show
 
     command_matches(g, input, expandedtext, show_ambiguous, show_complete, execute_command, context);
 
-    if (! static_cast< bool >(show_ambiguous)) {
+    if (! (bool) (show_ambiguous)) {
       if (expandedtext != nullptr) {
         if (strcasecmp(input, expandedtext) == 0) {
           con(">" UI_INFO_FMT_STR "Incomplete command, \"%s\"" UI_RESET_FMT ". Try:", input);
@@ -391,7 +391,7 @@ auto command_handle(Gamep g, const char *input, char *expandedtext, uint8_t show
     return 0U;
   }
 
-  if ((! static_cast< bool >(execute_command)) && (matches == 1)) {
+  if ((! (bool) (execute_command)) && (matches == 1)) {
     con(">" UI_INFO_FMT_STR "Incomplete command, \"%s\"" UI_RESET_FMT ". Try:", input);
 
     command_matches(g, input, expandedtext, 1U, show_complete, execute_command, context);

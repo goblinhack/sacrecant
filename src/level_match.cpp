@@ -31,7 +31,7 @@
   //
   // Do not read past the end of either string if a test passes the wrong dimensions or a short string.
   //
-  auto const area = static_cast< size_t >(w) * static_cast< size_t >(h);
+  auto const area = (size_t) (w) * (size_t) (h);
   if ((found.size() < area) || (strlen(expected) < area)) {
     if (! quiet) {
       level_err(g, v, l, "Level match: string size mismatch for %dx%d", w, h);
@@ -45,7 +45,7 @@
 
     for (int x = 0; x < w; x++) {
       auto offset = (w * y) + x;
-      auto c      = found[ static_cast< size_t >(offset) ];
+      auto c      = found[ (size_t) (offset) ];
       auto e      = expected[ offset ];
       if (c != e) {
         if (! quiet) {

@@ -52,7 +52,7 @@
     return false;
   }
 
-  if (me->_is_ensnared == static_cast< int >(val)) {
+  if (me->_is_ensnared == (int) (val)) {
     return true;
   }
   me->_is_ensnared = val;

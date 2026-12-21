@@ -24,7 +24,7 @@ static char buf_[ MAXSHORTSTR ];
 
 [[nodiscard]] auto user_visible_time_ms() -> ts_t
 {
-  user_visible_time_now = static_cast< ts_t >(sdl_compat_get_ticks());
+  user_visible_time_now = (ts_t) (sdl_compat_get_ticks());
 
   return user_visible_time_now;
 }
@@ -59,7 +59,7 @@ static char buf_[ MAXSHORTSTR ];
   }
 
   buf[ 0 ] = '\0';
-  snprintf(buf, static_cast< size_t >(len), "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
+  snprintf(buf, (size_t) (len), "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
 
   if (buf != nullptr) {
     return buf;
@@ -89,7 +89,7 @@ static char buf_[ MAXSHORTSTR ];
   }
 
   buf[ 0 ] = '\0';
-  snprintf(buf, static_cast< size_t >(len), "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
+  snprintf(buf, (size_t) (len), "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
 
   if (buf != nullptr) {
     return buf;
@@ -107,7 +107,7 @@ static char buf_[ MAXSHORTSTR ];
   //
   ts_t const delay = game_time_now - since;
 
-  return static_cast< ts_t >(delay / 10) >= val; // >=, like the other helpers
+  return (ts_t) (delay / 10) >= val; // >=, like the other helpers
 }
 
 [[nodiscard]] auto game_time_have_x_ms_passed_since(ts_t val, ts_t since) -> bool
@@ -131,7 +131,7 @@ static char buf_[ MAXSHORTSTR ];
   //
   ts_t const delay = game_time_now - since;
 
-  return static_cast< ts_t >(delay / 100) >= val;
+  return (ts_t) (delay / 100) >= val;
 }
 
 [[nodiscard]] auto game_time_have_x_secs_passed_since(ts_t val, ts_t since) -> bool
@@ -143,7 +143,7 @@ static char buf_[ MAXSHORTSTR ];
   //
   ts_t const delay = game_time_now - since;
 
-  return static_cast< ts_t >(delay / ONESEC) >= val;
+  return (ts_t) (delay / ONESEC) >= val;
 }
 
 void get_timestamp(char *buf, int len)

@@ -53,7 +53,7 @@
   //
 
   game_request_to_remake_ui_set(g);
-  ext->_sac_points = static_cast< int16_t >(val);
+  ext->_sac_points = (int16_t) (val);
 
   THING_DBG(g, v, l, me, "sac points now %u", ext->_sac_points);
   return ext->_sac_points;

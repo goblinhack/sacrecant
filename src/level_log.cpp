@@ -27,11 +27,11 @@ static void level_log_(Gamep g, Levelsp v, Levelp l, const char *fmt, va_list ar
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
 
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "[%-70s]: %*s", to_string(g, v, l).c_str(), g_callframes_indent, "");
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "[%-70s]: %*s", to_string(g, v, l).c_str(), g_callframes_indent, "");
 
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 }
@@ -67,10 +67,10 @@ static void level_warn_(Gamep g, Levelsp v, Levelp l, const char *fmt, va_list a
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
   wid_console_log(buf);
@@ -96,10 +96,10 @@ static void level_con_(Gamep g, Levelsp v, Levelp l, const char *fmt, va_list ar
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
   putf(MY_STDOUT, buf);
 
   if (! g_opt_tests) {
@@ -126,9 +126,9 @@ static void level_err_(Gamep g, Levelsp v, Levelp l, const char *fmt, va_list ar
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   ERR("%s", buf);
 }
@@ -152,10 +152,10 @@ static void level_topcon_(Gamep g, Levelsp v, Levelp l, const char *fmt, va_list
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   putf(MY_STDOUT, buf);
 
@@ -188,10 +188,10 @@ static void level_botcon_(Gamep g, Levelsp v, Levelp l, const char *fmt, va_list
 
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLOGSTR);
-  len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
-  len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, static_cast< size_t >(MAXLOGSTR - len), fmt, args);
+  len = (int) (strlen(buf));
+  snprintf(buf + len, (size_t) (MAXLOGSTR - len), "%s: ", to_string(g, v, l).c_str());
+  len = (int) (strlen(buf));
+  vsnprintf(buf + len, (size_t) (MAXLOGSTR - len), fmt, args);
 
   wid_botcon_log(buf);
 }

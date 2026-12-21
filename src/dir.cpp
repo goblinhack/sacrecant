@@ -35,7 +35,7 @@
     rc = S_ISDIR(buf.st_mode);
   }
 
-  return static_cast< bool >(rc);
+  return (bool) (rc);
 }
 
 /*
@@ -69,7 +69,7 @@
   uint32_t size = 0;
   char    *end  = nullptr;
 
-  size = static_cast< uint32_t >(strlen(s));
+  size = (uint32_t) (strlen(s));
   if (size <= 1) {
     return s;
   }

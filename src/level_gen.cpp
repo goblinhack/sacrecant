@@ -794,7 +794,7 @@ static auto room_rotate(class Room *r) -> class Room *
   n->width     = r->height;
   n->height    = r->width;
   n->flags     = r->flags;
-  n->data      = static_cast< char * >(MYZALLOC(r->width * r->height, "room data"));
+  n->data      = (char *) (MYZALLOC(r->width * r->height, "room data"));
 
   for (int y = 0; y < r->height; y++) {
     for (int x = 0; x < r->width; x++) {
@@ -827,7 +827,7 @@ static auto room_flip_horiz(class Room *r) -> class Room *
   n->width     = r->width;
   n->height    = r->height;
   n->flags     = r->flags;
-  n->data      = static_cast< char * >(MYZALLOC(r->width * r->height, "room data"));
+  n->data      = (char *) (MYZALLOC(r->width * r->height, "room data"));
 
   for (int y = 0; y < r->height; y++) {
     for (int x = 0; x < r->width; x++) {
@@ -895,7 +895,7 @@ void room_add(Gamep g, int chance, int room_flags, const char *file, int line, .
       break;
     }
 
-    int const this_line_width = static_cast< int >(strlen(room_line));
+    int const this_line_width = (int) (strlen(room_line));
 
     if (room_width == 0) {
       //
@@ -1025,8 +1025,8 @@ void room_add(Gamep g, int chance, int room_flags, const char *file, int line, .
   r->line      = line;
   r->width     = room_width;
   r->height    = room_height;
-  r->flags     = static_cast< uint32_t >(room_flags);
-  r->data      = static_cast< char * >(MYZALLOC(room_width * room_height, "room data"));
+  r->flags     = (uint32_t) (room_flags);
+  r->data      = (char *) (MYZALLOC(room_width * room_height, "room data"));
 
   //
   // Keep track of exits so we can sanity check the edges of the room
@@ -1240,7 +1240,7 @@ void rooms_dump(Gamep g)
 {
   TRACE();
 
-  for (auto room_type = static_cast< int >(ROOM_TYPE_FIRST); room_type < static_cast< int >(ROOM_TYPE_MAX); room_type++) {
+  for (auto room_type = (int) (ROOM_TYPE_FIRST); room_type < (int) (ROOM_TYPE_MAX); room_type++) {
     for (auto *r : room_all[ room_type ]) {
       room_dump(r);
     }
@@ -1444,7 +1444,7 @@ static void room_place_at(LevelGen *lg, class Room *r, bpoint at)
   }
 
   lg->rooms_placed[ r ] = true;
-  lg->info.room_count   = static_cast< int >(lg->rooms_placed.size());
+  lg->info.room_count   = (int) (lg->rooms_placed.size());
 }
 
 //
@@ -1454,7 +1454,7 @@ void rooms_fini(Gamep g)
 {
   TRACE();
 
-  for (auto room_type = static_cast< int >(ROOM_TYPE_FIRST); room_type < static_cast< int >(ROOM_TYPE_MAX); room_type++) {
+  for (auto room_type = (int) (ROOM_TYPE_FIRST); room_type < (int) (ROOM_TYPE_MAX); room_type++) {
     for (auto *r : room_all[ room_type ]) {
       delete r;
     }
@@ -1500,7 +1500,7 @@ static auto fragment_alt_rotate(class FragmentAlt *r) -> class FragmentAlt *
   n->line       = r->line;
   n->width      = r->height;
   n->height     = r->width;
-  n->data       = static_cast< char * >(MYZALLOC(r->width * r->height, "fragment_alt data"));
+  n->data       = (char *) (MYZALLOC(r->width * r->height, "fragment_alt data"));
 
   for (int y = 0; y < r->height; y++) {
     for (int x = 0; x < r->width; x++) {
@@ -1531,7 +1531,7 @@ static auto fragment_alt_flip_horiz(class FragmentAlt *r) -> class FragmentAlt *
   n->line       = r->line;
   n->width      = r->width;
   n->height     = r->height;
-  n->data       = static_cast< char * >(MYZALLOC(r->width * r->height, "fragment_alt data"));
+  n->data       = (char *) (MYZALLOC(r->width * r->height, "fragment_alt data"));
 
   for (int y = 0; y < r->height; y++) {
     for (int x = 0; x < r->width; x++) {
@@ -1557,8 +1557,8 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
   }
 
   if (fragment_alts_curr.size() != fragments_curr.size()) {
-    CROAK("fragment_alt has %d variants but its fragment has %d in fragment_alt @ %s:%d", static_cast< int >(fragment_alts_curr.size()),
-          static_cast< int >(fragments_curr.size()), file, line);
+    CROAK("fragment_alt has %d variants but its fragment has %d in fragment_alt @ %s:%d", (int) (fragment_alts_curr.size()),
+          (int) (fragments_curr.size()), file, line);
   }
 
   for (size_t i = 0; i < fragments_curr.size(); i++) {
@@ -1567,7 +1567,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
 
     if ((f->width != a->width) || (f->height != a->height)) {
       CROAK("fragment_alt is %dx%d but fragment is %dx%d (variant %d) in fragment_alt @ %s:%d, fragment @ %s:%d", a->width, a->height, f->width,
-            f->height, static_cast< int >(i), file, line, f->file, f->line);
+            f->height, (int) (i), file, line, f->file, f->line);
     }
   }
 }
@@ -1594,7 +1594,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
       break;
     }
 
-    int const this_line_width = static_cast< int >(strlen(fragment_alt_line));
+    int const this_line_width = (int) (strlen(fragment_alt_line));
 
     if (fragment_alt_width == 0) {
       //
@@ -1702,7 +1702,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
   f->line       = line;
   f->width      = fragment_alt_width;
   f->height     = fragment_alt_height;
-  f->data       = static_cast< char * >(MYZALLOC(fragment_alt_width * fragment_alt_height, "fragment_alt data"));
+  f->data       = (char *) (MYZALLOC(fragment_alt_width * fragment_alt_height, "fragment_alt data"));
 
   //
   // Now read the fragment_alt again
@@ -1736,7 +1736,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
   //
   int i = 0;
   for (auto *c : fragments_curr) {
-    c->fragment_alts.push_back(fragment_alts_curr[ static_cast< size_t >(i++) ]);
+    c->fragment_alts.push_back(fragment_alts_curr[ (size_t) (i++) ]);
   }
 
   return true;
@@ -1909,7 +1909,7 @@ static auto fragment_rotate(class Fragment *f) -> class Fragment *
   n->line   = f->line;
   n->width  = f->height;
   n->height = f->width;
-  n->data   = static_cast< char * >(MYZALLOC(f->width * f->height, "fragment data"));
+  n->data   = (char *) (MYZALLOC(f->width * f->height, "fragment data"));
 
   for (int y = 0; y < f->height; y++) {
     for (int x = 0; x < f->width; x++) {
@@ -1939,7 +1939,7 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
   n->line   = f->line;
   n->width  = f->width;
   n->height = f->height;
-  n->data   = static_cast< char * >(MYZALLOC(f->width * f->height, "fragment data"));
+  n->data   = (char *) (MYZALLOC(f->width * f->height, "fragment data"));
 
   for (int y = 0; y < f->height; y++) {
     for (int x = 0; x < f->width; x++) {
@@ -1974,7 +1974,7 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
       break;
     }
 
-    int const this_line_width = static_cast< int >(strlen(fragment_line));
+    int const this_line_width = (int) (strlen(fragment_line));
 
     if (fragment_width == 0) {
       //
@@ -2082,7 +2082,7 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
   f->line   = line;
   f->width  = fragment_width;
   f->height = fragment_height;
-  f->data   = static_cast< char * >(MYZALLOC(fragment_width * fragment_height, "fragment data"));
+  f->data   = (char *) (MYZALLOC(fragment_width * fragment_height, "fragment data"));
 
   //
   // Now read the fragment again
@@ -2295,7 +2295,7 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
 
     int place_frag_tries = 0;
 
-    while (place_frag_tries++ < static_cast< int >(cands.size() * 2)) {
+    while (place_frag_tries++ < (int) (cands.size() * 2)) {
       auto  cand = cands[ PCG_RAND() % cands.size() ];
       auto *alt  = fragment_put(lg, f, cand);
       if (alt == nullptr) {
@@ -2366,7 +2366,7 @@ void level_fixed_add(Gamep g, int chance, LevelType level_type, const std::strin
       break;
     }
 
-    int const this_line_width = static_cast< int >(strlen(level_line));
+    int const this_line_width = (int) (strlen(level_line));
 
     if (level_width == 0) {
       //
@@ -2502,7 +2502,7 @@ void level_fixed_add(Gamep g, int chance, LevelType level_type, const std::strin
   lf->width      = level_width;
   lf->height     = level_height;
   lf->overrides  = overrides;
-  lf->data       = static_cast< char * >(MYZALLOC(lf->width * lf->height, "level data"));
+  lf->data       = (char *) (MYZALLOC(lf->width * lf->height, "level data"));
 
   //
   // Now read the level again
@@ -2535,7 +2535,7 @@ void levels_fini(Gamep g)
 {
   TRACE();
 
-  for (auto level_type = static_cast< int >(LEVEL_TYPE_FIRST); level_type < static_cast< int >(LEVEL_TYPE_ENUM_MAX); level_type++) {
+  for (auto level_type = (int) (LEVEL_TYPE_FIRST); level_type < (int) (LEVEL_TYPE_ENUM_MAX); level_type++) {
     for (auto *lf : level_fixed_all[ level_type ]) {
       delete lf;
     }
@@ -2571,7 +2571,7 @@ static auto level_n_get(LevelType level_type, int n) -> class LevelFixed *
 
   auto max = level_fixed_all[ level_type ].size();
 
-  return level_fixed_all[ level_type ][ static_cast< size_t >(n) % max ];
+  return level_fixed_all[ level_type ][ (size_t) (n) % max ];
 }
 
 //
@@ -2584,7 +2584,7 @@ static auto level_fixed_find_by_name(const std::string &alias, LevelArrIdx level
   //
   // Add the level number to allow specification of specific depths
   //
-  auto alt = alias + "." + std::to_string(static_cast< int >(level_arr_idx) + 1);
+  auto alt = alias + "." + std::to_string((int) (level_arr_idx) + 1);
   if (level_alias_all.contains(alt)) {
     return level_alias_all[ alt ];
   }
@@ -3022,8 +3022,8 @@ static void level_gen_create_remaining_rooms(LevelGenAll *lga, LevelGen *lg)
   //
   while (std::cmp_less(lg->rooms_placed.size(), lg->max_room_count)) {
     if (lg->debug) [[unlikely]] {
-      DBG("LEVELGEN: rooms placed %d (max %d) attempts %d doors-tried %d doors-not-tried %d", static_cast< int >(lg->rooms_placed.size()),
-          lg->max_room_count, attempts, static_cast< int >(lg->doors_walked.size()), static_cast< int >(lg->doors_not_explored.size()));
+      DBG("LEVELGEN: rooms placed %d (max %d) attempts %d doors-tried %d doors-not-tried %d", (int) (lg->rooms_placed.size()),
+          lg->max_room_count, attempts, (int) (lg->doors_walked.size()), (int) (lg->doors_not_explored.size()));
     }
 
     //
@@ -3039,7 +3039,7 @@ static void level_gen_create_remaining_rooms(LevelGenAll *lga, LevelGen *lg)
     //
     // Ran out of doors to try?
     //
-    if ((static_cast< int >(lg->doors_walked.size())) != 0) {
+    if (((int) (lg->doors_walked.size())) != 0) {
       if (lg->doors_not_explored.empty()) {
         if (lg->debug) [[unlikely]] {
           DBG("LEVELGEN: have tried all doors");
@@ -3496,7 +3496,7 @@ static auto level_proc_gen_create_rooms(Gamep g, LevelGenAll *lga, LevelArrIdx l
     // Start with a fresh level each try
     //
     delete lg;
-    lg = level_gen_new_class(g, level_arr_idx, static_cast< uint32_t >(level_gen_tries));
+    lg = level_gen_new_class(g, level_arr_idx, (uint32_t) (level_gen_tries));
 
     if (! add_blob_set) {
       add_blob     = d100() < LEVEL_BLOB_GEN_PROB;
@@ -4861,7 +4861,7 @@ static void level_gen_add_missing_keys(class LevelGen *lg)
       //
       if (cands[ q ].size() > max_count) {
         max_count    = cands[ q ].size();
-        max_quadrant = static_cast< size_t >(q);
+        max_quadrant = (size_t) (q);
       }
     }
   }
@@ -5122,7 +5122,7 @@ static void level_gen_add_missing_teleports(class LevelGen *lg)
   if (lg->debug) [[unlikely]] {
     DBG("LEVELGEN: teleport count:      %d", lg->info.teleport_count);
     DBG("LEVELGEN: reachable teleports: %d", reachable_teleports);
-    DBG("LEVELGEN: teleport cands:      %d", static_cast< int >(cands.size()));
+    DBG("LEVELGEN: teleport cands:      %d", (int) (cands.size()));
   }
 
   //
@@ -5639,9 +5639,9 @@ static void level_gen_extend_bridges(Gamep g, class LevelGenAll *lga, class Leve
       case BIOME_ENUM_MAX :   level_type = LEVEL_TYPE_TREASURE1; break;
     }
 
-    auto which = lg->info.seed_base + static_cast< uint32_t >(lga->treasure_level_idx[ lg->level_arr_idx ]);
+    auto which = lg->info.seed_base + (uint32_t) (lga->treasure_level_idx[ lg->level_arr_idx ]);
 
-    fixed_level = level_n_get(level_type, static_cast< int >(which));
+    fixed_level = level_n_get(level_type, (int) (which));
     if (fixed_level == nullptr) {
       ERR("no treasure boss level \"%s\" level %u created", LevelType_to_string(level_type).c_str(), lg->level_arr_idx);
       return false;
@@ -6049,14 +6049,14 @@ void level_gen_create_levels(Gamep g, Levelsp v)
   // Establish some random treasure levels
   //
   for (auto treasure_level_idx = 0, level_arr_idx = 0; level_arr_idx < (int) lga->is_treasure_level.size(); level_arr_idx++) {
-    if (level_type_is_boss_level(static_cast< LevelArrIdx >(level_arr_idx))) {
+    if (level_type_is_boss_level((LevelArrIdx) (level_arr_idx))) {
       continue;
     }
 
     if (level_arr_idx > 5) {
       if (d100() < 10) {
-        lga->is_treasure_level[ static_cast< size_t >(level_arr_idx) ]  = true;
-        lga->treasure_level_idx[ static_cast< size_t >(level_arr_idx) ] = treasure_level_idx++;
+        lga->is_treasure_level[ (size_t) (level_arr_idx) ]  = true;
+        lga->treasure_level_idx[ (size_t) (level_arr_idx) ] = treasure_level_idx++;
       }
     }
   }
@@ -6077,27 +6077,27 @@ void level_gen_create_levels(Gamep g, Levelsp v)
 #else
   std::vector< std::thread > threads;
 
-  threads.reserve(static_cast< size_t >(max_threads));
+  threads.reserve((size_t) (max_threads));
   for (auto level_arr_idx = 0; level_arr_idx < max_threads; level_arr_idx++) {
     threads.emplace_back(level_gen_create_fixed_or_proc_gen_level, g, lga, level_arr_idx);
   }
 
   v->is_generating_levels = true;
   for (auto level_arr_idx = 0; level_arr_idx < max_threads; level_arr_idx++) {
-    threads[ static_cast< size_t >(level_arr_idx) ].join();
+    threads[ (size_t) (level_arr_idx) ].join();
   }
   v->is_generating_levels = false;
 #endif
 
   for (auto level_arr_idx = 0; level_arr_idx < max_threads; level_arr_idx++) {
-    auto *lg = lga->levels_generated[ static_cast< size_t >(level_arr_idx) ];
+    auto *lg = lga->levels_generated[ (size_t) (level_arr_idx) ];
     if (lg != nullptr) {
       IF_DEBUG2 { level_gen_dump(lg, "created levels"); }
       delete (lg);
     }
   }
 
-  s->create_time = static_cast< uint32_t >(user_visible_time_ms() - start);
+  s->create_time = (uint32_t) (user_visible_time_ms() - start);
   log("LEVELGEN: level generation completed, took %u ms", s->create_time);
   TRACE_INDENT();
 

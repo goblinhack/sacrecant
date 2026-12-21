@@ -47,7 +47,7 @@ void level_temperature_reset(void)
     std::swap(a, b);
   }
 
-  uint64_t const p = (static_cast< uint64_t >(a) << 32) | b;
+  uint64_t const p = ((uint64_t) (a) << 32) | b;
 
   if (temperature_pair_interactions_this_tick.contains(p)) {
     return true;
@@ -143,25 +143,25 @@ void level_tick_begin_temperature(Gamep g, Levelsp v, Levelp l)
       }
 
       auto       *tp            = thing_tp(t);
-      float const Ta            = static_cast< float >(thing_temperature(t));
-      float const To            = static_cast< float >(tp_temperature_initial_get(thing_tp(t)));
+      float const Ta            = (float) (thing_temperature(t));
+      float const To            = (float) (tp_temperature_initial_get(thing_tp(t)));
       float const heat_capacity = tp_temperature_heat_capacity_get(tp);
       float const diff          = Ta - To;
       float const ndiff         = diff * (1.0F - ((HEAT_CAPACITY_MAX - heat_capacity) / HEAT_CAPACITY_MAX));
-      int const   Tn            = static_cast< int >(std::floor(Ta - ndiff));
+      int const   Tn            = (int) (std::floor(Ta - ndiff));
 
       //
       // No ice yet
       //
-      if (static_cast< float >(Tn) > Ta) {
+      if ((float) (Tn) > Ta) {
         continue;
       }
 
       //
       // No need to handle return to temperature
       //
-      if (static_cast< float >(Tn) != Ta) {
-        THING_DBG(g, v, l, t, "temperature return Ta %f To %f -> %d degrees", static_cast< double >(Ta), static_cast< double >(To), Tn);
+      if ((float) (Tn) != Ta) {
+        THING_DBG(g, v, l, t, "temperature return Ta %f To %f -> %d degrees", (double) (Ta), (double) (To), Tn);
         (void) thing_temperature_set(g, v, l, t, Tn);
       }
     }
@@ -197,10 +197,10 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
   TRACE();
 
   auto       *tpA = thing_tp(a);
-  float const Ta  = static_cast< float >(thing_temperature(a));
-  float const Tb  = static_cast< float >(thing_temperature(b));
+  float const Ta  = (float) (thing_temperature(a));
+  float const Tb  = (float) (thing_temperature(b));
 
-  finalT = static_cast< int >(Ta);
+  finalT = (int) (Ta);
 
   //
   // If one party is ethereal, no temperature interactions
@@ -282,7 +282,7 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
   float const dT = Tb - Ta;
   float const d  = 0.01F;
   float const Q  = (K * A * dT) / d;
-  float       m  = static_cast< float >(thing_weight(a));
+  float       m  = (float) (thing_weight(a));
 
   //
   // We don't have ice yet
@@ -297,24 +297,24 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
   // Take care not to give too much weight or you end up with steam able to heat up a
   // tile of water, which seems wrong.
   //
-  if ((static_cast< int >(m)) == 0) {
+  if (((int) (m)) == 0) {
     if (thing_is_gaseous(a) || thing_is_projectile(a) || thing_is_beam_weapon(a)) {
       m = 1;
     }
-    if ((static_cast< int >(m)) == 0) {
+    if (((int) (m)) == 0) {
       return;
     }
   }
 
   float const final_dT = (Q / (m * c));
-  finalT               = static_cast< int >(ceilf((Ta) + final_dT));
+  finalT               = (int) (ceilf((Ta) + final_dT));
 
   IF_DEBUG3
   {
     THING_DBG(g, v, l, a, "a");
     THING_DBG(g, v, l, b, "b");
   }
-  THING_DBG(g, v, l, a, "heat exchange: Ta %f Tb %f dT %f K %f m %f c %f Q %f final dT %f => %d", static_cast< double >(Ta), static_cast< double >(Tb), static_cast< double >(dT), static_cast< double >(K), static_cast< double >(m), static_cast< double >(c), static_cast< double >(Q), static_cast< double >(final_dT), finalT);
+  THING_DBG(g, v, l, a, "heat exchange: Ta %f Tb %f dT %f K %f m %f c %f Q %f final dT %f => %d", (double) (Ta), (double) (Tb), (double) (dT), (double) (K), (double) (m), (double) (c), (double) (Q), (double) (final_dT), finalT);
 }
 
 void level_thing_pair_temperature_handle(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b, const ThingEvent &e)
@@ -474,11 +474,11 @@ void level_tick_end_temperature(Gamep g, Levelsp v, Levelp l)
     //
     std::set< std::pair< Thingp, Thingp > > pairs;
 
-    auto sz = static_cast< int >(things.size());
+    auto sz = (int) (things.size());
     for (auto i = 0; i < sz; i++) {
       for (auto j = 0; j < sz; j++) {
-        auto *Ti = things[ static_cast< size_t >(i) ];
-        auto *Tj = things[ static_cast< size_t >(j) ];
+        auto *Ti = things[ (size_t) (i) ];
+        auto *Tj = things[ (size_t) (j) ];
         if (Ti == Tj) {
           continue;
         }

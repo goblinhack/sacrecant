@@ -113,7 +113,7 @@ void color_fini()
   }
 
   if (len != nullptr) {
-    *len = static_cast< int >(iter - s.begin());
+    *len = (int) (iter - s.begin());
   }
 
   return out;
@@ -138,7 +138,7 @@ void color_fini()
   }
 
   if (len != nullptr) {
-    *len = static_cast< int >(iter - s.begin());
+    *len = (int) (iter - s.begin());
   }
 
   if (out == "reset") {
@@ -223,7 +223,7 @@ static auto clamp_to_uint8(float v) -> uint8_t // define a function to bound and
   if (v > 255) {
     return 255;
   }
-  return static_cast< uint8_t >(v);
+  return (uint8_t) (v);
 }
 
 // https://stackoverflow.com/questions/8507885/shift-hue-of-an-rgb-color#8509802
@@ -242,12 +242,12 @@ static auto clamp_to_uint8(float v) -> uint8_t // define a function to bound and
                                   {(1.0F / 3.0F * (1.0F - cosA)) - (sqrtf(1.0F / 3.0F) * sinA),
                                    (1.0F / 3.0F * (1.0F - cosA)) + (sqrtf(1.0F / 3.0F) * sinA), cosA + (1.0F / 3.0F * (1.0F - cosA))}};
   // Use the rotation matrix to convert the RGB directly
-  out.r = clamp_to_uint8(((static_cast< float >(in.r)) * matrix[ 0 ][ 0 ]) + ((static_cast< float >(in.g)) * matrix[ 0 ][ 1 ])
-                         + ((static_cast< float >(in.b)) * matrix[ 0 ][ 2 ]));
-  out.g = clamp_to_uint8(((static_cast< float >(in.r)) * matrix[ 1 ][ 0 ]) + ((static_cast< float >(in.g)) * matrix[ 1 ][ 1 ])
-                         + ((static_cast< float >(in.b)) * matrix[ 1 ][ 2 ]));
-  out.b = clamp_to_uint8(((static_cast< float >(in.r)) * matrix[ 2 ][ 0 ]) + ((static_cast< float >(in.g)) * matrix[ 2 ][ 1 ])
-                         + ((static_cast< float >(in.b)) * matrix[ 2 ][ 2 ]));
+  out.r = clamp_to_uint8((((float) (in.r)) * matrix[ 0 ][ 0 ]) + (((float) (in.g)) * matrix[ 0 ][ 1 ])
+                         + (((float) (in.b)) * matrix[ 0 ][ 2 ]));
+  out.g = clamp_to_uint8((((float) (in.r)) * matrix[ 1 ][ 0 ]) + (((float) (in.g)) * matrix[ 1 ][ 1 ])
+                         + (((float) (in.b)) * matrix[ 1 ][ 2 ]));
+  out.b = clamp_to_uint8((((float) (in.r)) * matrix[ 2 ][ 0 ]) + (((float) (in.g)) * matrix[ 2 ][ 1 ])
+                         + (((float) (in.b)) * matrix[ 2 ][ 2 ]));
   out.a = in.a; // keep the alpha, otherwise it is left uninitialized
   return out;
 }

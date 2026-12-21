@@ -33,7 +33,7 @@ void thing_is_game_over_set(Gamep g, Levelsp v, Levelp l, Thingp player, bool va
     return;
   }
 
-  if (player->_is_game_over == static_cast< int >(val)) {
+  if (player->_is_game_over == (int) (val)) {
     return;
   }
   player->_is_game_over = val;

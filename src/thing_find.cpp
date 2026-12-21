@@ -23,7 +23,7 @@
   auto arr_index          = id_packed.c.arr_index;
 
   if (arr_index >= THING_ID_MAX) [[unlikely]] {
-    CROAK("thing id %08" PRIX32 " has an out of range array index %" PRIu32, static_cast< uint32_t >(id), static_cast< uint32_t >(arr_index));
+    CROAK("thing id %08" PRIX32 " has an out of range array index %" PRIu32, (uint32_t) (id), (uint32_t) (arr_index));
   }
 
   auto *t = &v->thing_body[ arr_index ];

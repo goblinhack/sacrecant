@@ -21,7 +21,7 @@
     return nullptr;
   }
 
-  if (! static_cast< bool >(ext->owner_id)) {
+  if (! (bool) (ext->owner_id)) {
     return nullptr;
   }
 

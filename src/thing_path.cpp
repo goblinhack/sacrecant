@@ -158,56 +158,56 @@ void thing_path_shorten(Gamep g, Levelsp v, Levelp l, Thingp t, std::vector< bpo
 
       if (px - 1 == mx && py + 1 == my && px == nx && py + 1 == ny
           && (level_alive_is_obs_to_cursor_path(g, v, l, bpoint(px - 1, py)) == nullptr)) {
-        path.erase(path.begin() + static_cast< long >(i) + 1);
+        path.erase(path.begin() + (long) (i) + 1);
         modified = true;
         break;
       }
 
       if (px - 1 == mx && py + 1 == my && px - 1 == nx && py == ny
           && (level_alive_is_obs_to_cursor_path(g, v, l, bpoint(px, py + 1)) == nullptr)) {
-        path.erase(path.begin() + static_cast< long >(i) + 1);
+        path.erase(path.begin() + (long) (i) + 1);
         modified = true;
         break;
       }
 
       if (px + 1 == mx && py + 1 == my && px == nx && py + 1 == ny
           && (level_alive_is_obs_to_cursor_path(g, v, l, bpoint(px + 1, py)) == nullptr)) {
-        path.erase(path.begin() + static_cast< long >(i) + 1);
+        path.erase(path.begin() + (long) (i) + 1);
         modified = true;
         break;
       }
 
       if (px + 1 == mx && py + 1 == my && px + 1 == nx && py == ny
           && (level_alive_is_obs_to_cursor_path(g, v, l, bpoint(px, py + 1)) == nullptr)) {
-        path.erase(path.begin() + static_cast< long >(i) + 1);
+        path.erase(path.begin() + (long) (i) + 1);
         modified = true;
         break;
       }
 
       if (px - 1 == mx && py - 1 == my && px == nx && py - 1 == ny
           && (level_alive_is_obs_to_cursor_path(g, v, l, bpoint(px - 1, py)) == nullptr)) {
-        path.erase(path.begin() + static_cast< long >(i) + 1);
+        path.erase(path.begin() + (long) (i) + 1);
         modified = true;
         break;
       }
 
       if (px - 1 == mx && py - 1 == my && px - 1 == nx && py == ny
           && (level_alive_is_obs_to_cursor_path(g, v, l, bpoint(px, py - 1)) == nullptr)) {
-        path.erase(path.begin() + static_cast< long >(i) + 1);
+        path.erase(path.begin() + (long) (i) + 1);
         modified = true;
         break;
       }
 
       if (px + 1 == mx && py - 1 == my && px == nx && py - 1 == ny
           && (level_alive_is_obs_to_cursor_path(g, v, l, bpoint(px + 1, py)) == nullptr)) {
-        path.erase(path.begin() + static_cast< long >(i) + 1);
+        path.erase(path.begin() + (long) (i) + 1);
         modified = true;
         break;
       }
 
       if (px + 1 == mx && py - 1 == my && px + 1 == nx && py == ny
           && (level_alive_is_obs_to_cursor_path(g, v, l, bpoint(px, py - 1)) == nullptr)) {
-        path.erase(path.begin() + static_cast< long >(i) + 1);
+        path.erase(path.begin() + (long) (i) + 1);
         modified = true;
         break;
       }
@@ -220,7 +220,7 @@ void thing_path_shorten(Gamep g, Levelsp v, Levelp l, Thingp t, std::vector< bpo
     }
   }
 
-  if (static_cast< uint32_t >(! path.empty()) != 0U) {
+  if ((uint32_t) (! path.empty()) != 0U) {
     if (path[ 0 ] == at) {
       path.erase(path.begin());
     }

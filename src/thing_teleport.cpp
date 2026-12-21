@@ -41,7 +41,7 @@ void thing_is_teleporting_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
     return;
   }
 
-  if (me->_is_teleporting == static_cast< int >(val)) {
+  if (me->_is_teleporting == (int) (val)) {
     return;
   }
   me->_is_teleporting = val;
@@ -142,7 +142,7 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
     tof   = outf + delta;
     to    = make_bpoint(tof);
     out   = to;
-    THING_DBG(g, v, l, me, "teleport projectile, delta %f,%f bpoint %d,%d", static_cast< double >((float) delta.x), static_cast< double >((float) delta.y), to.x, to.y);
+    THING_DBG(g, v, l, me, "teleport projectile, delta %f,%f bpoint %d,%d", (double) ((float) delta.x), (double) ((float) delta.y), to.x, to.y);
     return true;
   }
 
@@ -162,7 +162,7 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
           if ((delta != fpoint(0, 0)) && ! level_is_obs_to_teleporting_onto_bool(g, v, l, to)) {
             if (! level_is_obs_to_teleporting_onto_bool(g, v, l, to)) {
               out = to;
-              THING_DBG(g, v, l, me, "found a landing spot (%d,%d) delta(%f,%f), (1)", to.x, to.y, static_cast< double >((float) delta.x), static_cast< double >((float) delta.y));
+              THING_DBG(g, v, l, me, "found a landing spot (%d,%d) delta(%f,%f), (1)", to.x, to.y, (double) ((float) delta.x), (double) ((float) delta.y));
               return true;
             }
           }
@@ -254,7 +254,7 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, me, "delta %f,%f bpoint %d,%d out %d,%d", static_cast< double >((float) delta.x), static_cast< double >((float) delta.y), to.x, to.y, out.x, out.y);
+    THING_DBG(g, v, l, me, "delta %f,%f bpoint %d,%d out %d,%d", (double) ((float) delta.x), (double) ((float) delta.y), to.x, to.y, out.x, out.y);
   }
 
   if (level_is_obs_to_teleporting_onto_bool(g, v, l, to)) {
@@ -539,8 +539,8 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
   if (! got_one) {
     for (uint8_t y = MAP_BORDER; y < MAP_HEIGHT - MAP_BORDER; y++) {
       for (uint8_t x = MAP_BORDER; x < MAP_WIDTH - MAP_BORDER; x++) {
-        to.x = static_cast< int8_t >(x);
-        to.y = static_cast< int8_t >(y);
+        to.x = (int8_t) (x);
+        to.y = (int8_t) (y);
 
         if (is_oob_or_border(to)) [[unlikely]] {
           IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; oob"); }
@@ -595,8 +595,8 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
   if (! got_one) {
     for (uint8_t y = MAP_BORDER; y < MAP_HEIGHT - MAP_BORDER; y++) {
       for (uint8_t x = MAP_BORDER; x < MAP_WIDTH - MAP_BORDER; x++) {
-        to.x = static_cast< int8_t >(x);
-        to.y = static_cast< int8_t >(y);
+        to.x = (int8_t) (x);
+        to.y = (int8_t) (y);
 
         if (is_oob_or_border(to)) [[unlikely]] {
           IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; oob"); }
@@ -654,8 +654,8 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
   if (! got_one) {
     for (uint8_t y = MAP_BORDER; y < MAP_HEIGHT - MAP_BORDER; y++) {
       for (uint8_t x = MAP_BORDER; x < MAP_WIDTH - MAP_BORDER; x++) {
-        to.x = static_cast< int8_t >(x);
-        to.y = static_cast< int8_t >(y);
+        to.x = (int8_t) (x);
+        to.y = (int8_t) (y);
 
         if (is_oob_or_border(to)) [[unlikely]] {
           IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; oob"); }
@@ -709,8 +709,8 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
   if (! got_one) {
     for (uint8_t y = MAP_BORDER; y < MAP_HEIGHT - MAP_BORDER; y++) {
       for (uint8_t x = MAP_BORDER; x < MAP_WIDTH - MAP_BORDER; x++) {
-        to.x = static_cast< int8_t >(x);
-        to.y = static_cast< int8_t >(y);
+        to.x = (int8_t) (x);
+        to.y = (int8_t) (y);
 
         if (is_oob_or_border(to)) [[unlikely]] {
           IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; oob"); }
@@ -757,8 +757,8 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
 
     for (uint8_t y = MAP_BORDER; y < MAP_HEIGHT - MAP_BORDER; y++) {
       for (uint8_t x = MAP_BORDER; x < MAP_WIDTH - MAP_BORDER; x++) {
-        to.x = static_cast< int8_t >(x);
-        to.y = static_cast< int8_t >(y);
+        to.x = (int8_t) (x);
+        to.y = (int8_t) (y);
 
         if (is_oob_or_border(to)) [[unlikely]] {
           IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; oob"); }

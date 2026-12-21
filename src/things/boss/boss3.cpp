@@ -156,7 +156,7 @@ static bool tp_boss3_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Swap the position if the boss is facing a different direction
         //
-        auto stinger_offset = stingers[ static_cast< size_t >(which_stinger) ]; // after the loop above, so a re-rolled stinger is used
+        auto stinger_offset = stingers[ (size_t) (which_stinger) ]; // after the loop above, so a re-rolled stinger is used
         if (thing_is_dir_left(attacker) || thing_is_dir_tl(attacker) || thing_is_dir_bl(attacker)) {
           stinger_offset.x = -stinger_offset.x; // mirror. This was a swap of x with itself, which did nothing
         }

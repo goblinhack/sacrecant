@@ -92,7 +92,7 @@ void wid_mouse_over_end(Gamep g)
 
   Widp w {};
 
-  if (static_cast< int >(wid_mouse_visible) == 0) {
+  if ((int) (wid_mouse_visible) == 0) {
     return;
   }
 
@@ -118,7 +118,7 @@ void wid_mouse_over_end(Gamep g)
 {
   TRACE();
 
-  if (static_cast< int >(wid_mouse_visible) == 0) {
+  if ((int) (wid_mouse_visible) == 0) {
     return false;
   }
 
@@ -137,8 +137,8 @@ void wid_mouse_over_end(Gamep g)
   }
 
   if ((w->on_mouse_over_begin == nullptr) && (w->on_mouse_down == nullptr)) {
-    if ((static_cast< bool >(w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_BG ]))
-        || (static_cast< bool >(w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_TEXT_FG ]))) {
+    if (((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_BG ]))
+        || ((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_TEXT_FG ]))) {
       //
       // Changes appearance on mouse over, so choose this wid even
       // if it has no over callback.
@@ -398,11 +398,11 @@ static auto wid_mouse_down_handler_at(Gamep g, Widp w, int x, int y, uint8_t str
     return nullptr;
   }
 
-  if (! static_cast< bool >(w->visible)) {
+  if (! (bool) (w->visible)) {
     return nullptr;
   }
 
-  if (static_cast< bool >(w->ignore_for_mouse_down)) {
+  if ((bool) (w->ignore_for_mouse_down)) {
     return nullptr;
   }
 
@@ -410,7 +410,7 @@ static auto wid_mouse_down_handler_at(Gamep g, Widp w, int x, int y, uint8_t str
     return nullptr;
   }
 
-  if (static_cast< bool >(strict)) {
+  if ((bool) (strict)) {
     if ((x < w->abs_tl.x) || (y < w->abs_tl.y) || (x > w->abs_br.x) || (y > w->abs_br.y)) {
       return nullptr;
     }
@@ -468,7 +468,7 @@ static auto wid_mouse_held_handler_at(Gamep g, Widp w, int x, int y, uint8_t str
     return nullptr;
   }
 
-  if (! static_cast< bool >(w->visible)) {
+  if (! (bool) (w->visible)) {
     return nullptr;
   }
 
@@ -476,7 +476,7 @@ static auto wid_mouse_held_handler_at(Gamep g, Widp w, int x, int y, uint8_t str
     return nullptr;
   }
 
-  if (static_cast< bool >(strict)) {
+  if ((bool) (strict)) {
     if ((x < w->abs_tl.x) || (y < w->abs_tl.y) || (x > w->abs_br.x) || (y > w->abs_br.y)) {
       return nullptr;
     }
@@ -534,7 +534,7 @@ static auto wid_mouse_up_handler_at(Gamep g, Widp w, int x, int y, uint8_t stric
     return nullptr;
   }
 
-  if (! static_cast< bool >(w->visible)) {
+  if (! (bool) (w->visible)) {
     return nullptr;
   }
 
@@ -542,7 +542,7 @@ static auto wid_mouse_up_handler_at(Gamep g, Widp w, int x, int y, uint8_t stric
     return nullptr;
   }
 
-  if (static_cast< bool >(strict)) {
+  if ((bool) (strict)) {
     if ((x < w->abs_tl.x) || (y < w->abs_tl.y) || (x > w->abs_br.x) || (y > w->abs_br.y)) {
       return nullptr;
     }
@@ -757,9 +757,9 @@ static auto wid_mouse_motion_handler(int x, int y, int wheelx, int wheely) -> Wi
 
   Widp w {};
 
-  w = wid_on_screen_at[ static_cast< size_t >(x) ][ static_cast< size_t >(y) ];
+  w = wid_on_screen_at[ (size_t) (x) ][ (size_t) (y) ];
   if (w != nullptr) {
-    if (static_cast< bool >(w->hidden)) {
+    if ((bool) (w->hidden)) {
       return nullptr;
     }
     return w;
@@ -835,7 +835,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
     // Over a new wid.
     //
 
-    while ((w != nullptr) && ! wid_mouse_over_begin(g, w, static_cast< uint32_t >(x), static_cast< uint32_t >(y), relx, rely, wheelx, wheely)) {
+    while ((w != nullptr) && ! wid_mouse_over_begin(g, w, (uint32_t) (x), (uint32_t) (y), relx, rely, wheelx, wheely)) {
       w = w->parent;
     }
 
@@ -856,7 +856,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
 
     w = wid_mouse_motion_handler(x, y, wheelx, wheely);
     if (w != nullptr) {
-      if (wid_mouse_over_begin(g, w, static_cast< uint32_t >(x), static_cast< uint32_t >(y), relx, rely, wheelx, wheely)) {
+      if (wid_mouse_over_begin(g, w, (uint32_t) (x), (uint32_t) (y), relx, rely, wheelx, wheely)) {
         over = 1U;
       }
 
@@ -916,7 +916,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
     }
   }
 
-  if (! static_cast< bool >(over)) {
+  if (! (bool) (over)) {
     // DBG("mouse motion not over at %u,%u.", x, y);
     wid_mouse_over_end(g);
   }
@@ -926,7 +926,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
   // of the console.
   //
   if (got_one == 0) {
-    if ((wid_console_window != nullptr) && (static_cast< bool >(wid_console_window->visible))) {
+    if ((wid_console_window != nullptr) && ((bool) (wid_console_window->visible))) {
       if ((wid_console_container != nullptr) && ((wheelx != 0) || (wheely != 0))) {
         Widp w = wid_console_container->scrollbar_vert;
         if (w != nullptr) {
@@ -1101,7 +1101,7 @@ void wid_mouse_hide(Gamep g, bool value)
 
   if (visible != wid_mouse_visible) {
     wid_mouse_visible = visible;
-    if (static_cast< int >(visible) != 0) {
+    if ((int) (visible) != 0) {
       sdl_mouse_warp(g, saved_mouse_x, saved_mouse_y);
     } else {
       saved_mouse_x = sdl.mouse_x;

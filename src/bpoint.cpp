@@ -39,11 +39,11 @@ void bpoint::operator/=(int8_t b)
   y /= b;
 }
 
-auto bpoint::length() const -> float { return (static_cast< float >(sqrt((x * x) + (y * y)))); }
+auto bpoint::length() const -> float { return ((float) (sqrt((x * x) + (y * y)))); }
 
 void bpoint::unit()
 {
-  auto const len = static_cast< int8_t >(sqrt((x * x) + (y * y)));
+  auto const len = (int8_t) (sqrt((x * x) + (y * y)));
   if (len == 0) {
     return; // avoid divide by zero for the zero vector
   }
@@ -108,7 +108,7 @@ auto unit(const bpoint &p) -> bpoint
 
   o.x = std::min< int8_t >(o.x, 1);
   o.y = std::min< int8_t >(o.y, 1);
-  o.x = static_cast< int8_t >(std::max< int >(o.x, -1));
-  o.y = static_cast< int8_t >(std::max< int >(o.y, -1));
+  o.x = (int8_t) (std::max< int >(o.x, -1));
+  o.y = (int8_t) (std::max< int >(o.y, -1));
   return o;
 }

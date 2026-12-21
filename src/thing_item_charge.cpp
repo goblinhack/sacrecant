@@ -38,7 +38,7 @@
     return 0;
   }
 
-  return ext->_charge_count = static_cast< int16_t >(val);
+  return ext->_charge_count = (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_charge_count_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -72,7 +72,7 @@
     return 0;
   }
 
-  if (static_cast< int >(ext->_charge_count) - val <= 0) {
+  if ((int) (ext->_charge_count) - val <= 0) {
     return ext->_charge_count = 0;
   }
 

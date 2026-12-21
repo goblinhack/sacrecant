@@ -189,7 +189,7 @@ void thing_player_init(Gamep g)
 
   FOR_ALL_THINGS_AT(g, v, l, it, v->cursor_at)
   {
-    if (thing_mouse_down(g, v, l, it, x, y, static_cast< int >(button))) {
+    if (thing_mouse_down(g, v, l, it, x, y, (int) (button))) {
       //
       // Processed an event, like door closing
       //
@@ -1292,8 +1292,8 @@ void player_move_accum(Gamep g, Levelsp v, Levelp l, bool up, bool down, bool le
     return false;
   }
 
-  THING_DBG(g, v, l, me, "player move request u=%d d=%d l=%d r=%d fire=%d", static_cast< int >(up), static_cast< int >(down),
-            static_cast< int >(left), static_cast< int >(right), static_cast< int >(fire));
+  THING_DBG(g, v, l, me, "player move request u=%d d=%d l=%d r=%d fire=%d", (int) (up), (int) (down),
+            (int) (left), (int) (right), (int) (fire));
   TRACE_INDENT();
 
   if (game_state(g) != STATE_PLAYING) {
@@ -1694,7 +1694,7 @@ void player_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto at        = thing_at(g, v, l, me);
-  auto jump_path = draw_line(at, to, static_cast< size_t >(how_far_i_can_jump + 1));
+  auto jump_path = draw_line(at, to, (size_t) (how_far_i_can_jump + 1));
   bool warn      = true;
 
   for (auto intermediate : std::ranges::reverse_view(jump_path)) {

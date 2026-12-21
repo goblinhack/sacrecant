@@ -139,7 +139,7 @@ static void wid_statistics_show_defeated(Gamep g, Levelp l, Thingp player)
   int column_count {};
   for (auto i = 1; i <= tp_id_max(); i++) {
 
-    auto *it = tp_find(static_cast< TpId >(i));
+    auto *it = tp_find((TpId) (i));
     if (it == nullptr) {
       continue;
     }
@@ -151,7 +151,7 @@ static void wid_statistics_show_defeated(Gamep g, Levelp l, Thingp player)
     //
     // defeated[] is a fixed size table
     //
-    if (i >= static_cast< int >(TP_ID_MAX)) {
+    if (i >= (int) (TP_ID_MAX)) {
       break;
     }
 
@@ -168,7 +168,7 @@ static void wid_statistics_show_defeated(Gamep g, Levelp l, Thingp player)
     auto n = tp_name_short(it);
 #ifdef USE_STD_FORMAT
     auto cnt = std::format("{}x ", player_struct->defeated[ i ]);
-    s += std::format(std::runtime_format("{:<5}{:>{}}"), cnt, n, static_cast< int >(UI_MAX_THING_NAME_SHORT));
+    s += std::format(std::runtime_format("{:<5}{:>{}}"), cnt, n, (int) (UI_MAX_THING_NAME_SHORT));
     line += std::format(std::runtime_format("{:>{}}"), s, COLUMN_WIDTH);
 #else
     auto cnt = string_sprintf("%dx ", player_struct->defeated[ i ]);
@@ -228,7 +228,7 @@ static void wid_statistics_show_items(Gamep g, Levelsp v, Levelp l, Thingp playe
     auto n = tp_name_short(it);
 #ifdef USE_STD_FORMAT
     auto cnt = std::format("{}x ", slot->count);
-    s += std::format(std::runtime_format("{:<5}{:>{}}"), cnt, n, static_cast< int >(UI_MAX_THING_NAME_SHORT));
+    s += std::format(std::runtime_format("{:<5}{:>{}}"), cnt, n, (int) (UI_MAX_THING_NAME_SHORT));
     line += std::format(std::runtime_format("{:>{}}"), s, COLUMN_WIDTH);
 #else
     auto cnt = string_sprintf("%dx ", slot->count);
