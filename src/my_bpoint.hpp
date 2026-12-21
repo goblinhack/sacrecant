@@ -38,13 +38,16 @@ auto operator-(bpoint const &a, bpoint const &b) -> bpoint;
 auto operator*(bpoint const &a, int8_t b) -> bpoint;
 auto operator/(bpoint const &a, int8_t b) -> bpoint;
 
-static inline auto make_bpoint(const bpoint &f) -> bpoint { return bpoint(f.x, f.y); }
-static inline auto make_bpoint(bpoint &f) -> bpoint { return bpoint(f.x, f.y); }
-static inline auto make_bpoint(int8_t x, int8_t y) -> bpoint { return bpoint(x, y); }
+static inline auto make_bpoint(const bpoint &f) -> bpoint { return {f.x, f.y}; }
+static inline auto make_bpoint(bpoint &f) -> bpoint { return {f.x, f.y}; }
+static inline auto make_bpoint(int8_t x, int8_t y) -> bpoint { return {x, y}; }
 
 static inline auto sort_distance(const bpoint &a, const bpoint &b) -> int { return SORT_DISTANCE_f(a.x, a.y, b.x, b.y); }
 
-static inline auto distance(const bpoint &a, const bpoint &b) -> float { return DISTANCE_f(static_cast< float >(a.x), static_cast< float >(a.y), static_cast< float >(b.x), static_cast< float >(b.y)); }
+static inline auto distance(const bpoint &a, const bpoint &b) -> float
+{
+  return DISTANCE_f(static_cast< float >(a.x), static_cast< float >(a.y), static_cast< float >(b.x), static_cast< float >(b.y));
+}
 
 auto adjacent_vert_or_horiz(const bpoint &a, const bpoint &b) -> bool;
 auto unit(const bpoint &p) -> bpoint;

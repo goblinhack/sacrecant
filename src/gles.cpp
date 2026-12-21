@@ -123,10 +123,10 @@ void gl_enter_2d_mode(Gamep g)
     return;
   }
 
-  gl_matrix_ortho(0,                                                // left
+  gl_matrix_ortho(0,                                    // left
                   (float) (game_map_fbo_width_get(g)),  // right
                   (float) (game_map_fbo_height_get(g)), // bottom
-                  0,                                                // top
+                  0,                                    // top
                   -1200.0F, 1200.0F);
   GL_ERROR_CHECK();
 
@@ -174,10 +174,10 @@ void gl_enter_2d_mode(Gamep g, int w, int h)
   //
   // 2D projection
   //
-  gl_matrix_ortho(0,                       // left
+  gl_matrix_ortho(0,           // left
                   (float) (w), // right
                   (float) (h), // bottom
-                  0,                       // top
+                  0,           // top
                   -1200.0F, 1200.0F);
   GL_ERROR_CHECK();
 
@@ -308,8 +308,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
 
   DBG2("GLES: - glTexImage2D");
 
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
-               nullptr);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
   GL_ERROR_CHECK();
   glBindTexture(GL_TEXTURE_2D, 0);
   GL_ERROR_CHECK();
@@ -854,7 +853,7 @@ static void gl_draw(GLenum mode, int layout, const void *data, GLsizei stride, G
   glBindVertexArray(gl_vaos[ layout ]);
   glBindBuffer(GL_ARRAY_BUFFER, gl_vbo);
 
-  auto const bytes = (GLsizeiptr) (stride) * nvertices;
+  auto const bytes = (GLsizeiptr) (stride) *nvertices;
   if (bytes > gl_vbo_capacity) {
     gl_vbo_capacity = 1 << 20; // 1 Mb minimum
     while (gl_vbo_capacity < bytes) {
@@ -919,11 +918,9 @@ void blit_flush()
     return;
   }
 
-  auto const nvertices
-      = (GLsizei) ((reinterpret_cast< char * >(bufp) - reinterpret_cast< char * >(gl_array_buf)) / NUMBER_BYTES_PER_VERTEX_2D);
+  auto const nvertices = (GLsizei) ((reinterpret_cast< char * >(bufp) - reinterpret_cast< char * >(gl_array_buf)) / NUMBER_BYTES_PER_VERTEX_2D);
 
-  gl_draw(GL_TRIANGLE_STRIP, VERTEX_UV_XY_RGBA, gl_array_buf, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D), nvertices,
-          (GLuint) (buf_tex));
+  gl_draw(GL_TRIANGLE_STRIP, VERTEX_UV_XY_RGBA, gl_array_buf, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D), nvertices, (GLuint) (buf_tex));
 
   blit_init();
 }

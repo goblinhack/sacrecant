@@ -131,7 +131,8 @@ static inline void sdl_list_video_size()
   for (i = 0; i < sdl_compat_num_display_modes(); ++i) {
     SDL_DisplayMode mode;
     sdl_compat_get_display_mode(i, &mode);
-    DBG("+ SDL video            : %dx%d available, ratio %f", mode.w, mode.h, (double) (((float) (mode.w)) / ((float) (mode.h))));
+    DBG("+ SDL video            : %dx%d available, ratio %f", mode.w, mode.h,
+        (double) (((float) (mode.w)) / ((float) (mode.h))));
   }
 }
 

@@ -51,7 +51,7 @@
   // If owned by something, then go to the top of the chain and check all below that for inherited immunity.
   //
   auto *t_o = thing_owner(g, v, l, me);
-  if (t_o) {
+  if (t_o != nullptr) {
     if (thing_is_immune_or_inherited_immune_to(g, v, l, t_o, val)) {
       return true;
     }
@@ -102,7 +102,7 @@
   // If owned by something, then go to the top of the chain and check all below that for inherited immunity.
   //
   auto *t_o = thing_owner(g, v, l, me);
-  if (t_o) {
+  if (t_o != nullptr) {
     if (thing_is_resistant_or_inherited_resistant_to(g, v, l, t_o, val)) {
       return true;
     }

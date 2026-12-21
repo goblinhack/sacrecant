@@ -23,6 +23,7 @@
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <utility>
 
 static Widp wid_spell_options_window;
 
@@ -127,7 +128,7 @@ static void wid_spell_options_key_down_which_spell(Gamep g, Widp w, int index)
   wid_unset_focus(g);
 
   auto options = tp_spell_options_get(thing_tp(wid_spell_option_chosen));
-  if (index >= static_cast< int >(options.size())) {
+  if (std::cmp_greater_equal(index, options.size())) {
     return;
   }
 

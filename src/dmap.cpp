@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <format>
 #include <string>
@@ -94,7 +95,7 @@ void dmap_print(const Dmap *D, bpoint at, bpoint tl, bpoint br)
     }
   }
 
-  log("DMAP: %p tl %d,%d br %d %d at (%d,%d)", static_cast< const void * >(D), minx, miny, maxx, maxy, at.x, at.y);
+  log("DMAP: %p tl %d,%d br %d %d at (%d,%d)", (const void *) (D), minx, miny, maxx, maxy, at.x, at.y);
 
   for (y = miny; y <= maxy; y++) {
     std::string debug;
@@ -243,8 +244,8 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
   head.fill(none);
 
   auto queue = [ & ](int label, int x, int y, int which) -> void {
-    auto const n  = (uint16_t) ((((x * MAP_HEIGHT) + y) * 2) + which);
-    next[ n ]     = head[ (size_t) (label) ];
+    auto const n                         = (uint16_t) ((((x * MAP_HEIGHT) + y) * 2) + which);
+    next[ n ]                            = head[ (size_t) (label) ];
     head[ (size_t) (label) ] = n;
   };
 
@@ -258,12 +259,12 @@ void dmap_process(Dmap *D, bpoint tl, bpoint br)
 
   for (int label = 0; label <= max_label; label++) {
     while (head[ (size_t) (label) ] != none) {
-      auto const n  = head[ (size_t) (label) ];
+      auto const n                         = head[ (size_t) (label) ];
       head[ (size_t) (label) ] = next[ n ];
 
       auto const cell = n / 2;
-      auto const x    = (int) (cell / MAP_HEIGHT);
-      auto const y    = (int) (cell % MAP_HEIGHT);
+      auto const x    = (cell / MAP_HEIGHT);
+      auto const y    = (cell % MAP_HEIGHT);
 
       //
       // Lowered since it was queued? Then it is on a later list as well.
@@ -568,7 +569,7 @@ static auto dmap_solve_(const Dmap *D, const bpoint start, const std::vector< bp
     }
 
     out.push_back(best);
-    at                         = best;
+    at                                                                       = best;
     walked[ (size_t) (best.x) ][ (size_t) (best.y) ] = true;
   }
   return out;

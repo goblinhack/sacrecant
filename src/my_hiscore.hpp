@@ -16,7 +16,8 @@ class HiScore
 public:
   HiScore() = default;
   HiScore(std::string vname, std::string vreason, std::string vwhen, int vscore, int vlevels_completed)
-      : name(std::move(vname)), reason(std::move(vreason)), when(std::move(vwhen)), score(static_cast< uint32_t >(vscore)), levels_completed(static_cast< uint32_t >(vlevels_completed))
+      : name(std::move(vname)), reason(std::move(vreason)), when(std::move(vwhen)), score(static_cast< uint32_t >(vscore)),
+        levels_completed(static_cast< uint32_t >(vlevels_completed))
   {
   }
 

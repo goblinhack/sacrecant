@@ -7,6 +7,7 @@
 #include "my_globals.hpp"
 #include "my_level.hpp"
 #include "my_level_inlines.hpp" // NOLINT
+#include "my_main.hpp"
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp" // NOLINT
 #include "my_types.hpp"

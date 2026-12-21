@@ -23,6 +23,7 @@
 #include "my_types.hpp"
 
 #include <array>
+#include <cmath>
 #include <cstdarg>
 #include <cstddef>
 #include <cstdint>
@@ -675,16 +676,16 @@ static void room_scan(class Room *r)
         // Look for tiles next to the door. We will use these to check if room placement works
         //
         if (room_char(r, x - 1, y) != CHARMAP_EMPTY) {
-          r->door_adjacent_tile.push_back(bpoint(x - 1, y));
+          r->door_adjacent_tile.emplace_back(x - 1, y);
         }
         if (room_char(r, x + 1, y) != CHARMAP_EMPTY) {
-          r->door_adjacent_tile.push_back(bpoint(x + 1, y));
+          r->door_adjacent_tile.emplace_back(x + 1, y);
         }
         if (room_char(r, x, y - 1) != CHARMAP_EMPTY) {
-          r->door_adjacent_tile.push_back(bpoint(x, y - 1));
+          r->door_adjacent_tile.emplace_back(x, y - 1);
         }
         if (room_char(r, x, y + 1) != CHARMAP_EMPTY) {
-          r->door_adjacent_tile.push_back(bpoint(x, y + 1));
+          r->door_adjacent_tile.emplace_back(x, y + 1);
         }
       }
     }
@@ -1182,7 +1183,7 @@ static auto room_random_get(RoomType room_type) -> class Room *
     CROAK("no rooms of type %d", room_type);
   }
 
-  return room_all[ room_type ][ static_cast< size_t >(PCG_RANDOM_RANGE(0, room_all[ room_type ].size())) ];
+  return room_all[ room_type ][ (size_t) (PCG_RANDOM_RANGE(0, room_all[ room_type ].size())) ];
 }
 
 //
@@ -1759,7 +1760,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *a = f->fragment_alts[ static_cast< size_t >(PCG_RANDOM_RANGE(0, f->fragment_alts.size())) ];
+    auto *a = f->fragment_alts[ (size_t) (PCG_RANDOM_RANGE(0, f->fragment_alts.size())) ];
 
     if (roll < a->chance) {
       return a;
@@ -1783,7 +1784,7 @@ static auto fragment_alt_random_get(LevelGen *lg, Fragment *f, bpoint at) -> cla
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *a = f->fragment_alts[ static_cast< size_t >(PCG_RANDOM_RANGE(0, f->fragment_alts.size())) ];
+    auto *a = f->fragment_alts[ (size_t) (PCG_RANDOM_RANGE(0, f->fragment_alts.size())) ];
 
     bool skip = false;
 
@@ -2123,7 +2124,7 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *f = fragments_all[ static_cast< size_t >(PCG_RANDOM_RANGE(0, fragments_all.size())) ];
+    auto *f = fragments_all[ (size_t) (PCG_RANDOM_RANGE(0, fragments_all.size())) ];
     if (roll < f->chance) {
       return f;
     }
@@ -2269,7 +2270,7 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
     //
     // Don't try the same fragment more than once
     //
-    if (tried.find(f) != tried.end()) {
+    if (tried.contains(f)) {
       continue;
     }
 
@@ -2554,7 +2555,7 @@ static auto level_random_get(LevelType level_type) -> class LevelFixed *
     return nullptr;
   }
 
-  return level_fixed_all[ level_type ][ static_cast< size_t >(PCG_RANDOM_RANGE(0, level_fixed_all[ level_type ].size())) ];
+  return level_fixed_all[ level_type ][ (size_t) (PCG_RANDOM_RANGE(0, level_fixed_all[ level_type ].size())) ];
 }
 
 //
@@ -2831,7 +2832,7 @@ static void level_gen_stats_dump(LevelGenAll *lga)
       //
       // Add to the candidates
       //
-      lg->doors_not_explored.push_back(bpoint(x, y));
+      lg->doors_not_explored.emplace_back(x, y);
     }
   }
 
@@ -2848,7 +2849,7 @@ static void level_gen_stats_dump(LevelGenAll *lga)
   //
   // Return a random door
   //
-  *door_out = lg->doors_not_explored[ static_cast< size_t >(PCG_RANDOM_RANGE(0, lg->doors_not_explored.size())) ];
+  *door_out = lg->doors_not_explored[ (size_t) (PCG_RANDOM_RANGE(0, lg->doors_not_explored.size())) ];
   *room_out = lg->data[ door_out->x ][ door_out->y ].room;
 
   //
@@ -3149,8 +3150,8 @@ static void level_gen_create_remaining_rooms(LevelGenAll *lga, LevelGen *lg)
   }
 
   bpoint at(x, y);
-  at.x = static_cast< int8_t >(at.x - (r->width / 2));
-  at.y = static_cast< int8_t >(at.y - (r->height / 2));
+  at.x = (int8_t) (at.x - (r->width / 2));
+  at.y = (int8_t) (at.y - (r->height / 2));
 
   if (! room_can_place_at(lg, r, at)) {
     if (lg->level_arr_idx == 0U) {
@@ -3420,7 +3421,7 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
   //
   // Per thread seed that increments each time we fail. Hopefully this avoids dup levels.
   //
-  uint32_t const seed = (lg->info.seed_base * 1001) + static_cast< uint32_t >((level_arr_idx + 1) * LEVEL_ARR_IDX_MAX) + attempt;
+  uint32_t const seed = (lg->info.seed_base * 1001) + (uint32_t) ((level_arr_idx + 1) * LEVEL_ARR_IDX_MAX) + attempt;
   PCG_SRAND(seed);
 
   lg->info.seed_num = seed;
@@ -4854,7 +4855,7 @@ static void level_gen_add_missing_keys(class LevelGen *lg)
       int const qy = (y * 2) / lg->map_height;
       int const q  = qx + (qy * 2);
 
-      cands[ q ].push_back(bpoint(x, y));
+      cands[ q ].emplace_back(x, y);
 
       //
       // Track the quadrant with the most things in it (compare counts, not the quadrant index)
@@ -5057,7 +5058,7 @@ static void level_gen_add_missing_teleports(class LevelGen *lg)
               /* right     */ lg->data[ x + 1 ][ y ].c == CHARMAP_FLOOR &&
               /* top       */ lg->data[ x ][ y - 1 ].c == CHARMAP_FLOOR &&
               /* bot       */ lg->data[ x ][ y + 1 ].c == CHARMAP_FLOOR) {
-            cands.push_back(bpoint(x, y));
+            cands.emplace_back(x, y);
           }
           break;
       }
@@ -5085,7 +5086,7 @@ static void level_gen_add_missing_teleports(class LevelGen *lg)
                 /* right     */ lg->data[ x + 1 ][ y ].c == CHARMAP_FLOOR &&
                 /* top       */ lg->data[ x ][ y - 1 ].c == CHARMAP_FLOOR &&
                 /* bot       */ lg->data[ x ][ y + 1 ].c == CHARMAP_FLOOR) {
-              cands.push_back(bpoint(x, y));
+              cands.emplace_back(x, y);
             }
             break;
         }
@@ -5108,7 +5109,7 @@ static void level_gen_add_missing_teleports(class LevelGen *lg)
           }
 
           switch (c) {
-            case CHARMAP_FLOOR : cands.push_back(bpoint(x, y)); break;
+            case CHARMAP_FLOOR : cands.emplace_back(x, y); break;
           }
         }
       }

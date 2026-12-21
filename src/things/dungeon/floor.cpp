@@ -40,13 +40,13 @@
       color col    = WHITE;
       auto  darken = OS_RANDOM_RANGE(0, 150);
       if (col.r > darken) {
-        col.r = static_cast< uint8_t >(col.r - darken);
+        col.r = (uint8_t) (col.r - darken);
       }
       if (col.g > darken) {
-        col.g = static_cast< uint8_t >(col.g - darken);
+        col.g = (uint8_t) (col.g - darken);
       }
       if (col.b > darken) {
-        col.b = static_cast< uint8_t >(col.b - darken);
+        col.b = (uint8_t) (col.b - darken);
       }
 
       tile_ascii_fg_color_set(tile, col);

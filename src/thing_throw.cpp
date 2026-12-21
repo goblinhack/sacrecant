@@ -19,6 +19,7 @@
 #include "my_ui.hpp"
 
 #include <cmath>
+#include <cstdint>
 #include <ranges>
 
 void thing_is_thrown_set(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp thrower, bool val)
@@ -168,7 +169,8 @@ static void thing_throw_truncate(Gamep g, Levelsp v, Levelp l, Thingp thrower, b
   const auto how_far_i_want_to_throw = std::floor(distance(curr_at, to));
 
   THING_DBG(g, v, l, thrower, "curr_at (%d,%d), throw to (%d,%d)", curr_at.x, curr_at.y, to.x, to.y);
-  THING_DBG(g, v, l, thrower, "how_far_i_want_to_throw %f, how_far_i_can_throw %d", (double) (how_far_i_want_to_throw), how_far_i_can_throw);
+  THING_DBG(g, v, l, thrower, "how_far_i_want_to_throw %f, how_far_i_can_throw %d", (double) (how_far_i_want_to_throw),
+            how_far_i_can_throw);
   TRACE_INDENT();
 
   //
@@ -438,7 +440,7 @@ static auto thing_throw_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thing
     return 0;
   }
 
-  return (ext->_distance_throw = static_cast< int8_t >(ext->_distance_throw + val));
+  return (ext->_distance_throw = (int8_t) (ext->_distance_throw + val));
 }
 
 [[nodiscard]] auto thing_distance_throw_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -459,5 +461,5 @@ static auto thing_throw_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thing
     return ext->_distance_throw = 0;
   }
 
-  return (ext->_distance_throw = static_cast< int8_t >(ext->_distance_throw - val));
+  return (ext->_distance_throw = (int8_t) (ext->_distance_throw - val));
 }

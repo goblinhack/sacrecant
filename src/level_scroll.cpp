@@ -18,6 +18,7 @@
 #include "my_types.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <utility>
 
 //
@@ -173,7 +174,8 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
   const int max_pixel_scroll_outer_fast = max_pixel_scroll_outer * 2;
 
   if (compiler_unused) {
-    topcon("%f..%f..%f..%f", (double) (scroll_outer), (double) (scroll_inner), 1.0 - (double) (scroll_inner), 1.0 - (double) (scroll_outer));
+    topcon("%f..%f..%f..%f", (double) (scroll_outer), (double) (scroll_inner), 1.0 - (double) (scroll_inner),
+           1.0 - (double) (scroll_outer));
   }
   if ((double) (x) > 1.0 - (double) (scroll_outer)) {
     dx = (int) (((double) (x) - (1.0 - (double) (scroll_outer))) * v->scroll_speed * 2);
@@ -309,12 +311,12 @@ void level_scroll_warp_to_focus(Gamep g, Levelsp v, Levelp l)
 
   int const zoom = game_map_zoom_get(g, v, l);
 
-  v->pixel_map_at = thing_pix_at(target);
-  v->pixel_map_at.x = static_cast< short >(v->pixel_map_at.x * zoom);
-  v->pixel_map_at.y = static_cast< short >(v->pixel_map_at.y * zoom);
+  v->pixel_map_at   = thing_pix_at(target);
+  v->pixel_map_at.x = (short) (v->pixel_map_at.x * zoom);
+  v->pixel_map_at.y = (short) (v->pixel_map_at.y * zoom);
 
-  v->pixel_map_at.x = static_cast< short >(v->pixel_map_at.x - (game_map_fbo_width_get(g) / 2));
-  v->pixel_map_at.y = static_cast< short >(v->pixel_map_at.y - (game_map_fbo_height_get(g) / 2));
+  v->pixel_map_at.x = (short) (v->pixel_map_at.x - (game_map_fbo_width_get(g) / 2));
+  v->pixel_map_at.y = (short) (v->pixel_map_at.y - (game_map_fbo_height_get(g) / 2));
 
   //
   // Accommodate half the player tile size
@@ -334,8 +336,8 @@ void level_scroll_warp_to_focus(Gamep g, Levelsp v, Levelp l)
         std::swap(br.y, tl.y);
       }
 
-      v->pixel_map_at.x = static_cast< short >(v->pixel_map_at.x + ((br.x - tl.x) / 2));
-      v->pixel_map_at.y = static_cast< short >(v->pixel_map_at.y + ((br.y - tl.y) / 2));
+      v->pixel_map_at.x = (short) (v->pixel_map_at.x + ((br.x - tl.x) / 2));
+      v->pixel_map_at.y = (short) (v->pixel_map_at.y + ((br.y - tl.y) / 2));
     }
   }
 

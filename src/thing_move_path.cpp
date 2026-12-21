@@ -9,6 +9,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_types.hpp"
 
+#include <cstdint>
 #include <utility>
 #include <vector>
 

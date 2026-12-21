@@ -83,10 +83,10 @@ static_assert((4 * sizeof(GLubyte)) % sizeof(GLfloat) == 0, "GL_PUSH_RGBA must a
 //
 #define GL_PUSH_VERTEX(p, x, y)                                                                                                                 \
   {                                                                                                                                             \
-    auto c = static_cast< GLshort * >(static_cast< void * >(p));                                                                                                                   \
+    auto c = static_cast< GLshort * >(static_cast< void * >(p));                                                                                \
     *c++   = x;                                                                                                                                 \
     *c++   = y;                                                                                                                                 \
-    (p)    = static_cast< GLfloat * >(static_cast< void * >(c));                                                                                                                     \
+    (p)    = static_cast< GLfloat * >(static_cast< void * >(c));                                                                                \
   }
 
 //
@@ -94,12 +94,12 @@ static_assert((4 * sizeof(GLubyte)) % sizeof(GLfloat) == 0, "GL_PUSH_RGBA must a
 //
 #define GL_PUSH_RGBA(p, r, g, b, a)                                                                                                             \
   {                                                                                                                                             \
-    auto c = static_cast< GLubyte * >(static_cast< void * >(p));                                                                                                                   \
+    auto c = static_cast< GLubyte * >(static_cast< void * >(p));                                                                                \
     *c++   = r;                                                                                                                                 \
     *c++   = g;                                                                                                                                 \
     *c++   = b;                                                                                                                                 \
     *c++   = a;                                                                                                                                 \
-    (p)    = static_cast< GLfloat * >(static_cast< void * >(c));                                                                                                                     \
+    (p)    = static_cast< GLfloat * >(static_cast< void * >(c));                                                                                \
   }
 
 #define GL_PUSH_VERTEX_SIMPLE(x, y)                                                                                                             \

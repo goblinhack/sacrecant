@@ -57,10 +57,10 @@ static void inline PUT_PIXEL(SDL_Surface *surface, uint16_t x, uint16_t y, const
   }
 #endif
 
-  uint32_t r = col.r;
-  uint32_t g = col.g;
-  uint32_t b = col.b;
-  uint32_t a = col.a;
+  uint32_t const r = col.r;
+  uint32_t const g = col.g;
+  uint32_t const b = col.b;
+  uint32_t const a = col.a;
 
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
   rgb = ((r << 24) | (g << 16) | (b << 8) | a);

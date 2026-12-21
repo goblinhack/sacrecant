@@ -279,7 +279,8 @@
 
       auto p = thing_monst_ai_solve(g, v, l, me, at, target);
       if (p.empty()) {
-        THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path)", to_string(g, v, l, cand).c_str(), target.x, target.y, (double) (best_score));
+        THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path)", to_string(g, v, l, cand).c_str(), target.x, target.y,
+                  (double) (best_score));
         continue;
       }
 
@@ -301,7 +302,8 @@
         best_score  = score;
         best_target = target;
         thing_monst_target_set(g, v, l, me, target);
-        THING_DBG(g, v, l, me, "best cand attack: %s (%d,%d) score %f", to_string(g, v, l, cand).c_str(), target.x, target.y, (double) (best_score));
+        THING_DBG(g, v, l, me, "best cand attack: %s (%d,%d) score %f", to_string(g, v, l, cand).c_str(), target.x, target.y,
+                  (double) (best_score));
       }
     }
   }
@@ -520,7 +522,7 @@ void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
     return ext->_follower_count_max = THING_FOLLOWER_MAX;
   }
 
-  return (ext->_follower_count_max = static_cast< uint8_t >(ext->_follower_count_max + val));
+  return (ext->_follower_count_max = (uint8_t) (ext->_follower_count_max + val));
 }
 
 [[nodiscard]] auto thing_follower_count_max_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

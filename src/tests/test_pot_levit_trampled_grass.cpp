@@ -101,7 +101,7 @@
     }
   }
 
-  TEST_ASSERT(t, use_count == static_cast< int >(usable_items.size()), "did not use expected item amount");
+  TEST_ASSERT(t, use_count == (int) (usable_items.size()), "did not use expected item amount");
 
   //
   // Walk over grass and then check it is crushed/dead

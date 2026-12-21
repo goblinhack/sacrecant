@@ -152,6 +152,8 @@ tidy:
 			-header-filter=".*" \
 			$x -- $(CFLAGS); \
 	)
+
+cleanup:
 	git checkout 3rdparty
 	$(SCRIPT_DIR)/splat "if (g == nullptr) [[unlikely]] {" "if (g == nullptr) [[unlikely]] {" "*pp" do
 	$(SCRIPT_DIR)/splat "if (v == nullptr) [[unlikely]] {" "if (v == nullptr) [[unlikely]] {" "*pp" do
@@ -239,7 +241,7 @@ tidy:
 	$(SCRIPT_DIR)/splat-del "include.*SDL" "*cpp" do 
 	@echo "Done"
 
-.PHONY: format tidy
+.PHONY: format tidy cleanup
 
 clean:
 	@rm -f $(TARGET_GAME) ../stdout.txt ../stderr.txt

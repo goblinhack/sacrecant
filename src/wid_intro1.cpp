@@ -88,9 +88,9 @@ static void wid_intro1_display(Gamep g)
   //
   // Maintain the tile's aspect ratio with the displays
   //
-  float const tw = (float) (tile_width(tile));
-  float const th = (float) (tile_height(tile));
-  float const h  = (float) (game_window_pix_height_get(g));
+  auto const  tw = (float) (tile_width(tile));
+  auto const  th = (float) (tile_height(tile));
+  auto const  h  = (float) (game_window_pix_height_get(g));
   float const w  = tw * ((float) (game_window_pix_height_get(g)) / th);
 
   spoint tl(0, 0);

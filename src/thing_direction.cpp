@@ -382,16 +382,16 @@ void thing_set_dir_from_target(Gamep g, Levelsp v, Levelp l, Thingp me, const bp
   }
 
   switch (me->dir) {
-    case THING_DIR_BR :    return bpoint(1, 1);
-    case THING_DIR_TR :    return bpoint(1, -1);
-    case THING_DIR_BL :    return bpoint(-1, 1);
-    case THING_DIR_TL :    return bpoint(-1, -1);
-    case THING_DIR_RIGHT : return bpoint(1, 0);
-    case THING_DIR_NONE :  return bpoint(0, 0);
-    case THING_DIR_DOWN :  return bpoint(0, 1);
-    case THING_DIR_UP :    return bpoint(0, -1);
-    case THING_DIR_LEFT :  return bpoint(-1, 0);
-    default :              return bpoint(0, 0);
+    case THING_DIR_BR :    return {1, 1};
+    case THING_DIR_TR :    return {1, -1};
+    case THING_DIR_BL :    return {-1, 1};
+    case THING_DIR_TL :    return {-1, -1};
+    case THING_DIR_RIGHT : return {1, 0};
+    case THING_DIR_NONE :  return {0, 0};
+    case THING_DIR_DOWN :  return {0, 1};
+    case THING_DIR_UP :    return {0, -1};
+    case THING_DIR_LEFT :  return {-1, 0};
+    default :              return {0, 0};
   }
 }
 
@@ -400,15 +400,15 @@ void thing_set_dir_from_target(Gamep g, Levelsp v, Levelp l, Thingp me, const bp
   TRACE();
 
   switch (dir) {
-    case THING_DIR_BR :    return bpoint(1, 1);
-    case THING_DIR_TR :    return bpoint(1, -1);
-    case THING_DIR_BL :    return bpoint(-1, 1);
-    case THING_DIR_TL :    return bpoint(-1, -1);
-    case THING_DIR_RIGHT : return bpoint(1, 0);
-    case THING_DIR_NONE :  return bpoint(0, 0);
-    case THING_DIR_DOWN :  return bpoint(0, 1);
-    case THING_DIR_UP :    return bpoint(0, -1);
-    case THING_DIR_LEFT :  return bpoint(-1, 0);
-    default :              return bpoint(0, 0);
+    case THING_DIR_BR :    return {1, 1};
+    case THING_DIR_TR :    return {1, -1};
+    case THING_DIR_BL :    return {-1, 1};
+    case THING_DIR_TL :    return {-1, -1};
+    case THING_DIR_RIGHT : return {1, 0};
+    case THING_DIR_NONE :  return {0, 0};
+    case THING_DIR_DOWN :  return {0, 1};
+    case THING_DIR_UP :    return {0, -1};
+    case THING_DIR_LEFT :  return {-1, 0};
+    default :              return {0, 0};
   }
 }

@@ -46,8 +46,8 @@ static void wid_transition_display(Gamep g)
 
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-  float       w = (float) (game_window_pix_width_get(g));
-  float const h = (float) (game_window_pix_height_get(g));
+  auto       w = (float) (game_window_pix_width_get(g));
+  auto const h = (float) (game_window_pix_height_get(g));
 
   auto *tile = tile_find_mand("transition");
 
@@ -68,8 +68,8 @@ static void wid_transition_display(Gamep g)
     }
   }
 
-  float const tw = (float) (tile_width(tile));
-  float const th = (float) (tile_height(tile));
+  auto const tw = (float) (tile_width(tile));
+  auto const th = (float) (tile_height(tile));
 
   w = (h * tw) / th;
 
@@ -81,7 +81,7 @@ static void wid_transition_display(Gamep g)
   br.x += center;
 
   const int   duration_total = 2000;
-  float const zoomed         = ((float) (user_visible_time_ms() - wid_transition_window_created_ms)) / (float) (duration_total);
+  float const zoomed = ((float) (user_visible_time_ms() - wid_transition_window_created_ms)) / (float) (duration_total);
 
   int const zoom_w_amount = (int) (zoomed * w);
 

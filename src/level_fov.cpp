@@ -49,6 +49,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 
+#include <cstdint>
 #include <cstring>
 
 // Octant transformation matrixes.
@@ -70,7 +71,7 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
   const short xy             = matrix_table[ octant ][ 1 ];
   const short yx             = matrix_table[ octant ][ 2 ];
   const short yy             = matrix_table[ octant ][ 3 ];
-  const short radius_squared = (short) (ctx.max_radius * ctx.max_radius);
+  const auto  radius_squared = (short) (ctx.max_radius * ctx.max_radius);
 
   if (view_slope_high < view_slope_low) {
     return; // View is invalid.

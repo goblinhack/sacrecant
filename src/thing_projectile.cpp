@@ -17,7 +17,8 @@
 
 [[nodiscard]] auto thing_proj_launch_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, const fpoint target, const fpoint fire_offset) -> bool
 {
-  THING_DBG(g, v, l, me, "fire proj at @%f,%f offset %f,%f", (double) (target.x), (double) (target.y), (double) (fire_offset.x), (double) (fire_offset.y));
+  THING_DBG(g, v, l, me, "fire proj at @%f,%f offset %f,%f", (double) (target.x), (double) (target.y),
+            (double) (fire_offset.x), (double) (fire_offset.y));
   TRACE_INDENT();
 
   //
@@ -67,7 +68,7 @@
   auto real_at = thing_real_at(g, v, l, projectile);
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, projectile, "%f,%f", (double) ((float) real_at.x), (double) ((float) real_at.y));
+    THING_DBG(g, v, l, projectile, "%f,%f", (double) (real_at.x), (double) (real_at.y));
   }
 
   return true;
@@ -145,6 +146,7 @@ void thing_proj_move(Gamep g, Levelsp v, Levelp l, Thingp me, float dt)
   thing_collision_handle_interpolated(g, v, l, me, old_at);
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, me, "post move of delta %f,%f dt %f", (double) ((float) delta.x), (double) ((float) delta.y), (double) (me->thing_dt));
+    THING_DBG(g, v, l, me, "post move of delta %f,%f dt %f", (double) (delta.x), (double) (delta.y),
+              (double) (me->thing_dt));
   }
 }

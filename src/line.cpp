@@ -20,9 +20,9 @@
   short const x1 = e.x;
   short const y1 = e.y;
 
-  short const dx  = (short) (abs(x1 - x0));
+  auto const  dx  = (short) (abs(x1 - x0));
   short const sx  = x0 < x1 ? 1 : -1;
-  short const dy  = (short) (-abs(y1 - y0));
+  auto const  dy  = (short) (-abs(y1 - y0));
   short const sy  = y0 < y1 ? 1 : -1;
   short       err = dx + dy;
   short       e2  = 0; /* error value e_xy */
@@ -36,7 +36,7 @@
   }
 
   for (;;) { /* loop */
-    out.push_back(spoint(x0, y0));
+    out.emplace_back(x0, y0);
 
     if (max_elems > 0) {
       if (out.size() >= max_elems) {
@@ -73,9 +73,9 @@
   //
   // Using 8 bit values here led to points going oob, so stick with short
   //
-  short const dx  = (short) (abs(x1 - x0));
+  auto const  dx  = (short) (abs(x1 - x0));
   short const sx  = x0 < x1 ? 1 : -1;
-  short const dy  = (short) (-abs(y1 - y0));
+  auto const  dy  = (short) (-abs(y1 - y0));
   short const sy  = y0 < y1 ? 1 : -1;
   short       err = dx + dy;
   short       e2  = 0; /* error value e_xy */
@@ -89,7 +89,7 @@
   }
 
   for (;;) { /* loop */
-    out.push_back(bpoint(x0, y0));
+    out.emplace_back(x0, y0);
 
     if (max_elems > 0) {
       if (out.size() >= max_elems) {

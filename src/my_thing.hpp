@@ -999,14 +999,14 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_active_when_carried(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_active_when_worn(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_always_hit(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_always_hot(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_always_hot(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_amphibious(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated_can_hflip(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated_no_dir(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated_sync_first(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_animated(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_argusul(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_attackable_by_monst(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp it) -> bool;
+[[nodiscard]] auto thing_is_attackable_by_monst(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp victim) -> bool;
 [[nodiscard]] auto thing_is_attackable_by_player(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_auto_wear(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_barrel(Thingp t) -> bool;
@@ -1677,6 +1677,7 @@ auto thing_blit_text(Gamep g, Levelsp v, Levelp l, spoint tl, spoint br, std::st
 auto thing_can_see_dump(Gamep g, Levelsp v, Levelp l, Thingp t) -> void;
 auto thing_chasm_handle(Gamep g, Levelsp v, Levelp l, Thingp t) -> void;
 auto thing_collision_handle_interpolated(Gamep g, Levelsp v, Levelp l, Thingp me, fpoint old_at) -> void;
+auto thing_collision_handle_reset() -> void;
 auto thing_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_continue_to_burn_check(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_damage_apply(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e) -> void;
@@ -1827,7 +1828,6 @@ void thing_mob_minions_kill_if_too_far(Gamep g, Levelsp v, Levelp l, Thingp me);
 void thing_mob_move_minions_offset(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint offset);
 void thing_mob_warp_minions_to(Gamep g, Levelsp v, Levelp old_level, Levelp new_level, Thingp me, bpoint from, bpoint to);
 void thing_move_path_dump(Gamep g, Levelsp v, Levelp l, Thingp me);
-auto thing_collision_handle_reset() -> void;
 void thing_topcon(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 5, 6);
 void thing_warn(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 5, 6);
 // end sort marker2 }
@@ -1846,8 +1846,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_minion_ext_) = thing_ext_struct(_g_, _v_, _mob_))                                                                                 \
       for (auto _minion_n_ = 0; _minion_n_ < THING_MINION_MAX; _minion_n_++)                                                                    \
         for (AUTO(_minion_slot_) = &_minion_ext_->minions.minion[ _minion_n_ ]; _minion_slot_; (_minion_slot_) = nullptr)                       \
-          for (AUTO(_minion_) = thing_find_optional(g, v, (_minion_slot_)->minion_id), loop2 = reinterpret_cast< Thingp >(1); loop2 == reinterpret_cast< Thingp >(1);                 \
-               loop2 = nullptr)
+          for (AUTO(_minion_) = thing_find_optional(g, v, (_minion_slot_)->minion_id), loop2 = reinterpret_cast< Thingp >(1);                   \
+               loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
 
 #define FOR_ALL_MINIONS(_g_, _v_, _l_, _mob_, _minion_)                                                                                         \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
@@ -1865,8 +1865,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_follower_ext_) = thing_ext_struct(_g_, _v_, _mob_))                                                                               \
       for (auto _follower_n_ = 0; _follower_n_ < THING_FOLLOWER_MAX; _follower_n_++)                                                            \
         for (AUTO(_follower_slot_) = &_follower_ext_->followers.follower[ _follower_n_ ]; _follower_slot_; (_follower_slot_) = nullptr)         \
-          for (AUTO(_follower_) = thing_find_optional(g, v, (_follower_slot_)->follower_id), loop2 = reinterpret_cast< Thingp >(1); loop2 == reinterpret_cast< Thingp >(1);           \
-               loop2 = nullptr)
+          for (AUTO(_follower_) = thing_find_optional(g, v, (_follower_slot_)->follower_id), loop2 = reinterpret_cast< Thingp >(1);             \
+               loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
 
 #define FOR_ALL_FOLLOWERS(_g_, _v_, _l_, _mob_, _follower_)                                                                                     \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
@@ -1884,8 +1884,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_MISSILE_MAX; _n_++)                                                                                        \
         for (AUTO(_missile_slot_) = &_ext_->missiles.missile[ _n_ ]; _missile_slot_; (_missile_slot_) = nullptr)                                \
-          for (AUTO(_missile_) = thing_find_optional(g, v, (_missile_slot_)->missile_id), loop2 = reinterpret_cast< Thingp >(1); loop2 == reinterpret_cast< Thingp >(1);              \
-               loop2 = nullptr)
+          for (AUTO(_missile_) = thing_find_optional(g, v, (_missile_slot_)->missile_id), loop2 = reinterpret_cast< Thingp >(1);                \
+               loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
 
 #define FOR_ALL_MISSILES(_g_, _v_, _l_, _owner_, _missile_)                                                                                     \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
@@ -1913,7 +1913,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     if (AUTO(_ext_) = thing_ext_struct(_g_, _v_, _owner_))                                                                                      \
       for (auto _n_ = 0; _n_ < THING_HOOK_MAX; _n_++)                                                                                           \
         for (AUTO(_hook_slot_) = &_ext_->hooks.hook[ _n_ ]; _hook_slot_; (_hook_slot_) = nullptr)                                               \
-          for (AUTO(_hook_) = thing_find_optional(g, v, (_hook_slot_)->hook_id), loop2 = reinterpret_cast< Thingp >(1); loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
+          for (AUTO(_hook_) = thing_find_optional(g, v, (_hook_slot_)->hook_id), loop2 = reinterpret_cast< Thingp >(1);                         \
+               loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
 
 #define FOR_ALL_HOOKS(_g_, _v_, _l_, _owner_, _hook_)                                                                                           \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
@@ -1967,7 +1968,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     for (auto _ext_ = thing_ext_struct(_g_, _v_, _owner_); _ext_; _ext_ = nullptr)                                                              \
       for (auto _n_ = 0; _n_ < THING_INVENTORY_MAX; _n_++)                                                                                      \
         for (AUTO(_inv_slot_) = &_ext_->inventory.slots[ _n_ ]; _inv_slot_; (_inv_slot_) = nullptr)                                             \
-          for (AUTO(_item_) = thing_find_optional(g, v, (_inv_slot_)->thing_id), loop2 = reinterpret_cast< Thingp >(1); loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
+          for (AUTO(_item_) = thing_find_optional(g, v, (_inv_slot_)->thing_id), loop2 = reinterpret_cast< Thingp >(1);                         \
+               loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
 
 #define FOR_ALL_INVENTORY_ITEMS(_g_, _v_, _l_, _owner_, _item_)                                                                                 \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \
@@ -2003,7 +2005,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     for (auto _ext_ = thing_ext_struct(_g_, _v_, _owner_); _ext_; _ext_ = nullptr)                                                              \
       for (auto _n_ = 0; _n_ < THING_SPELLBOOK_MAX; _n_++)                                                                                      \
         for (AUTO(_spell_slot_) = &_ext_->spellbook.slots[ _n_ ]; _spell_slot_; (_spell_slot_) = nullptr)                                       \
-          for (AUTO(_spell_) = thing_find_optional(g, v, (_spell_slot_)->thing_id), loop2 = reinterpret_cast< Thingp >(1); loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
+          for (AUTO(_spell_) = thing_find_optional(g, v, (_spell_slot_)->thing_id), loop2 = reinterpret_cast< Thingp >(1);                      \
+               loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
 
 #define FOR_ALL_SPELLBOOK_SPELLS(_g_, _v_, _l_, _owner_, _spell_)                                                                               \
   if ((_g_) && (_v_) && (_l_))                                                                                                                  \

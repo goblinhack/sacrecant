@@ -130,8 +130,8 @@ void term_log(const char *s)
     if (c == '%') {
       if (strncmp(s, "fg=", 3) == 0) {
         s += 3;
-        fg = static_cast< int >(term_color_string_to_index(&s));
-        term_puts_fg(static_cast< uint8_t >(fg));
+        fg = (int) (term_color_string_to_index(&s));
+        term_puts_fg((uint8_t) (fg));
         continue;
       }
 

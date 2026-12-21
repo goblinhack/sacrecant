@@ -41,7 +41,7 @@
           " id: %08" PRIX32                                      //
           " entropy: %08" PRIX32                                 //
           ")",                                                   //
-          static_cast< void * >(t),
+          (void *) (t),
           t->id,                          //
           id_found.b.level_arr_idx,       //
           id_found.b.per_level_thing_id,  //

@@ -336,13 +336,13 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
   // the light leak a little.
   //
   for (auto i = 0; i < ray_count; i++) {
-    auto          r             = (start_ray + i) % LIGHT_MAX_RAYS_MAX;
-    const int16_t end_of_points = (int16_t) ((uint16_t) (ray_pixels[ r ].size() - 1));
-    auto         *ray           = &rays[ r ];
-    auto          ray_pixel     = ray_pixels[ (size_t) (r) ].begin();
-    int16_t       step          = 0;
-    uint8_t       prev_tile_x   = (uint8_t) (-1);
-    uint8_t       prev_tile_y   = (uint8_t) (-1);
+    auto       r             = (start_ray + i) % LIGHT_MAX_RAYS_MAX;
+    const auto end_of_points = (int16_t) ((uint16_t) (ray_pixels[ r ].size() - 1));
+    auto      *ray           = &rays[ r ];
+    auto       ray_pixel     = ray_pixels[ (size_t) (r) ].begin();
+    int16_t    step          = 0;
+    auto       prev_tile_x   = (uint8_t) (-1);
+    auto       prev_tile_y   = (uint8_t) (-1);
 
     for (;; step++) {
       //
@@ -361,8 +361,8 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
 
       int16_t p1x    = light_pos.x + ray_pixel->p.x;
       int16_t p1y    = light_pos.y + ray_pixel->p.y;
-      uint8_t tile_x = (uint8_t) (p1x / tile_w);
-      uint8_t tile_y = (uint8_t) (p1y / tile_h);
+      auto    tile_x = (uint8_t) (p1x / tile_w);
+      auto    tile_y = (uint8_t) (p1y / tile_h);
       ray_pixel++;
 
       //
@@ -414,7 +414,8 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
         //
         tp_obs_to_vision = thing_tp(obs_to_vision);
 
-        auto obs_to_vision_penetration_distance = obs_to_vision_start_distance + (float) (tp_distance_light_penetration_pixels_get(tp_obs_to_vision));
+        auto obs_to_vision_penetration_distance
+            = obs_to_vision_start_distance + (float) (tp_distance_light_penetration_pixels_get(tp_obs_to_vision));
 
         //
         // We hit a wall. Keep walking until we exit the wall or we reach the light limit.
@@ -705,7 +706,7 @@ static void level_raycast(Gamep g, Levelsp v, Levelp l, FboEnum fbo)
   //
   // Re-create the raycasting for each new player, as they can have differing vision distance.
   //
-  if ((player_raycast == nullptr) || (player->tick == 0u)) {
+  if ((player_raycast == nullptr) || (player->tick == 0U)) {
     //
     // This is how far the light rays reach
     //

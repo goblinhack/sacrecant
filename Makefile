@@ -54,6 +54,9 @@ format:
 tidy:
 	$(foreach var,$(DIRS), $(MAKE) -C $(var) $(CORES) $@; )
 
+cleanup:
+	$(foreach var,$(DIRS), $(MAKE) -C $(var) $(CORES) $@; )
+
 clean_files:
 	@rm -rf data/sounds/
 	@rm -rf data/gfx/

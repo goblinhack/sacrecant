@@ -14,6 +14,7 @@
 
 #include <algorithm> // do not remove
 #include <array>     // do not remove
+#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -306,8 +307,9 @@ void Astar::init()
   }
 
   if (can_move_to_possible_cached_set[ (size_t) (to.x) ][ (size_t) (to.y) ] == 0U) {
-    can_move_to_possible_cached_set[ (size_t) (to.x) ][ (size_t) (to.y) ]    = 1U;
-    return can_move_to_possible_cached[ (size_t) (to.x) ][ (size_t) (to.y) ] = thing_can_move_to_possible(g, v, l, me, to, true);
+    can_move_to_possible_cached_set[ (size_t) (to.x) ][ (size_t) (to.y) ] = 1U;
+    return can_move_to_possible_cached[ (size_t) (to.x) ][ (size_t) (to.y) ]
+         = thing_can_move_to_possible(g, v, l, me, to, true);
   }
 
   return can_move_to_possible_cached[ (size_t) (to.x) ][ (size_t) (to.y) ];
@@ -321,7 +323,7 @@ void Astar::init()
 
   if (can_move_to_cost_cached_set[ (size_t) (to.x) ][ (size_t) (to.y) ] == 0U) {
     can_move_to_cost_cached_set[ (size_t) (to.x) ][ (size_t) (to.y) ] = 1U;
-    int16_t cost                                = 0;
+    int16_t cost                                                                              = 0;
 
     switch (thing_assess_tile(g, v, l, to, me)) {
       case THING_ENVIRON_HATES :    cost = 100; break;

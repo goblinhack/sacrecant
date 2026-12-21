@@ -290,7 +290,7 @@ static void wid_console_wid_create(Gamep g)
 {
   TRACE();
 
-  std::regex r(in);
+  std::regex const r(in);
 
   for (const auto &out : wid_console_serialize()) {
     if (regex_match(out, r)) {

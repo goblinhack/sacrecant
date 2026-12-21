@@ -7,6 +7,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+#include <cstdint>
 
 [[nodiscard]] auto thing_dormant(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
 {
@@ -65,7 +66,7 @@
     return 0;
   }
 
-  return (ext->_dormant = static_cast< int16_t >(ext->_dormant + val));
+  return (ext->_dormant = (int16_t) (ext->_dormant + val));
 }
 
 [[nodiscard]] auto thing_dormant_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -143,7 +144,7 @@
     return 0;
   }
 
-  return (ext->_dormant_max = static_cast< int16_t >(ext->_dormant_max + val));
+  return (ext->_dormant_max = (int16_t) (ext->_dormant_max + val));
 }
 
 [[nodiscard]] auto thing_dormant_max_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

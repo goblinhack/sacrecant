@@ -9,10 +9,10 @@
 #include <cstdint>
 
 auto operator<(bpoint const &a, bpoint const &b) -> bool { return (a.x < b.x) || (a.x == b.x && a.y < b.y); }
-auto operator+(bpoint const &a, bpoint const &b) -> bpoint { return bpoint(a.x + b.x, a.y + b.y); }
-auto operator-(bpoint const &a, bpoint const &b) -> bpoint { return bpoint(a.x - b.x, a.y - b.y); }
-auto operator*(bpoint const &a, int8_t b) -> bpoint { return bpoint(a.x * b, a.y * b); }
-auto operator/(bpoint const &a, int8_t b) -> bpoint { return bpoint(a.x / b, a.y / b); }
+auto operator+(bpoint const &a, bpoint const &b) -> bpoint { return {a.x + b.x, a.y + b.y}; }
+auto operator-(bpoint const &a, bpoint const &b) -> bpoint { return {a.x - b.x, a.y - b.y}; }
+auto operator*(bpoint const &a, int8_t b) -> bpoint { return {a.x * b, a.y * b}; }
+auto operator/(bpoint const &a, int8_t b) -> bpoint { return {a.x / b, a.y / b}; }
 auto operator==(bpoint const &a, bpoint const &b) -> bool { return (a.x == b.x) && (a.y == b.y); }
 
 void bpoint::operator+=(bpoint const &b)

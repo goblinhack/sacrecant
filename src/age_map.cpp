@@ -19,7 +19,7 @@ void age_map_incr(AgeMap *m, const bpoint &pov, const uint8_t val)
 #endif
 
   if (m != nullptr) {
-    age_map_incr(m, (uint8_t) (pov.x), (uint8_t) (pov.y), (uint8_t) (val));
+    age_map_incr(m, (uint8_t) (pov.x), (uint8_t) (pov.y), (val));
   }
 }
 

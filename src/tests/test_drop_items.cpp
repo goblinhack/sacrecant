@@ -120,7 +120,7 @@
     }
   }
 
-  TEST_ASSERT(t, drop_count == static_cast< int >(items.size()), "did not drop expected item amount");
+  TEST_ASSERT(t, drop_count == (int) (items.size()), "did not drop expected item amount");
 
   TEST_ASSERT(t, thing_inventory_get_item_count(g, v, l, player) == 0, "expected no items");
 

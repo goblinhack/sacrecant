@@ -7,6 +7,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+#include <cstdint>
 
 [[nodiscard]] auto thing_resurrect(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
@@ -81,7 +82,7 @@
     return 0;
   }
 
-  return (ext->_ticks_to_stay_dead = static_cast< int16_t >(ext->_ticks_to_stay_dead + val));
+  return (ext->_ticks_to_stay_dead = (int16_t) (ext->_ticks_to_stay_dead + val));
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -152,7 +153,7 @@
     return 0;
   }
 
-  return (ext->_ticks_to_stay_dead_initial = static_cast< int16_t >(ext->_ticks_to_stay_dead_initial + val));
+  return (ext->_ticks_to_stay_dead_initial = (int16_t) (ext->_ticks_to_stay_dead_initial + val));
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_initial_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

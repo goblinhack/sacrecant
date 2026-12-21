@@ -15,6 +15,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <set>
 #include <unordered_set>
@@ -29,7 +30,7 @@ static std::unordered_set< uint64_t > temperature_pair_interactions_this_tick;
 //
 // Reset the map of temperature interactions between pairs of objects
 //
-void level_temperature_reset(void)
+void level_temperature_reset()
 {
   DBG("RESET");
   temperature_pair_interactions_this_tick.clear();
@@ -38,7 +39,7 @@ void level_temperature_reset(void)
 //
 // Check we only check temperature interactions between pairs of objects once per tick
 //
-[[nodiscard]] static auto thing_temperature_handle_done_already(Gamep g, Levelsp v, Levelp l, Thingp obstacle, Thingp me) -> bool
+[[nodiscard]] static auto thing_temperature_handle_done_already(Thingp obstacle, Thingp me) -> bool
 {
   auto a = obstacle->id;
   auto b = me->id;
@@ -143,8 +144,8 @@ void level_tick_begin_temperature(Gamep g, Levelsp v, Levelp l)
       }
 
       auto       *tp            = thing_tp(t);
-      float const Ta            = (float) (thing_temperature(t));
-      float const To            = (float) (tp_temperature_initial_get(thing_tp(t)));
+      auto const  Ta            = (float) (thing_temperature(t));
+      auto const  To            = (float) (tp_temperature_initial_get(thing_tp(t)));
       float const heat_capacity = tp_temperature_heat_capacity_get(tp);
       float const diff          = Ta - To;
       float const ndiff         = diff * (1.0F - ((HEAT_CAPACITY_MAX - heat_capacity) / HEAT_CAPACITY_MAX));
@@ -196,9 +197,9 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
 {
   TRACE();
 
-  auto       *tpA = thing_tp(a);
-  float const Ta  = (float) (thing_temperature(a));
-  float const Tb  = (float) (thing_temperature(b));
+  auto      *tpA = thing_tp(a);
+  auto const Ta  = (float) (thing_temperature(a));
+  auto const Tb  = (float) (thing_temperature(b));
 
   finalT = (int) (Ta);
 
@@ -282,7 +283,7 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
   float const dT = Tb - Ta;
   float const d  = 0.01F;
   float const Q  = (K * A * dT) / d;
-  float       m  = (float) (thing_weight(a));
+  auto        m  = (float) (thing_weight(a));
 
   //
   // We don't have ice yet
@@ -314,7 +315,9 @@ static void thing_heat_exchange(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b
     THING_DBG(g, v, l, a, "a");
     THING_DBG(g, v, l, b, "b");
   }
-  THING_DBG(g, v, l, a, "heat exchange: Ta %f Tb %f dT %f K %f m %f c %f Q %f final dT %f => %d", (double) (Ta), (double) (Tb), (double) (dT), (double) (K), (double) (m), (double) (c), (double) (Q), (double) (final_dT), finalT);
+  THING_DBG(g, v, l, a, "heat exchange: Ta %f Tb %f dT %f K %f m %f c %f Q %f final dT %f => %d", (double) (Ta),
+            (double) (Tb), (double) (dT), (double) (K), (double) (m), (double) (c),
+            (double) (Q), (double) (final_dT), finalT);
 }
 
 void level_thing_pair_temperature_handle(Gamep g, Levelsp v, Levelp l, Thingp a, Thingp b, const ThingEvent &e)
@@ -324,7 +327,7 @@ void level_thing_pair_temperature_handle(Gamep g, Levelsp v, Levelp l, Thingp a,
   //
   // Ensure only one interaction per tick
   //
-  if (thing_temperature_handle_done_already(g, v, l, a, b)) {
+  if (thing_temperature_handle_done_already(a, b)) {
     return;
   }
 

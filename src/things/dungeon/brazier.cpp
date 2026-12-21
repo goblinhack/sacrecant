@@ -190,10 +190,10 @@ static void tp_brazier_on_death(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEv
     color col    = ORANGE;
     auto  darken = OS_RANDOM_RANGE(0, 100);
     if (col.g > darken) {
-      col.g = static_cast< uint8_t >(col.g - darken);
+      col.g = (uint8_t) (col.g - darken);
     }
     if (col.b > darken) {
-      col.b = static_cast< uint8_t >(col.b - darken);
+      col.b = (uint8_t) (col.b - darken);
     }
 
     tile_ascii_fg_char_set(tile, FONT_CHAR_ESZETT);

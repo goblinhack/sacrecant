@@ -131,7 +131,7 @@ static auto thing_is_lunging_incr(Gamep g, Levelsp v, Thingp me, int val) -> int
     return 0;
   }
 
-  return (ext->_lunge_ms = static_cast< uint8_t >(ext->_lunge_ms + val));
+  return (ext->_lunge_ms = (uint8_t) (ext->_lunge_ms + val));
 }
 
 //
@@ -249,7 +249,7 @@ void thing_lunge_modify_position(Gamep g, Levelsp v, Levelp l, Thingp me, spoint
     return;
   }
 
-  float const w = (float) (abs(br.x - tl.x));
+  auto const w = (float) (abs(br.x - tl.x));
 
   float const amount = lunge_amount[ idx ];
 

@@ -128,7 +128,7 @@
     }
   }
 
-  TEST_ASSERT(t, drop_count == static_cast< int >(items.size()), "did not drop expected item amount");
+  TEST_ASSERT(t, drop_count == (int) (items.size()), "did not drop expected item amount");
 
   level_dump(g, v, l, w, h);
   TEST_PROGRESS(t);
@@ -140,7 +140,7 @@
   //
   // Recollect all items
   //
-  for (auto i = 0; i < static_cast< int >(items.size()); i++) {
+  for (auto i = 0; i < (int) (items.size()); i++) {
 
     TEST_LOG(t, "move left");
     TRACE();

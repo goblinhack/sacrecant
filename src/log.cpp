@@ -184,7 +184,7 @@ static void croak_handle(bool clean, const char *fmt, va_list args)
   // std::println seems to need the whoel buffer initialized
   //
   char buf[ MAXLOGSTR * 10 ] = {};
-  int  len                    = 0;
+  int  len                   = 0;
 
   get_timestamp(buf, MAXLOGSTR);
   len = (int) (strlen(buf));

@@ -13,6 +13,7 @@
 #include "my_types.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <limits>
 #include <utility>
 

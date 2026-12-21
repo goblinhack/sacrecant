@@ -9,7 +9,7 @@
 
 static inline void fov_map_set(FovMap *fov, const uint8_t x, const uint8_t y, const uint8_t val)
 {
-  const uint16_t bit    = static_cast< uint16_t >((static_cast< uint16_t >(y) * MAP_WIDTH) + static_cast< uint16_t >(x));
+  const auto     bit    = static_cast< uint16_t >((static_cast< uint16_t >(y) * MAP_WIDTH) + static_cast< uint16_t >(x));
   const uint16_t index  = bit / 8U;
   const uint8_t  offset = bit % 8U;
   if (val != 0U) {
@@ -21,7 +21,7 @@ static inline void fov_map_set(FovMap *fov, const uint8_t x, const uint8_t y, co
 
 [[nodiscard]] static inline auto fov_map_get(const FovMap *fov, const uint8_t x, const uint8_t y) -> bool
 {
-  const uint16_t bit    = static_cast< uint16_t >((static_cast< uint16_t >(y) * MAP_WIDTH) + static_cast< uint16_t >(x));
+  const auto     bit    = static_cast< uint16_t >((static_cast< uint16_t >(y) * MAP_WIDTH) + static_cast< uint16_t >(x));
   const uint16_t index  = bit / 8U;
   const uint8_t  offset = bit % 8U;
   return (fov->bits[ index ] & (1U << offset)) != 0;

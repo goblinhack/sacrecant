@@ -17,6 +17,7 @@
 #include "my_types.hpp"
 
 #include <cmath>
+#include <cstdint>
 
 //
 // Can't shoot too far
@@ -42,7 +43,8 @@ static auto thing_beam_weapon_truncate(const fpoint &from, fpoint &to) -> float
 
 auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, const fpoint target, const fpoint offset) -> bool
 {
-  THING_DBG(g, v, l, me, "fire beam weapon at @%f,%f offset %f,%f", (double) (target.x), (double) (target.y), (double) (offset.x), (double) (offset.y));
+  THING_DBG(g, v, l, me, "fire beam weapon at @%f,%f offset %f,%f", (double) (target.x), (double) (target.y),
+            (double) (offset.x), (double) (offset.y));
   TRACE_INDENT();
 
   //
@@ -91,7 +93,7 @@ auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what
     THING_DBG(g, v, l, me, "beam component, step %d", step);
 
     if (compiler_unused) {
-      thing_topcon(g, v, l, me, "%f,%f step %d", (double) ((float) fbeam_at.x), (double) ((float) fbeam_at.y), step);
+      thing_topcon(g, v, l, me, "%f,%f step %d", (double) (fbeam_at.x), (double) (fbeam_at.y), step);
     }
 
     ThingEvent e {};

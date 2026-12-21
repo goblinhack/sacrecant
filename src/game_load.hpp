@@ -1373,7 +1373,8 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
 #ifdef USE_LZ4
   const auto *which   = "LZ4";
   long        new_len = 0;
-  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), static_cast< char * >(dst), static_cast< int >(src_size), static_cast< int >(dst_size));
+  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), static_cast< char * >(dst), static_cast< int >(src_size),
+                                            static_cast< int >(dst_size));
   if ((new_len >= 0) && (new_len == dst_size))
 #else
   auto     which   = "LZ0";
@@ -1393,12 +1394,12 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
         file_to_load.c_str());
   } else {
     ERR("%s decompress %ld Mb (%ld bytes) -> %ld Mb (%ld error code) took %u ms (%s)",
-        which,                           //
+        which,                                         //
         static_cast< long >(src_size) / (1024 * 1024), //
         static_cast< long >(src_size),                 //
         static_cast< long >(dst_size) / (1024 * 1024), //
         static_cast< long >(dst_size),                 //
-        user_visible_time_ms() - start,  //
+        user_visible_time_ms() - start,                //
         file_to_load.c_str());
     free(dst);
     free(src);
@@ -1507,9 +1508,9 @@ auto Game::load(int slot) -> bool
   }
 
   log("GAME: loading: %s", this_save_file.c_str());
-  g_loading = true;
+  g_loading         = true;
   bool const loaded = load(this_save_file, *this);
-  g_loading = false;
+  g_loading         = false;
 
   //
   // Some failures (an empty file, a bad size, decompression failing) are reported by the return value
@@ -1542,9 +1543,9 @@ auto Game::load_snapshot() -> bool
   auto this_save_file = saved_dir + "saved-snapshot";
 
   con("Loading snapshot from '%s'", this_save_file.c_str());
-  g_loading = true;
+  g_loading         = true;
   bool const loaded = load(this_save_file, *this);
-  g_loading = false;
+  g_loading         = false;
 
   //
   // See Game::load(int); not every failure sets a load error.

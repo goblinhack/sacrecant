@@ -387,7 +387,7 @@ void thing_vision_calculate(Gamep g, Levelsp v, Levelp l, Thingp me)
     return 0;
   }
 
-  return (ext->_distance_vision = static_cast< int8_t >(ext->_distance_vision + val));
+  return (ext->_distance_vision = (int8_t) (ext->_distance_vision + val));
 }
 
 [[nodiscard]] auto thing_distance_vision_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -408,7 +408,7 @@ void thing_vision_calculate(Gamep g, Levelsp v, Levelp l, Thingp me)
     return ext->_distance_vision = 0;
   }
 
-  return (ext->_distance_vision = static_cast< int8_t >(ext->_distance_vision - val));
+  return (ext->_distance_vision = (int8_t) (ext->_distance_vision - val));
 }
 
 [[nodiscard]] auto thing_is_vision_360_degrees(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool

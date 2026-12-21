@@ -16,6 +16,7 @@
 #include "my_types.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
 #include <print>
@@ -461,7 +462,7 @@ static void room_gen_design_cross_room(RoomGen *grid)
   int roomY2       = 0;
 
   room_width = PCG_RANDOM_RANGE(3, 12);
-  roomX      = PCG_RANDOM_RANGE(std::max(0, MAP_SMALL_WIDTH / 2 - (room_width - 1)), std::min(static_cast< int >(MAP_SMALL_WIDTH), static_cast< int >(MAP_SMALL_WIDTH) / 2));
+  roomX = PCG_RANDOM_RANGE(std::max(0, MAP_SMALL_WIDTH / 2 - (room_width - 1)), std::min((int) (MAP_SMALL_WIDTH), (int) (MAP_SMALL_WIDTH) / 2));
   room_width2 = PCG_RANDOM_RANGE(4, 20);
   roomX2      = (roomX + (room_width / 2) + PCG_RANDOM_RANGE(0, 2) + PCG_RANDOM_RANGE(0, 2) - 3) - (room_width2 / 2);
 

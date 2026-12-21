@@ -35,7 +35,8 @@ void gl_matrix_identity() { glLoadIdentity(); }
 
 void gl_matrix_ortho(float left, float right, float bottom, float top, float near_val, float far_val)
 {
-  glOrtho((GLdouble) (left), (GLdouble) (right), (GLdouble) (bottom), (GLdouble) (top), (GLdouble) (near_val), (GLdouble) (far_val));
+  glOrtho((GLdouble) (left), (GLdouble) (right), (GLdouble) (bottom), (GLdouble) (top),
+          (GLdouble) (near_val), (GLdouble) (far_val));
 }
 
 void gl_matrix_translate(float x, float y, float z) { glTranslatef(x, y, z); }
@@ -332,7 +333,8 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
 #ifdef GLES_BUILD
   glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, tex_width, tex_height, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, nullptr);
 #else
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
+               nullptr);
 #endif
   GL_ERROR_CHECK();
   glBindTexture(GL_TEXTURE_2D, 0);

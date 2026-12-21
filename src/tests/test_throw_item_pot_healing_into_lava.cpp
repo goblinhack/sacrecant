@@ -98,7 +98,7 @@
     }
   }
 
-  TEST_ASSERT(t, threw_count == static_cast< int >(items.size()), "did not throw expected item amount");
+  TEST_ASSERT(t, threw_count == (int) (items.size()), "did not throw expected item amount");
 
   for (auto tries = 0; tries < 20; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);

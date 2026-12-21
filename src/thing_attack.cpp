@@ -20,6 +20,7 @@
 #include "my_ui.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <vector>
 
 //
@@ -656,7 +657,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     return 0;
   }
 
-  return (ext->_attack_count_per_tick = static_cast< uint8_t >(ext->_attack_count_per_tick + val));
+  return (ext->_attack_count_per_tick = (uint8_t) (ext->_attack_count_per_tick + val));
 }
 
 [[nodiscard]] auto thing_attack_count_per_tick_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -677,7 +678,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     return ext->_attack_count_per_tick = 0;
   }
 
-  return (ext->_attack_count_per_tick = static_cast< uint8_t >(ext->_attack_count_per_tick - val));
+  return (ext->_attack_count_per_tick = (uint8_t) (ext->_attack_count_per_tick - val));
 }
 
 [[nodiscard]] auto thing_is_attackable_by_player(Thingp me) -> bool
@@ -703,7 +704,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   //
   // If we cannot attack it, no point continuing
   //
-  if (! tp_flag(thing_tp(victim), is_attackable_by_monst)) {
+  if (tp_flag(thing_tp(victim), is_attackable_by_monst) == 0) {
     return false;
   }
 

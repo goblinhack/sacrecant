@@ -12,6 +12,7 @@
 #include "my_tp.hpp"
 #include "my_tp_inlines.hpp"
 #include "my_types.hpp"
+#include <cstdint>
 
 [[nodiscard]] auto thing_init(Gamep g, Levelsp v, Levelp l, Tpp tp, const fpoint &real_at) -> Thingp
 {

@@ -281,9 +281,9 @@ static void game_display_title_bg(Gamep g)
   // Maintain the tile's aspect ratio with the displays
   //
   auto       *tile = tile_find_mand("main_bg");
-  float const tw   = (float) (tile_width(tile));
-  float const th   = (float) (tile_height(tile));
-  float const h    = (float) (game_window_pix_height_get(g));
+  auto const  tw   = (float) (tile_width(tile));
+  auto const  th   = (float) (tile_height(tile));
+  auto const  h    = (float) (game_window_pix_height_get(g));
   float const w    = tw * ((float) (game_window_pix_height_get(g)) / th);
 
   spoint tl(0, 0);
@@ -322,9 +322,9 @@ static void game_display_title_fg(Gamep g)
   //
   // Maintain the tile's aspect ratio with the displays
   //
-  float const tw = (float) (tile_width(tile));
-  float const th = (float) (tile_height(tile));
-  float const h  = (float) (game_window_pix_height_get(g));
+  auto const  tw = (float) (tile_width(tile));
+  auto const  th = (float) (tile_height(tile));
+  auto const  h  = (float) (game_window_pix_height_get(g));
   float const w  = tw * ((float) (game_window_pix_height_get(g)) / th);
 
   spoint tl(0, 0);

@@ -191,7 +191,7 @@ static void game_display_skulls_do()
     blit_flush();
     gl_matrix_pop();
 
-    at->y = static_cast< short >(at->y + (skull_speed[ i ]));
+    at->y = (short) (at->y + (skull_speed[ i ]));
 
     if (at->y > 200) {
       skull_set[ i ] = false;
@@ -440,14 +440,14 @@ static void game_display_game_over(Gamep g)
 
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-  float       w = (float) (game_window_pix_width_get(g));
-  float const h = (float) (game_window_pix_height_get(g));
+  auto       w = (float) (game_window_pix_width_get(g));
+  auto const h = (float) (game_window_pix_height_get(g));
 
   auto *tile_bg = tile_find_mand("game_over_bg");
   auto *tile_fg = tile_find_mand("game_over_fg");
 
-  float const tw = (float) (tile_width(tile_bg));
-  float const th = (float) (tile_height(tile_bg));
+  auto const tw = (float) (tile_width(tile_bg));
+  auto const th = (float) (tile_height(tile_bg));
 
   w = (h * tw) / th;
 

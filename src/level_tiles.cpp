@@ -96,7 +96,7 @@ static auto level_assign_tiles_for_tp(Gamep g, Levelsp v, Levelp l, const bpoint
   uint16_t const H = level_is_same_obj_type_at(g, v, l, bpoint(x, y + 1), tp) ? 1 : 0;
   uint16_t const I = level_is_same_obj_type_at(g, v, l, bpoint(x + 1, y + 1), tp) ? 1 : 0;
 
-  const uint16_t omask = (uint16_t) ((I << 8) | (H << 7) | (G << 6) | (F << 5) | (E << 4) | (D << 3) | (C << 2) | (B << 1) | (A << 0));
+  const auto omask = (uint16_t) ((I << 8) | (H << 7) | (G << 6) | (F << 5) | (E << 4) | (D << 3) | (C << 2) | (B << 1) | (A << 0));
 
   uint8_t  block_type_score = 0;
   uint8_t  best_block_type  = 0;
@@ -105,12 +105,12 @@ static auto level_assign_tiles_for_tp(Gamep g, Levelsp v, Levelp l, const bpoint
   anim_type = -1;
 
 #define BLOCK(a, b, c, d, e, f, g, h, i, _index_)                                                                                               \
-  mask = static_cast< uint16_t >(((i) << 8) | ((h) << 7) | ((g) << 6) | ((f) << 5) | ((e) << 4) | ((d) << 3) | ((c) << 2) | ((b) << 1) | ((a) << 0)); \
+  mask = (uint16_t) (((i) << 8) | ((h) << 7) | ((g) << 6) | ((f) << 5) | ((e) << 4) | ((d) << 3) | ((c) << 2) | ((b) << 1) | ((a) << 0));       \
                                                                                                                                                 \
   if ((mask & omask) == mask) {                                                                                                                 \
-    uint32_t difference = static_cast< uint32_t >(mask ^ omask);                                                                                \
+    uint32_t difference = (uint32_t) (mask ^ omask);                                                                                            \
     BITCOUNT(difference);                                                                                                                       \
-    block_type_score = static_cast< uint8_t >(32 - difference);                                                                                 \
+    block_type_score = (uint8_t) (32 - difference);                                                                                             \
     if (block_type_score > best_block_type) {                                                                                                   \
       best_block_type = block_type_score;                                                                                                       \
       anim_type       = _index_;                                                                                                                \

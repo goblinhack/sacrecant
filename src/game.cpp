@@ -751,7 +751,7 @@ void Game::init()
   //
   // If no seed is specified, we do want to start from a different seed each time
   //
-  OS_SRAND(static_cast< uint32_t >(std::time(nullptr)));
+  OS_SRAND((uint32_t) (std::time(nullptr)));
 
   seed_set();
 
@@ -3960,7 +3960,7 @@ static void game_map_zoom_old_set(Gamep g, int val)
   int visible_map_br_y = 0;
   game_visible_map_pix_get(g, &visible_map_tl_x, &visible_map_tl_y, &visible_map_br_x, &visible_map_br_y);
 
-  float const map_pix_width = (float) (visible_map_br_x - visible_map_tl_x);
+  auto const map_pix_width = (float) (visible_map_br_x - visible_map_tl_x);
 
   float zoom = map_pix_width / (float) (TILE_WIDTH) / (float) (MAP_TILES_ACROSS_DEF);
 

@@ -10,6 +10,7 @@
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp"
 #include "my_types.hpp"
+#include <cstdint>
 
 [[nodiscard]] auto thing_vision_can_hear_tile(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint p) -> bool
 {
@@ -114,7 +115,7 @@
     return 0;
   }
 
-  return (ext->_hearing_threshold = static_cast< int8_t >(ext->_hearing_threshold + val));
+  return (ext->_hearing_threshold = (int8_t) (ext->_hearing_threshold + val));
 }
 
 [[nodiscard]] auto thing_hearing_threshold_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -135,5 +136,5 @@
     return ext->_hearing_threshold = 0;
   }
 
-  return (ext->_hearing_threshold = static_cast< int8_t >(ext->_hearing_threshold - val));
+  return (ext->_hearing_threshold = (int8_t) (ext->_hearing_threshold - val));
 }

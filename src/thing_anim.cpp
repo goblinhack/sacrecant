@@ -187,7 +187,7 @@ void thing_anim_time_step(Gamep g, Levelsp v, Levelp l, Thingp t, Tpp tp, int ti
   // Decrement the remaining time
   //
   if (t->anim_ms_remaining > 0) {
-    t->anim_ms_remaining = static_cast< int16_t >(t->anim_ms_remaining - time_step);
+    t->anim_ms_remaining = (int16_t) (t->anim_ms_remaining - time_step);
     if (t->anim_ms_remaining > 0) {
       return;
     }

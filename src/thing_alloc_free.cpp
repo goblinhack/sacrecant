@@ -55,7 +55,7 @@ static bool memory_test = true;
   }
 
   for (auto tries = 0; tries < max_tries; tries++) {
-    ThingExtId ext_id = (ThingExtId) (last_ext_id[ level_arr_idx ] + tries);
+    auto ext_id = (ThingExtId) (last_ext_id[ level_arr_idx ] + tries);
     ext_id %= THING_EXT_ID_MAX;
     if (ext_id == 0U) [[unlikely]] {
       continue;
@@ -119,7 +119,7 @@ static void thing_ext_free(Levelsp v, Thingp me)
   }
 
   for (auto tries = 0; tries < max_tries; tries++) {
-    ThingDmapId dmap_id = (ThingDmapId) (last_dmap_id[ level_arr_idx ] + tries);
+    auto dmap_id = (ThingDmapId) (last_dmap_id[ level_arr_idx ] + tries);
     dmap_id %= THING_DMAP_ID_MAX;
     if (dmap_id == 0U) [[unlikely]] {
       continue;
@@ -318,7 +318,7 @@ static auto thing_alloc_do(Gamep g, Levelsp v, Levelp l, Tpp tp, ThingIdPacked i
       CROAK("no memory for per-thing debug copy");
     }
     memcpy(tmp, me, sizeof(*me));
-    me                               = static_cast< Thingp >(tmp);
+    me                               = (Thingp) (tmp);
     v->thing_body_debug[ arr_index ] = me;
   }
 #endif
@@ -404,7 +404,7 @@ void thing_free(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto *o = thing_find(g, v, me->id);
   if (me != o) {
-    CROAK("thing_free: thing mismatch found for id, %p %08" PRIX32 "", static_cast< void * >(me), me->id);
+    CROAK("thing_free: thing mismatch found for id, %p %08" PRIX32 "", (void *) (me), me->id);
   }
 
   auto *tp = thing_tp(me);
@@ -438,7 +438,7 @@ void thing_free(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   thing_dmap_free(g, v, l, me);
   thing_ext_free(v, me);
-  memset(static_cast< void * >(me), 0, SIZEOF(*me));
+  memset((void *) (me), 0, SIZEOF(*me));
 
 #ifdef ENABLE_PER_THING_MEMORY
   if (memory_test) {

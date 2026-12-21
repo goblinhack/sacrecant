@@ -681,7 +681,8 @@ auto Game::save(const std::string &file_to_save) -> bool
 
 #ifdef USE_LZ4
   const auto *which = "LZ4";
-  dst_size          = LZ4_compress_default(static_cast< const char * >(src), static_cast< char * >(dst), static_cast< int >(src_size), static_cast< int >(dst_capacity));
+  dst_size          = LZ4_compress_default(static_cast< const char * >(src), static_cast< char * >(dst), static_cast< int >(src_size),
+                                           static_cast< int >(dst_capacity));
   if (dst_size != 0)
 #else
   auto which  = "LZ0";
@@ -706,11 +707,11 @@ auto Game::save(const std::string &file_to_save) -> bool
         user_visible_time_ms() - start);
   } else {
     ERR("%s compressed failed %ld Mb (%ld bytes) -> %ld Mb (%ld error code) took %u ms",
-        which,                           //
+        which,                                         //
         static_cast< long >(src_size) / (1024 * 1024), //
-        src_size,                        //
+        src_size,                                      //
         static_cast< long >(dst_size) / (1024 * 1024), //
-        dst_size,                        //
+        dst_size,                                      //
         user_visible_time_ms() - start);
     if (need_larger_src_buffer) {
       free(src);
@@ -766,7 +767,8 @@ auto Game::save(const std::string &file_to_save) -> bool
   //
   // Check the writes, else a full disk gives a truncated save that is reported as saved.
   //
-  bool write_ok = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1) && (fwrite(dst, static_cast< size_t >(dst_size), 1, ofile) == 1);
+  bool write_ok = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1)
+               && (fwrite(dst, static_cast< size_t >(dst_size), 1, ofile) == 1);
   if (fclose(ofile) != 0) {
     write_ok = false;
   }

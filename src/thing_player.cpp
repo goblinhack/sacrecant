@@ -23,6 +23,7 @@
 #include "my_wid_warning.hpp"
 #include "my_wids.hpp"
 
+#include <cstddef>
 #include <cstdint>
 #include <ranges>
 #include <string>

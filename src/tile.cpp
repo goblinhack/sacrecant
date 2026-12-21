@@ -4,7 +4,6 @@
 
 #include "my_callstack.hpp"
 #include "my_color.hpp"
-#include "my_color_defs.hpp"
 #include "my_font.hpp"
 #include "my_fpoint.hpp"
 #include "my_gl.hpp"
@@ -1140,10 +1139,14 @@ void tile_blit_outlined(Tilep &tile, float x1, float y1, float x2, float y2, con
     }
 
     if (square) {
-      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), (GLshort) (br.y - dy), (GLshort) (br.x - dx), (GLshort) (tl.y - dy), outline);
-      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), (GLshort) (br.y + dy), (GLshort) (br.x + dx), (GLshort) (tl.y + dy), outline);
-      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), (GLshort) (br.y + dy), (GLshort) (br.x - dx), (GLshort) (tl.y + dy), outline);
-      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), (GLshort) (br.y - dy), (GLshort) (br.x + dx), (GLshort) (tl.y - dy), outline);
+      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), (GLshort) (br.y - dy), (GLshort) (br.x - dx),
+           (GLshort) (tl.y - dy), outline);
+      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), (GLshort) (br.y + dy), (GLshort) (br.x + dx),
+           (GLshort) (tl.y + dy), outline);
+      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), (GLshort) (br.y + dy), (GLshort) (br.x - dx),
+           (GLshort) (tl.y + dy), outline);
+      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), (GLshort) (br.y - dy), (GLshort) (br.x + dx),
+           (GLshort) (tl.y - dy), outline);
     }
     blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), br.y, (GLshort) (br.x + dx), tl.y, outline);
     blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), br.y, (GLshort) (br.x - dx), tl.y, outline);

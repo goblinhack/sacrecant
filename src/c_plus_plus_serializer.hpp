@@ -4,6 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 #undef DEBUG_C_PLUS_PLUS_SERIALIZER
@@ -66,7 +67,8 @@ static inline auto operator>>(std::istream &in, Bits< std::string & > v) -> std:
     char        chunk[ 4096 ];
     my_size_t   remaining = sz;
     while ((remaining > 0) && in) {
-      auto const want = static_cast< std::streamsize >((remaining < static_cast< my_size_t >(sizeof(chunk))) ? static_cast< size_t >(remaining) : sizeof(chunk));
+      auto const want
+          = (static_cast< std::streamsize >((std::cmp_less(remaining, sizeof(chunk)))) != 0) ? static_cast< size_t >(remaining) : sizeof(chunk);
       in.read(chunk, want);
       auto const got = in.gcount();
       result.append(chunk, static_cast< size_t >(got));
@@ -88,7 +90,7 @@ static inline auto operator<<(std::ostream &out, Bits< const std::string & > con
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
   std::cout << "write const '" << v.t << "'" << std::endl;
 #endif
-  my_size_t sz = static_cast< my_size_t >(v.t.size());
+  auto sz = static_cast< my_size_t >(v.t.size());
   return out << bits(sz) << v.t;
 }
 
@@ -97,7 +99,7 @@ static inline auto operator<<(std::ostream &out, Bits< std::string & > const v) 
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
   std::cout << "write '" << v.t << "'" << std::endl;
 #endif
-  my_size_t sz = static_cast< my_size_t >(v.t.size());
+  auto sz = static_cast< my_size_t >(v.t.size());
   return out << bits(sz) << v.t;
 }
 
@@ -250,7 +252,7 @@ static inline auto operator<<(std::ostream &out, Bits< const C< T > & > const v)
 #ifdef DEBUG_C_PLUS_PLUS_SERIALIZER
   std::cout << "write container<const T> " << v.t.size() << " elems" << std::endl;
 #endif
-  my_size_t sz = static_cast< my_size_t >(v.t.size());
+  auto sz = static_cast< my_size_t >(v.t.size());
   out << bits(sz);
   for (auto i : v.t) {
     out << bits(i);

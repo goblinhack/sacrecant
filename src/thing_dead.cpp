@@ -18,6 +18,7 @@
 #include "my_ui.hpp"
 #include "my_wids.hpp"
 
+#include <cstdint>
 #include <string>
 
 //

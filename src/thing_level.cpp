@@ -29,9 +29,9 @@
     //
     // May not be an error if called from optional find functions
     //
-    thing_log(g, v, t, "thing_level: thing mismatch found for id, %p %08" PRIX32 "", static_cast< void * >(t), t->id);
+    thing_log(g, v, t, "thing_level: thing mismatch found for id, %p %08" PRIX32 "", (void *) (t), t->id);
     if (o != nullptr) {
-      thing_log(g, v, o, "thing_level: thing mismatch found for id, %p %08" PRIX32 " (other)", static_cast< void * >(o), o->id);
+      thing_log(g, v, o, "thing_level: thing mismatch found for id, %p %08" PRIX32 " (other)", (void *) (o), o->id);
     }
     return nullptr;
   }

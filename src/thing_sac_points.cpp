@@ -8,6 +8,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_types.hpp"
 
+#include <cstdint>
 #include <limits>
 
 [[nodiscard]] auto thing_sac_points(Gamep g, Levelsp v, Levelp l, Thingp me) -> int

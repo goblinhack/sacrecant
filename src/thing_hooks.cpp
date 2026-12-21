@@ -10,6 +10,7 @@
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
+#include <cstdint>
 #include <cstring>
 
 //

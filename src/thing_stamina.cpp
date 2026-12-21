@@ -10,6 +10,7 @@
 #include "my_types.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <limits>
 
 [[nodiscard]] auto thing_stamina(Gamep g, Levelsp v, Levelp l, Thingp me) -> int

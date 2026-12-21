@@ -2,6 +2,7 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include <cstdint>
 #include <limits>
 #include <utility>
 

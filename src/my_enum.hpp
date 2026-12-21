@@ -37,7 +37,7 @@
   {                                                                                                                                             \
     static const auto arr = std::to_array< std::string >({ENUM_NAME(ENUM_LIST_MACRO_STRING)});                                                  \
                                                                                                                                                 \
-    if (val >= static_cast< __typeof__(val) >(arr.size())) {                                                                                                  \
+    if (val >= static_cast< __typeof__(val) >(arr.size())) {                                                                                    \
       return (std::string("[bad]"));                                                                                                            \
     }                                                                                                                                           \
                                                                                                                                                 \
@@ -48,7 +48,7 @@
   {                                                                                                                                             \
     static const auto arr = std::to_array< std::string >({ENUM_NAME(ENUM_LIST_MACRO_STRING)});                                                  \
                                                                                                                                                 \
-    if (val >= static_cast< __typeof__(val) >(arr.size())) {                                                                                                  \
+    if (val >= static_cast< __typeof__(val) >(arr.size())) {                                                                                    \
       return ("[bad]");                                                                                                                         \
     }                                                                                                                                           \
                                                                                                                                                 \

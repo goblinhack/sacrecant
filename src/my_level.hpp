@@ -573,7 +573,8 @@ struct MyIter {
         if (! is_oob(_at_))                                                                                                                     \
           for (auto _n_ = 0; _n_ < MAP_TP_SLOTS; _n_++)                                                                                         \
             for (AUTO(_slot_) = &(_l_)->tps[ _at_.x ][ _at_.y ][ _n_ ]; _slot_; (_slot_) = nullptr)                                             \
-              for (AUTO(_tp_) = tp_find_optional((_slot_)->tp_id), loop2 = reinterpret_cast< Tpp >(1); loop2 == reinterpret_cast< Tpp >(1); loop2 = nullptr)
+              for (AUTO(_tp_) = tp_find_optional((_slot_)->tp_id), loop2 = reinterpret_cast< Tpp >(1); loop2 == reinterpret_cast< Tpp >(1);     \
+                   loop2 = nullptr)
 
 //
 // For all things on this level
@@ -890,7 +891,7 @@ auto rooms_small(Gamep g) -> void;
 auto rooms_tall(Gamep g) -> void;
 auto rooms_test(Gamep g) -> void;
 auto wid_level_show_contents(Gamep g, Levelsp v, Levelp l, WidPopup *parent) -> void;
-void level_temperature_reset(void);
+void level_temperature_reset();
 void no_level_pointer();
 void no_levels_pointer();
 // end sort marker2 }

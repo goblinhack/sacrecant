@@ -131,7 +131,7 @@ static auto thing_is_recoil_incr(Gamep g, Levelsp v, Thingp me, int val) -> int
     return 0;
   }
 
-  return (ext->_recoil_ms = static_cast< uint8_t >(ext->_recoil_ms + val));
+  return (ext->_recoil_ms = (uint8_t) (ext->_recoil_ms + val));
 }
 
 //
@@ -240,7 +240,7 @@ void thing_recoil_modify_position(Gamep g, Levelsp v, Levelp l, Thingp me, spoin
     return;
   }
 
-  float const w = (float) (abs(br.x - tl.x));
+  auto const w = (float) (abs(br.x - tl.x));
 
   float const amount = recoil_amount[ idx ];
 

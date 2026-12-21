@@ -89,13 +89,13 @@ static void wid_intro2_display(Gamep g)
 
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    float       w = (float) (game_window_pix_width_get(g));
-    float const h = (float) (game_window_pix_height_get(g));
+    auto       w = (float) (game_window_pix_width_get(g));
+    auto const h = (float) (game_window_pix_height_get(g));
 
-    auto       *tile             = tile_find_mand("intro2");
-    float const tw               = (float) (tile_width(tile));
-    float const th               = (float) (tile_height(tile));
-    const auto  th_single_screen = 384;
+    auto      *tile             = tile_find_mand("intro2");
+    auto const tw               = (float) (tile_width(tile));
+    auto const th               = (float) (tile_height(tile));
+    const auto th_single_screen = 384;
 
     w = ceilf((h * tw) / th_single_screen);
 
@@ -143,12 +143,12 @@ static void wid_intro2_display(Gamep g)
 
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    float       w = (float) (game_window_pix_width_get(g));
-    float const h = (float) (game_window_pix_height_get(g));
+    auto       w = (float) (game_window_pix_width_get(g));
+    auto const h = (float) (game_window_pix_height_get(g));
 
-    auto       *tile = tile_find_mand("intro3");
-    float const tw   = (float) (tile_width(tile));
-    float const th   = (float) (tile_height(tile));
+    auto      *tile = tile_find_mand("intro3");
+    auto const tw   = (float) (tile_width(tile));
+    auto const th   = (float) (tile_height(tile));
 
     w = (h * tw) / th;
 

@@ -21,6 +21,7 @@
 #include "my_ui.hpp"
 
 #include <cmath>
+#include <cstdint>
 #include <ranges>
 
 void thing_is_jumping_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
@@ -507,7 +508,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
     return 0;
   }
 
-  return (ext->_distance_jump = static_cast< int8_t >(ext->_distance_jump + val));
+  return (ext->_distance_jump = (int8_t) (ext->_distance_jump + val));
 }
 
 [[nodiscard]] auto thing_distance_jump_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -528,7 +529,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
     return ext->_distance_jump = 0;
   }
 
-  return (ext->_distance_jump = static_cast< int8_t >(ext->_distance_jump - val));
+  return (ext->_distance_jump = (int8_t) (ext->_distance_jump - val));
 }
 
 [[nodiscard]] auto thing_is_obs_to_jumping_over(Thingp me) -> bool

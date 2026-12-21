@@ -8,6 +8,7 @@
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp" // NOLINT
 #include "my_types.hpp"
+#include <cstdint>
 
 //
 // Hit time step
@@ -69,7 +70,7 @@ void thing_is_hit_set(Gamep g, Levelsp v, Levelp l, Thingp t, int val)
     return t->_is_hit = 255;
   }
 
-  return (t->_is_hit = static_cast< uint8_t >(t->_is_hit + val));
+  return (t->_is_hit = (uint8_t) (t->_is_hit + val));
 }
 
 [[nodiscard]] auto thing_is_hit_decr(Gamep g, Levelsp v, Levelp l, Thingp t, int val) -> int
@@ -85,5 +86,5 @@ void thing_is_hit_set(Gamep g, Levelsp v, Levelp l, Thingp t, int val)
     return t->_is_hit = 0;
   }
 
-  return (t->_is_hit = static_cast< uint8_t >(t->_is_hit - val));
+  return (t->_is_hit = (uint8_t) (t->_is_hit - val));
 }

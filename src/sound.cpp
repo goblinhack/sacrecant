@@ -96,10 +96,7 @@ static void sound_finished(int channel)
 }
 
 #ifdef USE_SDL3
-static void sound_track_stopped(void *userdata, MIX_Track * /*track*/)
-{
-  sound_finished((int) (reinterpret_cast< intptr_t >(userdata)));
-}
+static void sound_track_stopped(void *userdata, MIX_Track * /*track*/) { sound_finished((int) (reinterpret_cast< intptr_t >(userdata))); }
 #endif
 
 [[nodiscard]] auto sound_init() -> bool
@@ -285,8 +282,7 @@ static auto find_one(const std::string &name_alias) -> Sound *
     auto            *track = tracks[ chan ];
     SDL_PropertiesID props = SDL_CreateProperties();
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_LOOPS_NUMBER, loops);
-    if (! MIX_SetTrackAudio(track, m->chunk) || ! MIX_SetTrackGain(track, volume / (float) (MIX_MAX_VOLUME))
-        || ! MIX_PlayTrack(track, props)) {
+    if (! MIX_SetTrackAudio(track, m->chunk) || ! MIX_SetTrackGain(track, volume / (float) (MIX_MAX_VOLUME)) || ! MIX_PlayTrack(track, props)) {
       chan = -1;
     }
     SDL_DestroyProperties(props);

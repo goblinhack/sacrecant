@@ -14,6 +14,7 @@
 #include "my_wid_text_box.hpp"
 
 #include <cmath>
+#include <cstddef>
 
 WidTextBox::~WidTextBox()
 {

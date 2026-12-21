@@ -9,6 +9,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+#include <cstdint>
 
 [[nodiscard]] auto thing_noise(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
 {

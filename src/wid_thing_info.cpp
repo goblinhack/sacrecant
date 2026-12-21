@@ -788,7 +788,7 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
 //
 [[nodiscard]] static auto wid_thing_info_line_bar(int width) -> std::string
 {
-  return std::string((size_t) (std::clamp(width - 3, 0, (int) (MAXSHORTSTR) - 1)), ' '); // NOLINT
+  return std::string((size_t) (std::clamp(width - 3, 0, (int) (MAXSHORTSTR) -1)), ' '); // NOLINT
 }
 
 //
@@ -1989,7 +1989,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     //
     // Do not divide by zero if the player is currently unable to move.
     //
-    const float player_speed = (float) (thing_speed(g, v, l, player));
+    const auto player_speed = (float) (thing_speed(g, v, l, player));
 
     if (player_speed > 0) {
       auto pct = (int) (((double) (thing_speed(g, v, l, me) / player_speed)) * 100.0);

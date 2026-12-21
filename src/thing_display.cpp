@@ -122,7 +122,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
 
               auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_darken_idx;
               if (color_darken_value[ idx ] == 0) {
-                color_darken_value[ idx ] = static_cast< uint8_t >(OS_RANDOM_RANGE(0, 40));
+                color_darken_value[ idx ] = (uint8_t) (OS_RANDOM_RANGE(0, 40));
               }
 
               auto color_darken = color_darken_value[ idx ];
@@ -270,8 +270,8 @@ static void thing_display_apply_submerged_pct(Gamep g, spoint &tl, spoint &br, /
   //
   // This is the height of the water tile in pixels
   //
-  auto        one_pix_height                   = game_map_single_pix_size_get(g);
-  float const water_tile_full_height_in_pixels = (float) (one_pix_height * TILE_HEIGHT);
+  auto       one_pix_height                   = game_map_single_pix_size_get(g);
+  auto const water_tile_full_height_in_pixels = (float) (one_pix_height * TILE_HEIGHT);
 
   //
   // This is how deep the water is in pixels
@@ -398,9 +398,9 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
     //
     // All things
     //
-    tl = thing_pix_at(t_maybe_null);
-    tl.x = static_cast< short >(tl.x * zoom);
-    tl.y = static_cast< short >(tl.y * zoom);
+    tl   = thing_pix_at(t_maybe_null);
+    tl.x = (short) (tl.x * zoom);
+    tl.y = (short) (tl.y * zoom);
   } else {
     //
     // Cursor
@@ -469,11 +469,11 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
   //
   if (tp_maybe_null != nullptr) {
     if (tp_is_blit_centered(tp_maybe_null)) {
-      tl.x = static_cast< short >(tl.x - ((pix_width - dw) / 2));
-      tl.y = static_cast< short >(tl.y - ((pix_height - dh) / 2));
+      tl.x = (short) (tl.x - ((pix_width - dw) / 2));
+      tl.y = (short) (tl.y - ((pix_height - dh) / 2));
     } else if (tp_is_blit_on_ground(tp_maybe_null)) {
-      tl.x = static_cast< short >(tl.x - ((pix_width - dw) / 2));
-      tl.y = static_cast< short >(tl.y - ((pix_height - dh)));
+      tl.x = (short) (tl.x - ((pix_width - dw) / 2));
+      tl.y = (short) (tl.y - ((pix_height - dh)));
     }
   }
 
@@ -521,10 +521,10 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
           auto *owner = thing_hook_owner_get(g, v, l, leader);
           if (owner != nullptr) {
             if (thing_is_boss(owner)) {
-              tl.x = static_cast< short >(tl.x - pix_width);
-              br.x = static_cast< short >(br.x + pix_width);
-              tl.y = static_cast< short >(tl.y - pix_height);
-              br.y = static_cast< short >(br.y + pix_height);
+              tl.x = (short) (tl.x - pix_width);
+              br.x = (short) (br.x + pix_width);
+              tl.y = (short) (tl.y - pix_height);
+              br.y = (short) (br.y + pix_height);
             }
           }
         }
@@ -835,13 +835,14 @@ static void thing_display_falling(Gamep g, Levelsp v, Levelp l, const bpoint &p,
   TRACE_DEBUG();
 
   int const fall_height = thing_is_falling(t);
-  int const dh          = (int) (((0.5F * ((float) (br.y - tl.y))) / (float) (500)) * (float) (fall_height));
+  int const dh
+      = (int) (((0.5F * ((float) (br.y - tl.y))) / (float) (500)) * (float) (fall_height));
 
   auto mid = (tl + br) / (short) (2);
   blit_flush();
   gl_matrix_push();
   gl_matrix_translate(mid.x, mid.y, 0);
-  float const ang = (float) (dh * 10);
+  auto const ang = (float) (dh * 10);
   gl_matrix_rotate(ang, 0.0F, 0.0F, 1.0F);
   gl_matrix_translate(-mid.x, -mid.y, 0);
   thing_display_blit(g, v, l, p, tp, t, tl, br, tile, x1, y1, x2, y2, fbo, fg);
@@ -1271,8 +1272,8 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
             fg.b /= 2;
             auto h = br.y - tl.y;
             std::swap(br.y, tl.y);
-            tl.y = static_cast< short >(tl.y + h);
-            br.y = static_cast< short >(br.y + h);
+            tl.y = (short) (tl.y + h);
+            br.y = (short) (br.y + h);
           }
         }
       }

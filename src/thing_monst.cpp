@@ -857,9 +857,9 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
       // Try some alternative jump targets
       //
       for (auto tries = 0; tries < 10; tries++) {
-        int8_t dx         = PCG_RANDOM_RANGE_INCLUSIVE(-2, 2);
-        int8_t dy         = PCG_RANDOM_RANGE_INCLUSIVE(-2, 2);
-        auto   alt_target = middle + bpoint(dx, dy);
+        int8_t const dx         = PCG_RANDOM_RANGE_INCLUSIVE(-2, 2);
+        int8_t const dy         = PCG_RANDOM_RANGE_INCLUSIVE(-2, 2);
+        auto         alt_target = middle + bpoint(dx, dy);
         THING_DBG(g, v, l, me, "move try (%d): assess alt, middle (%d,%d)", tries, middle.x, middle.y);
         THING_DBG(g, v, l, me, "move try (%d): assess alt, delta (%d,%d)", tries, dx, dy);
         THING_DBG(g, v, l, me, "move try (%d): assess alt (%d,%d)", tries, alt_target.x, alt_target.y);
@@ -1547,12 +1547,12 @@ void thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   if (me == nullptr) {
     no_thing_pointer();
-    return bpoint(0, 0);
+    return {0, 0};
   }
 
   auto *ext = thing_ext_struct(g, v, me);
   if (ext == nullptr) {
-    return bpoint(0, 0);
+    return {0, 0};
   }
 
   return ext->_monst_target;
@@ -1602,12 +1602,12 @@ void thing_monst_target_clear(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   if (me == nullptr) {
     no_thing_pointer();
-    return bpoint(0, 0);
+    return {0, 0};
   }
 
   auto *ext = thing_ext_struct(g, v, me);
   if (ext == nullptr) {
-    return bpoint(0, 0);
+    return {0, 0};
   }
 
   return ext->_attacked_at;
@@ -1682,7 +1682,7 @@ void thing_attacked_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint
     return 0;
   }
 
-  return (ext->_distance_avoid_target = static_cast< int8_t >(ext->_distance_avoid_target + val));
+  return (ext->_distance_avoid_target = (int8_t) (ext->_distance_avoid_target + val));
 }
 
 [[nodiscard]] auto thing_distance_avoid_target_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int

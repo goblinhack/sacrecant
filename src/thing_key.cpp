@@ -7,6 +7,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+#include <cstdint>
 #include <limits>
 #include <utility>
 
@@ -99,7 +100,7 @@
     return 0;
   }
 
-  return (ext->_keys_carried = static_cast< uint8_t >(ext->_keys_carried + val));
+  return (ext->_keys_carried = (uint8_t) (ext->_keys_carried + val));
 }
 
 [[nodiscard]] auto thing_keys_carried_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -120,5 +121,5 @@
     return ext->_keys_carried = 0;
   }
 
-  return (ext->_keys_carried = static_cast< uint8_t >(ext->_keys_carried - val));
+  return (ext->_keys_carried = (uint8_t) (ext->_keys_carried - val));
 }

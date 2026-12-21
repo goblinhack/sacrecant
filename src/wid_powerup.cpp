@@ -84,7 +84,7 @@ static void game_display_powerups_do(Gamep g)
     tile_blit(tile, tl, br, WHITE);
     blit_flush();
 
-    at->y = static_cast< short >(at->y - (powerup_speed[ i ]));
+    at->y = (short) (at->y - (powerup_speed[ i ]));
 
     if (at->y < -100) {
       powerup_set[ i ] = false;
@@ -111,8 +111,8 @@ static void wid_powerup_display(Gamep g)
   color const fg = WHITE;
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-  float       w = (float) (game_window_pix_width_get(g));
-  float const h = (float) (game_window_pix_height_get(g));
+  auto       w = (float) (game_window_pix_width_get(g));
+  auto const h = (float) (game_window_pix_height_get(g));
 
   static int frame;
   frame++;
@@ -122,8 +122,8 @@ static void wid_powerup_display(Gamep g)
 
   auto *tile = tile_find_mand("powerup" + std::string(".") + std::to_string(frame));
 
-  float const tw = (float) (tile_width(tile));
-  float const th = (float) (tile_height(tile));
+  auto const tw = (float) (tile_width(tile));
+  auto const th = (float) (tile_height(tile));
 
   w = (h * tw) / th;
 
@@ -134,7 +134,7 @@ static void wid_powerup_display(Gamep g)
   tl.x += center;
   br.x += center;
 
-  auto      zoomed        = ((float) (user_visible_time_ms() - wid_powerup_window_created_ms)) / (float) (duration_total);
+  auto      zoomed = ((float) (user_visible_time_ms() - wid_powerup_window_created_ms)) / (float) (duration_total);
   int const zoom_w_amount = (int) (zoomed * w);
 
   tl.x += zoom_w_amount;

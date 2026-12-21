@@ -273,8 +273,8 @@
   // The chromebook duet reports all keys as num lock on. I'm not sure
   // if I should generally ignore this or now.
   //
-  k1.mod = static_cast< Uint16 >(k1.mod & static_cast< Uint16 >(~KMOD_NUM));
-  k2.mod = static_cast< Uint16 >(k2.mod & static_cast< Uint16 >(~KMOD_NUM));
+  k1.mod = (Uint16) (k1.mod & (Uint16) (~KMOD_NUM));
+  k2.mod = (Uint16) (k2.mod & (Uint16) (~KMOD_NUM));
 
   if (compiler_unused) {
     auto k1_scan_name = std::string(SDL_GetScancodeName(k1.scancode));

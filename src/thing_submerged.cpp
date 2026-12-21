@@ -8,6 +8,7 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
+#include <cstdint>
 
 [[nodiscard]] auto thing_is_submergible(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
@@ -66,7 +67,7 @@
     val = 0;
   }
 
-  return (me->_submerged_pct = static_cast< uint8_t >(me->_submerged_pct + val));
+  return (me->_submerged_pct = (uint8_t) (me->_submerged_pct + val));
 }
 
 [[nodiscard]] auto thing_submerged_pct_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -85,7 +86,7 @@
   if (me->_submerged_pct - val <= 0) {
     return me->_submerged_pct = 0;
   }
-  return (me->_submerged_pct = static_cast< uint8_t >(me->_submerged_pct - val));
+  return (me->_submerged_pct = (uint8_t) (me->_submerged_pct - val));
 }
 
 //

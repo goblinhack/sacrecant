@@ -354,10 +354,10 @@ void wid_set_pos(Widp w, spoint tl, spoint br)
   //
   p = w->parent;
   if (p != nullptr) {
-    w->key.tl.x = static_cast< short >(w->key.tl.x + (wid_get_tl_x(p)));
-    w->key.tl.y = static_cast< short >(w->key.tl.y + (wid_get_tl_y(p)));
-    w->key.br.x = static_cast< short >(w->key.br.x + (wid_get_tl_x(p)));
-    w->key.br.y = static_cast< short >(w->key.br.y + (wid_get_tl_y(p)));
+    w->key.tl.x = (short) (w->key.tl.x + (wid_get_tl_x(p)));
+    w->key.tl.y = (short) (w->key.tl.y + (wid_get_tl_y(p)));
+    w->key.br.x = (short) (w->key.br.x + (wid_get_tl_x(p)));
+    w->key.br.y = (short) (w->key.br.y + (wid_get_tl_y(p)));
 
     w->key.tl.x -= p->offset.x;
     w->key.tl.y -= p->offset.y;
@@ -1269,8 +1269,7 @@ void wid_set_name(Widp w, const std::string &name)
 #ifdef ENABLE_DEBUG_UI
 #ifdef ENABLE_DEBUG_UI2
   if (w->parent) {
-    w->to_string = std::format("{}[{}] (parent {}[{}])", name, (const void *) (w), w->parent->to_string,
-                               (const void *) (w->parent));
+    w->to_string = std::format("{}[{}] (parent {}[{}])", name, (const void *) (w), w->parent->to_string, (const void *) (w->parent));
   } else {
     w->to_string = std::format("{}[{}]", name, (const void *) (w));
   }
@@ -2506,8 +2505,7 @@ void wid_destroy_in(Gamep g, Widp w, uint32_t ms)
 
 #ifdef ENABLE_DEBUG_UI
 #ifdef ENABLE_DEBUG_UI2
-  w->to_string
-      = std::format("{}[{}] (parent {}[{}])", name, (const void *) (w), parent->to_string, (const void *) (parent));
+  w->to_string = std::format("{}[{}] (parent {}[{}])", name, (const void *) (w), parent->to_string, (const void *) (parent));
 #else
   w->to_string = std::format("{}[{}]", name, (const void *) (w));
 #endif
@@ -2580,8 +2578,7 @@ void wid_destroy_in(Gamep g, Widp w, uint32_t ms)
 
 #ifdef ENABLE_DEBUG_UI
 #ifdef ENABLE_DEBUG_UI2
-  w->to_string
-      = std::format("{}[{}] (parent {}[{}])", name, (const void *) (w), parent->to_string, (const void *) (parent));
+  w->to_string = std::format("{}[{}] (parent {}[{}])", name, (const void *) (w), parent->to_string, (const void *) (parent));
 #else
   w->to_string = std::format("{}[{}]", name, (const void *) (w));
 #endif
@@ -2627,8 +2624,7 @@ void wid_destroy_in(Gamep g, Widp w, uint32_t ms)
 
 #ifdef ENABLE_DEBUG_UI
 #ifdef ENABLE_DEBUG_UI2
-  w->to_string
-      = std::format("{}[{}] (parent {}[{}])", name, (const void *) (w), parent->to_string, (const void *) (parent));
+  w->to_string = std::format("{}[{}] (parent {}[{}])", name, (const void *) (w), parent->to_string, (const void *) (parent));
 #else
   w->to_string = std::format("{}[{}]", name, (const void *) (w));
 #endif
@@ -2673,8 +2669,7 @@ static auto wid_new_scroll_pit(Widp parent) -> Widp
 
   Widp w = wid_new(parent);
 
-  w->to_string
-      = std::format("[{}] scroll pit (parent {}[{}])", (const void *) (w), parent->to_string, (const void *) (parent));
+  w->to_string = std::format("[{}] scroll pit (parent {}[{}])", (const void *) (w), parent->to_string, (const void *) (parent));
 
   wid_dbg(w, "%s", __FUNCTION__);
 
@@ -3461,20 +3456,20 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
 {
   TRACE();
 
-  float const height           = (float) (wid_get_height(owner));
-  float const width            = (float) (wid_get_width(owner));
-  float       child_height     = 0;
-  float       child_width      = 0;
-  float       scrollbar_width  = 0;
-  float       scrollbar_height = 0;
-  float       trough_height    = 0;
-  float       trough_width     = 0;
-  float       miny             = 0;
-  float       maxy             = 0;
-  float       minx             = 0;
-  float       maxx             = 0;
-  float       pct              = 0;
-  bool        first            = true;
+  auto const height           = (float) (wid_get_height(owner));
+  auto const width            = (float) (wid_get_width(owner));
+  float      child_height     = 0;
+  float      child_width      = 0;
+  float      scrollbar_width  = 0;
+  float      scrollbar_height = 0;
+  float      trough_height    = 0;
+  float      trough_width     = 0;
+  float      miny             = 0;
+  float      maxy             = 0;
+  float      minx             = 0;
+  float      maxx             = 0;
+  float      pct              = 0;
+  bool       first            = true;
 
   //
   // Find out the space that the children take up then use this to
@@ -3590,15 +3585,15 @@ void wid_get_children_size(Widp owner, int *w, int *h)
 {
   TRACE();
 
-  float const height       = (float) (wid_get_height(owner));
-  float const width        = (float) (wid_get_width(owner));
-  float       child_height = 0;
-  float       child_width  = 0;
-  float       miny         = 0;
-  float       maxy         = 0;
-  float       minx         = 0;
-  float       maxx         = 0;
-  bool        first        = 1u;
+  auto const height       = (float) (wid_get_height(owner));
+  auto const width        = (float) (wid_get_width(owner));
+  float      child_height = 0;
+  float      child_width  = 0;
+  float      miny         = 0;
+  float      maxy         = 0;
+  float      minx         = 0;
+  float      maxx         = 0;
+  bool       first        = 1u;
 
   //
   // Find out the space that the children take up then use this to
@@ -4374,11 +4369,11 @@ static void wid_children_move_delta_internal(Gamep g, Widp w, int dx, int dy)
     }
   }
 
-  w->key.tl.x = static_cast< short >(w->key.tl.x + dx);
-  w->key.tl.y = static_cast< short >(w->key.tl.y + dy);
-  w->key.br.x = static_cast< short >(w->key.br.x + dx);
+  w->key.tl.x = (short) (w->key.tl.x + dx);
+  w->key.tl.y = (short) (w->key.tl.y + dy);
+  w->key.br.x = (short) (w->key.br.x + dx);
   wid_tree_detach(w);
-  w->key.br.y = static_cast< short >(w->key.br.y + dy);
+  w->key.br.y = (short) (w->key.br.y + dy);
   wid_tree_attach(w);
 
   for (auto &iter : w->tree2_children_unsorted) {
@@ -4418,10 +4413,10 @@ static void wid_move_delta_internal(Gamep g, Widp w, int dx, int dy)
     }
   }
 
-  w->key.tl.x = static_cast< short >(w->key.tl.x + dx);
-  w->key.tl.y = static_cast< short >(w->key.tl.y + dy);
-  w->key.br.x = static_cast< short >(w->key.br.x + dx);
-  w->key.br.y = static_cast< short >(w->key.br.y + dy);
+  w->key.tl.x = (short) (w->key.tl.x + dx);
+  w->key.tl.y = (short) (w->key.tl.y + dy);
+  w->key.br.x = (short) (w->key.br.x + dx);
+  w->key.br.y = (short) (w->key.br.y + dy);
   wid_tree_attach(w);
 
   std::vector< Widp > worklist;
@@ -4538,7 +4533,7 @@ void wid_move_to_vert_pct(Gamep g, Widp w, float pct)
 {
   TRACE();
 
-  float const pheight = (float) (wid_get_br_y(w->parent) - wid_get_tl_y(w->parent));
+  auto const  pheight = (float) (wid_get_br_y(w->parent) - wid_get_tl_y(w->parent));
   float const at      = ((float) (wid_get_tl_y(w) - wid_get_tl_y(w->parent))) / pheight;
   float const delta   = (pct - at) * pheight;
 
@@ -4549,7 +4544,7 @@ void wid_move_to_horiz_pct(Gamep g, Widp w, float pct)
 {
   TRACE();
 
-  float const pwidth = (float) (wid_get_br_x(w->parent) - wid_get_tl_x(w->parent));
+  auto const  pwidth = (float) (wid_get_br_x(w->parent) - wid_get_tl_x(w->parent));
   float const at     = ((float) (wid_get_tl_x(w) - wid_get_tl_x(w->parent))) / pwidth;
   float const delta  = (pct - at) * pwidth;
 
@@ -4676,7 +4671,7 @@ void wid_joy_button(Gamep g, int x, int y)
   for (b = 0; b < SDL_MAX_BUTTONS; b++) {
     if ((bool) (sdl.joy_buttons[ (size_t) (b) ])) {
       if (game_time_have_x_tenths_passed_since(2, ts[ (size_t) (b) ])) {
-        changed = 1;
+        changed                        = 1;
         ts[ (size_t) (b) ] = user_visible_time_ms();
       }
     }
@@ -5424,7 +5419,7 @@ static void wid_display(Gamep g, Widp w, uint8_t disable_scissor, uint8_t *updat
         //
         x = ((owidth - width) / 2) + otlx;
 
-        uint32_t const c_width = (uint32_t) ((int) (width / (float) (text.length())));
+        auto const c_width = (uint32_t) ((int) (width / (float) (text.length())));
 
         x -= (w->cursor - (text.length() / 2)) * c_width;
       } else if (wid_get_text_lhs(w)) {
@@ -5519,56 +5514,56 @@ void wid_sanity_check(Gamep g)
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_top_level %d", static_cast< int >(wid_top_level.size()));
+      CROAK("widget size getting large for: wid_top_level %d", (int) (wid_top_level.size()));
     }
     if (std::cmp_greater(wid_global.size(), lim)) {
       for (auto &iter : wid_global) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_global %d", static_cast< int >(wid_global.size()));
+      CROAK("widget size getting large for: wid_global %d", (int) (wid_global.size()));
     }
     if (std::cmp_greater(wid_top_level2.size(), lim)) {
       for (auto &iter : wid_top_level2) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_top_level2 %d", static_cast< int >(wid_top_level2.size()));
+      CROAK("widget size getting large for: wid_top_level2 %d", (int) (wid_top_level2.size()));
     }
     if (std::cmp_greater(wid_top_level3.size(), lim)) {
       for (auto &iter : wid_top_level3) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_top_level3 %d", static_cast< int >(wid_top_level3.size()));
+      CROAK("widget size getting large for: wid_top_level3 %d", (int) (wid_top_level3.size()));
     }
     if (std::cmp_greater(wid_top_level4.size(), lim)) {
       for (auto &iter : wid_top_level4) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_top_level4 %d", static_cast< int >(wid_top_level4.size()));
+      CROAK("widget size getting large for: wid_top_level4 %d", (int) (wid_top_level4.size()));
     }
     if (std::cmp_greater(wid_tick_top_level.size(), lim)) {
       for (auto &iter : wid_tick_top_level) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_tick_top_level %d", static_cast< int >(wid_tick_top_level.size()));
+      CROAK("widget size getting large for: wid_tick_top_level %d", (int) (wid_tick_top_level.size()));
     }
     if (std::cmp_greater(wid_pre_tick_top_level.size(), lim)) {
       for (auto &iter : wid_pre_tick_top_level) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_pre_tick_top_level %d", static_cast< int >(wid_pre_tick_top_level.size()));
+      CROAK("widget size getting large for: wid_pre_tick_top_level %d", (int) (wid_pre_tick_top_level.size()));
     }
     if (std::cmp_greater(wid_post_tick_top_level.size(), lim)) {
       for (auto &iter : wid_post_tick_top_level) {
         auto *w = iter.second;
         log("WID: %s", w->name.c_str());
       }
-      CROAK("widget size getting large for: wid_post_tick_top_level %d", static_cast< int >(wid_post_tick_top_level.size()));
+      CROAK("widget size getting large for: wid_post_tick_top_level %d", (int) (wid_post_tick_top_level.size()));
     }
   }
 }
@@ -5912,9 +5907,9 @@ static void wid_log_(Widp w, const char *fmt, va_list args)
   buf[ 0 ] = '\0';
   get_timestamp(buf, MAXLONGSTR);
   len = (int) (strlen(buf));
-  snprintf(buf + len, (size_t) ((size_t) (MAXLONGSTR - len)), "WID [%p/%s]: ", (void *) w, to_string(w).c_str());
+  snprintf(buf + len, ((size_t) (MAXLONGSTR - len)), "WID [%p/%s]: ", (void *) w, to_string(w).c_str());
   len = (int) (strlen(buf));
-  vsnprintf(buf + len, (size_t) ((size_t) (MAXLONGSTR - len)), fmt, args);
+  vsnprintf(buf + len, ((size_t) (MAXLONGSTR - len)), fmt, args);
 
   putf(MY_STDOUT, buf);
 }
