@@ -16,10 +16,10 @@ static void sdl_msgerr_(const char *fmt, va_list args)
 {
   TRACE();
 
-  char buf[ MAXLONGSTR ];
+  char buf[ MAXLOGSTR ];
   buf[ 0 ] = '\0';
 
-  vsnprintf(buf, MAXLONGSTR, fmt, args);
+  vsnprintf(buf, MAXLOGSTR, fmt, args);
 
 #if SDL_MAJOR_VERSION >= 2
   if (compiler_unused) {

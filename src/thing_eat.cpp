@@ -53,9 +53,14 @@ static auto thing_eat_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp eat
     return false;
   }
 
-  if (! thing_is_carried(item)) {
-    thing_err(g, v, l, eater, "unexpected uncarried thing, %s", __FUNCTION__);
-    return false;
+  //
+  // Players can only eat what they carry
+  //
+  if (thing_is_player(eater)) {
+    if (! thing_is_carried(item)) {
+      thing_err(g, v, l, eater, "unexpected uncarried thing, %s", __FUNCTION__);
+      return false;
+    }
   }
 
   if (! thing_is_player(eater) && ! thing_is_monst(eater)) {
@@ -67,17 +72,20 @@ static auto thing_eat_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp eat
     THING_DBG(g, v, l, eater, "failed to eat");
     TRACE_INDENT();
 
+    //
+    // Players only eat items they carry
+    //
     if (thing_is_player(eater)) {
       topcon(UI_WARN_FMT_STR "You try to eat, but it passes right through you." UI_RESET_FMT);
-    }
 
-    auto new_event       = e;
-    new_event.event_type = THING_EVENT_EATEN;
+      auto new_event       = e;
+      new_event.event_type = THING_EVENT_EATEN;
 
-    (void) thing_drop(g, v, l, eater, item, new_event);
+      (void) thing_drop(g, v, l, eater, item, new_event);
 
-    if (thing_is_tick_on_eaten(item)) {
-      (void) level_tick_begin_requested(g, v, l, "failed to eat");
+      if (thing_is_tick_on_eaten(item)) {
+        (void) level_tick_begin_requested(g, v, l, "failed to eat");
+      }
     }
 
     return false;
@@ -110,9 +118,12 @@ static auto thing_eat_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp eat
   TRACE_INDENT();
 
   //
-  // This should either remove the thing or decrease the slot count
+  // Players only eat items they carry
   //
-  {
+  if (thing_is_player(eater)) {
+    //
+    // This should either remove the thing or decrease the slot count
+    //
     THING_DBG(g, v, l, eater, "eat and drop");
     TRACE_INDENT();
 
@@ -124,13 +135,12 @@ static auto thing_eat_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp eat
     if (thing_inventory_get_item_count(g, v, l, item, eater) == -1) {
       thing_dead(g, v, l, item, new_event);
     }
-  }
 
-  if (thing_is_player(eater)) {
     if (e.event_type == THING_EVENT_USER_INITIATED) {
       auto the_thing = thing_name_long_the(g, v, l, item);
       topcon("You ate %s.", the_thing.c_str());
     }
+
     game_request_to_remake_ui_set(g);
 
     if (thing_is_tick_on_eaten(item)) {

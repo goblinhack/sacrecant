@@ -48,7 +48,9 @@ static bool tp_chocolate_frog_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, 
   }
 
   if (thing_hook_add(g, v, l, user, tp_find_mand("buff_good_luck"))) {
-    topcon("You feel lucky!");
+    if (thing_is_player(user)) {
+      topcon("You feel lucky!");
+    }
   }
 
   return true;

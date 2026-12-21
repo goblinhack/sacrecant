@@ -62,7 +62,9 @@ static bool tp_clown_meat_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   }
 
   if (thing_hook_add(g, v, l, user, tp_find_mand("debuff_bad_luck"))) {
-    topcon("You feel dismal!");
+    if (thing_is_player(user)) {
+      topcon("You feel dismal!");
+    }
   }
 
   return true;

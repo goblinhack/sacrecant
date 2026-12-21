@@ -17,7 +17,7 @@
 //
 // Max long string size
 //
-enum { MAXLONGSTR = 1024, MAXSTR = 512, MAXSHORTSTR = 128 };
+enum { MAXLOGSTR = 16 * 1024, MAXLONGSTR = 1024, MAXSTR = 512, MAXSHORTSTR = 128 };
 
 //
 // Bounds checked copy into a fixed size buffer. The destination size comes from the

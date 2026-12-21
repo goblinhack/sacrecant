@@ -23,20 +23,20 @@ void tp_log_(Tpp tp, const char *fmt, va_list args)
   TRACE();
 
   VERIFY(MTYPE_TP, tp);
-  char buf[ MAXLONGSTR ];
+  char buf[ MAXLOGSTR ];
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  get_timestamp(buf, MAXLONGSTR);
+  get_timestamp(buf, MAXLOGSTR);
   len = static_cast< int >(strlen(buf));
 
   IF_DEBUG
   {
-    snprintf(buf + len, MAXLONGSTR - len, "[%-70s]: %*s", tp_name(tp).c_str(), g_callframes_indent, "");
+    snprintf(buf + len, MAXLOGSTR - len, "[%-70s]: %*s", tp_name(tp).c_str(), g_callframes_indent, "");
     len = static_cast< int >(strlen(buf));
   }
 
-  vsnprintf(buf + len, MAXLONGSTR - len, fmt, args);
+  vsnprintf(buf + len, MAXLOGSTR - len, fmt, args);
 
   putf(MY_STDOUT, buf);
 }
@@ -72,16 +72,16 @@ void tp_die_(Tpp tp, const char *fmt, va_list args)
   TRACE();
 
   VERIFY(MTYPE_TP, tp);
-  char buf[ MAXLONGSTR ];
+  char buf[ MAXLOGSTR ];
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  get_timestamp(buf, MAXLONGSTR);
+  get_timestamp(buf, MAXLOGSTR);
   len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, MAXLONGSTR - len, "%s: ", tp_name(tp).c_str());
+  snprintf(buf + len, MAXLOGSTR - len, "%s: ", tp_name(tp).c_str());
 
   len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, MAXLONGSTR - len, fmt, args);
+  vsnprintf(buf + len, MAXLOGSTR - len, fmt, args);
 
   CROAK("%s", buf);
 }
@@ -103,16 +103,16 @@ void tp_con_(Tpp tp, const char *fmt, va_list args)
   TRACE();
 
   VERIFY(MTYPE_TP, tp);
-  char buf[ MAXLONGSTR ];
+  char buf[ MAXLOGSTR ];
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  get_timestamp(buf, MAXLONGSTR);
+  get_timestamp(buf, MAXLOGSTR);
   len = static_cast< int >(strlen(buf));
-  snprintf(buf + len, MAXLONGSTR - len, "%s: ", tp_name(tp).c_str());
+  snprintf(buf + len, MAXLOGSTR - len, "%s: ", tp_name(tp).c_str());
 
   len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, MAXLONGSTR - len, fmt, args);
+  vsnprintf(buf + len, MAXLOGSTR - len, fmt, args);
 
   putf(MY_STDOUT, buf);
 
@@ -138,13 +138,13 @@ void tp_con(Tpp tp, const char *fmt, ...)
 
 void tp_err_(Tpp tp, const char *fmt, va_list args)
 {
-  char buf[ MAXLONGSTR ];
+  char buf[ MAXLOGSTR ];
   int  len = 0;
 
   buf[ 0 ] = '\0';
-  snprintf(buf + len, MAXLONGSTR - len, "%s: ", tp_name(tp).c_str());
+  snprintf(buf + len, MAXLOGSTR - len, "%s: ", tp_name(tp).c_str());
   len = static_cast< int >(strlen(buf));
-  vsnprintf(buf + len, MAXLONGSTR - len, fmt, args);
+  vsnprintf(buf + len, MAXLOGSTR - len, fmt, args);
 
   ERR("%s", buf);
 }
