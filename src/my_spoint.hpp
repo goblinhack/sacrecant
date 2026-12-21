@@ -14,6 +14,14 @@ public:
   short x;
   short y;
 
+  MySpoint() = default;
+
+  //
+  // Screen coordinates are deliberately stored as shorts. Accept ints here so that the
+  // narrowing is explicit and done in one place, rather than at every call site.
+  //
+  constexpr MySpoint(int sx, int sy) : x(static_cast< short >(sx)), y(static_cast< short >(sy)) {}
+
   void operator+=(MySpoint const &b);
   void operator-=(MySpoint const &b);
   void operator*=(short b);
