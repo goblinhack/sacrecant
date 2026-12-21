@@ -44,6 +44,6 @@ static inline auto make_spoint(short x, short y) -> spoint { return spoint(x, y)
 
 static inline auto sort_distance(const spoint &a, const spoint &b) -> int { return SORT_DISTANCE_f(a.x, a.y, b.x, b.y); }
 
-static inline auto distance(const spoint &a, const spoint &b) -> float { return DISTANCE_f((float) a.x, (float) a.y, (float) b.x, (float) b.y); }
+static inline auto distance(const spoint &a, const spoint &b) -> float { return DISTANCE_f(static_cast< float >(a.x), static_cast< float >(a.y), static_cast< float >(b.x), static_cast< float >(b.y)); }
 
 #endif // MY_SPOINT_HPP

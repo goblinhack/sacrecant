@@ -142,7 +142,7 @@ void pcg32_srandom(uint64_t seed, uint64_t seq)
   }
 
   auto out = pcg32_boundedrand_r(&pcg32_global, bound);
-  if (1 || compiler_unused) {
+  if (compiler_unused) {
     log("%s:%u -> %u", func, line, out);
   }
   return out;

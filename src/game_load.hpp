@@ -545,12 +545,12 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.seed_name);
   in >> bits(my.t.seed_num);
 
-  READ_MAGIC("config part 1", (uint32_t) CONFIG_MAGIC_1);
+  READ_MAGIC("config part 1", static_cast< uint32_t >(CONFIG_MAGIC_1));
 
   in >> bits(my.t.seed_source);
   in >> bits(my.t.player_name);
 
-  READ_MAGIC("config part 2", (uint32_t) CONFIG_MAGIC_2);
+  READ_MAGIC("config part 2", static_cast< uint32_t >(CONFIG_MAGIC_2));
 
   in >> bits(my.t.config_ascii_mode);
   in >> bits(my.t.config_font);
@@ -562,14 +562,14 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.debug_mode);
   in >> bits(my.t.fps_counter);
 
-  READ_MAGIC("config part 3", (uint32_t) CONFIG_MAGIC_3);
+  READ_MAGIC("config part 3", static_cast< uint32_t >(CONFIG_MAGIC_3));
 
   in >> bits(my.t.gfx_borderless);
   in >> bits(my.t.gfx_fullscreen);
   in >> bits(my.t.gfx_fullscreen_desktop);
   in >> bits(my.t.gfx_vsync_enable);
 
-  READ_MAGIC("config part 4", (uint32_t) CONFIG_MAGIC_4);
+  READ_MAGIC("config part 4", static_cast< uint32_t >(CONFIG_MAGIC_4));
 
   in >> bits(my.t.key_wait);
   in >> bits(my.t.key_console);
@@ -583,7 +583,7 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.key_save);
   in >> bits(my.t.key_screenshot);
 
-  READ_MAGIC("config part 5", (uint32_t) CONFIG_MAGIC_5);
+  READ_MAGIC("config part 5", static_cast< uint32_t >(CONFIG_MAGIC_5));
 
   in >> bits(my.t.key_unused1);
   in >> bits(my.t.key_unused2);
@@ -629,7 +629,7 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.key_zoom_toggle);
   in >> bits(my.t.key_ascii_toggle);
 
-  READ_MAGIC("config part 6", (uint32_t) CONFIG_MAGIC_6);
+  READ_MAGIC("config part 6", static_cast< uint32_t >(CONFIG_MAGIC_6));
 
   in >> bits(my.t.zoom);
   in >> bits(my.t.zoom_default);
@@ -1349,11 +1349,11 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
 
   auto *src = malloc(static_cast< size_t >(src_size) MALLOC_PAD);
   if (src == nullptr) {
-    CROAK("malloc %ld failed", (long) src_size);
+    CROAK("malloc %ld failed", static_cast< long >(src_size));
   }
   auto *dst = malloc(static_cast< size_t >(dst_size) MALLOC_PAD);
   if (dst == nullptr) {
-    CROAK("malloc %ld failed", (long) dst_size);
+    CROAK("malloc %ld failed", static_cast< long >(dst_size));
   }
   memcpy(src, data, static_cast< size_t >(src_size));
 
@@ -1379,7 +1379,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
   auto     which   = "LZ0";
   lzo_uint new_len = 0;
   auto     r       = lzo1x_decompress((lzo_bytep) src, src_size, (lzo_bytep) dst, &new_len, nullptr);
-  if ((r == LZO_E_OK) && ((long) new_len == (long) dst_size))
+  if ((r == LZO_E_OK) && (static_cast< long >(new_len) == static_cast< long >(dst_size)))
 #endif
 
   {
@@ -1394,10 +1394,10 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
   } else {
     ERR("%s decompress %ld Mb (%ld bytes) -> %ld Mb (%ld error code) took %u ms (%s)",
         which,                           //
-        (long) src_size / (1024 * 1024), //
-        (long) src_size,                 //
-        (long) dst_size / (1024 * 1024), //
-        (long) dst_size,                 //
+        static_cast< long >(src_size) / (1024 * 1024), //
+        static_cast< long >(src_size),                 //
+        static_cast< long >(dst_size) / (1024 * 1024), //
+        static_cast< long >(dst_size),                 //
         user_visible_time_ms() - start,  //
         file_to_load.c_str());
     free(dst);

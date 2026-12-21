@@ -627,7 +627,7 @@ auto Game::save(const std::string &file_to_save) -> bool
 
     src = malloc(static_cast< size_t >(src_size) MALLOC_PAD);
     if (src == nullptr) {
-      CROAK("malloc %d failed", (int) src_size);
+      CROAK("malloc %d failed", static_cast< int >(src_size));
     }
   }
 
@@ -645,7 +645,7 @@ auto Game::save(const std::string &file_to_save) -> bool
 #endif
   auto *dst = malloc(static_cast< size_t >(dst_capacity) MALLOC_PAD);
   if (dst == nullptr) {
-    CROAK("malloc %d failed", (int) dst_capacity);
+    CROAK("malloc %d failed", static_cast< int >(dst_capacity));
   }
 
   if (need_larger_src_buffer) {
@@ -655,7 +655,7 @@ auto Game::save(const std::string &file_to_save) -> bool
 
     memcpy(src, data.c_str(), static_cast< size_t >(src_size));
   } else {
-    src = (void *) data.c_str();
+    src = const_cast< void * >(static_cast< const void * >(data.c_str()));
   }
 
   if (compiler_unused) {
@@ -687,7 +687,7 @@ auto Game::save(const std::string &file_to_save) -> bool
   auto which  = "LZ0";
   auto wrkmem = malloc(LZO1X_1_MEM_COMPRESS);
   if (! wrkmem) {
-    CROAK("malloc %ld failed", (long) LZO1X_1_MEM_COMPRESS);
+    CROAK("malloc %ld failed", static_cast< long >(LZO1X_1_MEM_COMPRESS));
   }
 
   lzo_uint new_len = dst_size;
@@ -707,9 +707,9 @@ auto Game::save(const std::string &file_to_save) -> bool
   } else {
     ERR("%s compressed failed %ld Mb (%ld bytes) -> %ld Mb (%ld error code) took %u ms",
         which,                           //
-        (long) src_size / (1024 * 1024), //
+        static_cast< long >(src_size) / (1024 * 1024), //
         src_size,                        //
-        (long) dst_size / (1024 * 1024), //
+        static_cast< long >(dst_size) / (1024 * 1024), //
         dst_size,                        //
         user_visible_time_ms() - start);
     if (need_larger_src_buffer) {

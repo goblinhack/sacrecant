@@ -106,12 +106,12 @@
 //
 // Simple array routines
 //
-#define ARRAY_SIZE(my_array) ((int) (sizeof(my_array) / sizeof((my_array)[ 0 ])))
+#define ARRAY_SIZE(my_array) (static_cast< int >(sizeof(my_array) / sizeof((my_array)[ 0 ])))
 
 //
 // Tired of compiler warnings on assuming int.
 //
-#define SIZEOF(my_array) ((int) sizeof(my_array))
+#define SIZEOF(my_array) (static_cast< int >(sizeof(my_array)))
 
 //
 // Works around some parentheses warnings that clang tidy ands and gcc doesn't like
