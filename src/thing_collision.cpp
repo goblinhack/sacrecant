@@ -18,7 +18,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <unordered_set>
+#include <set>
 #include <utility>
 #include <vector>
 
@@ -639,7 +639,10 @@ static void thing_collision_handle_alive_thing(Gamep g, Levelsp v, Levelp l, Thi
 {
   TRACE_DEBUG();
 
-  static std::unordered_set< uint64_t > collided;
+  //
+  // Use an ordered set instead of unordered, so the tests are consistent
+  //
+  static std::set< uint64_t > collided;
 
   //
   // Reset each new tick

@@ -12,14 +12,17 @@
 #include "my_types.hpp"
 
 #include <cstdint>
-#include <unordered_set>
+#include <set>
 
 //
 // Check we only collide once between objects per tick
 //
 [[nodiscard]] static auto thing_explosion_handle_done_already(Levelsp v, Thingp me) -> bool
 {
-  static std::unordered_set< uint32_t > exploded;
+  //
+  // Use an ordered set instead of unordered, so the tests are consistent
+  //
+  static std::set< uint32_t > exploded;
 
   //
   // Reset each new tick

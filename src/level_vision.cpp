@@ -37,9 +37,22 @@ void level_vision_calculate_all(Gamep g, Levelsp v, Levelp l)
     return;
   }
 
-#ifndef WEB_BUILD
+  bool use_threads = true;
+
   std::vector< std::thread > threads;
+
+#ifndef WEB_BUILD
+  use_threads = false;
 #endif
+
+  //
+  // Need the tests to be consistent
+  //
+  if (g_opt_tests) {
+    use_threads = false;
+  }
+
+  IF_DEBUG { use_threads = false; }
 
   //
   // Calculate all lit tiles for non player things
@@ -57,25 +70,21 @@ void level_vision_calculate_all(Gamep g, Levelsp v, Levelp l)
       }
     }
 
-#ifdef WEB_BUILD
-    thing_vision_calculate(g, v, l, t);
-#else
-    if (g_opt_debug2) {
-      thing_vision_calculate(g, v, l, t);
-    } else {
+    if (use_threads) {
       threads.emplace_back(thing_vision_calculate, g, v, l, t);
+    } else {
+      thing_vision_calculate(g, v, l, t);
     }
-#endif
   }
 
   //
   // Wait on threads
   //
-#ifndef WEB_BUILD
-  for (auto &i : threads) {
-    i.join();
+  if (use_threads) {
+    for (auto &i : threads) {
+      i.join();
+    }
   }
-#endif
 }
 
 //

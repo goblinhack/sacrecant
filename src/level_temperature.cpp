@@ -17,11 +17,13 @@
 #include <cmath>
 #include <cstdint>
 #include <set>
-#include <unordered_set>
 #include <utility>
 #include <vector>
 
-static std::unordered_set< uint64_t > temperature_pair_interactions_this_tick;
+//
+// Use an ordered set instead of unordered, so the tests are consistent
+//
+static std::set< uint64_t > temperature_pair_interactions_this_tick;
 
 //
 // Reset the map of temperature interactions between pairs of objects
