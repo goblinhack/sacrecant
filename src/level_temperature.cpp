@@ -17,13 +17,14 @@
 #include <cmath>
 #include <cstdint>
 #include <set>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
 //
-// Use an ordered set instead of unordered, so the tests are consistent
+// We don't walk this set, so unordered should be ok
 //
-static std::set< uint64_t > temperature_pair_interactions_this_tick;
+static std::unordered_set< uint64_t > temperature_pair_interactions_this_tick;
 
 //
 // Reset the map of temperature interactions between pairs of objects
@@ -482,7 +483,7 @@ void level_tick_end_temperature(Gamep g, Levelsp v, Levelp l)
           continue;
         }
 
-        if ((void *) Ti > (void *) Tj) {
+        if (Ti->id > Tj->id) {
           std::swap(Ti, Tj);
         }
 

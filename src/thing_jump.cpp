@@ -186,15 +186,18 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
   TRACE_INDENT();
 
   if (is_oob_or_border(to)) [[unlikely]] {
+    THING_DBG(g, v, l, me, "jump to (%d,%d) (oob)", to.x, to.y);
     return false;
   }
 
   auto at = thing_at(g, v, l, me);
   if (to == at) {
+    THING_DBG(g, v, l, me, "jump to (%d,%d) (same tile)", to.x, to.y);
     return false;
   }
 
   if (! thing_is_able_to_jump(g, v, l, me)) {
+    THING_DBG(g, v, l, me, "jump to (%d,%d) (unable to jump)", to.x, to.y);
     return false;
   }
 

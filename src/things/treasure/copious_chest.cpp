@@ -81,7 +81,7 @@ static auto tp_copious_chest_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me)
       //
       // Needed to stop auto collect
       //
-      (void) thing_collision_handle_done_already(v, item, opener);
+      (void) thing_collision_handle_done_already(g, v, l, item, opener);
 
       items.push_back(item);
       thing_log(g, v, l, item, "spawned for chest");

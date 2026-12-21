@@ -18,7 +18,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <set>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -31,6 +31,11 @@ public:
 
 using ThingCand  = std::pair< float, ThingCandAt >;
 using ThingCands = std::vector< ThingCand >;
+
+//
+// We don't walk this set, so unordered should be ok
+//
+static std::unordered_set< uint64_t > collided;
 
 //
 // Sort the candidates by distance / potentially add more candidates if we can hit all
@@ -440,11 +445,10 @@ static void thing_collision_handle_common(Gamep g, Levelsp v, Levelp l, Thingp o
 //
 static void thing_collision_handle_dead_thing(Gamep g, Levelsp v, Levelp l, Thingp obstacle, Thingp me, bool &stop)
 {
-  TRACE_DEBUG();
-
-  if (compiler_unused) {
-    THING_DBG(g, v, l, obstacle, "%s", __FUNCTION__);
-  }
+  THING_DBG(g, v, l, me, "collision handle dead thing");
+  TRACE_INDENT();
+  THING_DBG(g, v, l, obstacle, "obstacle");
+  TRACE_INDENT();
 
   thing_collision_handle_common(g, v, l, obstacle, me, stop);
   if (stop) {
@@ -520,10 +524,10 @@ static void thing_collision_handle_alive_thing(Gamep g, Levelsp v, Levelp l, Thi
 {
   TRACE_DEBUG();
 
-  if (compiler_unused) {
-    THING_DBG(g, v, l, me, "me: %s", __FUNCTION__);
-    THING_DBG(g, v, l, obstacle, "obstacle: %s", __FUNCTION__);
-  }
+  THING_DBG(g, v, l, me, "collision handle alive thing");
+  TRACE_INDENT();
+  THING_DBG(g, v, l, obstacle, "obstacle");
+  TRACE_INDENT();
 
   thing_collision_handle_common(g, v, l, obstacle, me, stop);
   if (stop) {
@@ -635,23 +639,19 @@ static void thing_collision_handle_alive_thing(Gamep g, Levelsp v, Levelp l, Thi
 //
 // Check we only collide once between objects per tick
 //
-[[nodiscard]] auto thing_collision_handle_done_already(Levelsp v, Thingp obstacle, Thingp me) -> bool
+void thing_collision_handle_reset(void)
 {
   TRACE_DEBUG();
 
-  //
-  // Use an ordered set instead of unordered, so the tests are consistent
-  //
-  static std::set< uint64_t > collided;
+  collided.clear();
+}
 
-  //
-  // Reset each new tick
-  //
-  static uint32_t collided_tick;
-  if (v->tick != collided_tick) {
-    collided.clear();
-    collided_tick = v->tick;
-  }
+//
+// Check we only collide once between objects per tick
+//
+[[nodiscard]] auto thing_collision_handle_done_already(Gamep g, Levelsp v, Levelp l, Thingp obstacle, Thingp me) -> bool
+{
+  TRACE_DEBUG();
 
   uint64_t const p = (static_cast< uint64_t >(obstacle->id) << 32) | me->id;
   if (collided.contains(p)) {
@@ -676,11 +676,13 @@ static void thing_collision_handle_do(Gamep g, Levelsp v, Levelp l, Thingp obsta
     return;
   }
 
-  if (thing_collision_handle_done_already(v, obstacle, me)) {
+  if (thing_collision_handle_done_already(g, v, l, obstacle, me)) {
+    THING_DBG(g, v, l, me, "done already");
     return;
   }
 
   if (! thing_is_collision_detection_enabled(obstacle)) {
+    THING_DBG(g, v, l, me, "disabled");
     return;
   }
 
@@ -801,6 +803,7 @@ void thing_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
   if (compiler_unused) {
     THING_DBG(g, v, l, me, "%s at (%d,%d)", __FUNCTION__, at.x, at.y);
   }
+  TRACE_INDENT();
 
   //
   // Weapons handled separately.
@@ -1011,7 +1014,8 @@ static void thing_collision_interpolated_expand_candidates(Gamep g, Levelsp v, L
 static auto thing_collision_interplolated_process_candidates(Gamep g, Levelsp v, Levelp l, Thingp me, const fpoint &interp_at_f,
                                                              const ThingCands &candidates) -> bool
 {
-  TRACE();
+  THING_DBG(g, v, l, me, "%s", __FUNCTION__);
+  TRACE_INDENT();
 
   bool hit_something = {};
 

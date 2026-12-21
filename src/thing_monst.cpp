@@ -858,13 +858,19 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
       //
       for (auto tries = 0; tries < 10; tries++) {
         auto alt_target = middle + bpoint(PCG_RANDOM_RANGE_INCLUSIVE(-2, 2), PCG_RANDOM_RANGE_INCLUSIVE(-2, 2));
+        THING_DBG(g, v, l, me, "move try (%d): assess alt (%d,%d)", tries, alt_target.x, alt_target.y);
+
         if (! adjacent(at, alt_target)) {
+          THING_DBG(g, v, l, me, "move try (%d): not adjacent (%d,%d)", tries, alt_target.x, alt_target.y);
+
           switch (thing_assess_tile(g, v, l, alt_target, me)) {
             case THING_ENVIRON_HATES :    break;
             case THING_ENVIRON_DISLIKES : break;
-            case THING_ENVIRON_NEUTRAL :  [[fallthrough]];
+            case THING_ENVIRON_NEUTRAL :
+              THING_DBG(g, v, l, me, "move try (%d): neutral to (%d,%d)", tries, alt_target.x, alt_target.y);
+              [[fallthrough]];
             case THING_ENVIRON_LIKES :
-              THING_DBG(g, v, l, me, "move try: jump to alt (%d,%d)", alt_target.x, alt_target.y);
+              THING_DBG(g, v, l, me, "move try (%d): jump to alt (%d,%d)", tries, alt_target.x, alt_target.y);
               if (thing_jump_to(g, v, l, me, alt_target, false)) {
                 return true;
               }
@@ -1469,6 +1475,7 @@ void thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE();
 
   THING_DBG(g, v, l, me, "monst tick");
+  TRACE_INDENT();
 
   if (thing_is_dead(me)) {
     return;
@@ -1493,9 +1500,8 @@ void thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me)
   auto start = game_time_ms();
   thing_monst_event_loop(g, v, l, me);
   auto end = game_time_ms();
-  if ((end - start) > 1) {
-    THING_DBG(g, v, l, me, "event loop took %u ms", end - start);
-  }
+
+  THING_DBG(g, v, l, me, "event loop done, took %u ms", end - start);
 }
 
 [[nodiscard]] auto thing_is_monst(Thingp me) -> bool

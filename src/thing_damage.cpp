@@ -34,6 +34,9 @@
     return 0;
   }
 
+  THING_DBG(g, v, l, me, "damage calculate");
+  TRACE_INDENT();
+
   int final_damage {};
   int new_damage {};
   int initial_damage {};

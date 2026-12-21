@@ -453,6 +453,7 @@ void thing_alloc_free_fini(Gamep g)
 
   memset(thing_id_last_per_level_id, 0, sizeof(thing_id_last_per_level_id));
   thing_id_from_end_id = THING_ID_MAX - 1;
+  thing_id_entropy     = 0;
 
   memset(last_ext_id, 0, sizeof(last_ext_id));
   memset(last_dmap_id, 0, sizeof(last_dmap_id));

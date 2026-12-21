@@ -852,7 +852,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_close(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp closer) -> bool;
 [[nodiscard]] auto thing_collect_key(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp it) -> bool;
 [[nodiscard]] auto thing_collect_spell_stone(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp it) -> bool;
-[[nodiscard]] auto thing_collision_handle_done_already(Levelsp v, Thingp obstacle, Thingp me) -> bool;
+[[nodiscard]] auto thing_collision_handle_done_already(Gamep g, Levelsp v, Levelp l, Thingp obstacle, Thingp me) -> bool;
 [[nodiscard]] auto thing_collision_radius(Thingp t) -> float;
 [[nodiscard]] auto thing_corpse_allowed(Gamep g, Levelsp v, Levelp l, Thingp t) -> bool;
 [[nodiscard]] auto thing_crit_roll(Gamep g, Levelsp v, Levelp l, Thingp me) -> int;
@@ -1827,6 +1827,7 @@ void thing_mob_minions_kill_if_too_far(Gamep g, Levelsp v, Levelp l, Thingp me);
 void thing_mob_move_minions_offset(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint offset);
 void thing_mob_warp_minions_to(Gamep g, Levelsp v, Levelp old_level, Levelp new_level, Thingp me, bpoint from, bpoint to);
 void thing_move_path_dump(Gamep g, Levelsp v, Levelp l, Thingp me);
+auto thing_collision_handle_reset() -> void;
 void thing_topcon(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 5, 6);
 void thing_warn(Gamep g, Levelsp v, Levelp l, Thingp t, const char *fmt, ...) CHECK_FORMAT_STR(printf, 5, 6);
 // end sort marker2 }
