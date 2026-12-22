@@ -96,25 +96,33 @@ static auto font_load(const std::string &name) -> Fontp
     CROAK("no font");
   }
 
-  if (u >= FONT_CHAR_MAX) {
-    if (u == '?') {
-      CROAK("char 0x%X/%d -> bad index", u, u);
+  //
+  // Massive hack until all the wid code is updated to wstring
+  //
+  int char_index = (int) u;
+  if (char_index < 0) {
+    char_index = -char_index;
+  }
+
+  if (char_index >= FONT_CHAR_MAX) {
+    if (char_index == '?') {
+      CROAK("char 0x%X/%d -> bad index", char_index, char_index);
       return font_get_tile('?');
     }
-    CROAK("char 0x%X/%d -> bad index", u, u);
+    CROAK("char 0x%X/%d -> bad index", char_index, char_index);
     return font_get_tile('?');
 
     return font_get_tile('?');
   }
 
-  auto index = this->u_to_c[ (size_t) (u) ];
+  auto index = this->u_to_c[ (size_t) (char_index) ];
 
   if ((index < 0) || (index >= FONT_CHAR_MAX)) {
-    if (u == '?') {
-      CROAK("char 0x%X/%d -> bad index %d", u, u, index);
+    if (char_index == '?') {
+      CROAK("char 0x%X/%d -> bad index %d", char_index, char_index, index);
       return font_get_tile('?');
     }
-    CROAK("char 0x%X/%d -> bad index %d", u, u, index);
+    CROAK("char 0x%X/%d -> bad index %d", char_index, char_index, index);
     return font_get_tile('?');
 
     return font_get_tile('?');
