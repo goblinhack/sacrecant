@@ -373,7 +373,7 @@
   TRACE_DEBUG(); // expensive
 #endif
 
-  if (! static_cast< bool >(id)) {
+  if (! (bool) (id)) {
     return nullptr;
   }
 
@@ -398,7 +398,7 @@
   }
 
   if (me->id != 0U) {
-    thing_log(g, v, me, "thing_find_optional: thing mismatch found for id, %p %08" PRIX32 "", static_cast< void * >(me), me->id);
+    thing_log(g, v, me, "thing_find_optional: thing mismatch found for id, %p %08" PRIX32 "", (void *) (me), me->id);
   }
 
   return nullptr;
@@ -410,7 +410,7 @@
   TRACE_DEBUG(); // expensive
 #endif
 
-  if (! static_cast< bool >(id)) {
+  if (! (bool) (id)) {
     return nullptr;
   }
 
@@ -434,7 +434,7 @@
   }
 
   if (me->id != 0U) {
-    thing_log(g, v, me, "thing_find_optional_may_be_freed: thing mismatch found for id, %p %08" PRIX32 "", static_cast< void * >(me), me->id);
+    thing_log(g, v, me, "thing_find_optional_may_be_freed: thing mismatch found for id, %p %08" PRIX32 "", (void *) (me), me->id);
   }
 
   return nullptr;

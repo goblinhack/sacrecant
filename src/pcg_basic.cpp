@@ -148,6 +148,40 @@ void pcg32_srandom(uint64_t seed, uint64_t seq)
   return out;
 }
 
+//
+// pcg_random_range(0, 10) yields random numbers in range 0 .. 9
+//
+int pcg_random_range(const char *func, const int line, const int a, const int b)
+{
+  if (b > a) [[likely]] {
+    return pcg32_boundedrand(func, line, (uint32_t) (b - a)) + a;
+  }
+
+  if (b == a) {
+    return a;
+  }
+
+  CROAK("bad PCG_RANDOM_RANGE at %s,%d: values (%d, %d)", func, line, a, b);
+  return a;
+}
+
+//
+// pcg_random_range_inclusive(0, 10) yields random numbers in range 0 .. 10
+//
+int pcg_random_range_inclusive(const char *func, const int line, const int a, const int b)
+{
+  if (b > a) [[likely]] {
+    return pcg32_boundedrand(func, line, (uint32_t) ((b - a) + 1)) + a;
+  }
+
+  if (b == a) {
+    return a;
+  }
+
+  CROAK("bad PCG_RANDOM_RANGE at %s,%d: values(%d, %d)", func, line, a, b);
+  return a;
+}
+
 void game_pcg_lock() { pcg_lock_count++; }
 
 void game_pcg_unlock()

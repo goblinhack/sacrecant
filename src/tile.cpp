@@ -279,12 +279,12 @@ void tile_load_arr(const char *file, const char *alias, uint32_t width, uint32_t
     //
     // Check the whole tile can be read
     //
-    if (((uint32_t) (x) * width) + (width - 1) >= tex_get_width(tex)) {
+    if (((uint32_t) (x) *width) + (width - 1) >= tex_get_width(tex)) {
       x = 0;
       y++;
     }
 
-    if ((uint32_t) (y) * height > tex_get_height(tex)) {
+    if ((uint32_t) (y) *height > tex_get_height(tex)) {
       if (! name.empty()) {
         CROAK("overflow reading tile arr[%s] for %s", name.c_str(), file);
       } else {
@@ -459,12 +459,12 @@ void tile_load_arr_sprites(const char *file, const char *alias, uint32_t tile_wi
     //
     // Check the whole tile can be read
     //
-    if (((uint32_t) (x) * tile_width) + (tile_width - 1) >= tex_get_width(tex)) {
+    if (((uint32_t) (x) *tile_width) + (tile_width - 1) >= tex_get_width(tex)) {
       x = 0;
       y++;
     }
 
-    if ((uint32_t) (y) * tile_height > tex_get_height(tex)) {
+    if ((uint32_t) (y) *tile_height > tex_get_height(tex)) {
       if (! name.empty()) {
         CROAK("overflow reading tile arr[%s]", name.c_str());
       } else {
@@ -1139,14 +1139,10 @@ void tile_blit_outlined(Tilep &tile, float x1, float y1, float x2, float y2, con
     }
 
     if (square) {
-      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), (GLshort) (br.y - dy), (GLshort) (br.x - dx),
-           (GLshort) (tl.y - dy), outline);
-      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), (GLshort) (br.y + dy), (GLshort) (br.x + dx),
-           (GLshort) (tl.y + dy), outline);
-      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), (GLshort) (br.y + dy), (GLshort) (br.x - dx),
-           (GLshort) (tl.y + dy), outline);
-      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), (GLshort) (br.y - dy), (GLshort) (br.x + dx),
-           (GLshort) (tl.y - dy), outline);
+      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), (GLshort) (br.y - dy), (GLshort) (br.x - dx), (GLshort) (tl.y - dy), outline);
+      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), (GLshort) (br.y + dy), (GLshort) (br.x + dx), (GLshort) (tl.y + dy), outline);
+      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), (GLshort) (br.y + dy), (GLshort) (br.x - dx), (GLshort) (tl.y + dy), outline);
+      blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), (GLshort) (br.y - dy), (GLshort) (br.x + dx), (GLshort) (tl.y - dy), outline);
     }
     blit(binding, x1, y2, x2, y1, (GLshort) (tl.x + dx), br.y, (GLshort) (br.x + dx), tl.y, outline);
     blit(binding, x1, y2, x2, y1, (GLshort) (tl.x - dx), br.y, (GLshort) (br.x - dx), tl.y, outline);

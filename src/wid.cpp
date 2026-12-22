@@ -3537,8 +3537,7 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
       if (trough_height - scrollbar_height == 0.0F) {
         pct = 0.0F;
       } else {
-        pct = (((float) (wid_get_tl_y(scrollbar))) - ((float) (wid_get_tl_y(scrollbar->parent))))
-            / ((trough_height - scrollbar_height));
+        pct = (((float) (wid_get_tl_y(scrollbar))) - ((float) (wid_get_tl_y(scrollbar->parent)))) / ((trough_height - scrollbar_height));
       }
 
       owner->offset.y = (short) ((int) (-miny));
@@ -3548,7 +3547,7 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
       scrollbar->key.tl.y = (short) ((int) (ceil(n)));
 
       wid_tree_detach(scrollbar);
-      scrollbar->key.br.y = (short) (wid_get_tl_y(scrollbar) + (int) (scrollbar_height) - 1);
+      scrollbar->key.br.y = (short) (wid_get_tl_y(scrollbar) + (int) (scrollbar_height) -1);
       wid_tree_attach(scrollbar);
 
       wid_set_mode(scrollbar, WID_MODE_ACTIVE);
@@ -3573,7 +3572,7 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
       scrollbar->key.tl.x = (short) ((int) (ceil(n)));
 
       wid_tree_detach(scrollbar);
-      scrollbar->key.br.x = (short) (wid_get_tl_x(scrollbar) + (int) (scrollbar_width) - 1);
+      scrollbar->key.br.x = (short) (wid_get_tl_x(scrollbar) + (int) (scrollbar_width) -1);
       wid_tree_attach(scrollbar);
 
       wid_set_mode(scrollbar, WID_MODE_ACTIVE);
@@ -4671,7 +4670,7 @@ void wid_joy_button(Gamep g, int x, int y)
   for (b = 0; b < SDL_MAX_BUTTONS; b++) {
     if ((bool) (sdl.joy_buttons[ (size_t) (b) ])) {
       if (game_time_have_x_tenths_passed_since(2, ts[ (size_t) (b) ])) {
-        changed                        = 1;
+        changed            = 1;
         ts[ (size_t) (b) ] = user_visible_time_ms();
       }
     }
@@ -5443,8 +5442,7 @@ static void wid_display(Gamep g, Widp w, uint8_t disable_scissor, uint8_t *updat
       }
     }
 
-    if (((bool) (w->cfg[ mode ].color_set[ WID_COLOR_TEXT_FG ]))
-        && ((bool) (w->cfg[ mode ].color_set[ WID_COLOR_TEXT_BG ]))) {
+    if (((bool) (w->cfg[ mode ].color_set[ WID_COLOR_TEXT_FG ])) && ((bool) (w->cfg[ mode ].color_set[ WID_COLOR_TEXT_BG ]))) {
       ascii_putf_internal2(x, y, w_box_args.col_text, w_box_args.col_bg, text);
     } else if ((bool) (w->cfg[ mode ].color_set[ WID_COLOR_TEXT_FG ])) {
       ascii_putf_internal2(x, y, w_box_args.col_text, WHITE, text);

@@ -40,8 +40,8 @@
 // Keycodes and scancodes that exist in SDL2 but have been removed from SDL3. Give them values that
 // no real key will ever produce, so they never match and the SDL2 style lookup tables still compile.
 //
-#define SDL_COMPAT_NO_KEYCODE  (static_cast< SDL_Keycode >(0x7ffffff0))
-#define SDL_COMPAT_NO_SCANCODE (static_cast< SDL_Scancode >(0x7ff0))
+#define SDL_COMPAT_NO_KEYCODE  ((SDL_Keycode) (0x7ffffff0))
+#define SDL_COMPAT_NO_SCANCODE ((SDL_Scancode) (0x7ff0))
 
 #undef AUDIO_F32
 #undef AUDIO_F32LSB
@@ -1275,18 +1275,18 @@ static inline auto sdl_compat_get_mouse_state(int *x, int *y) -> uint32_t
 
   auto buttons = SDL_GetMouseState(&fx, &fy);
   if (x != nullptr) {
-    *x = static_cast< int >(fx);
+    *x = (int) (fx);
   }
   if (y != nullptr) {
-    *y = static_cast< int >(fy);
+    *y = (int) (fy);
   }
-  return static_cast< uint32_t >(buttons);
+  return (uint32_t) (buttons);
 }
 
 //
 // SDL3 returns 64 bits; keep the 32 bit behaviour of SDL2.
 //
-static inline auto sdl_compat_get_ticks() -> uint32_t { return static_cast< uint32_t >(SDL_GetTicks()); }
+static inline auto sdl_compat_get_ticks() -> uint32_t { return (uint32_t) (SDL_GetTicks()); }
 
 //
 // SDL3 returns an array of bool; this is the same layout as the uint8_t array of SDL2.
@@ -1418,13 +1418,10 @@ static inline auto sdl_compat_get_current_display_mode(SDL_DisplayMode *out) -> 
 
 static inline auto sdl_compat_create_window(const char *title, int w, int h, uint64_t flags) -> SDL_Window *
 {
-  return SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, static_cast< uint32_t >(flags));
+  return SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, (uint32_t) (flags));
 }
 
-static inline void sdl_compat_set_window_fullscreen(SDL_Window *window, uint64_t flags)
-{
-  SDL_SetWindowFullscreen(window, static_cast< uint32_t >(flags));
-}
+static inline void sdl_compat_set_window_fullscreen(SDL_Window *window, uint64_t flags) { SDL_SetWindowFullscreen(window, (uint32_t) (flags)); }
 
 static inline auto sdl_compat_create_rgb_surface(int w, int h, int bpp, uint32_t rmask, uint32_t gmask, uint32_t bmask, uint32_t amask)
     -> SDL_Surface *

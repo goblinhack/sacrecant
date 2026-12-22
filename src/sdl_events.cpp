@@ -340,9 +340,8 @@ static void __attribute__((noinline)) sdl_event_mousemotion(Gamep g, SDL_Event *
   last_mx = mx;
   last_my = my;
 
-  DBG2("SDL: Mouse: Moved to (%d,%d) (rel %d,%d) state %d (actually at (%d,%d))", (int) (event->motion.x),
-       (int) (event->motion.y), (int) (event->motion.xrel), (int) (event->motion.yrel), sdl.mouse_down, mx,
-       my);
+  DBG2("SDL: Mouse: Moved to (%d,%d) (rel %d,%d) state %d (actually at (%d,%d))", (int) (event->motion.x), (int) (event->motion.y),
+       (int) (event->motion.xrel), (int) (event->motion.yrel), sdl.mouse_down, mx, my);
 
   wid_mouse_visible = true;
   sdl.mouse_tick++;
@@ -362,12 +361,12 @@ static void __attribute__((noinline)) sdl_event_mousedown(Gamep g, SDL_Event *ev
   sdl.held_mouse_x              = sdl.mouse_x;
   sdl.held_mouse_y              = sdl.mouse_y;
 
-  DBG("SDL: Mouse DOWN: button %d pressed at (%d,%d) state %X", event->button.button, (int) (event->button.x),
-      (int) (event->button.y), sdl.mouse_down);
+  DBG("SDL: Mouse DOWN: button %d pressed at (%d,%d) state %X", event->button.button, (int) (event->button.x), (int) (event->button.y),
+      sdl.mouse_down);
 
   auto now             = game_time_ms();
   wid_mouse_visible    = true;
-  wid_mouse_two_clicks = ((uint32_t) (now) - sdl.mouse_down_when < UI_MOUSE_DOUBLE_CLICK);
+  wid_mouse_two_clicks = ((uint32_t) (now) -sdl.mouse_down_when < UI_MOUSE_DOUBLE_CLICK);
 
   wid_mouse_down(g, event->button.button, sdl.mouse_x, sdl.mouse_y);
   sdl.mouse_down_when = (uint32_t) (now);
@@ -383,8 +382,8 @@ static void __attribute__((noinline)) sdl_event_mouseup(Gamep g, SDL_Event *even
   sdl.held_mouse_x              = 0;
   sdl.held_mouse_y              = 0;
 
-  DBG("SDL: Mouse UP: button %d released at (%d,%d) state %d", event->button.button, (int) (event->button.x),
-      (int) (event->button.y), sdl.mouse_down);
+  DBG("SDL: Mouse UP: button %d released at (%d,%d) state %d", event->button.button, (int) (event->button.x), (int) (event->button.y),
+      sdl.mouse_down);
 
   wid_mouse_up(g, event->button.button, sdl.mouse_x, sdl.mouse_y);
 }
@@ -440,8 +439,8 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
     case SDL_MOUSEWHEEL :
       {
         sdl.event_count++;
-        DBG("SDL: Mouse: wheel scrolled %d in x and %d in y in window %d", (int) (event->wheel.x),
-            (int) (event->wheel.y), (int) (event->wheel.windowID));
+        DBG("SDL: Mouse: wheel scrolled %d in x and %d in y in window %d", (int) (event->wheel.x), (int) (event->wheel.y),
+            (int) (event->wheel.windowID));
 
         (void) sdl_mouse_read_position(g);
 
@@ -698,8 +697,7 @@ void sdl_key_repeat_events(Gamep g)
   bool right_held = (bool) (state[ sdlk_to_scancode(game_key_move_right_get(g)) ]);
 
   if (compiler_unused) {
-    DBG("held down: u%d d%d l%d r%d", (int) (up_held), (int) (down_held), (int) (left_held),
-        (int) (right_held));
+    DBG("held down: u%d d%d l%d r%d", (int) (up_held), (int) (down_held), (int) (left_held), (int) (right_held));
   }
 
   //

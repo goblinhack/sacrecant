@@ -96,8 +96,7 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
   float const dist          = distance(A_at, B_at);
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, A, "A %f,%f touching_dist %f dist %f ", (double) (A_at.x), (double) (A_at.y),
-              (double) (touching_dist), (double) (dist));
+    THING_DBG(g, v, l, A, "A %f,%f touching_dist %f dist %f ", (double) (A_at.x), (double) (A_at.y), (double) (touching_dist), (double) (dist));
     THING_DBG(g, v, l, B, "B %f,%f", (double) (B_at.x), (double) (B_at.y));
   }
 
@@ -128,8 +127,7 @@ static void thing_collision_sort_cands(Gamep g, Levelsp v, Levelp l, Thingp me, 
     fpoint const br(B_at.x + 1, B_at.y + 1);
 
     THING_DBG(g, v, l, C, "circle %f,%f", (double) (C_at.x), (double) (C_at.y));
-    THING_DBG(g, v, l, B, "box %f,%f -> %f,%f", (double) (tl.x), (double) (tl.y), (double) (br.x),
-              (double) (br.y));
+    THING_DBG(g, v, l, B, "box %f,%f -> %f,%f", (double) (tl.x), (double) (tl.y), (double) (br.x), (double) (br.y));
   }
 
   fpoint const B0(B_at.x - 0, B_at.y - 0);
@@ -1120,12 +1118,10 @@ void thing_collision_handle_interpolated(Gamep g, Levelsp v, Levelp l, Thingp me
 
   for (auto step = 0; (float) (step) < steps; step++) {
     fpoint const interp_at_f(old_at.x + (stepx * (float) (step)), old_at.y + (stepy * (float) (step)));
-    bpoint const interp_at
-        = make_bpoint((int8_t) ((int) (interp_at_f.x)), (int8_t) ((int) (interp_at_f.y)));
+    bpoint const interp_at = make_bpoint((int8_t) ((int) (interp_at_f.x)), (int8_t) ((int) (interp_at_f.y)));
 
     if (compiler_unused) {
-      THING_DBG(g, v, l, me, "interp collision at %f,%f step %d", (double) (interp_at_f.x), (double) (interp_at_f.y),
-                step);
+      THING_DBG(g, v, l, me, "interp collision at %f,%f step %d", (double) (interp_at_f.x), (double) (interp_at_f.y), step);
       for (auto dx = -1; dx <= 1; dx++) {
         for (auto dy = -1; dy <= 1; dy++) {
           bpoint collision_at(interp_at.x + dx, interp_at.y + dy);

@@ -83,10 +83,10 @@ static_assert((4 * sizeof(GLubyte)) % sizeof(GLfloat) == 0, "GL_PUSH_RGBA must a
 //
 #define GL_PUSH_VERTEX(p, x, y)                                                                                                                 \
   {                                                                                                                                             \
-    auto c = static_cast< GLshort * >(static_cast< void * >(p));                                                                                \
+    auto c = static_cast< GLshort * >((void *) (p));                                                                                            \
     *c++   = x;                                                                                                                                 \
     *c++   = y;                                                                                                                                 \
-    (p)    = static_cast< GLfloat * >(static_cast< void * >(c));                                                                                \
+    (p)    = static_cast< GLfloat * >((void *) (c));                                                                                            \
   }
 
 //
@@ -94,12 +94,12 @@ static_assert((4 * sizeof(GLubyte)) % sizeof(GLfloat) == 0, "GL_PUSH_RGBA must a
 //
 #define GL_PUSH_RGBA(p, r, g, b, a)                                                                                                             \
   {                                                                                                                                             \
-    auto c = static_cast< GLubyte * >(static_cast< void * >(p));                                                                                \
+    auto c = static_cast< GLubyte * >((void *) (p));                                                                                            \
     *c++   = r;                                                                                                                                 \
     *c++   = g;                                                                                                                                 \
     *c++   = b;                                                                                                                                 \
     *c++   = a;                                                                                                                                 \
-    (p)    = static_cast< GLfloat * >(static_cast< void * >(c));                                                                                \
+    (p)    = static_cast< GLfloat * >((void *) (c));                                                                                            \
   }
 
 #define GL_PUSH_VERTEX_SIMPLE(x, y)                                                                                                             \
@@ -152,13 +152,13 @@ static_assert((4 * sizeof(GLubyte)) % sizeof(GLfloat) == 0, "GL_PUSH_RGBA must a
 
 ENUM_DEF_H(FBO_ENUM, FboEnum);
 
-#define FBO_ENUM_FIRST (static_cast< FboEnum >(0))
-#define FBO_NONE       (static_cast< FboEnum >(FBO_ENUM_MAX))
+#define FBO_ENUM_FIRST ((FboEnum) (0))
+#define FBO_NONE       ((FboEnum) (FBO_ENUM_MAX))
 
 #define FOR_ALL_FBO(_iter_)                                                                                                                     \
   for (FboEnum _iter_ = FBO_ENUM_FIRST; /* newline */                                                                                           \
        (_iter_) < FBO_ENUM_MAX;         /* newline */                                                                                           \
-       (_iter_) = static_cast< FboEnum >(static_cast< int >(_iter_) + 1))
+       (_iter_) = (FboEnum) ((int) (_iter_) + 1))
 
 extern GLuint  g_fbo_id[ FBO_ENUM_MAX ];
 extern GLuint  g_fbo_tex_id[ FBO_ENUM_MAX ];

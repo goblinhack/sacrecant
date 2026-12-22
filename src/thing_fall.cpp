@@ -221,7 +221,7 @@ static auto thing_fall_damage(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
   if (thing_is_player(me)) {
     fall_damage = PCG_RANDOM_RANGE(6, 30);
   } else if (thing_is_mob(me) || thing_is_monst(me)) {
-    fall_damage = PCG_RANDOM_RANGE(6, thing_health(g, v, l, me) / 2);
+    fall_damage = PCG_RANDOM_RANGE(0, thing_health(g, v, l, me) / 2);
   } else {
     fall_damage = d4();
   }

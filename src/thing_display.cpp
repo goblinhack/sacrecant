@@ -835,8 +835,7 @@ static void thing_display_falling(Gamep g, Levelsp v, Levelp l, const bpoint &p,
   TRACE_DEBUG();
 
   int const fall_height = thing_is_falling(t);
-  int const dh
-      = (int) (((0.5F * ((float) (br.y - tl.y))) / (float) (500)) * (float) (fall_height));
+  int const dh          = (int) (((0.5F * ((float) (br.y - tl.y))) / (float) (500)) * (float) (fall_height));
 
   auto mid = (tl + br) / (short) (2);
   blit_flush();

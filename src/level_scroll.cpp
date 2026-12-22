@@ -174,8 +174,7 @@ void level_scroll_to_focus(Gamep g, Levelsp v, Levelp l)
   const int max_pixel_scroll_outer_fast = max_pixel_scroll_outer * 2;
 
   if (compiler_unused) {
-    topcon("%f..%f..%f..%f", (double) (scroll_outer), (double) (scroll_inner), 1.0 - (double) (scroll_inner),
-           1.0 - (double) (scroll_outer));
+    topcon("%f..%f..%f..%f", (double) (scroll_outer), (double) (scroll_inner), 1.0 - (double) (scroll_inner), 1.0 - (double) (scroll_outer));
   }
   if ((double) (x) > 1.0 - (double) (scroll_outer)) {
     dx = (int) (((double) (x) - (1.0 - (double) (scroll_outer))) * v->scroll_speed * 2);

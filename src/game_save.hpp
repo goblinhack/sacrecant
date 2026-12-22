@@ -361,18 +361,18 @@ auto operator<<(std::ostream &out, Bits< const class Game & > const my) -> std::
 {
   TRACE();
 
-  auto serialized_size = static_cast< uint32_t >(sizeof(Game));
+  auto serialized_size = (uint32_t) (sizeof(Game));
   out << bits(my.t.version);
   out << bits(serialized_size);
 
   //
   // Save various structure sizes
   //
-  serialized_size = static_cast< uint32_t >(sizeof(Thing));
+  serialized_size = (uint32_t) (sizeof(Thing));
   out << bits(serialized_size);
-  serialized_size = static_cast< uint32_t >(sizeof(Level));
+  serialized_size = (uint32_t) (sizeof(Level));
   out << bits(serialized_size);
-  serialized_size = static_cast< uint32_t >(sizeof(Levels));
+  serialized_size = (uint32_t) (sizeof(Levels));
   out << bits(serialized_size);
 
   //
@@ -625,9 +625,9 @@ auto Game::save(const std::string &file_to_save) -> bool
       wid_progress_bar(this, "Allocating src buffer...", 0.5F);
     }
 
-    src = malloc(static_cast< size_t >(src_size) MALLOC_PAD);
+    src = malloc((size_t) (src_size) MALLOC_PAD);
     if (src == nullptr) {
-      CROAK("malloc %d failed", static_cast< int >(src_size));
+      CROAK("malloc %d failed", (int) (src_size));
     }
   }
 
@@ -639,13 +639,13 @@ auto Game::save(const std::string &file_to_save) -> bool
   //
   // The output buffer must be large enough for incompressible data
   //
-  long const dst_capacity = LZ4_compressBound(static_cast< int >(src_size));
+  long const dst_capacity = LZ4_compressBound((int) (src_size));
 #else
   long const dst_capacity = src_size;
 #endif
-  auto *dst = malloc(static_cast< size_t >(dst_capacity) MALLOC_PAD);
+  auto *dst = malloc((size_t) (dst_capacity) MALLOC_PAD);
   if (dst == nullptr) {
-    CROAK("malloc %d failed", static_cast< int >(dst_capacity));
+    CROAK("malloc %d failed", (int) (dst_capacity));
   }
 
   if (need_larger_src_buffer) {
@@ -653,16 +653,16 @@ auto Game::save(const std::string &file_to_save) -> bool
       wid_progress_bar(this, "Copying data...", 0.7F);
     }
 
-    memcpy(src, data.c_str(), static_cast< size_t >(src_size));
+    memcpy(src, data.c_str(), (size_t) (src_size));
   } else {
-    src = const_cast< void * >(static_cast< const void * >(data.c_str()));
+    src = const_cast< void * >((const void *) (data.c_str()));
   }
 
   if (compiler_unused) {
     IF_DEBUG3
     { //
       std::cout << "before compression ";
-      hexdump(static_cast< const uint8_t * >(src), static_cast< size_t >(src_size));
+      hexdump((const uint8_t *) (src), (size_t) (src_size));
     }
   }
 
@@ -681,14 +681,13 @@ auto Game::save(const std::string &file_to_save) -> bool
 
 #ifdef USE_LZ4
   const auto *which = "LZ4";
-  dst_size          = LZ4_compress_default(static_cast< const char * >(src), static_cast< char * >(dst), static_cast< int >(src_size),
-                                           static_cast< int >(dst_capacity));
+  dst_size          = LZ4_compress_default(static_cast< const char * >(src), (char *) (dst), (int) (src_size), (int) (dst_capacity));
   if (dst_size != 0)
 #else
   auto which  = "LZ0";
   auto wrkmem = malloc(LZO1X_1_MEM_COMPRESS);
   if (! wrkmem) {
-    CROAK("malloc %ld failed", static_cast< long >(LZO1X_1_MEM_COMPRESS));
+    CROAK("malloc %ld failed", (long) (LZO1X_1_MEM_COMPRESS));
   }
 
   lzo_uint new_len = dst_size;
@@ -707,11 +706,11 @@ auto Game::save(const std::string &file_to_save) -> bool
         user_visible_time_ms() - start);
   } else {
     ERR("%s compressed failed %ld Mb (%ld bytes) -> %ld Mb (%ld error code) took %u ms",
-        which,                                         //
-        static_cast< long >(src_size) / (1024 * 1024), //
-        src_size,                                      //
-        static_cast< long >(dst_size) / (1024 * 1024), //
-        dst_size,                                      //
+        which,                             //
+        (long) (src_size) / (1024 * 1024), //
+        src_size,                          //
+        (long) (dst_size) / (1024 * 1024), //
+        dst_size,                          //
         user_visible_time_ms() - start);
     if (need_larger_src_buffer) {
       free(src);
@@ -731,7 +730,7 @@ auto Game::save(const std::string &file_to_save) -> bool
     IF_DEBUG3
     { //
       std::cout << "after compression ";
-      hexdump(static_cast< const uint8_t * >(dst), static_cast< size_t >(dst_size));
+      hexdump((const uint8_t *) (dst), (size_t) (dst_size));
     }
   }
 
@@ -767,8 +766,8 @@ auto Game::save(const std::string &file_to_save) -> bool
   //
   // Check the writes, else a full disk gives a truncated save that is reported as saved.
   //
-  bool write_ok = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1)
-               && (fwrite(dst, static_cast< size_t >(dst_size), 1, ofile) == 1);
+  bool write_ok
+      = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1) && (fwrite(dst, (size_t) (dst_size), 1, ofile) == 1);
   if (fclose(ofile) != 0) {
     write_ok = false;
   }

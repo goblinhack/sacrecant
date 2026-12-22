@@ -11,9 +11,9 @@
 
 static inline auto is_oob(fpoint p) -> bool
 {
-  return (p.x < 0) || (p.y < 0) ||                   //
-         (p.x >= static_cast< float >(MAP_WIDTH)) || //
-         (p.y >= static_cast< float >(MAP_HEIGHT));
+  return (p.x < 0) || (p.y < 0) ||       //
+         (p.x >= (float) (MAP_WIDTH)) || //
+         (p.y >= (float) (MAP_HEIGHT));
 }
 
 static inline auto is_oob(bpoint p) -> bool
@@ -30,10 +30,10 @@ static const auto BORDER_CHARS = 1;
 
 static inline auto is_oob_or_border(fpoint p) -> bool
 {
-  return (p.x < BORDER_CHARS) ||                                    //
-         (p.y < BORDER_CHARS) ||                                    //
-         (p.x >= static_cast< float >(MAP_WIDTH - BORDER_CHARS)) || //
-         (p.y >= static_cast< float >(MAP_HEIGHT - BORDER_CHARS));
+  return (p.x < BORDER_CHARS) ||                        //
+         (p.y < BORDER_CHARS) ||                        //
+         (p.x >= (float) (MAP_WIDTH - BORDER_CHARS)) || //
+         (p.y >= (float) (MAP_HEIGHT - BORDER_CHARS));
 }
 
 static inline auto is_oob_or_border(spoint p) -> bool

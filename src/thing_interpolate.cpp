@@ -47,8 +47,8 @@ void thing_interpolate(Gamep g, Levelsp v, Levelp l, Thingp me, float dt)
   thing_pix_at_set(g, v, l, me, pix_at);
 
   if (compiler_unused) {
-    THING_DBG(g, v, l, me, "from (%d,%d) to (%d,%d) dt %f pix_at (%d,%d)", moving_from.x, moving_from.y, at.x, at.y, (double) (dt),
-              pix_at.x, pix_at.y);
+    THING_DBG(g, v, l, me, "from (%d,%d) to (%d,%d) dt %f pix_at (%d,%d)", moving_from.x, moving_from.y, at.x, at.y, (double) (dt), pix_at.x,
+              pix_at.y);
   }
 
   //

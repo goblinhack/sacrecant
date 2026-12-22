@@ -10,7 +10,7 @@
 
 #include <vector>
 
-[[nodiscard]] auto draw_line(spoint s, spoint e, size_t max_elems = static_cast< size_t >(-1)) -> std::vector< spoint >;
-[[nodiscard]] auto draw_line(bpoint s, bpoint e, size_t max_elems = static_cast< size_t >(-1)) -> std::vector< bpoint >;
+[[nodiscard]] auto draw_line(spoint s, spoint e, size_t max_elems = (size_t) (-1)) -> std::vector< spoint >;
+[[nodiscard]] auto draw_line(bpoint s, bpoint e, size_t max_elems = (size_t) (-1)) -> std::vector< bpoint >;
 
 #endif

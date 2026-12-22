@@ -81,7 +81,7 @@ static void wid_transition_display(Gamep g)
   br.x += center;
 
   const int   duration_total = 2000;
-  float const zoomed = ((float) (user_visible_time_ms() - wid_transition_window_created_ms)) / (float) (duration_total);
+  float const zoomed         = ((float) (user_visible_time_ms() - wid_transition_window_created_ms)) / (float) (duration_total);
 
   int const zoom_w_amount = (int) (zoomed * w);
 

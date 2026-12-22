@@ -20,7 +20,7 @@ public:
   // Screen coordinates are deliberately stored as shorts. Accept ints here so that the
   // narrowing is explicit and done in one place, rather than at every call site.
   //
-  constexpr MySpoint(int sx, int sy) : x(static_cast< short >(sx)), y(static_cast< short >(sy)) {}
+  constexpr MySpoint(int sx, int sy) : x((short) (sx)), y((short) (sy)) {}
 
   void operator+=(MySpoint const &b);
   void operator-=(MySpoint const &b);
@@ -46,7 +46,7 @@ static inline auto sort_distance(const spoint &a, const spoint &b) -> int { retu
 
 static inline auto distance(const spoint &a, const spoint &b) -> float
 {
-  return DISTANCE_f(static_cast< float >(a.x), static_cast< float >(a.y), static_cast< float >(b.x), static_cast< float >(b.y));
+  return DISTANCE_f((float) (a.x), (float) (a.y), (float) (b.x), (float) (b.y));
 }
 
 #endif // MY_SPOINT_HPP

@@ -20,7 +20,7 @@
 #undef SQUARED
 #define SQUARED(x) ((x) * (x))
 
-#define ROUNDUP(x, r) ((r) * ceil(static_cast< double >(x) / static_cast< double >(r)))
+#define ROUNDUP(x, r) ((r) * ceil((double) (x) / (double) (r)))
 
 //
 // If distance is only needed for sorting
@@ -28,8 +28,8 @@
 #define SORT_DISTANCE_f(xa, ya, xb, yb) (SQUARED((xb) - (xa)) + SQUARED((yb) - (ya)))
 #define SORT_DISTANCE_d(xa, ya, xb, yb) (SQUARED((xb) - (xa)) + SQUARED((yb) - (ya)))
 
-#define DISTANCE_f(xa, ya, xb, yb) sqrtf(static_cast< float >(SQUARED((xb) - (xa)) + SQUARED((yb) - (ya))))
-#define DISTANCE_d(xa, ya, xb, yb) sqrt(static_cast< double >(SQUARED((xb) - (xa)) + SQUARED((yb) - (ya))))
+#define DISTANCE_f(xa, ya, xb, yb) sqrtf((float) (SQUARED((xb) - (xa)) + SQUARED((yb) - (ya))))
+#define DISTANCE_d(xa, ya, xb, yb) sqrt((double) (SQUARED((xb) - (xa)) + SQUARED((yb) - (ya))))
 
 #define PI      3.14159265358979323846f        // pi
 #define RAD_45  0.78539816339744830962f        // pi/4

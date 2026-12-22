@@ -43,8 +43,8 @@ static auto thing_beam_weapon_truncate(const fpoint &from, fpoint &to) -> float
 
 auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, const fpoint target, const fpoint offset) -> bool
 {
-  THING_DBG(g, v, l, me, "fire beam weapon at @%f,%f offset %f,%f", (double) (target.x), (double) (target.y),
-            (double) (offset.x), (double) (offset.y));
+  THING_DBG(g, v, l, me, "fire beam weapon at @%f,%f offset %f,%f", (double) (target.x), (double) (target.y), (double) (offset.x),
+            (double) (offset.y));
   TRACE_INDENT();
 
   //

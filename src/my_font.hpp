@@ -10,13 +10,13 @@
 
 extern Fontp font_ui;
 
-#define FONT_CHAR_MIN (static_cast< int >(' '))
+#define FONT_CHAR_MIN ((int) (' '))
 
 //
 // Extra characters beyond the ascii range
 //
 enum {
-  FONT_CHAR_CURSOR = (static_cast< int >('~') + 1),
+  FONT_CHAR_CURSOR = ((int) ('~') + 1),
   FONT_CHAR_SHIFT,
   FONT_DOUBLE_EXCLAM,
   FONT_CHAR_BLOCK,

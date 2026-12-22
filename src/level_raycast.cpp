@@ -169,14 +169,13 @@ void Raycast::ray_lengths_precalculate(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
-  float const dr = (float)  RAD_360 / ((float) (LIGHT_MAX_RAYS_MAX));
+  float const dr = (float) RAD_360 / ((float) (LIGHT_MAX_RAYS_MAX));
   for (int i = 0; i < LIGHT_MAX_RAYS_MAX; i++) {
     float cosr = 0;
     float sinr = 0;
     SINCOSF(dr * (float) i, &sinr, &cosr);
     ray_pixel_line_draw((int16_t) (i), spoint(0, 0),
-                        spoint((int) ((float) (ray_max_length_in_pixels) * cosr),
-                               (int) ((float) (ray_max_length_in_pixels) * sinr)));
+                        spoint((int) ((float) (ray_max_length_in_pixels) *cosr), (int) ((float) (ray_max_length_in_pixels) *sinr)));
   }
 }
 

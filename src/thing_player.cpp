@@ -1293,8 +1293,7 @@ void player_move_accum(Gamep g, Levelsp v, Levelp l, bool up, bool down, bool le
     return false;
   }
 
-  THING_DBG(g, v, l, me, "player move request u=%d d=%d l=%d r=%d fire=%d", (int) (up), (int) (down),
-            (int) (left), (int) (right), (int) (fire));
+  THING_DBG(g, v, l, me, "player move request u=%d d=%d l=%d r=%d fire=%d", (int) (up), (int) (down), (int) (left), (int) (right), (int) (fire));
   TRACE_INDENT();
 
   if (game_state(g) != STATE_PLAYING) {

@@ -691,7 +691,7 @@ static auto const ROOM_FLAG_ALL = // newline
 // Everything but the entrance. Note this is ~ROOM_FLAG_ENTRANCE as an unsigned mask, so it also
 // includes any flag bits not in ROOM_FLAG_ALL (e.g. ROOM_FLAG_CHECK_EXITS).
 //
-static uint32_t const ROOM_FLAG_ALL_EXCEPT_ENTRANCE = ~static_cast< uint32_t >(ROOM_FLAG_ENTRANCE);
+static uint32_t const ROOM_FLAG_ALL_EXCEPT_ENTRANCE = ~(uint32_t) (ROOM_FLAG_ENTRANCE);
 
 enum {
   //

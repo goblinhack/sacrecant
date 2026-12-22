@@ -19,11 +19,20 @@
 //
 // For randomness that matters for reproducibility.
 //
-#define PCG_RAND()             pcg32_random(__FUNCTION__, __LINE__)
-#define PCG_SRAND(a)           pcg32_srandom(a, a)
-#define PCG_RANDOM_RANGE(a, b) ((b) > (a) ? pcg32_boundedrand(__FUNCTION__, __LINE__, static_cast< uint32_t >((b) - (a))) + (a) : (a))
-#define PCG_RANDOM_RANGE_INCLUSIVE(a, b)                                                                                                        \
-  ((b) > (a) ? pcg32_boundedrand(__FUNCTION__, __LINE__, static_cast< uint32_t >((b) - (a) + 1)) + (a) : (a))
+#define PCG_RAND()   pcg32_random(__FUNCTION__, __LINE__)
+#define PCG_SRAND(a) pcg32_srandom(a, a)
+
+//
+// pcg_random_range(0,10) yields random numbers in range 0 .. 9
+//
+int pcg_random_range(const char *func, const int line, const int a, const int b);
+#define PCG_RANDOM_RANGE(a, b) pcg_random_range(__FUNCTION__, __LINE__, a, b)
+
+//
+// pcg_random_range_inclusive(0,10) yields random numbers in range 0 .. 10
+//
+int pcg_random_range_inclusive(const char *func, const int line, const int a, const int b);
+#define PCG_RANDOM_RANGE_INCLUSIVE(a, b) pcg_random_range_inclusive(__FUNCTION__, __LINE__, a, b)
 
 //
 // For randomness that does not matter for reproducibility.

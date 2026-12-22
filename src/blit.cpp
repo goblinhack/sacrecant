@@ -212,8 +212,7 @@ void blit_fbo(Gamep g, FboEnum fbo, color c)
   int tex_height = 0;
   fbo_get_size(g, fbo, tex_width, tex_height);
   blit_init();
-  blit((int) (g_fbo_tex_id[ fbo ]), 0.0, 1.0, 1.0, 0.0, 0, 0, (GLshort) (tex_width), (GLshort) (tex_height),
-       c);
+  blit((int) (g_fbo_tex_id[ fbo ]), 0.0, 1.0, 1.0, 0.0, 0, 0, (GLshort) (tex_width), (GLshort) (tex_height), c);
   blit_flush();
 }
 
@@ -222,8 +221,7 @@ void blit_fbo(Gamep g, FboEnum fbo, int tl_x, int tl_y, int br_x, int br_y, colo
   TRACE_DEBUG();
 
   blit_init();
-  blit((int) (g_fbo_tex_id[ fbo ]), 0.0, 1.0, 1.0, 0.0, (GLshort) (tl_x), (GLshort) (tl_y),
-       (GLshort) (br_x), (GLshort) (br_y), c);
+  blit((int) (g_fbo_tex_id[ fbo ]), 0.0, 1.0, 1.0, 0.0, (GLshort) (tl_x), (GLshort) (tl_y), (GLshort) (br_x), (GLshort) (br_y), c);
   blit_flush();
 }
 

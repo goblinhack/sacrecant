@@ -234,7 +234,7 @@ void thing_recoil_modify_position(Gamep g, Levelsp v, Levelp l, Thingp me, spoin
   auto dir  = thing_get_direction(ext->recoil_dir);
   auto pct  = (float) (ext->_recoil_ms) / (float) (THING_RECOIL_ANIM_MS);
   auto idxs = ARRAY_SIZE(recoil_amount);
-  auto idx  = (int) ((float) (idxs) * pct);
+  auto idx  = (int) ((float) (idxs) *pct);
 
   if (idx >= idxs) {
     return;

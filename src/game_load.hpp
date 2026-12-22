@@ -74,8 +74,7 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   log("GAME: read config: serialized_size        = %d", my.t.serialized_size);
 
   if (my.t.serialized_size != sizeof(Config)) {
-    game_load_error
-        = std::format("bad save file header size: found {}, expected {} bytes", my.t.serialized_size, static_cast< int >(sizeof(Config)));
+    game_load_error = std::format("bad save file header size: found {}, expected {} bytes", my.t.serialized_size, (int) (sizeof(Config)));
     return in;
   }
 
@@ -545,12 +544,12 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.seed_name);
   in >> bits(my.t.seed_num);
 
-  READ_MAGIC("config part 1", static_cast< uint32_t >(CONFIG_MAGIC_1));
+  READ_MAGIC("config part 1", (uint32_t) (CONFIG_MAGIC_1));
 
   in >> bits(my.t.seed_source);
   in >> bits(my.t.player_name);
 
-  READ_MAGIC("config part 2", static_cast< uint32_t >(CONFIG_MAGIC_2));
+  READ_MAGIC("config part 2", (uint32_t) (CONFIG_MAGIC_2));
 
   in >> bits(my.t.config_ascii_mode);
   in >> bits(my.t.config_font);
@@ -562,14 +561,14 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.debug_mode);
   in >> bits(my.t.fps_counter);
 
-  READ_MAGIC("config part 3", static_cast< uint32_t >(CONFIG_MAGIC_3));
+  READ_MAGIC("config part 3", (uint32_t) (CONFIG_MAGIC_3));
 
   in >> bits(my.t.gfx_borderless);
   in >> bits(my.t.gfx_fullscreen);
   in >> bits(my.t.gfx_fullscreen_desktop);
   in >> bits(my.t.gfx_vsync_enable);
 
-  READ_MAGIC("config part 4", static_cast< uint32_t >(CONFIG_MAGIC_4));
+  READ_MAGIC("config part 4", (uint32_t) (CONFIG_MAGIC_4));
 
   in >> bits(my.t.key_wait);
   in >> bits(my.t.key_console);
@@ -583,7 +582,7 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.key_save);
   in >> bits(my.t.key_screenshot);
 
-  READ_MAGIC("config part 5", static_cast< uint32_t >(CONFIG_MAGIC_5));
+  READ_MAGIC("config part 5", (uint32_t) (CONFIG_MAGIC_5));
 
   in >> bits(my.t.key_unused1);
   in >> bits(my.t.key_unused2);
@@ -629,7 +628,7 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   in >> bits(my.t.key_zoom_toggle);
   in >> bits(my.t.key_ascii_toggle);
 
-  READ_MAGIC("config part 6", static_cast< uint32_t >(CONFIG_MAGIC_6));
+  READ_MAGIC("config part 6", (uint32_t) (CONFIG_MAGIC_6));
 
   in >> bits(my.t.zoom);
   in >> bits(my.t.zoom_default);
@@ -1223,7 +1222,7 @@ auto operator>>(std::istream &in, Bits< class Game & > my) -> std::istream &
   in >> bits(my.t.appdata);
   in >> bits(my.t.saved_dir);
 
-  Levelsp tmp = static_cast< Levelsp >(MYMALLOC(sizeof(Levels), "loaded level"));
+  Levelsp tmp = (Levelsp) (MYMALLOC(sizeof(Levels), "loaded level"));
   NEWPTR(MTYPE_LEVELS, tmp, "loaded levels");
   in.read(reinterpret_cast< char * >(tmp), sizeof(Levels));
   if (in.gcount() != static_cast< std::streamsize >(sizeof(Levels))) {
@@ -1256,7 +1255,7 @@ auto read_file(const std::string &filename) -> std::vector< char >
     }
     ifs.seekg(0, std::ios::beg);
 
-    std::vector< char > bytes(static_cast< size_t >(sz));
+    std::vector< char > bytes((size_t) (sz));
     ifs.read(bytes.data(), sz);
     return bytes;
   }
@@ -1284,8 +1283,8 @@ static auto read_lzo_file(const std::string &filename, long *uncompressed_sz) ->
     ifs.unsetf(std::ios::skipws);
     ifs.read(reinterpret_cast< char * >(uncompressed_sz), sizeof(*uncompressed_sz));
 
-    sz -= static_cast< int >(sizeof(*uncompressed_sz));
-    std::vector< char > bytes(static_cast< size_t >(sz));
+    sz -= (int) (sizeof(*uncompressed_sz));
+    std::vector< char > bytes((size_t) (sz));
     ifs.read(bytes.data(), sz);
     return bytes;
   }
@@ -1322,7 +1321,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     return false;
   }
 
-  if ((dst_size <= 0) || (dst_size > static_cast< long >(std::numeric_limits< int >::max()))) {
+  if ((dst_size <= 0) || (dst_size > (long) (std::numeric_limits< int >::max()))) {
     if (! game_headers_only) {
       wid_error(game, "load error, bad size in [" + file_to_load + "]");
     }
@@ -1332,7 +1331,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
   }
 
   auto      *data     = vec.data();
-  long const src_size = static_cast< long >(vec.size());
+  long const src_size = (long) (vec.size());
 
   //
   // LZ4 and LZO cannot compress better than about 255:1, so a larger claimed size means a corrupt header.
@@ -1347,15 +1346,15 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     return false;
   }
 
-  auto *src = malloc(static_cast< size_t >(src_size) MALLOC_PAD);
+  auto *src = malloc((size_t) (src_size) MALLOC_PAD);
   if (src == nullptr) {
-    CROAK("malloc %ld failed", static_cast< long >(src_size));
+    CROAK("malloc %ld failed", (long) (src_size));
   }
-  auto *dst = malloc(static_cast< size_t >(dst_size) MALLOC_PAD);
+  auto *dst = malloc((size_t) (dst_size) MALLOC_PAD);
   if (dst == nullptr) {
-    CROAK("malloc %ld failed", static_cast< long >(dst_size));
+    CROAK("malloc %ld failed", (long) (dst_size));
   }
-  memcpy(src, data, static_cast< size_t >(src_size));
+  memcpy(src, data, (size_t) (src_size));
 
   if (! game_headers_only) {
     VERIFY(MTYPE_GAME, this);
@@ -1373,14 +1372,13 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
 #ifdef USE_LZ4
   const auto *which   = "LZ4";
   long        new_len = 0;
-  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), static_cast< char * >(dst), static_cast< int >(src_size),
-                                            static_cast< int >(dst_size));
+  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), (char *) (dst), (int) (src_size), (int) (dst_size));
   if ((new_len >= 0) && (new_len == dst_size))
 #else
   auto     which   = "LZ0";
   lzo_uint new_len = 0;
   auto     r       = lzo1x_decompress((lzo_bytep) src, src_size, (lzo_bytep) dst, &new_len, nullptr);
-  if ((r == LZO_E_OK) && (static_cast< long >(new_len) == static_cast< long >(dst_size)))
+  if ((r == LZO_E_OK) && ((long) (new_len) == (long) (dst_size)))
 #endif
 
   {
@@ -1394,12 +1392,12 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
         file_to_load.c_str());
   } else {
     ERR("%s decompress %ld Mb (%ld bytes) -> %ld Mb (%ld error code) took %u ms (%s)",
-        which,                                         //
-        static_cast< long >(src_size) / (1024 * 1024), //
-        static_cast< long >(src_size),                 //
-        static_cast< long >(dst_size) / (1024 * 1024), //
-        static_cast< long >(dst_size),                 //
-        user_visible_time_ms() - start,                //
+        which,                             //
+        (long) (src_size) / (1024 * 1024), //
+        (long) (src_size),                 //
+        (long) (dst_size) / (1024 * 1024), //
+        (long) (dst_size),                 //
+        user_visible_time_ms() - start,    //
         file_to_load.c_str());
     free(dst);
     free(src);
@@ -1417,11 +1415,11 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     IF_DEBUG3
     {
       std::cout << "decompressed as ";
-      hexdump(static_cast< const uint8_t * >(dst), static_cast< size_t >(dst_size));
+      hexdump((const uint8_t *) (dst), (size_t) (dst_size));
     }
   }
 
-  std::string const  s(static_cast< const char * >(dst), static_cast< size_t >(dst_size));
+  std::string const  s(static_cast< const char * >(dst), (size_t) (dst_size));
   std::istringstream in(s);
 
   game_load_error = "";
@@ -1492,7 +1490,7 @@ auto Game::load(int slot) -> bool
     return false;
   }
 
-  if (! slot_valid[ static_cast< size_t >(slot) ]) {
+  if (! slot_valid[ (size_t) (slot) ]) {
     con("no game at that slot.");
     (void) sound_play(this, "error");
     return false;
@@ -1609,7 +1607,7 @@ static auto wid_load_key_up(Gamep g, Widp w, const struct SDL_Keysym *key) -> bo
               case '9' :
                 {
                   int const slot = c - '0';
-                  if (! slot_valid[ static_cast< size_t >(slot) ]) {
+                  if (! slot_valid[ (size_t) (slot) ]) {
                     (void) sound_play(g, "error");
                     con("no game at that slot.");
                   } else {
@@ -1746,7 +1744,7 @@ void Game::load_select()
           s += "<empty>";
         }
       }
-      slot_valid[ static_cast< size_t >(slot) ] = false;
+      slot_valid[ (size_t) (slot) ] = false;
     } else {
       if (slot == UI_MAX_SAVE_SLOTS - 1) {
         s += "snapshot: " + tmp.save_meta;
@@ -1758,7 +1756,7 @@ void Game::load_select()
       } else {
         wid_set_on_mouse_down(w, wid_load_mouse_down);
       }
-      slot_valid[ static_cast< size_t >(slot) ] = true;
+      slot_valid[ (size_t) (slot) ] = true;
     }
     wid_set_int_context(w, slot);
 

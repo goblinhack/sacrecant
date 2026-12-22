@@ -20,7 +20,7 @@ public:
   // Map coordinates are deliberately stored as int8_t. Accept ints here so that the
   // narrowing is explicit and done in one place, rather than at every call site.
   //
-  constexpr MyBpoint(int bx, int by) : x(static_cast< int8_t >(bx)), y(static_cast< int8_t >(by)) {}
+  constexpr MyBpoint(int bx, int by) : x((int8_t) (bx)), y((int8_t) (by)) {}
 
   void operator+=(MyBpoint const &b);
   void operator-=(MyBpoint const &b);
@@ -46,7 +46,7 @@ static inline auto sort_distance(const bpoint &a, const bpoint &b) -> int { retu
 
 static inline auto distance(const bpoint &a, const bpoint &b) -> float
 {
-  return DISTANCE_f(static_cast< float >(a.x), static_cast< float >(a.y), static_cast< float >(b.x), static_cast< float >(b.y));
+  return DISTANCE_f((float) (a.x), (float) (a.y), (float) (b.x), (float) (b.y));
 }
 
 auto adjacent_vert_or_horiz(const bpoint &a, const bpoint &b) -> bool;

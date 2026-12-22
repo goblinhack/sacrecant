@@ -25,9 +25,9 @@ auto dmap_print(const Dmap *d) -> void;
 
 [[nodiscard]] auto dmap_solve(Gamep g, Levelsp v, Levelp l, Thingp t, const Dmap *d, bpoint start) -> std::vector< bpoint >;
 
-#define DMAP_IS_WALL         (static_cast< uint8_t >(255))
-#define DMAP_IS_PASSABLE     (static_cast< uint8_t >(254))
-#define DMAP_IS_GOAL_REVERSE (static_cast< uint8_t >(252))
-#define DMAP_IS_GOAL         (static_cast< uint8_t >(0))
+#define DMAP_IS_WALL         ((uint8_t) (255))
+#define DMAP_IS_PASSABLE     ((uint8_t) (254))
+#define DMAP_IS_GOAL_REVERSE ((uint8_t) (252))
+#define DMAP_IS_GOAL         ((uint8_t) (0))
 
 #endif

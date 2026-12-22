@@ -38,8 +38,8 @@ FORMAT_DIRS=$(DIRS) \
 		src/things/wand \
 		src/tests
 
-all: pre
-	@$(foreach var,$(DIRS), $(MAKE) -C $(var) $(CORES) $@; )
+tidy:
+	$(foreach var,$(DIRS), $(MAKE) -C $(var) $(CORES) $@; )
 
 format:
 	(cd $(TOP)/src; $(TOP)/build/check_tps.sh)
@@ -48,14 +48,15 @@ format:
 	$(foreach var,$(FORMAT_DIRS), (cd $(var); sh $(TOP)/build/shell_source.sh do) ;)
 	$(foreach var,$(FORMAT_DIRS), (cd $(var); sh $(TOP)/build/tidy_source.sh do) ;)
 	$(foreach var,$(FORMAT_DIRS), (cd $(var); sh $(TOP)/build/format.sh do) ;)
+
+spell:
 	-codespell src
 	-cspell lint . 2>/dev/null | grep -v 3rd | grep "fix:" | sed 's/^.* - //g' | sort | uniq
 
-tidy:
-	$(foreach var,$(DIRS), $(MAKE) -C $(var) $(CORES) $@; )
-
 cleanup:
 	$(foreach var,$(DIRS), $(MAKE) -C $(var) $(CORES) $@; )
+
+fixall: format tidy format cleanup spell
 
 clean_files:
 	@rm -rf data/sounds/
@@ -74,6 +75,9 @@ clean: clean_files
 	$(foreach var,$(DIRS), $(MAKE) -C $(var) $@; )
 
 clobber: clean
+
+all: pre
+	@$(foreach var,$(DIRS), $(MAKE) -C $(var) $(CORES) $@; )
 
 .PHONY: all clean_files clean clobber format pre
 

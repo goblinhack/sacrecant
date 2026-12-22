@@ -173,8 +173,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         //
         // Clamp, as the age check that removes popups uses a different clock. An age past 100% would make the alpha below go negative and wrap.
         //
-        float const pct = std::min(1.0F, (float) ((uint32_t) (user_visible_time_ms_cached()) - i->created)
-                                             / (float) (POPUP_DURATION_MS));
+        float const pct = std::min(1.0F, (float) ((uint32_t) (user_visible_time_ms_cached()) - i->created) / (float) (POPUP_DURATION_MS));
 
         //
         // Fade out
@@ -188,8 +187,8 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         //
         // Rise up
         //
-        const auto tile_height = br.y - tl.y;
-        auto ascend_height     = (int) (pct * (float) (tile_height) * (float) (POPUP_DURATION_TILE_HEIGHT));
+        const auto tile_height   = br.y - tl.y;
+        auto       ascend_height = (int) (pct * (float) (tile_height) * (float) (POPUP_DURATION_TILE_HEIGHT));
         tl.y -= ascend_height;
         br.y -= ascend_height;
 

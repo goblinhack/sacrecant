@@ -413,8 +413,7 @@ static void level_tick_body(Gamep g, Levelsp v, Levelp l, float dt, bool tick_is
 
   if (compiler_unused) {
     if (level_is_player_level(g, v, l)) {
-      LEVEL_DBG(g, v, l, "time_step %f v->last_time_step %f dt %f", (double) (v->time_step),
-                (double) (v->last_time_step), (double) (dt));
+      LEVEL_DBG(g, v, l, "time_step %f v->last_time_step %f dt %f", (double) (v->time_step), (double) (v->last_time_step), (double) (dt));
     }
   }
 

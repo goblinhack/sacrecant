@@ -317,8 +317,8 @@ void ascii_putf_internal2(int x, int y, color fg, color bg, const std::string &t
   int   bg_set = 0;
 
   if (compiler_unused) {
-    std::println("ascii_putf_internal2 [{}]/{} scissors x {} y {} scissors {} {} {} {} {:d}", text, (int) (text.size()), x, y,
-                 scissors_tl.x, scissors_tl.y, scissors_br.x, scissors_br.y, (int) (scissors_enabled));
+    std::println("ascii_putf_internal2 [{}]/{} scissors x {} y {} scissors {} {} {} {} {:d}", text, (int) (text.size()), x, y, scissors_tl.x,
+                 scissors_tl.y, scissors_br.x, scissors_br.y, (int) (scissors_enabled));
   }
 
   //
@@ -927,8 +927,7 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
     auto y = y1;
     for (auto x = x1; x <= x2; x++) {
       if (style >= 0) {
-        ascii_set(TILE_LAYER_TEXT_BG, x, y,
-                  tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ 0 ]);
+        ascii_set(TILE_LAYER_TEXT_BG, x, y, tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ 0 ]);
       }
       ascii_set(TILE_LAYER_TEXT_BG, x, y, col_bg);
     }
@@ -946,8 +945,7 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
     auto x = x1;
     for (auto y = y1; y <= y2; y++) {
       if (style >= 0) {
-        ascii_set(TILE_LAYER_TEXT_BG, x, y,
-                  tiles[ ui_type ][ (size_t) (style) ][ 0 ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
+        ascii_set(TILE_LAYER_TEXT_BG, x, y, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
       }
       ascii_set(TILE_LAYER_TEXT_BG, x, y, col_bg);
     }
@@ -972,8 +970,7 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
 
   for (auto x = x1 + 1; x <= x2 - 1; x++) {
     if (style >= 0) {
-      ascii_set(TILE_LAYER_TEXT_BG, x, y1,
-                tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ 0 ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x, y1, tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ 0 ]);
       ascii_set(TILE_LAYER_TEXT_BG, x, y2,
                 tiles[ ui_type ][ (size_t) (style) ][ (size_t) (ascii_wrap(x, MAX_UI_BG_SIZE) + 1) ][ MAX_UI_SIZE - 1 ]);
     }
@@ -981,8 +978,7 @@ static void ascii_put_box_(int style, const TileLayers tiles_in, int x1, int y1,
 
   for (auto y = y1 + 1; y <= y2 - 1; y++) {
     if (style >= 0) {
-      ascii_set(TILE_LAYER_TEXT_BG, x1, y,
-                tiles[ ui_type ][ (size_t) (style) ][ 0 ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
+      ascii_set(TILE_LAYER_TEXT_BG, x1, y, tiles[ ui_type ][ (size_t) (style) ][ 0 ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
       ascii_set(TILE_LAYER_TEXT_BG, x2, y,
                 tiles[ ui_type ][ (size_t) (style) ][ MAX_UI_SIZE - 1 ][ (size_t) (ascii_wrap(y, MAX_UI_BG_SIZE) + 1) ]);
     }

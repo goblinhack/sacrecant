@@ -32,11 +32,11 @@ std::unordered_map< std::string, RamdiskT > ramdisk_data;
     return nullptr;
   }
 
-  memcpy(out, const_cast< uint8_t * >(ramfile.data), static_cast<size_t>(ramfile.len));
-  *(static_cast<uint8_t *>(out) + ramfile.len) = 0;
+  memcpy(out, const_cast< uint8_t * >(ramfile.data), (size_t) (ramfile.len));
+  *((uint8_t *) (out) + ramfile.len) = 0;
   if (outlen != nullptr) {
     *outlen = ramfile.len;
   }
 
-  return static_cast<uint8_t *>(out);
+  return (uint8_t *) (out);
 }

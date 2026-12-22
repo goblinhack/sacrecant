@@ -243,7 +243,7 @@ void thing_lunge_modify_position(Gamep g, Levelsp v, Levelp l, Thingp me, spoint
   auto dir  = thing_get_direction(ext->lunge_dir);
   auto pct  = (float) (ext->_lunge_ms) / (float) (THING_LUNGE_ANIM_MS);
   auto idxs = ARRAY_SIZE(lunge_amount);
-  auto idx  = (int) ((float) (idxs) * pct);
+  auto idx  = (int) ((float) (idxs) *pct);
 
   if (idx >= idxs) {
     return;

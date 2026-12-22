@@ -17,6 +17,7 @@
 #include "my_main.hpp"
 #include "my_music.hpp"
 #include "my_ramdisk.hpp"
+#include "my_random.hpp"
 #include "my_random_name.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
@@ -800,6 +801,22 @@ static void parse_args(int argc, char *argv[])
     SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
     GL_ERROR_CHECK();
   }
+
+#if 0
+  PCG_SRAND(1);
+  fprintf(stderr, "ZZZ NEIL %s %s %d PCG_RANDOM_RANGE_ORIG           %d \n", __FILE__, __FUNCTION__, __LINE__, PCG_RANDOM_RANGE_ORIG(0, 10));
+
+  PCG_SRAND(1);
+  fprintf(stderr, "ZZZ NEIL %s %s %d PCG_RANDOM_RANGE                %d \n", __FILE__, __FUNCTION__, __LINE__, PCG_RANDOM_RANGE(0, 10));
+
+  PCG_SRAND(1);
+  fprintf(stderr, "ZZZ NEIL %s %s %d PCG_RANDOM_RANGE_INCLUSIVE_ORIG %d \n", __FILE__, __FUNCTION__, __LINE__,
+          PCG_RANDOM_RANGE_INCLUSIVE_ORIG(0, 10));
+
+  PCG_SRAND(1);
+  fprintf(stderr, "ZZZ NEIL %s %s %d PCG_RANDOM_RANGE_INCLUSIVE      %d \n", __FILE__, __FUNCTION__, __LINE__,
+          PCG_RANDOM_RANGE_INCLUSIVE(0, 10));
+#endif
 
   g_opt_no_slow_log_flush = false;
 

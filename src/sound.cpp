@@ -294,8 +294,7 @@ static auto find_one(const std::string &name_alias) -> Sound *
 #endif
   if (chan == -1) {
     if (me != nullptr) {
-      THING_DBG(g, v, l, me, "could not play sound %s volume %d channel %d: %s", name_alias.c_str(), (int) (volume), chan,
-                Mix_GetError());
+      THING_DBG(g, v, l, me, "could not play sound %s volume %d channel %d: %s", name_alias.c_str(), (int) (volume), chan, Mix_GetError());
     } else {
       DBG("could not play sound %s volume %d channel %d: %s", name_alias.c_str(), (int) (volume), chan, Mix_GetError());
     }

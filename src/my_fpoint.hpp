@@ -50,8 +50,8 @@ static inline auto distance(const fpoint &a, const fpoint &b) -> float { return 
 // round() is better than floor() as if we do a jump on a diagonal, that is 0.707
 // units. We want to round to 1.0 so the diagonal move works and not 0.0.
 //
-static inline auto make_spoint(const fpoint &f) -> spoint { return {static_cast< short >(roundf(f.x)), static_cast< short >(roundf(f.y))}; }
+static inline auto make_spoint(const fpoint &f) -> spoint { return {(short) (roundf(f.x)), (short) (roundf(f.y))}; }
 
-static inline auto make_bpoint(const fpoint &f) -> bpoint { return {static_cast< int8_t >(roundf(f.x)), static_cast< int8_t >(roundf(f.y))}; }
+static inline auto make_bpoint(const fpoint &f) -> bpoint { return {(int8_t) (roundf(f.x)), (int8_t) (roundf(f.y))}; }
 
 #endif // MY_FPOINT_HPP
