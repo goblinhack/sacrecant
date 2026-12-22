@@ -138,63 +138,98 @@ static void free_raw_image(uint8_t *image_data)
   stbi_image_free(image_data);
 }
 
+//
+// Build a surface from decoded image data of 1 to 4 components per pixel. The result is RGBA in byte order,
+// except for 3 component images, which are converted as before.
+//
+// Surface rows are padded to the surface pitch, so we cannot copy the image in one go. Greyscale images
+// are expanded to RGBA.
+//
+[[nodiscard]] static auto surface_from_raw_image(const uint8_t *image_data, int x, int y, int comp) -> SDL_Surface *
+{
+  TRACE();
+
+  if ((comp < 1) || (comp > 4) || (x <= 0) || (y <= 0)) {
+    ERR("could not handle image %dx%d with %d components", x, y, comp);
+    return nullptr;
+  }
+
+#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+  const uint32_t rmask = 0xff000000;
+  const uint32_t gmask = 0x00ff0000;
+  const uint32_t bmask = 0x0000ff00;
+  const uint32_t amask = 0x000000ff;
+#else
+  const uint32_t rmask = 0x000000ff;
+  const uint32_t gmask = 0x0000ff00;
+  const uint32_t bmask = 0x00ff0000;
+  const uint32_t amask = 0xff000000;
+#endif
+
+  SDL_Surface *surf = nullptr;
+  if (comp == 3) {
+    surf = sdl_compat_create_rgb_surface(x, y, 24, rmask, gmask, bmask, 0);
+  } else {
+    surf = sdl_compat_create_rgb_surface(x, y, 32, rmask, gmask, bmask, amask);
+  }
+
+  if (surf == nullptr) {
+    ERR("could not create surface for image %dx%d", x, y);
+    return nullptr;
+  }
+
+  NEWPTR(MTYPE_SDL, surf, "SDL_CreateRGBSurface image");
+
+  auto *dst_pixels = static_cast< uint8_t * >(surf->pixels);
+  for (auto row = 0; row < y; row++) {
+    const uint8_t *src = image_data + (static_cast< size_t >(row) * static_cast< size_t >(x) * static_cast< size_t >(comp));
+    uint8_t       *dst = dst_pixels + (static_cast< size_t >(row) * static_cast< size_t >(surf->pitch));
+
+    switch (comp) {
+      case 4 :
+      case 3 : memcpy(dst, src, static_cast< size_t >(x) * static_cast< size_t >(comp)); break;
+      case 2 :
+        for (auto col = 0; col < x; col++) {
+          dst[ 0 ] = src[ 0 ];
+          dst[ 1 ] = src[ 0 ];
+          dst[ 2 ] = src[ 0 ];
+          dst[ 3 ] = src[ 1 ];
+          src += 2;
+          dst += 4;
+        }
+        break;
+      case 1 :
+        for (auto col = 0; col < x; col++) {
+          dst[ 0 ] = src[ 0 ];
+          dst[ 1 ] = src[ 0 ];
+          dst[ 2 ] = src[ 0 ];
+          dst[ 3 ] = 0xff;
+          src += 1;
+          dst += 4;
+        }
+        break;
+      default : break;
+    }
+  }
+
+  return surf;
+}
+
 static auto load_image(const std::string &filename) -> SDL_Surface *
 {
   TRACE();
-  uint32_t     rmask      = 0;
-  uint32_t     gmask      = 0;
-  uint32_t     bmask      = 0;
-  uint32_t     amask      = 0;
-  uint8_t     *image_data = nullptr;
-  SDL_Surface *surf       = nullptr;
-  int          x          = 0;
-  int          y          = 0;
-  int          comp       = 0;
 
-  image_data = load_raw_image(filename, &x, &y, &comp);
+  int x    = 0;
+  int y    = 0;
+  int comp = 0;
+
+  uint8_t *image_data = load_raw_image(filename, &x, &y, &comp);
   if (image_data == nullptr) {
     ERR("could not read memory for file, '%s'", filename.c_str());
     return nullptr;
   }
 
-#if SDL_BYTEORDER == SDL_BIG_ENDIAN
-  rmask = 0xff000000;
-  gmask = 0x00ff0000;
-  bmask = 0x0000ff00;
-  amask = 0x000000ff;
-#else
-  rmask = 0x000000ff;
-  gmask = 0x0000ff00;
-  bmask = 0x00ff0000;
-  amask = 0xff000000;
-#endif
-
-  if (comp == 4) {
-    surf = sdl_compat_create_rgb_surface(x, y, 32, rmask, gmask, bmask, amask);
-    NEWPTR(MTYPE_SDL, surf, "SDL_CreateRGBSurface1");
-  } else if (comp == 3) {
-    surf = sdl_compat_create_rgb_surface(x, y, 24, rmask, gmask, bmask, 0);
-    NEWPTR(MTYPE_SDL, surf, "SDL_CreateRGBSurface2");
-  } else if (comp == 2) {
-    surf = sdl_compat_create_rgb_surface(x, y, 32, 0, 0, 0, 0);
-    NEWPTR(MTYPE_SDL, surf, "SDL_CreateRGBSurface3");
-  } else {
-    ERR("could not handle image with %d components", comp);
-    free_raw_image(image_data);
-    return nullptr;
-  }
-
-  memcpy(surf->pixels, image_data, (size_t) (comp * x * y));
-
-  if ((comp == 2) || (comp == 3)) {
-    SDL_Surface *old_surf = surf;
-    DBG2("- SDL_ConvertSurfaceFormat");
-    surf = sdl_compat_convert_surface(old_surf, SDL_PIXELFORMAT_RGBA8888);
-    NEWPTR(MTYPE_SDL, surf, "SDL_CreateRGBSurface4");
-    OLDPTR(MTYPE_SDL, old_surf);
-    SDL_FreeSurface(old_surf);
-  }
-
+  SDL_Surface *surf = surface_from_raw_image(image_data, x, y, comp);
   free_raw_image(image_data);
 
   return surf;
@@ -203,76 +238,11 @@ static auto load_image(const std::string &filename) -> SDL_Surface *
 static void load_images(SDL_Surface **surf1_out, const std::string &filename)
 {
   TRACE();
-  uint32_t     rmask      = 0;
-  uint32_t     gmask      = 0;
-  uint32_t     bmask      = 0;
-  uint32_t     amask      = 0;
-  uint8_t     *image_data = nullptr;
-  SDL_Surface *surf1      = nullptr;
-  int          x          = 0;
-  int          y          = 0;
-  int          comp       = 0;
 
-  image_data = load_raw_image(filename, &x, &y, &comp);
-  if (image_data == nullptr) {
-    ERR("could not read memory for file, '%s'", filename.c_str());
+  SDL_Surface *surf1 = load_image(filename);
+  if (surf1 == nullptr) {
     return;
   }
-
-#if SDL_BYTEORDER == SDL_BIG_ENDIAN
-  rmask = 0xff000000;
-  gmask = 0x00ff0000;
-  bmask = 0x0000ff00;
-  amask = 0x000000ff;
-#else
-  rmask = 0x000000ff;
-  gmask = 0x0000ff00;
-  bmask = 0x00ff0000;
-  amask = 0xff000000;
-#endif
-
-  if (comp == 4) {
-    surf1 = sdl_compat_create_rgb_surface(x, y, 32, rmask, gmask, bmask, amask);
-    if (surf1 == nullptr) {
-      ERR("could not create surface");
-      return;
-    }
-    NEWPTR(MTYPE_SDL, surf1, "SDL_CreateRGBSurface5");
-  } else if (comp == 3) {
-    surf1 = sdl_compat_create_rgb_surface(x, y, 24, rmask, gmask, bmask, 0);
-    if (surf1 == nullptr) {
-      ERR("could not create surface");
-      return;
-    }
-    NEWPTR(MTYPE_SDL, surf1, "SDL_CreateRGBSurface6");
-  } else if (comp == 2) {
-    surf1 = sdl_compat_create_rgb_surface(x, y, 32, 0, 0, 0, 0);
-    if (surf1 == nullptr) {
-      ERR("could not create surface");
-      return;
-    }
-    NEWPTR(MTYPE_SDL, surf1, "SDL_CreateRGBSurface7");
-  } else {
-    ERR("could not handle image with %d components", comp);
-    return;
-  }
-
-  memcpy(surf1->pixels, image_data, (size_t) (comp * x * y));
-
-  if ((comp == 2) || (comp == 3)) {
-    SDL_Surface *old_surf = surf1;
-    DBG2("- SDL_ConvertSurfaceFormat");
-    surf1 = sdl_compat_convert_surface(old_surf, SDL_PIXELFORMAT_RGBA8888);
-    if (surf1 == nullptr) {
-      ERR("could not convert surface");
-      return;
-    }
-    NEWPTR(MTYPE_SDL, surf1, "SDL_CreateRGBSurface14");
-    OLDPTR(MTYPE_SDL, old_surf);
-    SDL_FreeSurface(old_surf);
-  }
-
-  free_raw_image(image_data);
 
   *surf1_out = surf1;
 }
