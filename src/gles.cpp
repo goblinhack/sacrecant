@@ -538,9 +538,9 @@ static auto mat4_mul(const Mat4 &a, const Mat4 &b) -> Mat4
     for (int row = 0; row < 4; row++) {
       float sum = 0.0F;
       for (int k = 0; k < 4; k++) {
-        sum += a[ (k * 4) + row ] * b[ (col * 4) + k ];
+        sum += a[ (size_t) ((k * 4) + row) ] * b[ (size_t) ((col * 4) + k) ];
       }
-      r[ (col * 4) + row ] = sum;
+      r[ (size_t) ((col * 4) + row) ] = sum;
     }
   }
   return r;
@@ -705,10 +705,13 @@ static auto gl_shader_compile(GLenum type, const char *src) -> GLuint
   GLint ok = 0;
   glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);
   if (ok == 0) {
-    int                                    chars = 0;
-    std::array< char, GL_INFO_LOG_LENGTH > info {};
-    glGetShaderInfoLog(shader, GL_INFO_LOG_LENGTH, &chars, info.data());
-    CROAK("GLES: shader compile failed: [%s], %d chars", info.data(), chars);
+    //
+    // GL_INFO_LOG_LENGTH is the enum used to query the log size, not a size itself.
+    //
+    GLsizei                  chars = 0;
+    std::array< char, 4096 > info {};
+    glGetShaderInfoLog(shader, static_cast< GLsizei >(info.size()), &chars, info.data());
+    CROAK("GLES: shader compile failed: [%s], %d chars", info.data(), static_cast< int >(chars));
   }
   return shader;
 }
@@ -918,7 +921,8 @@ void blit_flush()
     return;
   }
 
-  auto const nvertices = (GLsizei) ((reinterpret_cast< char * >(bufp) - reinterpret_cast< char * >(gl_array_buf)) / NUMBER_BYTES_PER_VERTEX_2D);
+  auto const nvertices
+      = (GLsizei) (((unsigned long) (reinterpret_cast< char * >(bufp) - reinterpret_cast< char * >(gl_array_buf))) / NUMBER_BYTES_PER_VERTEX_2D);
 
   gl_draw(GL_TRIANGLE_STRIP, VERTEX_UV_XY_RGBA, gl_array_buf, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D), nvertices, (GLuint) (buf_tex));
 

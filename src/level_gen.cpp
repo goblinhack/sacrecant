@@ -6072,7 +6072,7 @@ void level_gen_create_levels(Gamep g, Levelsp v)
 #ifdef WEB_BUILD
   v->is_generating_levels = true;
   for (auto level_arr_idx = 0; level_arr_idx < max_threads; level_arr_idx++) {
-    level_gen_create_fixed_or_proc_gen_level(g, lga, level_arr_idx);
+    level_gen_create_fixed_or_proc_gen_level(g, lga, (LevelArrIdx) level_arr_idx);
   }
   v->is_generating_levels = false;
 #else

@@ -42,7 +42,7 @@ void level_vision_calculate_all(Gamep g, Levelsp v, Levelp l)
 
   std::vector< std::thread > threads;
 
-#ifndef WEB_BUILD
+#ifdef WEB_BUILD
   use_threads = false;
 #endif
 
