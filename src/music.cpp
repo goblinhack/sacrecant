@@ -2,6 +2,7 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include "my_audio.hpp"
 #include "my_callstack.hpp"
 #include "my_cpp_template.hpp"
 #include "my_file.hpp"
@@ -192,6 +193,11 @@ static auto find_one(const std::string &alias) -> Music *
 void music_update_volume(Gamep g)
 {
   TRACE();
+
+  if (! audio_is_available()) {
+    return;
+  }
+
 #ifdef USE_SDL3
   if (music_track != nullptr) {
     MIX_SetTrackGain(music_track, (float) (game_music_volume_get(g)) / (float) (MIX_MAX_VOLUME));
@@ -208,6 +214,13 @@ void music_update_volume(Gamep g)
 
   if (name == music_current) {
     return true;
+  }
+
+  //
+  // No audio device; run silently rather than complaining about music we never loaded.
+  //
+  if (! audio_is_available() && ! g_opt_tests && ! g_opt_do_level_gen && ! g_opt_do_level_select_gen && ! g_opt_do_room_gen) {
+    return false;
   }
 
   auto *m = find_one(name);

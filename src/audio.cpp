@@ -11,6 +11,11 @@
 
 static bool audio_init_done;
 
+//
+// Is there a working audio device? Without one (e.g. a VM or container) the game runs silently.
+//
+[[nodiscard]] auto audio_is_available() -> bool { return audio_init_done; }
+
 #ifdef USE_SDL3
 
 //
@@ -39,7 +44,7 @@ void audio_fini()
 
   if (! audio_init_done) {
     if (! MIX_Init()) {
-      ERR("MIX_Init fail: %s", SDL_GetError());
+      con("No audio: MIX_Init fail: %s", SDL_GetError());
       SDL_ClearError();
       return false;
     }
@@ -51,7 +56,7 @@ void audio_fini()
 
     g_mixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec);
     if (g_mixer == nullptr) {
-      ERR("MIX_CreateMixerDevice fail: %s", SDL_GetError());
+      con("No audio: MIX_CreateMixerDevice fail: %s", SDL_GetError());
       SDL_ClearError();
       return false;
     }
@@ -105,7 +110,7 @@ void audio_fini()
 
   if (! audio_init_done) {
     if (Mix_OpenAudio(audio_freq, audio_format, channels, chunksize) != 0) {
-      ERR("Mix_OpenAudio fail: %s %s", Mix_GetError(), SDL_GetError());
+      con("No audio: Mix_OpenAudio fail: %s %s", Mix_GetError(), SDL_GetError());
       SDL_ClearError();
       return false;
     }

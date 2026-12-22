@@ -659,12 +659,15 @@ static void parse_args(int argc, char *argv[])
     IF_DEBUG { con("Init audio"); }
     else { log("INIT: init audio"); }
     if (! audio_init()) {
-      ERR("audio init");
+      con("Continuing without sound");
     }
     wid_console_flush(g);
   }
 
-  if (! g_skip_audio_and_gfx) {
+  //
+  // Without an audio device, there is no point trying to load music and sounds; that would fail.
+  //
+  if (! g_skip_audio_and_gfx && audio_is_available()) {
     TRACE_DEBUG();
     IF_DEBUG { con("Init music"); }
     else { log("INIT: init music"); }
@@ -676,7 +679,7 @@ static void parse_args(int argc, char *argv[])
     wid_console_flush(g);
   }
 
-  if (! g_skip_audio_and_gfx) {
+  if (! g_skip_audio_and_gfx && audio_is_available()) {
     TRACE_DEBUG();
     IF_DEBUG { con("Load sounds"); }
     else { log("INIT: load sounds"); }

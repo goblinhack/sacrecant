@@ -2,6 +2,7 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include "my_audio.hpp"
 #include "my_callstack.hpp"
 #include "my_cpp_template.hpp"
 #include "my_file.hpp"
@@ -327,6 +328,13 @@ static auto find_one(const std::string &name_alias) -> Sound *
     return false;
   }
 
+  //
+  // No audio device; run silently rather than complaining about sounds we never loaded.
+  //
+  if (! audio_is_available() && ! g_opt_tests && ! g_opt_do_level_gen && ! g_opt_do_level_select_gen && ! g_opt_do_room_gen) {
+    return false;
+  }
+
   auto *sound = find_one(name_alias);
   if (sound == nullptr) {
     if (! g_opt_tests && ! g_opt_do_level_gen && ! g_opt_do_level_select_gen && ! g_opt_do_room_gen) {
@@ -355,6 +363,13 @@ static auto find_one(const std::string &name_alias) -> Sound *
   }
 
   if (game_state(g) == STATE_QUITTING) {
+    return false;
+  }
+
+  //
+  // No audio device; run silently rather than complaining about sounds we never loaded.
+  //
+  if (! audio_is_available() && ! g_opt_tests && ! g_opt_do_level_gen && ! g_opt_do_level_select_gen && ! g_opt_do_room_gen) {
     return false;
   }
 

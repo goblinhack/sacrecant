@@ -126,7 +126,6 @@ void color_fini()
   auto        iter = s.begin();
   std::string out;
 
-  fprintf(stderr, "ZZZ NEIL %s %s %d [%s]\n", __FILE__, __FUNCTION__, __LINE__, s.c_str());
   while (iter != s.end()) {
     auto c = *iter;
 

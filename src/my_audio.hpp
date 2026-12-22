@@ -11,6 +11,7 @@ struct MIX_Mixer;
 #endif
 
 [[nodiscard]] auto audio_init() -> bool;
+[[nodiscard]] auto audio_is_available() -> bool;
 auto               audio_fini() -> void;
 
 #endif
