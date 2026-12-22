@@ -1506,6 +1506,13 @@ auto Game::load(int slot) -> bool
   }
 
   log("GAME: loading: %s", this_save_file.c_str());
+
+  //
+  // This is global state shared with saving and the slot menus; make sure a stale value cannot make us
+  // load only the headers of the real game.
+  //
+  game_headers_only = false;
+
   g_loading         = true;
   bool const loaded = load(this_save_file, *this);
   g_loading         = false;
@@ -1541,6 +1548,13 @@ auto Game::load_snapshot() -> bool
   auto this_save_file = saved_dir + "saved-snapshot";
 
   con("Loading snapshot from '%s'", this_save_file.c_str());
+
+  //
+  // This is global state shared with saving and the slot menus; make sure a stale value cannot make us
+  // load only the headers of the real game.
+  //
+  game_headers_only = false;
+
   g_loading         = true;
   bool const loaded = load(this_save_file, *this);
   g_loading         = false;
