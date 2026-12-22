@@ -99,7 +99,7 @@ static auto font_load(const std::string &name) -> Fontp
   //
   // Massive hack until all the wid code is updated to wstring
   //
-  int char_index = (int) u;
+  int char_index = (int) (u);
   if (char_index < 0) {
     char_index = -char_index;
   }

@@ -20,7 +20,7 @@ void thing_hidden_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_
 {
   TRACE();
 
-  ts_t        const pulse = THING_IS_HIDDEN_PULSE_ANIM_MS; // ms
+  ts_t const  pulse = THING_IS_HIDDEN_PULSE_ANIM_MS; // ms
   float const mid   = (float) (pulse) / 2.0F;
   auto const  n     = (float) (game_time_ms_cached() % pulse);
   float       i     = 0;

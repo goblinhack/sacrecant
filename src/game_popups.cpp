@@ -188,7 +188,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         // Rise up
         //
         const int tile_height   = br.y - tl.y;
-        int       const ascend_height = (int) (pct * (float) (tile_height) * (float) (POPUP_DURATION_TILE_HEIGHT));
+        int const ascend_height = (int) (pct * (float) (tile_height) * (float) (POPUP_DURATION_TILE_HEIGHT));
         tl.y -= (short) (ascend_height);
         br.y -= (short) (ascend_height);
 

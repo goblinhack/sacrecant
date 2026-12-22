@@ -707,8 +707,8 @@ static auto gl_shader_compile(GLenum type, const char *src) -> GLuint
     //
     GLsizei                  chars = 0;
     std::array< char, 4096 > info {};
-    glGetShaderInfoLog(shader, static_cast< GLsizei >(info.size()), &chars, info.data());
-    CROAK("GLES: shader compile failed: [%s], %d chars", info.data(), static_cast< int >(chars));
+    glGetShaderInfoLog(shader, (GLsizei) (info.size()), &chars, info.data());
+    CROAK("GLES: shader compile failed: [%s], %d chars", info.data(), (int) (chars));
   }
   return shader;
 }

@@ -166,7 +166,7 @@ static void free_raw_image(uint8_t *image_data)
   const uint32_t amask = 0xff000000;
 #endif
 
-  SDL_Surface *surf = nullptr;
+  SDL_Surface *surf; // NOLINT
   if (comp == 3) {
     surf = sdl_compat_create_rgb_surface(x, y, 24, rmask, gmask, bmask, 0);
   } else {
@@ -180,14 +180,14 @@ static void free_raw_image(uint8_t *image_data)
 
   NEWPTR(MTYPE_SDL, surf, "SDL_CreateRGBSurface image");
 
-  auto *dst_pixels = static_cast< uint8_t * >(surf->pixels);
+  auto *dst_pixels = (uint8_t *) (surf->pixels);
   for (auto row = 0; row < y; row++) {
-    const uint8_t *src = image_data + (static_cast< size_t >(row) * static_cast< size_t >(x) * static_cast< size_t >(comp));
-    uint8_t       *dst = dst_pixels + (static_cast< size_t >(row) * static_cast< size_t >(surf->pitch));
+    const uint8_t *src = image_data + ((size_t) (row) * (size_t) (x) * (size_t) (comp));
+    uint8_t       *dst = dst_pixels + ((size_t) (row) * (size_t) (surf->pitch));
 
     switch (comp) {
       case 4 :
-      case 3 : memcpy(dst, src, static_cast< size_t >(x) * static_cast< size_t >(comp)); break;
+      case 3 : memcpy(dst, src, (size_t) (x) * (size_t) (comp)); break;
       case 2 :
         for (auto col = 0; col < x; col++) {
           dst[ 0 ] = src[ 0 ];
@@ -229,7 +229,7 @@ static auto load_image(const std::string &filename) -> SDL_Surface *
     return nullptr;
   }
 
-  SDL_Surface *surf = surface_from_raw_image(image_data, x, y, comp);
+  SDL_Surface *surf = surface_from_raw_image(image_data, x, y, comp); // NOLINT
   free_raw_image(image_data);
 
   return surf;

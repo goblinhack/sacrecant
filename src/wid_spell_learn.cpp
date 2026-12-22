@@ -160,6 +160,7 @@ static void wid_spell_checkout(Gamep g)
         } else {
           topcon(UI_INFO_FMT_STR "You spent %d SPs on spell %s." UI_RESET_FMT, cost, string_capitalize_all(name).c_str());
         }
+        (void) sound_play(g, "bonus");
         (void) level_tick_begin_requested(g, v, l, "player learned a spell");
       } else {
         //
@@ -167,6 +168,7 @@ static void wid_spell_checkout(Gamep g)
         //
         topcon(UI_WARN_FMT_STR "You fail to learn %s and add it to your spellbook!" UI_RESET_FMT, string_capitalize_all(name).c_str());
         topcon("You have not been charged for this transaction!");
+        (void) sound_play(g, "error");
 
         //
         // The spell was spawned at the player's feet but never made it into the spellbook, so do
@@ -204,10 +206,12 @@ static void wid_spell_checkout(Gamep g)
                 // Successfully upgraded
                 //
                 (void) thing_sac_points_decr(g, v, l, player, cost);
+                (void) sound_play(g, "bonus");
               } else {
                 topcon(UI_WARN_FMT_STR "You failed to upgrade '%s' for spell %s." UI_RESET_FMT, string_capitalize_all(u_name).c_str(),
                        string_capitalize_all(name).c_str());
                 topcon("You have not been charged for this transaction!");
+                (void) sound_play(g, "error");
               }
             }
           }
@@ -960,7 +964,7 @@ void wid_spell_learn(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType 
     spoint const tl(0, y_at);
     spoint const br(menu_width, y_at);
     wid_set_pos(w, tl, br);
-    wid_set_text(w, UI_INFO_FMT_STR "Choose spell(s) to learn.");
+    wid_set_text(w, UI_INFO_FMT_STR "Choose spell(s) to learn and add to your spellbook.");
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
     wid_set_text_centerx(w, 1u);

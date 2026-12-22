@@ -877,7 +877,7 @@ static void thing_low_health(Gamep g, const bpoint &p, spoint tl, spoint br, Til
 {
   TRACE();
 
-  ts_t        const pulse = THING_IS_HIDDEN_PULSE_ANIM_MS; // ms
+  ts_t const  pulse = THING_IS_HIDDEN_PULSE_ANIM_MS; // ms
   float const mid   = (float) (pulse) / 2.0F;
   auto const  n     = (float) (game_time_ms_cached() % pulse);
   float       i     = 0;

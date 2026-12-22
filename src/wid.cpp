@@ -32,6 +32,7 @@
 #include "my_wid_class.hpp"
 #include "my_wids.hpp"
 
+#include <strings.h>
 #include <array>
 #include <cstdarg>
 #include <cstddef>
@@ -40,7 +41,6 @@
 #include <cstring>
 #include <format>
 #include <string>
-#include <strings.h>
 #include <utility>
 #include <vector>
 

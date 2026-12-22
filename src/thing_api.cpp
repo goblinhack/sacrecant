@@ -3510,7 +3510,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wconversion"
 #endif
-  return t->_variant = static_cast<unsigned>(val);
+  return t->_variant = static_cast< unsigned >(val);
 #ifdef __GNUC__
 #pragma GCC diagnostic pop
 #endif
