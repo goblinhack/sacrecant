@@ -838,6 +838,16 @@ auto Game::save(int slot) -> bool
     return false;
   }
 
+  //
+  // Describe this save for the save and load menus. This was only set when the config was loaded, so every
+  // save showed when the game was started, not when it was saved.
+  //
+  save_meta.clear();
+  if (! config.seed_name.empty()) {
+    save_meta = "seed " + config.seed_name + ", ";
+  }
+  save_meta += string_timestamp();
+
   auto this_save_file = saved_dir + "saved-slot-info-" + std::to_string(slot);
 
   log("GAME: saving: %s", this_save_file.c_str());
@@ -860,12 +870,22 @@ auto Game::save_snapshot() -> bool
   log("GAME: save snapshot");
   TRACE_INDENT();
 
+  //
+  // Describe this save for the save and load menus. This was only set when the config was loaded, so every
+  // save showed when the game was started, not when it was saved.
+  //
+  save_meta.clear();
+  if (! config.seed_name.empty()) {
+    save_meta = "seed " + config.seed_name + ", ";
+  }
+  save_meta += string_timestamp();
+
   auto this_save_file = saved_dir + "saved-snapshot-info";
 
   log("GAME: saving: %s", this_save_file.c_str());
   game_headers_only = true;
   save(this_save_file);
-  game_headers_only = true;
+  game_headers_only = false; // else the snapshot itself has no level data, and later loads see this flag too
 
   this_save_file = saved_dir + "saved-snapshot";
 
