@@ -273,23 +273,23 @@ void string_copy(std::span< char > dst, std::string_view src)
 [[nodiscard]] auto string_capitalize_all(std::string in) -> std::string
 {
   TRACE();
+
   std::string out = std::move(in);
 
-  char       *b          = const_cast< char * >(out.c_str());
-  char const *e          = b + out.size();
-  char       *c          = b;
-  bool        word_start = true;
-  while (c < e) {
-    if (word_start) {
-      if (islower((unsigned char) (*c)) != 0) {
-        *c = (char) (toupper((unsigned char) (*c)));
+  //
+  // Any run of spaces ends a word, so leading and repeated spaces do not stop the next word from
+  // being capitalised.
+  //
+  bool word_start = true;
+  for (char &c : out) {
+    if (c == ' ') {
+      word_start = true;
+    } else if (word_start) {
+      if (islower((unsigned char) (c)) != 0) {
+        c = (char) (toupper((unsigned char) (c)));
       }
       word_start = false;
-    } else if (*c == ' ') {
-      word_start = true;
     }
-
-    c++;
   }
 
   return out;
@@ -303,19 +303,8 @@ void string_copy(std::span< char > dst, std::string_view src)
   TRACE();
   std::string out = in;
 
-  char       *b          = const_cast< char * >(out.c_str());
-  char const *e          = b + out.size();
-  char       *c          = b;
-  bool        word_start = true;
-  while (c < e) {
-    if (word_start) {
-      if (islower((unsigned char) (*c)) != 0) {
-        *c = (char) (toupper((unsigned char) (*c)));
-      }
-      word_start = false;
-    }
-
-    c++;
+  if (! out.empty() && (islower((unsigned char) (out[ 0 ])) != 0)) {
+    out[ 0 ] = (char) (toupper((unsigned char) (out[ 0 ])));
   }
 
   return out;
@@ -327,6 +316,14 @@ void string_copy(std::span< char > dst, std::string_view src)
 void string_replace(std::string &input, const std::string &pattern, const std::string &replace_with)
 {
   TRACE();
+
+  //
+  // An empty pattern matches everywhere (and forever if the replacement is empty too).
+  //
+  if (pattern.empty()) {
+    return;
+  }
+
   size_t pos = 0;
   for (;;) {
     pos = input.find(pattern, pos);
