@@ -901,6 +901,7 @@ COMMON_WARNING_FLAGS=-Wall -Wextra -Wpedantic
 # Additional warnings for uninitialized variables; seem to be gcc only
 #
 COMMON_WARNING_FLAGS+=-Wuninitialized
+
 #
 # When compiling C, give string constants the type const char[length] so that copying the address of
 # one into a non-const char * pointer produces a warning. These warnings help you find at compile time
@@ -908,61 +909,60 @@ COMMON_WARNING_FLAGS+=-Wuninitialized
 # const in declarations and prototypes.
 #
 COMMON_WARNING_FLAGS+=-Wwrite-strings
+
 #
 # Warn whenever a local variable or type declaration shadows another variable, parameter.
 #
 COMMON_WARNING_FLAGS+=-Wshadow
+
 #
 # Warn whenever a function parameter is unused aside from its declaration. This option is not enabled by
 # -Wunused unless -Wextra is also specified.
 #
 COMMON_WARNING_FLAGS+=-Wno-unused-parameter
+
 #
 # Warn if anything is declared more than once in the same scope, even in cases where multiple declaration is valid and changes nothing.
 #
 COMMON_WARNING_FLAGS+=-Wredundant-decls
+
 #
 # Enable -Wformat plus additional format checks. Currently equivalent to -Wformat -Wformat-nonliteral -Wformat-security -Wformat-y2k.
 #
 COMMON_WARNING_FLAGS+=-Wformat=2
+
 #
 # If -Wformat is specified, also warn if the format string is not a string literal and so cannot be checked, unless the format
 # function takes its format arguments as a va_list.
 #
 COMMON_WARNING_FLAGS+=-Wno-format-nonliteral
-#
-# A warning is generated if the precision of a value may change.
-#
-COMMON_WARNING_FLAGS+=-Wfloat-conversion
-#
-# Warn for implicit conversions that may alter a value (e.g. int to char, 64 to 32 bit, float to int).
-#
-COMMON_WARNING_FLAGS+=-Wconversion
-#
-# Warn for implicit conversions that may change the sign of an integer value (e.g. int to unsigned).
-#
-COMMON_WARNING_FLAGS+=-Wsign-conversion
+
 #
 # Warn when a class has virtual functions and an accessible non-virtual destructor.
 #
 COMMON_WARNING_FLAGS+=-Wnon-virtual-dtor
+
 #
 # Warn when a function declaration hides virtual functions from a base class.
 #
 COMMON_WARNING_FLAGS+=-Woverloaded-virtual
+
 #
 # Warn if the compiler detects paths that trigger erroneous or undefined behavior due to dereferencing
 # a null pointer. Only effective when optimizing (and mostly gcc).
 #
 COMMON_WARNING_FLAGS+=-Wnull-dereference
+
 #
 # Warn when a float is implicitly promoted to double.
 #
 COMMON_WARNING_FLAGS+=-Wdouble-promotion
+
 #
 # Warn whenever a pointer is cast such that the required alignment of the target is increased.
 #
 COMMON_WARNING_FLAGS+=-Wcast-align
+
 #
 # Enable all the -Wunused-* warnings. Note that -Wno-unused-parameter above remains in force.
 #
@@ -982,16 +982,35 @@ CLANG_WARNING_FLAGS+=-Wno-c2x-extensions # needed on macos clang build
 # Don't fail if a compiler option is unknown
 #
 CLANG_WARNING_FLAGS+=-Wno-unknown-warning-option
+
 #
 # Additional warnings
 #
 CLANG_WARNING_FLAGS+=-Wconditional-uninitialized 
 CLANG_WARNING_FLAGS+=-Wmaybe-uninitialized
 CLANG_WARNING_FLAGS+=-Wuninitialized=verbose
+
 #
 # To silence Xcode warning: "variable length arrays are a C99 feature [-Wvla-extension]"?
 #
 CLANG_WARNING_FLAGS+=-Wno-vla-extension
+
+#
+# GCC has some strange bugs with conversions
+#
+# A warning is generated if the precision of a value may change.
+#
+CLANG_WARNING_FLAGS+=-Wfloat-conversion
+
+#
+# Warn for implicit conversions that may alter a value (e.g. int to char, 64 to 32 bit, float to int).
+#
+CLANG_WARNING_FLAGS+=-Wconversion
+
+#
+# Warn for implicit conversions that may change the sign of an integer value (e.g. int to unsigned).
+#
+CLANG_WARNING_FLAGS+=-Wsign-conversion
 
 #
 # Compiler flags for each compiler
