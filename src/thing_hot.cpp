@@ -67,7 +67,7 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
   //
   // Pulse the animation
   //
-  ts_t        const pulse = THING_IS_HOT_PULSE_ANIM_MS; // ms
+  ts_t const  pulse = THING_IS_HOT_PULSE_ANIM_MS; // ms
   float const mid   = (float) (pulse) / 2;
   auto const  n     = (float) (game_time_ms_cached() % pulse);
   float       i     = 0;
@@ -90,7 +90,7 @@ void thing_hot_time_step(Gamep g, Levelsp v, Levelp l, Thingp me, int /*time_ste
 
   a = (uint8_t) (i);
 
-  me->_is_hot = (a / 2) + 120;
+  me->_is_hot = (a / 2) + 10;
 }
 
 //
@@ -169,7 +169,7 @@ void thing_is_hot_set(Gamep g, Levelsp v, Levelp l, Thingp me, bool val)
       return;
     }
 
-    me->_is_hot = 100;
+    me->_is_hot = 10;
   } else {
     me->_is_hot = 0;
   }
