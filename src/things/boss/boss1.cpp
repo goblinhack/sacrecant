@@ -107,7 +107,7 @@ static bool tp_boss1_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Get an eyestalk
         //
-        auto which_eyestalk = PCG_RANDOM_RANGE(0, eyestalks.size());
+        auto which_eyestalk = PCG_RANDOM_RANGE(0, (int) eyestalks.size());
 
         //
         // Check it has not fired already
@@ -126,7 +126,7 @@ static bool tp_boss1_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
           //
           // Try another
           //
-          which_eyestalk = PCG_RANDOM_RANGE(0, eyestalks.size());
+          which_eyestalk = PCG_RANDOM_RANGE(0, (int) eyestalks.size());
 
           if (tries++ > 10000) {
             warn("failed eyestalk fire");

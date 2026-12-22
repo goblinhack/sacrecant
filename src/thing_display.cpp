@@ -141,8 +141,8 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
               col = color_change_hue(col, 10);
 
               using ColorChange = struct {
-                uint32_t last_change;
-                uint8_t  val;
+                ts_t    last_change;
+                uint8_t val;
               };
 
               const int          max_color_change_idx = MAP_WIDTH * MAP_HEIGHT;
@@ -150,8 +150,8 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
 
               auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_change_idx;
               if (color_change_value[ idx ].val == 0) {
-                color_change_value[ idx ].val         = OS_RANDOM_RANGE(0, 40);
-                color_change_value[ idx ].last_change = (uint32_t) (game_time_ms_cached() - OS_RANDOM_RANGE(0, 900));
+                color_change_value[ idx ].val         = (uint8_t) OS_RANDOM_RANGE(0, 40);
+                color_change_value[ idx ].last_change = game_time_ms_cached() - (ts_t) OS_RANDOM_RANGE(0, 900);
               }
 
               auto color_change = color_change_value[ idx ].val;
@@ -353,14 +353,14 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
       //
       auto ntiles = tp_tiles_size(tp_maybe_null, THING_ANIM_TYPE_IDLE);
       if (ntiles != 0) {
-        static unsigned int tile_rand[ MAP_WIDTH ][ MAP_HEIGHT ];
-        static bool         tile_rand_init {};
-        int                 x {};
-        int                 y {};
+        static uint32_t tile_rand[ MAP_WIDTH ][ MAP_HEIGHT ];
+        static bool     tile_rand_init {};
+        int             x {};
+        int             y {};
 
         if (! tile_rand_init) {
           tile_rand_init = true;
-          FOR_ALL_MAP_POINTS_NO_BREAK(g, v, l, x, y) { tile_rand[ x ][ y ] = OS_RAND(); }
+          FOR_ALL_MAP_POINTS_NO_BREAK(g, v, l, x, y) { tile_rand[ x ][ y ] = (uint32_t) OS_RAND(); }
         }
 
         tile = tp_tiles_get(tp_maybe_null, THING_ANIM_TYPE_IDLE, (AnimIndex) (tile_rand[ p.x ][ p.y ] % ntiles));
@@ -1283,12 +1283,12 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
     //
     // A bit of a hack. Make the lava scroll slowly.
     //
-    static float    tex_y_offset;
-    static uint32_t last_flicker {};
+    static float tex_y_offset;
+    static ts_t  last_flicker {};
 
-    if (game_time_have_x_hundredths_passed_since(THING_LAVA_SCROLL_ANIM_MS, (ts_t) (last_flicker))) {
+    if (game_time_have_x_hundredths_passed_since(THING_LAVA_SCROLL_ANIM_MS, last_flicker)) {
       tex_y_offset += 1.0F / (float) ((int) (MAP_HEIGHT) * (int) (TILE_HEIGHT));
-      last_flicker = (uint32_t) (game_time_ms_cached());
+      last_flicker = game_time_ms_cached();
     }
 
     thing_display_it(g, v, l, p, tp, t_maybe_null, tl, br, tile, x1, y1 + tex_y_offset, x2, y2 + tex_y_offset, fbo, fg);

@@ -857,8 +857,8 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
       // Try some alternative jump targets
       //
       for (auto tries = 0; tries < 10; tries++) {
-        int8_t const dx         = PCG_RANDOM_RANGE_INCLUSIVE(-2, 2);
-        int8_t const dy         = PCG_RANDOM_RANGE_INCLUSIVE(-2, 2);
+        int8_t const dx         = (int8_t) PCG_RANDOM_RANGE_INCLUSIVE(-2, 2);
+        int8_t const dy         = (int8_t) PCG_RANDOM_RANGE_INCLUSIVE(-2, 2);
         auto         alt_target = middle + bpoint(dx, dy);
         THING_DBG(g, v, l, me, "move try (%d): assess alt, middle (%d,%d)", tries, middle.x, middle.y);
         THING_DBG(g, v, l, me, "move try (%d): assess alt, delta (%d,%d)", tries, dx, dy);

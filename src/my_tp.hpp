@@ -1342,7 +1342,7 @@ class Tp;
 [[nodiscard]] auto tp_ticks_to_stay_dead_max_get(Tpp tp) -> int;
 [[nodiscard]] auto tp_tile_name(Tpp tp) -> std::string;
 [[nodiscard]] auto tp_tiles_get(Tpp tp, ThingAnimType val, AnimIndex index) -> Tilep;
-[[nodiscard]] auto tp_tiles_size(Tpp tp, ThingAnimType val) -> int;
+[[nodiscard]] auto tp_tiles_size(Tpp tp, ThingAnimType val) -> uint32_t;
 [[nodiscard]] auto tp_value1_get(Tpp tp) -> int;
 [[nodiscard]] auto tp_value2_get(Tpp tp) -> int;
 [[nodiscard]] auto tp_variant_get(Tpp tp) -> int;

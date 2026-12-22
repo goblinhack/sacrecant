@@ -5,6 +5,7 @@
 #ifndef MY_WID_KEYBOARD_HPP
 #define MY_WID_KEYBOARD_HPP
 
+#include "my_time.hpp"
 #include "my_wid.hpp"
 
 using wid_keyboard_event_t = void (*)(Gamep, Widp, const std::string &text);
@@ -42,7 +43,7 @@ using wid_keyboard_ctx = struct WidKeyboardCtx {
   /*
    * When the keyboard was made.
    */
-  uint32_t created;
+  ts_t created;
 
   /*
    * Items in the keyboard

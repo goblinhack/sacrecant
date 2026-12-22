@@ -1988,7 +1988,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     const auto player_speed = (float) (thing_speed(g, v, l, player));
 
     if (player_speed > 0) {
-      auto pct = (int) (((double) (thing_speed(g, v, l, me) / player_speed)) * 100.0);
+      auto pct = (int) (((float) ((float) thing_speed(g, v, l, me) / player_speed)) * 100.0f);
 
       if ((float) (thing_speed(g, v, l, me)) > player_speed) {
         out = string_append_with_comma(out, std::format("Faster({}%%%)", pct));

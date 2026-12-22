@@ -7,6 +7,7 @@
 
 #include "my_enum.hpp"
 #include "my_spoint.hpp"
+#include "my_time.hpp"
 #include "my_types.hpp"
 
 #include "my_sdl_compat.hpp"
@@ -72,8 +73,8 @@ auto               game_tiles_visible_across_set(Gamep g, int val) -> void;
 [[nodiscard]] auto game_tiles_visible_down_get(Gamep g) -> int;
 auto               game_tiles_visible_down_set(Gamep g, int val) -> void;
 
-[[nodiscard]] auto game_last_mouse_down_get(Gamep g) -> int;
-auto               game_last_mouse_down_set(Gamep g, int val) -> void;
+[[nodiscard]] auto game_last_mouse_down_get(Gamep g) -> ts_t;
+auto               game_last_mouse_down_set(Gamep g, ts_t val) -> void;
 
 [[nodiscard]] auto game_aspect_ratio_get(Gamep g) -> float;
 auto               game_aspect_ratio_set(Gamep g, float val) -> void;

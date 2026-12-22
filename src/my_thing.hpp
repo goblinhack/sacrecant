@@ -648,7 +648,7 @@ using Thing = struct Thing {
   // Used to keep track if we have ran the temperature checks yet this tick.
   //
   uint32_t tick_temperature;
-  uint32_t tick_temperature_last_change;
+  ts_t     tick_temperature_last_change;
   //
   // When this poor thing died.
   //
@@ -661,7 +661,7 @@ using Thing = struct Thing {
   //
   // When this light source last flickered
   //
-  uint32_t last_flicker;
+  ts_t last_flicker;
   //
   // Unique ID with some entropy built in
   //

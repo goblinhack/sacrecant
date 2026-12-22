@@ -8,6 +8,7 @@
 #include "my_color.hpp"
 #include "my_color_defs.hpp"
 #include "my_game_defs.hpp"
+#include "my_time.hpp"
 
 #include <array>
 #include <list>
@@ -20,7 +21,7 @@ public:
   //
   // When this was created. Used to calculate fade up and timeout.
   //
-  uint32_t created {};
+  ts_t created {};
   //
   // For duplicate messages
   //

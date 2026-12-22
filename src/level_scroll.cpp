@@ -285,7 +285,7 @@ void level_forced_auto_scroll(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
-  v->requested_forced_auto_scroll = (uint32_t) (user_visible_time_ms());
+  v->requested_forced_auto_scroll = user_visible_time_ms();
 
   level_bounds_set(g, v, l);
 }

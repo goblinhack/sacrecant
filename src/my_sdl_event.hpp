@@ -70,9 +70,8 @@ public:
   // Mouse support
   //
   uint32_t mouse_down {};
-  uint32_t mouse_down_when {};
-  uint32_t last_mouse_held_down_when {};
-  uint32_t mouse_down_ts {};
+  ts_t     mouse_down_when {};
+  ts_t     last_mouse_held_down_when {};
 
   //
   // Joystick support

@@ -126,7 +126,7 @@ static bool tp_boss3_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Get a stinger
         //
-        auto which_stinger = PCG_RANDOM_RANGE(0, stingers.size());
+        auto which_stinger = PCG_RANDOM_RANGE(0, (int) stingers.size());
 
         //
         // Check it has not fired already
@@ -145,7 +145,7 @@ static bool tp_boss3_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
           //
           // Try another
           //
-          which_stinger = PCG_RANDOM_RANGE(0, stingers.size());
+          which_stinger = PCG_RANDOM_RANGE(0, (int) stingers.size());
 
           if (tries++ > 10000) {
             warn("failed stinger fire");

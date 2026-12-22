@@ -1183,7 +1183,7 @@ static auto room_random_get(RoomType room_type) -> class Room *
     CROAK("no rooms of type %d", room_type);
   }
 
-  return room_all[ room_type ][ (size_t) (PCG_RANDOM_RANGE(0, room_all[ room_type ].size())) ];
+  return room_all[ room_type ][ (size_t) (PCG_RANDOM_RANGE(0, (int) room_all[ room_type ].size())) ];
 }
 
 //
@@ -1760,7 +1760,7 @@ static void fragment_alt_check_matches_fragments(const char *file, int line)
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *a = f->fragment_alts[ (size_t) (PCG_RANDOM_RANGE(0, f->fragment_alts.size())) ];
+    auto *a = f->fragment_alts[ (size_t) (PCG_RANDOM_RANGE(0, (int) f->fragment_alts.size())) ];
 
     if (roll < a->chance) {
       return a;
@@ -1784,7 +1784,7 @@ static auto fragment_alt_random_get(LevelGen *lg, Fragment *f, bpoint at) -> cla
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *a = f->fragment_alts[ (size_t) (PCG_RANDOM_RANGE(0, f->fragment_alts.size())) ];
+    auto *a = f->fragment_alts[ (size_t) (PCG_RANDOM_RANGE(0, (int) f->fragment_alts.size())) ];
 
     bool skip = false;
 
@@ -2124,7 +2124,7 @@ static auto fragment_flip_horiz(class Fragment *f) -> class Fragment *
   auto roll  = d10000();
   int  tries = 0;
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
-    auto *f = fragments_all[ (size_t) (PCG_RANDOM_RANGE(0, fragments_all.size())) ];
+    auto *f = fragments_all[ (size_t) (PCG_RANDOM_RANGE(0, (int) fragments_all.size())) ];
     if (roll < f->chance) {
       return f;
     }
@@ -2555,7 +2555,7 @@ static auto level_random_get(LevelType level_type) -> class LevelFixed *
     return nullptr;
   }
 
-  return level_fixed_all[ level_type ][ (size_t) (PCG_RANDOM_RANGE(0, level_fixed_all[ level_type ].size())) ];
+  return level_fixed_all[ level_type ][ (size_t) (PCG_RANDOM_RANGE(0, (int) level_fixed_all[ level_type ].size())) ];
 }
 
 //
@@ -2849,7 +2849,7 @@ static void level_gen_stats_dump(LevelGenAll *lga)
   //
   // Return a random door
   //
-  *door_out = lg->doors_not_explored[ (size_t) (PCG_RANDOM_RANGE(0, lg->doors_not_explored.size())) ];
+  *door_out = lg->doors_not_explored[ (size_t) (PCG_RANDOM_RANGE(0, (int) lg->doors_not_explored.size())) ];
   *room_out = lg->data[ door_out->x ][ door_out->y ].room;
 
   //
@@ -6098,7 +6098,7 @@ void level_gen_create_levels(Gamep g, Levelsp v)
     }
   }
 
-  s->create_time = (uint32_t) (user_visible_time_ms() - start);
+  s->create_time = user_visible_time_ms() - start;
   log("LEVELGEN: level generation completed, took %u ms", s->create_time);
   TRACE_INDENT();
 

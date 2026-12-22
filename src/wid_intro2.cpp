@@ -107,11 +107,11 @@ static void wid_intro2_display(Gamep g)
     br.x += center;
 
     if (wid_intro2_anim_vert_scroll_start == 0U) {
-      wid_intro2_anim_vert_scroll_start = (uint32_t) (game_time_ms());
+      wid_intro2_anim_vert_scroll_start = game_time_ms();
     }
 
     if (wid_intro2_anim_vert_scroll_ticker == 0U) {
-      wid_intro2_anim_vert_scroll_ticker = (uint32_t) (game_time_ms());
+      wid_intro2_anim_vert_scroll_ticker = game_time_ms();
     }
 
     //
@@ -120,7 +120,7 @@ static void wid_intro2_display(Gamep g)
     if (game_time_have_x_hundredths_passed_since(200, (ts_t) (wid_intro2_anim_vert_scroll_start))) {
       if (game_time_have_x_hundredths_passed_since(2, (ts_t) (wid_intro2_anim_vert_scroll_ticker))) {
         wid_intro2_anim_vert_scroll_offset += 2;
-        wid_intro2_anim_vert_scroll_ticker = (uint32_t) (game_time_ms());
+        wid_intro2_anim_vert_scroll_ticker = game_time_ms();
       }
     }
 

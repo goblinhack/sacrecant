@@ -5418,7 +5418,7 @@ static void wid_display(Gamep g, Widp w, uint8_t disable_scissor, uint8_t *updat
         //
         x = ((owidth - width) / 2) + otlx;
 
-        auto const c_width = (uint32_t) ((int) (width / (float) (text.length())));
+        auto const c_width = (uint32_t) ((int) ((float) width / (float) (text.length())));
 
         x -= (w->cursor - (text.length() / 2)) * c_width;
       } else if (wid_get_text_lhs(w)) {

@@ -357,7 +357,7 @@ static void __attribute__((noinline)) sdl_event_mousedown(Gamep g, SDL_Event *ev
 
   sdl.event_count++;
   sdl.mouse_down                = (uint32_t) (sdl_mouse_read_position(g));
-  sdl.last_mouse_held_down_when = (uint32_t) (game_time_ms());
+  sdl.last_mouse_held_down_when = game_time_ms();
   sdl.held_mouse_x              = sdl.mouse_x;
   sdl.held_mouse_y              = sdl.mouse_y;
 

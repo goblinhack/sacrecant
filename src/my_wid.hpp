@@ -250,7 +250,7 @@ extern bool wid_init_done;
 extern bool wid_mouse_two_clicks;
 extern bool wid_mouse_visible;
 
-extern const int wid_destroy_delay_ms;
+extern const ts_t wid_destroy_delay_ms;
 
 extern Widp wid_focus;
 extern Widp wid_over;

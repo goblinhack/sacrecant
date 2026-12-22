@@ -408,12 +408,12 @@ void ascii_putf_internal2(int x, int y, color fg, color bg, const std::string &t
     //
     auto is_cursor = (ch == (char) (FONT_CHAR_CURSOR));
     if ((is_cursor)) [[unlikely]] {
-      static uint32_t last;
-      static bool     first = 1u;
+      static ts_t last;
+      static bool first = 1u;
 
       if (first) {
         first = 0u;
-        last  = (uint32_t) (game_time_ms_cached());
+        last  = (ts_t) (game_time_ms_cached());
       }
 
       //
@@ -421,7 +421,7 @@ void ascii_putf_internal2(int x, int y, color fg, color bg, const std::string &t
       //
       if (game_time_have_x_tenths_passed_since(10, (ts_t) (last))) {
         fg   = UI_CURSOR_COLOR;
-        last = (uint32_t) (game_time_ms_cached());
+        last = (ts_t) (game_time_ms_cached());
       } else if (game_time_have_x_tenths_passed_since(5, (ts_t) (last))) {
         fg = UI_CURSOR_COLOR;
       } else {

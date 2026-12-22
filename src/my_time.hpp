@@ -10,7 +10,7 @@
 
 #define MY_TIMESTAMP_SIZE 20
 
-using ts_t = int;
+using ts_t = unsigned int;
 
 #include <string>
 
@@ -19,7 +19,6 @@ using ts_t = int;
 [[nodiscard]] auto game_time_have_x_secs_passed_since(ts_t val, ts_t since) -> bool;
 [[nodiscard]] auto game_time_have_x_tenths_passed_since(ts_t val, ts_t since) -> bool;
 
-[[nodiscard]] auto time2str(ts_t ms, char *buf, int len) -> const char *;
 [[nodiscard]] auto timestamp(char *buf, int len) -> const char *;
 
 [[nodiscard]] auto game_time_ms() -> ts_t;

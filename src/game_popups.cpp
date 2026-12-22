@@ -54,7 +54,7 @@ void game_popup_text_add(Gamep g, int x, int y, const std::string &text, color c
 
         auto value2 = std::stoi(i->text);
         i->text     = std::to_string(value1 + value2);
-        i->created  = (uint32_t) (user_visible_time_ms_cached());
+        i->created  = (ts_t) (user_visible_time_ms_cached());
         i->fg       = c;
         i->y_offset = 0;
         return;
@@ -80,7 +80,7 @@ void game_popup_text_add(Gamep g, int x, int y, const std::string &text, color c
   auto *l        = game_popups_get(g, x, y);
   auto *popup    = new GamePopup;
   popup->text    = text;
-  popup->created = (uint32_t) (user_visible_time_ms_cached());
+  popup->created = user_visible_time_ms_cached();
   popup->fg      = c;
   l->push_front(popup);
 }
@@ -165,7 +165,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         // Make the text look a bit more squarish
         //
         auto dx = br.x - tl.x;
-        br.x    = (short) (tl.x + (int) (((float) (dx) * 0.7)));
+        br.x    = (short) (tl.x + (int) (((float) (dx) * 0.7f)));
 
         //
         // Fade out and raise the text up with a percentage
@@ -173,7 +173,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         //
         // Clamp, as the age check that removes popups uses a different clock. An age past 100% would make the alpha below go negative and wrap.
         //
-        float const pct = std::min(1.0F, (float) ((uint32_t) (user_visible_time_ms_cached()) - i->created) / (float) (POPUP_DURATION_MS));
+        float const pct = std::min(1.0F, (float) (user_visible_time_ms_cached() - i->created) / (float) (POPUP_DURATION_MS));
 
         //
         // Fade out
@@ -181,8 +181,8 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         color fg = i->fg;
         color bg = BLACK;
 
-        fg.a = (uint8_t) (255 - (int) (255.0 * pct / 2));
-        bg.a = (uint8_t) (255 - (int) (255.0 * pct));
+        fg.a = (uint8_t) (255 - (int) (255.0f * pct / 2));
+        bg.a = (uint8_t) (255 - (int) (255.0f * pct));
 
         //
         // Rise up

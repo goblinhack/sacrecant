@@ -501,7 +501,7 @@ using Levels = struct Levels {
   // For a time period e.g. post teleport, we want to ignore mouse moves until the player is
   // centered once more.
   //
-  uint32_t requested_forced_auto_scroll;
+  ts_t requested_forced_auto_scroll;
   //////////////////////////////////////////////////////////////
   // No c++ types can be used here, to allow easy level replay
   //////////////////////////////////////////////////////////////

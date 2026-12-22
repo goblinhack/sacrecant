@@ -22,8 +22,8 @@
 
 #include <cstdint>
 
-static uint32_t wid_transition_window_created_ms;
-static Widp     wid_transition_window;
+static ts_t wid_transition_window_created_ms;
+static Widp wid_transition_window;
 
 static void wid_transition_destroy(Gamep g)
 {
@@ -136,7 +136,7 @@ void wid_transition_select(Gamep g)
     return;
   }
 
-  wid_transition_window_created_ms = (uint32_t) (user_visible_time_ms());
+  wid_transition_window_created_ms = user_visible_time_ms();
 
   con("Intro transition menu: select");
   TRACE();

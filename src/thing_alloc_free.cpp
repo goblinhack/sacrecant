@@ -26,9 +26,9 @@ static uint32_t thing_id_last_per_level_id[ LEVEL_ARR_IDX_MAX ];
 static uint32_t thing_id_from_end_id = THING_ID_MAX - 1;
 static uint16_t thing_id_entropy;
 
-static uint32_t last_ext_id[ LEVEL_ARR_IDX_MAX ];
-static uint32_t last_dmap_id[ LEVEL_ARR_IDX_MAX ];
-static uint32_t last_light_id[ LEVEL_ARR_IDX_MAX ];
+static uint16_t last_ext_id[ LEVEL_ARR_IDX_MAX ];
+static uint16_t last_dmap_id[ LEVEL_ARR_IDX_MAX ];
+static uint16_t last_light_id[ LEVEL_ARR_IDX_MAX ];
 
 #ifdef ENABLE_PER_THING_MEMORY
 static bool memory_test = true;
@@ -56,7 +56,7 @@ static bool memory_test = true;
 
   for (auto tries = 0; tries < max_tries; tries++) {
     auto ext_id = (ThingExtId) (last_ext_id[ level_arr_idx ] + tries);
-    ext_id %= THING_EXT_ID_MAX;
+    ext_id %= (ThingExtId) THING_EXT_ID_MAX;
     if (ext_id == 0U) [[unlikely]] {
       continue;
     }

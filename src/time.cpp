@@ -42,42 +42,16 @@ static char buf_[ MAXSHORTSTR ];
   return game_time_now;
 }
 
-[[nodiscard]] auto time2str(ts_t ms, char *buf, int len) -> const char *
-{
-  int       log_msec = ms;
-  int       log_secs = log_msec / ONESEC;
-  int       log_mins = log_secs / 60;
-  int const log_hrs  = log_mins / 60;
-
-  log_msec = log_msec % ONESEC;
-  log_secs = log_secs % 60;
-  log_mins = log_mins % 60;
-
-  if (buf == nullptr) {
-    buf = buf_;
-    len = SIZEOF(buf_);
-  }
-
-  buf[ 0 ] = '\0';
-  snprintf(buf, (size_t) (len), "%02d:%02d:%02d.%03d: ", log_hrs, log_mins, log_secs, log_msec);
-
-  if (buf != nullptr) {
-    return buf;
-  }
-
-  return buf_;
-}
-
 [[nodiscard]] auto timestamp(char *buf, int len) -> const char *
 {
   //
   // Beware, changing this to game_time_ms() will have an impact on tests as we use game_time_ms()
   // hacked to a constant time
   //
-  int       log_msec = user_visible_time_ms();
-  int       log_secs = log_msec / ONESEC;
-  int       log_mins = log_secs / 60;
-  int const log_hrs  = log_mins / 60;
+  auto       log_msec = user_visible_time_ms();
+  auto       log_secs = log_msec / ONESEC;
+  auto       log_mins = log_secs / 60;
+  auto const log_hrs  = log_mins / 60;
 
   log_msec = log_msec % ONESEC;
   log_secs = log_secs % 60;

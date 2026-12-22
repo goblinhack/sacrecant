@@ -16,7 +16,7 @@ void level_anim(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
-  l->ts = (uint32_t) (game_time_ms());
+  l->ts = game_time_ms();
   if (! (bool) (l->last_ts)) {
     l->last_ts = l->ts;
     return;

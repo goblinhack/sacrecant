@@ -23,9 +23,9 @@
 #include <cstdint>
 #include <string>
 
-const int       duration_total = 8000;
-static uint32_t wid_powerup_window_created_ms;
-static Widp     wid_powerup_window;
+const int   duration_total = 8000;
+static ts_t wid_powerup_window_created_ms;
+static Widp wid_powerup_window;
 
 static const int max_powerups = 200;
 static spoint    powerup_at[ max_powerups ];
@@ -194,7 +194,7 @@ void wid_powerup_select(Gamep g)
     return;
   }
 
-  wid_powerup_window_created_ms = (uint32_t) (user_visible_time_ms());
+  wid_powerup_window_created_ms = user_visible_time_ms();
 
   con("Intro powerup menu: select");
   TRACE();

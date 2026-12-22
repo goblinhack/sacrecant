@@ -68,7 +68,7 @@ static inline auto operator>>(std::istream &in, Bits< std::string & > v) -> std:
     my_size_t   remaining = sz;
     while ((remaining > 0) && in) {
       auto const want = (static_cast< std::streamsize >((std::cmp_less(remaining, sizeof(chunk)))) != 0) ? (size_t) (remaining) : sizeof(chunk);
-      in.read(chunk, want);
+      in.read(chunk, (std::streamsize) want);
       auto const got = in.gcount();
       result.append(chunk, (size_t) (got));
       remaining -= (my_size_t) (want);

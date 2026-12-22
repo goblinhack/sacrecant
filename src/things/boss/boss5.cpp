@@ -151,7 +151,7 @@ static bool tp_boss5_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
         //
         // Get a source
         //
-        auto which_source  = PCG_RANDOM_RANGE(0, sources.size());
+        auto which_source  = PCG_RANDOM_RANGE(0, (int) sources.size());
         auto source_offset = sources[ (size_t) (which_source) ];
 
         //
@@ -171,7 +171,7 @@ static bool tp_boss5_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
           //
           // Try another
           //
-          which_source = PCG_RANDOM_RANGE(0, sources.size());
+          which_source = PCG_RANDOM_RANGE(0, (int) sources.size());
 
           if (tries++ > 10000) {
             warn("failed source fire");

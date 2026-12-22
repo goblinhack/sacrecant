@@ -320,7 +320,7 @@ public:
   //
   // Temporary. Dampens mouse clicks
   //
-  int last_mouse_down {};
+  ts_t last_mouse_down {};
 
   //
   // These are the onscreen map pixel coordinates.
@@ -1779,9 +1779,9 @@ void game_tick(Gamep g)
 
   auto started = game_time_ms();
 #ifdef GITHUB_BUILD
-  auto max_time = 600;
+  ts_t max_time = 600;
 #else
-  auto max_time = 60;
+  ts_t max_time = 60;
 #endif
 
   if (v == nullptr) [[unlikely]] {
@@ -2054,7 +2054,7 @@ void game_tiles_visible_down_set(Gamep g, int val)
   g->config.tiles_visible_down = val;
 }
 
-[[nodiscard]] auto game_last_mouse_down_get(Gamep g) -> int
+[[nodiscard]] auto game_last_mouse_down_get(Gamep g) -> ts_t
 {
   TRACE();
 
@@ -2064,7 +2064,7 @@ void game_tiles_visible_down_set(Gamep g, int val)
   }
   return g->last_mouse_down;
 }
-void game_last_mouse_down_set(Gamep g, int val)
+void game_last_mouse_down_set(Gamep g, ts_t val)
 {
   TRACE();
   if (g == nullptr) [[unlikely]] {

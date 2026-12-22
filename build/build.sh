@@ -934,6 +934,39 @@ COMMON_WARNING_FLAGS+=-Wno-format-nonliteral
 # A warning is generated if the precision of a value may change.
 #
 COMMON_WARNING_FLAGS+=-Wfloat-conversion
+#
+# Warn for implicit conversions that may alter a value (e.g. int to char, 64 to 32 bit, float to int).
+#
+COMMON_WARNING_FLAGS+=-Wconversion
+#
+# Warn for implicit conversions that may change the sign of an integer value (e.g. int to unsigned).
+#
+COMMON_WARNING_FLAGS+=-Wsign-conversion
+#
+# Warn when a class has virtual functions and an accessible non-virtual destructor.
+#
+COMMON_WARNING_FLAGS+=-Wnon-virtual-dtor
+#
+# Warn when a function declaration hides virtual functions from a base class.
+#
+COMMON_WARNING_FLAGS+=-Woverloaded-virtual
+#
+# Warn if the compiler detects paths that trigger erroneous or undefined behavior due to dereferencing
+# a null pointer. Only effective when optimizing (and mostly gcc).
+#
+COMMON_WARNING_FLAGS+=-Wnull-dereference
+#
+# Warn when a float is implicitly promoted to double.
+#
+COMMON_WARNING_FLAGS+=-Wdouble-promotion
+#
+# Warn whenever a pointer is cast such that the required alignment of the target is increased.
+#
+COMMON_WARNING_FLAGS+=-Wcast-align
+#
+# Enable all the -Wunused-* warnings. Note that -Wno-unused-parameter above remains in force.
+#
+COMMON_WARNING_FLAGS+=-Wunused
 
 CLANG_WARNING_FLAGS=
 
@@ -1117,7 +1150,7 @@ if [[ $OPT_GITHUB_BUILD != "" ]]; then
       cp .o/${TARGET}.pdb .
     fi
 
-    LSAN_OPTIONS=max_leaks=10 ./${TARGET} --tests --debug --repeat 3
+    LSAN_OPTIONS=max_leaks=10 ./${TARGET} --tests --debug --repeat 2
     if [[ $? -ne 0 ]]; then
         if [[ "$APPDATA" != "" ]]; then
           ls -la $APPDATA

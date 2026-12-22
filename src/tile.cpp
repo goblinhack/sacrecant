@@ -14,6 +14,7 @@
 #include "my_spoint.hpp"
 #include "my_tex.hpp"
 #include "my_tile.hpp"
+#include "my_time.hpp"
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
@@ -96,7 +97,7 @@ public:
   //
   // Delay in ms between frames.
   //
-  uint32_t delay_ms {};
+  ts_t delay_ms {};
 
   uint8_t frame {};
   uint8_t dir {};

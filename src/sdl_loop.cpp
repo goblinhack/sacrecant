@@ -24,9 +24,9 @@
 #include <cmath>
 #include <cstdint>
 
-static int ui_ts_fast_last;
-static int ui_ts_slow_last;
-static int ui_ts_very_slow_last;
+static ts_t ui_ts_fast_last;
+static ts_t ui_ts_slow_last;
+static ts_t ui_ts_very_slow_last;
 
 //
 // Main loop
@@ -85,7 +85,7 @@ static auto sdl_loop_iter(Gamep g) -> bool
   //
   // Various event frequencies
   //
-  int const  ts_now           = game_time_ms();
+  auto const ts_now           = game_time_ms();
   bool const update_very_slow = (ts_now - ui_ts_very_slow_last >= UI_EVENT_LOOP_FREQ_VERY_SLOW_MS);
   bool const update_slow      = (ts_now - ui_ts_slow_last >= UI_EVENT_LOOP_FREQ_SLOW_MS);
   bool const update_fast      = (ts_now - ui_ts_fast_last >= UI_EVENT_LOOP_FREQ_FAST_MS);
@@ -165,7 +165,7 @@ static auto sdl_loop_iter(Gamep g) -> bool
       auto mouse_down = sdl_mouse_read_position(g);
       if (mouse_down != 0) {
         if ((bool) (sdl.last_mouse_held_down_when)) {
-          if (game_time_have_x_hundredths_passed_since(50, (ts_t) (sdl.last_mouse_held_down_when))) {
+          if (game_time_have_x_hundredths_passed_since(50, sdl.last_mouse_held_down_when)) {
             if ((sdl.held_mouse_x != 0) && (sdl.held_mouse_y != 0)) {
               DBG2("SDL: Mouse DOWN: held: Button %d now at (%d,%d) initially at (%d,%d)", mouse_down, sdl.mouse_x, sdl.mouse_y,
                    sdl.held_mouse_x, sdl.held_mouse_y);
@@ -227,16 +227,16 @@ static auto sdl_loop_iter(Gamep g) -> bool
   // Update FPS counter.
   //
   if ((game_fps_counter_get(g))) [[unlikely]] {
-    static uint32_t fps_ts_begin;
-    static uint32_t fps_ts_now;
+    static ts_t fps_ts_begin;
+    static ts_t fps_ts_now;
 
     if (fps_ts_begin == 0U) [[unlikely]] {
-      fps_ts_begin = (uint32_t) (user_visible_time_ms());
+      fps_ts_begin = user_visible_time_ms();
     }
 
     if ((frames >= 100)) [[unlikely]] {
-      fps_ts_now          = (uint32_t) (user_visible_time_ms());
-      uint32_t const diff = fps_ts_now - fps_ts_begin;
+      fps_ts_now      = user_visible_time_ms();
+      ts_t const diff = fps_ts_now - fps_ts_begin;
       if (diff != 0) {
         float const fps = (float) (frames * ONESEC) / (float) (diff);
         con("FPS %f", (double) (fps));

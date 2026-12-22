@@ -1040,14 +1040,14 @@ void tp_tiles_push_back(Tpp tp, ThingAnimType val, Tilep tile)
   tp->tiles[ val ].push_back(tile);
 }
 
-[[nodiscard]] auto tp_tiles_size(Tpp tp, ThingAnimType val) -> int
+[[nodiscard]] auto tp_tiles_size(Tpp tp, ThingAnimType val) -> uint32_t
 {
   TRACE_DEBUG();
   if (tp == nullptr) [[unlikely]] {
     no_tp_pointer();
     return 0;
   }
-  return (int) (tp->tiles[ val ].size());
+  return (uint32_t) (tp->tiles[ val ].size());
 }
 
 [[nodiscard]] auto tp_multi_tile_tiles_get(Tpp tp) -> std::vector< bpoint >

@@ -19,7 +19,7 @@
 
 static WidPopup *wid_leftbar;
 static bool      wid_leftbar_detail;
-static uint32_t  wid_leftbar_last_change_ms;
+static ts_t      wid_leftbar_last_change_ms;
 
 [[nodiscard]] static auto wid_leftbar_create_window(Gamep g) -> bool;
 
@@ -29,7 +29,7 @@ static void wid_leftbar_over_begin(Gamep g, Widp w, int /*relx*/, int /*rely*/, 
 
   if (! wid_leftbar_detail) {
     wid_leftbar_detail         = true;
-    wid_leftbar_last_change_ms = (uint32_t) (user_visible_time_ms());
+    wid_leftbar_last_change_ms = user_visible_time_ms();
     (void) wid_leftbar_create_window(g);
   }
 }
@@ -41,11 +41,11 @@ static void wid_leftbar_tick(Gamep g, Widp w)
   TRACE();
 
   if (wid_get_top_parent(wid_over) == wid_leftbar->wid_popup_container) {
-    wid_leftbar_last_change_ms = (uint32_t) (user_visible_time_ms());
+    wid_leftbar_last_change_ms = user_visible_time_ms();
     return;
   }
 
-  if ((uint32_t) (user_visible_time_ms()) - wid_leftbar_last_change_ms < 2000) {
+  if (user_visible_time_ms() - wid_leftbar_last_change_ms < 2000) {
     return;
   }
 
