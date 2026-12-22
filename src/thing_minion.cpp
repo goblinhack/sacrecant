@@ -318,7 +318,7 @@
   if ((int) (ext->_minion_max) - val <= 0) {
     return ext->_minion_max = 0;
   }
-  return ext->_minion_max -= (uint8_t) val;
+  return ext->_minion_max -= (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_distance_minion_from_mob_max(Gamep g, Levelsp v, Levelp l, Thingp me) -> int

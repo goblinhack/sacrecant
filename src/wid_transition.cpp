@@ -20,8 +20,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <cstdint>
-
 static ts_t wid_transition_window_created_ms;
 static Widp wid_transition_window;
 
@@ -77,16 +75,16 @@ static void wid_transition_display(Gamep g)
   spoint br((int) (w), (int) (h));
 
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += (short) center;
-  br.x += (short) center;
+  tl.x += (short) (center);
+  br.x += (short) (center);
 
   const int   duration_total = 2000;
   float const zoomed         = ((float) (user_visible_time_ms() - wid_transition_window_created_ms)) / (float) (duration_total);
 
   int const zoom_w_amount = (int) (zoomed * w);
 
-  tl.x += (short) zoom_w_amount;
-  br.x -= (short) zoom_w_amount;
+  tl.x += (short) (zoom_w_amount);
+  br.x -= (short) (zoom_w_amount);
 
   if (tl.x > br.x) {
     wid_transition_destroy(g);
@@ -118,7 +116,7 @@ static void wid_transition_display(Gamep g)
   blit_flush();
   gl_matrix_pop();
 
-  if (game_time_have_x_ms_passed_since(duration_total, (ts_t) (wid_transition_window_created_ms))) {
+  if (game_time_have_x_ms_passed_since(duration_total, wid_transition_window_created_ms)) {
     wid_transition_destroy(g);
   }
 }

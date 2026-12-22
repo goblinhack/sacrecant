@@ -81,7 +81,7 @@ static char buf_[ MAXSHORTSTR ];
   //
   ts_t const delay = game_time_now - since;
 
-  return (ts_t) (delay / 10) >= val; // >=, like the other helpers
+  return (delay / 10) >= val;
 }
 
 [[nodiscard]] auto game_time_have_x_ms_passed_since(ts_t val, ts_t since) -> bool
@@ -105,7 +105,7 @@ static char buf_[ MAXSHORTSTR ];
   //
   ts_t const delay = game_time_now - since;
 
-  return (ts_t) (delay / 100) >= val;
+  return (delay / 100) >= val;
 }
 
 [[nodiscard]] auto game_time_have_x_secs_passed_since(ts_t val, ts_t since) -> bool
@@ -117,7 +117,7 @@ static char buf_[ MAXSHORTSTR ];
   //
   ts_t const delay = game_time_now - since;
 
-  return (ts_t) (delay / ONESEC) >= val;
+  return (delay / ONESEC) >= val;
 }
 
 void get_timestamp(char *buf, int len)

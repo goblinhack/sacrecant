@@ -542,7 +542,7 @@ void thing_is_follower_set(Gamep g, Levelsp v, Levelp l, Thingp me)
   if ((int) (ext->_follower_count_max) - val <= 0) {
     return ext->_follower_count_max = 0;
   }
-  return ext->_follower_count_max -= (uint8_t) val;
+  return ext->_follower_count_max -= (uint8_t) (val);
 }
 
 [[nodiscard]] auto thing_distance_follower_from_leader_max(Gamep g, Levelsp v, Levelp l, Thingp me) -> int

@@ -308,7 +308,7 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
   //
   // Flicker the light strength?
   //
-  if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, (ts_t) (player->last_flicker))) {
+  if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, player->last_flicker)) {
     player->light_radius_in_pixels = (uint16_t) (ray_max_length_in_pixels - OS_RANDOM_RANGE(0, ray_max_length_in_pixels / 10));
     player->last_flicker           = game_time_ms_cached();
   }
@@ -336,7 +336,7 @@ void Raycast::raycast_do(Gamep g, Levelsp v, Levelp l)
   //
   for (auto i = 0; i < ray_count; i++) {
     auto       r             = (start_ray + i) % LIGHT_MAX_RAYS_MAX;
-    const auto end_of_points = (int16_t) ((uint16_t) (ray_pixels[ (size_t) r ].size() - 1));
+    const auto end_of_points = (int16_t) ((uint16_t) (ray_pixels[ (size_t) (r) ].size() - 1));
     auto      *ray           = &rays[ (size_t) (r) ];
     auto       ray_pixel     = ray_pixels[ (size_t) (r) ].begin();
     int16_t    step          = 0;
@@ -649,7 +649,7 @@ void Raycast::render_small_lights(Gamep g, Levelsp v, Levelp l, FboEnum fbo_smal
       // Flicker the light strength?
       //
       if (thing_is_light_flicker(t)) [[unlikely]] {
-        if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, (ts_t) (t->last_flicker))) {
+        if (game_time_have_x_hundredths_passed_since(THING_LIGHT_FLICKER_ANIM_MS, t->last_flicker)) {
           t->light_radius_in_pixels = (uint16_t) ((thing_is_light_source(g, v, t) * TILE_WIDTH) + OS_RANDOM_RANGE(0, 10));
           t->last_flicker           = game_time_ms_cached();
         }

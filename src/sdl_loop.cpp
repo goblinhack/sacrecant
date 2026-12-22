@@ -22,7 +22,6 @@
 #endif
 
 #include <cmath>
-#include <cstdint>
 
 static ts_t ui_ts_fast_last;
 static ts_t ui_ts_slow_last;

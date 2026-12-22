@@ -1781,7 +1781,7 @@ void game_tick(Gamep g)
 #ifdef GITHUB_BUILD
   ts_t max_time = 600;
 #else
-  ts_t max_time = 60;
+  ts_t const max_time = 60;
 #endif
 
   if (v == nullptr) [[unlikely]] {

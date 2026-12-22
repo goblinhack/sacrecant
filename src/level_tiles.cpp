@@ -191,7 +191,7 @@ static void level_assign_tiles_at(Gamep g, Levelsp v, Levelp l, const bpoint &p)
       auto  *tile      = tile_find_mand(which);
       if (tile != nullptr) {
         slot->anim_type  = (ThingAnimType) (anim_type);
-        slot->anim_index = (AnimIndex) PCG_RANDOM_RANGE_INCLUSIVE(0, (int) tp_tiles_size(tp, slot->anim_type) - 1);
+        slot->anim_index = (AnimIndex) (PCG_RANDOM_RANGE_INCLUSIVE(0, (int) tp_tiles_size(tp, slot->anim_type) - 1));
       }
     }
   }
@@ -206,8 +206,8 @@ static void level_assign_tiles_at(Gamep g, Levelsp v, Levelp l, const bpoint &p)
       if (tile != nullptr) {
         it->tile_index        = tile_global_index(tile);
         it->anim_type         = (ThingAnimType) (anim_type);
-        it->anim_index        = (AnimIndex) PCG_RANDOM_RANGE_INCLUSIVE(0, (int) tp_tiles_size(tp, it->anim_type) - 1);
-        it->anim_ms_remaining = (int16_t) PCG_RANDOM_RANGE_INCLUSIVE(0, (int) tile_delay_ms(tile));
+        it->anim_index        = (AnimIndex) (PCG_RANDOM_RANGE_INCLUSIVE(0, (int) tp_tiles_size(tp, it->anim_type) - 1));
+        it->anim_ms_remaining = (int16_t) (PCG_RANDOM_RANGE_INCLUSIVE(0, (int) tile_delay_ms(tile)));
       }
     }
   }

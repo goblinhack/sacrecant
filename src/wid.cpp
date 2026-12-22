@@ -32,6 +32,7 @@
 #include "my_wid_class.hpp"
 #include "my_wids.hpp"
 
+#include <strings.h>
 #include <array>
 #include <cstdarg>
 #include <cstddef>
@@ -40,7 +41,6 @@
 #include <cstring>
 #include <format>
 #include <string>
-#include <strings.h>
 #include <utility>
 #include <vector>
 
@@ -5418,7 +5418,7 @@ static void wid_display(Gamep g, Widp w, uint8_t disable_scissor, uint8_t *updat
         //
         x = ((owidth - width) / 2) + otlx;
 
-        uint32_t c_width = (uint32_t) ((int) ((float) width / (float) (text.length())));
+        auto const c_width = (uint32_t) ((int) ((float) (width) / (float) (text.length())));
 
         x -= (short) ((w->cursor - (text.length() / 2)) * c_width);
       } else if (wid_get_text_lhs(w)) {

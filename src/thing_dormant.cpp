@@ -86,7 +86,7 @@
   if ((int) (ext->_dormant) - val <= 0) {
     ext->_dormant = 0;
   } else {
-    ext->_dormant -= (int16_t) val;
+    ext->_dormant -= (int16_t) (val);
   }
 
   if (ext->_dormant == 0) {
@@ -164,5 +164,5 @@
   if ((int) (ext->_dormant_max) - val <= 0) {
     return ext->_dormant_max = 0;
   }
-  return ext->_dormant_max -= (int16_t) val;
+  return ext->_dormant_max -= (int16_t) (val);
 }

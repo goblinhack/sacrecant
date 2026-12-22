@@ -283,7 +283,7 @@
   TRACE_DEBUG();
   if (me == nullptr) {
     no_thing_pointer();
-    return spoint(0, 0);
+    return {0, 0};
   }
 
   return me->_curr_pix_at;

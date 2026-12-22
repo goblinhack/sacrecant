@@ -423,5 +423,5 @@ void thing_dump_missiles(Gamep g, Levelsp v, Levelp l, Thingp me)
   if ((int) (ext->_missile_count_max) - val <= 0) {
     return ext->_missile_count_max = 0;
   }
-  return ext->_missile_count_max -= (uint8_t) val;
+  return ext->_missile_count_max -= (uint8_t) (val);
 }

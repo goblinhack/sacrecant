@@ -293,8 +293,8 @@ static void game_display_title_bg(Gamep g)
   // Center the tile
   //
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += (short) center;
-  br.x += (short) center;
+  tl.x += (short) (center);
+  br.x += (short) (center);
 
   blit_init();
   if (compiler_unused) {
@@ -334,8 +334,8 @@ static void game_display_title_fg(Gamep g)
   // Center the tile
   //
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += (short) center;
-  br.x += (short) center;
+  tl.x += (short) (center);
+  br.x += (short) (center);
 
   blit_init();
   tile_blit(tile, tl, br, fg);
@@ -354,7 +354,7 @@ static void wid_main_menu_tick(Gamep g, Widp w)
   ascii_putf((TERM_WIDTH - (int) msg.size()) / 2, 0, YELLOW, BLACK, "%s", msg.c_str());
 #else
   std::string const msg = "This is the desktop version with bigger dungeons and save game support during level selection.";
-  ascii_putf((int) ((TERM_WIDTH - (int) msg.size()) / 2), 0, YELLOW, BLACK, "%s", msg.c_str());
+  ascii_putf(((TERM_WIDTH - (int) (msg.size())) / 2), 0, YELLOW, BLACK, "%s", msg.c_str());
 #endif
 
   if (wid_main_menu_window != nullptr) {

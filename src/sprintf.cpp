@@ -4,10 +4,11 @@
 
 #include "my_sprintf.hpp"
 
+#include <stdio.h>
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
-#include <stdio.h>
+#include <cstdio>
 #include <string>
 
 //

@@ -41,7 +41,7 @@ auto thing_score_set(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
   }
 
   game_request_to_remake_ui_set(g);
-  return (int) (ext->score = (uint32_t) val);
+  return (int) (ext->score = (uint32_t) (val));
 }
 
 auto thing_score_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -59,7 +59,7 @@ auto thing_score_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
   }
 
   game_request_to_remake_ui_set(g);
-  return (int) (ext->score += (uint32_t) val);
+  return (int) (ext->score += (uint32_t) (val));
 }
 
 auto thing_score_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -81,7 +81,7 @@ auto thing_score_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
     return (int) (ext->score = 0);
   }
 
-  return (int) (ext->score -= (uint32_t) val);
+  return (int) (ext->score -= (uint32_t) (val));
 }
 
 auto thing_score_value(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
@@ -152,5 +152,5 @@ auto thing_score_value_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) ->
   if ((int) (ext->_score_value) - val <= 0) {
     return (int) (ext->_score_value = 0);
   }
-  return (int) (ext->_score_value -= (int16_t) val);
+  return (int) (ext->_score_value -= (int16_t) (val));
 }

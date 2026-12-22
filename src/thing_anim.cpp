@@ -40,12 +40,12 @@ void thing_anim_init(Gamep g, Levelsp v, Levelp l, Thingp t, ThingAnimType anim_
       //
       // Tests need to be predictable
       //
-      index = ((uint32_t) PCG_RAND() % ntiles);
+      index = (PCG_RAND() % ntiles);
     } else {
       //
       // But gameplay needs to be predictable when playing and animation is time based
       //
-      index = ((uint32_t) OS_RAND() % ntiles);
+      index = ((uint32_t) (OS_RAND()) % ntiles);
     }
     auto *tile = tp_tiles_get(tp, t->anim_type, (AnimIndex) (index));
     if (tile != nullptr) {
@@ -119,7 +119,7 @@ void thing_anim_init(Gamep g, Levelsp v, Levelp l, Thingp t, ThingAnimType anim_
               //
               // Tests need to be predictable
               //
-              index_new = (uint32_t) PCG_RANDOM_RANGE_INCLUSIVE(0, (int) ntiles - 1);
+              index_new = (uint32_t) (PCG_RANDOM_RANGE_INCLUSIVE(0, (int) ntiles - 1));
             } else {
               //
               // But gameplay needs to be predictable when playing and animation is time based
@@ -237,7 +237,7 @@ void thing_anim_time_step(Gamep g, Levelsp v, Levelp l, Thingp t, Tpp tp, int ti
   if (tile != nullptr) {
     t->tile_index = tile_global_index(tile);
 
-    t->anim_ms_remaining += (int16_t) tile_delay_ms(tile);
+    t->anim_ms_remaining += (int16_t) (tile_delay_ms(tile));
     if (t->anim_ms_remaining < 0) {
       t->anim_ms_remaining = (int16_t) (tile_delay_ms(tile));
     }

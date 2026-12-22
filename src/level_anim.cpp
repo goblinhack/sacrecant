@@ -10,7 +10,6 @@
 #include "my_time.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
-#include <cstdint>
 
 void level_anim(Gamep g, Levelsp v, Levelp l)
 {

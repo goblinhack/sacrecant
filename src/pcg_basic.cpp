@@ -30,6 +30,7 @@
 
 #include "my_main.hpp"
 #include "my_pcg_basic.hpp"
+#include "my_random.hpp"
 
 #include <cmath>
 #include <cstdint>
@@ -51,7 +52,7 @@ static thread_local pcg32_random_t pcg32_global = PCG32_INITIALIZER;
   uint64_t const oldstate   = rng->state;
   rng->state                = (oldstate * 6364136223846793005ULL) + rng->inc;
   auto const     xorshifted = (uint32_t) (((oldstate >> 18U) ^ oldstate) >> 27U);
-  uint32_t const rot        = (uint32_t) (oldstate >> 59U);
+  auto const rot        = (uint32_t) (oldstate >> 59U);
   uint32_t const r          = (xorshifted >> rot) | (xorshifted << ((-rot) & 31));
   //  log("r %d", r);
   return r;
@@ -151,7 +152,7 @@ void pcg32_srandom(uint64_t seed, uint64_t seq)
 //
 // pcg_random_range(0, 10) yields random numbers in range 0 .. 9
 //
-int pcg_random_range(const char *func, const int line, const int a, const int b)
+auto pcg_random_range(const char *func, const int line, const int a, const int b) -> int
 {
   if (b > a) [[likely]] {
     return pcg32_boundedrand(func, line, (uint32_t) (b - a)) + a;
@@ -168,7 +169,7 @@ int pcg_random_range(const char *func, const int line, const int a, const int b)
 //
 // pcg_random_range_inclusive(0, 10) yields random numbers in range 0 .. 10
 //
-int pcg_random_range_inclusive(const char *func, const int line, const int a, const int b)
+auto pcg_random_range_inclusive(const char *func, const int line, const int a, const int b) -> int
 {
   if (b > a) [[likely]] {
     return pcg32_boundedrand(func, line, (uint32_t) ((b - a) + 1)) + a;

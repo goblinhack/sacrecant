@@ -102,7 +102,7 @@
   if ((int) (ext->_ticks_to_stay_dead) - val <= 0) {
     return ext->_ticks_to_stay_dead = 0;
   }
-  return ext->_ticks_to_stay_dead -= (int16_t) val;
+  return ext->_ticks_to_stay_dead -= (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_initial(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
@@ -173,7 +173,7 @@
   if ((int) (ext->_ticks_to_stay_dead_initial) - val <= 0) {
     return ext->_ticks_to_stay_dead_initial = 0;
   }
-  return ext->_ticks_to_stay_dead_initial -= (int16_t) val;
+  return ext->_ticks_to_stay_dead_initial -= (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_is_able_to_resurrect(Thingp t) -> bool

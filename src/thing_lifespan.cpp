@@ -51,7 +51,7 @@
   if ((int) (me->_lifespan) - val <= 0) {
     return me->_lifespan = 0;
   }
-  return me->_lifespan -= (int16_t) val;
+  return me->_lifespan -= (int16_t) (val);
 }
 
 [[nodiscard]] auto thing_lifespan_initial(Thingp me) -> int
@@ -98,5 +98,5 @@
   if ((int) (me->_lifespan_initial) - val <= 0) {
     return me->_lifespan_initial = 0;
   }
-  return me->_lifespan_initial -= (int16_t) val;
+  return me->_lifespan_initial -= (int16_t) (val);
 }

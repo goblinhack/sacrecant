@@ -77,8 +77,8 @@ static void wid_button_pulse(Gamep g, Widp w)
 {
   TRACE();
 
-  ts_t        pulse = WID_PULSE_ANIM_MS; // ms
-  float const mid   = (float) pulse / 2.0f;
+  ts_t        const pulse = WID_PULSE_ANIM_MS; // ms
+  float const mid   = (float) (pulse) / 2.0F;
   auto const  n     = (float) (game_time_ms_cached() % pulse);
   float       i     = 0;
 

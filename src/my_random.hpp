@@ -25,13 +25,13 @@
 //
 // pcg_random_range(0,10) yields random numbers in range 0 .. 9
 //
-int pcg_random_range(const char *func, const int line, const int a, const int b);
+auto pcg_random_range(const char *func, int line, int a, int b) -> int;
 #define PCG_RANDOM_RANGE(a, b) pcg_random_range(__FUNCTION__, __LINE__, a, b)
 
 //
 // pcg_random_range_inclusive(0,10) yields random numbers in range 0 .. 10
 //
-int pcg_random_range_inclusive(const char *func, const int line, const int a, const int b);
+auto pcg_random_range_inclusive(const char *func, int line, int a, int b) -> int;
 #define PCG_RANDOM_RANGE_INCLUSIVE(a, b) pcg_random_range_inclusive(__FUNCTION__, __LINE__, a, b)
 
 //

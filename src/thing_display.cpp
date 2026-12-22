@@ -165,7 +165,7 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
                 col.b -= color_change;
               }
 
-              if (game_time_have_x_hundredths_passed_since(100, (ts_t) (color_change_value[ idx ].last_change))) {
+              if (game_time_have_x_hundredths_passed_since(100, color_change_value[ idx ].last_change)) {
                 if (OS_RANDOM_RANGE(0, 100) < 5) {
                   color_change_value[ idx ].val = 0;
                 }
@@ -300,7 +300,7 @@ static void thing_display_apply_submerged_pct(Gamep g, spoint &tl, spoint &br, /
   // Remove the submerged part of the tile from the coordinates
   //
   auto removed = (int) ((br.y - tl.y) * obj_pct_submerged);
-  br.y -= (short) removed;
+  br.y -= (short) (removed);
 
   //
   // Do the same for the texture.
@@ -360,7 +360,7 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
 
         if (! tile_rand_init) {
           tile_rand_init = true;
-          FOR_ALL_MAP_POINTS_NO_BREAK(g, v, l, x, y) { tile_rand[ x ][ y ] = (uint32_t) OS_RAND(); }
+          FOR_ALL_MAP_POINTS_NO_BREAK(g, v, l, x, y) { tile_rand[ x ][ y ] = (uint32_t) (OS_RAND()); }
         }
 
         tile = tp_tiles_get(tp_maybe_null, THING_ANIM_TYPE_IDLE, (AnimIndex) (tile_rand[ p.x ][ p.y ] % ntiles));
@@ -481,15 +481,15 @@ void thing_display_get_tile_info(Gamep g, Levelsp v, Levelp l, const bpoint &p, 
     if (thing_is_jumping(t_maybe_null)) {
       auto jump_height = (int) ((sinf(std::numbers::pi_v< float > * t_maybe_null->thing_dt)) * (float) (dh));
       jump_height *= THING_JUMP_HEIGHT_ANIM_TILES;
-      tl.y -= (short) jump_height;
-      br.y -= (short) jump_height;
+      tl.y -= (short) (jump_height);
+      br.y -= (short) (jump_height);
     }
 
     if (thing_is_thrown(t_maybe_null)) {
       auto throw_height = (int) ((sinf(std::numbers::pi_v< float > * t_maybe_null->thing_dt)) * (float) (dh));
       throw_height *= THING_THROW_HEIGHT_ANIM_TILES;
-      tl.y -= (short) throw_height;
-      br.y -= (short) throw_height;
+      tl.y -= (short) (throw_height);
+      br.y -= (short) (throw_height);
     }
   }
 
@@ -877,8 +877,8 @@ static void thing_low_health(Gamep g, const bpoint &p, spoint tl, spoint br, Til
 {
   TRACE();
 
-  ts_t        pulse = THING_IS_HIDDEN_PULSE_ANIM_MS; // ms
-  float const mid   = (float) pulse / 2.0f;
+  ts_t        const pulse = THING_IS_HIDDEN_PULSE_ANIM_MS; // ms
+  float const mid   = (float) (pulse) / 2.0F;
   auto const  n     = (float) (game_time_ms_cached() % pulse);
   float       i     = 0;
   uint8_t     a     = 0;
@@ -921,8 +921,8 @@ static void thing_levitating_shadow(Gamep g, const bpoint &p, spoint tl, spoint 
   float const single_pix_size = height / ((float) (tile_height(tile) * 4));
   auto        offset          = (int) (height) / 16;
 
-  tl.y -= (short) offset;
-  br.y -= (short) offset;
+  tl.y -= (short) (offset);
+  br.y -= (short) (offset);
 
   height *= (float) sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
   height /= 16.0F;
@@ -946,8 +946,8 @@ static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
   float const single_pix_size = height / ((float) (tile_height(tile) * 4));
   auto        offset          = (int) (height) / 4;
 
-  tl.y -= (short) offset;
-  br.y -= (short) offset;
+  tl.y -= (short) (offset);
+  br.y -= (short) (offset);
 
   height *= (float) sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
   height /= 8.0F;

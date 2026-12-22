@@ -48,13 +48,13 @@ void game_popup_text_add(Gamep g, int x, int y, const std::string &text, color c
         //
         // Don't merge popups that are fading out
         //
-        if (game_time_have_x_ms_passed_since(POPUP_DURATION_MS / 4, (ts_t) (i->created))) {
+        if (game_time_have_x_ms_passed_since(POPUP_DURATION_MS / 4, i->created)) {
           continue;
         }
 
         auto value2 = std::stoi(i->text);
         i->text     = std::to_string(value1 + value2);
-        i->created  = (ts_t) (user_visible_time_ms_cached());
+        i->created  = user_visible_time_ms_cached();
         i->fg       = c;
         i->y_offset = 0;
         return;
@@ -108,7 +108,7 @@ void game_popups_age(Gamep g)
       //
       std::list< GamePopup * > out;
       for (auto *i : *game_popups_get(g, x, y)) {
-        if (! game_time_have_x_ms_passed_since(POPUP_DURATION_MS, (ts_t) (i->created))) {
+        if (! game_time_have_x_ms_passed_since(POPUP_DURATION_MS, i->created)) {
           out.push_back(i);
         } else {
           delete i;
@@ -165,7 +165,7 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         // Make the text look a bit more squarish
         //
         auto dx = br.x - tl.x;
-        br.x    = (short) (tl.x + (int) (((float) (dx) * 0.7f)));
+        br.x    = (short) (tl.x + (int) (((float) (dx) * 0.7F)));
 
         //
         // Fade out and raise the text up with a percentage
@@ -181,24 +181,24 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         color fg = i->fg;
         color bg = BLACK;
 
-        fg.a = (uint8_t) (255 - (int) (255.0f * pct / 2));
-        bg.a = (uint8_t) (255 - (int) (255.0f * pct));
+        fg.a = (uint8_t) (255 - (int) (255.0F * pct / 2));
+        bg.a = (uint8_t) (255 - (int) (255.0F * pct));
 
         //
         // Rise up
         //
         const int tile_height   = br.y - tl.y;
-        int       ascend_height = (int) (pct * (float) (tile_height) * (float) (POPUP_DURATION_TILE_HEIGHT));
-        tl.y -= (short) ascend_height;
-        br.y -= (short) ascend_height;
+        int       const ascend_height = (int) (pct * (float) (tile_height) * (float) (POPUP_DURATION_TILE_HEIGHT));
+        tl.y -= (short) (ascend_height);
+        br.y -= (short) (ascend_height);
 
         //
         // Start the text above the player
         //
-        tl.y -= (short) tile_height / 2;
-        br.y -= (short) tile_height / 2;
-        tl.y -= (short) i->y_offset;
-        br.y -= (short) i->y_offset;
+        tl.y -= (short) (tile_height) / 2;
+        br.y -= (short) (tile_height) / 2;
+        tl.y -= (short) (i->y_offset);
+        br.y -= (short) (i->y_offset);
 
         br.y = (short) (tl.y + (tile_height / 2));
 
@@ -212,8 +212,8 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         while (((tl.y >= last_tl.y) && (tl.y <= last_br.y)) || ((br.y >= last_tl.y) && (br.y <= last_br.y))) {
           auto offset = 1;
           i->y_offset += (uint32_t) (offset);
-          tl.y -= (short) offset;
-          br.y -= (short) offset;
+          tl.y -= (short) (offset);
+          br.y -= (short) (offset);
 
           if (debug) {
             con("popup: changed to '%s' %u..%u last %u...%u", i->text.c_str(), tl.y, br.y, last_tl.y, last_br.y);

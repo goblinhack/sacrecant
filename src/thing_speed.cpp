@@ -76,5 +76,5 @@
   if ((int) (me->_speed) - val <= 0) {
     return me->_speed = 0;
   }
-  return me->_speed -= (uint16_t) val;
+  return me->_speed -= (uint16_t) (val);
 }

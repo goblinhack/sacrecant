@@ -317,5 +317,5 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
   if ((int) (ext->_spell_mana_cost) - val <= 0) {
     return ext->_spell_mana_cost = 0;
   }
-  return ext->_spell_mana_cost -= (uint8_t) val;
+  return ext->_spell_mana_cost -= (uint8_t) (val);
 }

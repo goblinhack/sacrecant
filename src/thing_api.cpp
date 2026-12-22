@@ -3506,12 +3506,12 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return 0;
   }
-#if defined(__GNUC__)
+#ifdef __GNUC__
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wconversion"
 #endif
-  return t->_variant = (unsigned) (val);
-#if defined(__GNUC__)
+  return t->_variant = static_cast<unsigned>(val);
+#ifdef __GNUC__
 #pragma GCC diagnostic pop
 #endif
 }

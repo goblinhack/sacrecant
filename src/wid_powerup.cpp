@@ -20,7 +20,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <cstdint>
 #include <string>
 
 const int   duration_total = 8000;
@@ -102,7 +101,7 @@ static void wid_powerup_display(Gamep g)
     // Without a player there is nothing to draw, but still honour the timeout. Otherwise the window never
     // goes away and wid_powerup_select refuses to run again.
     //
-    if (game_time_have_x_ms_passed_since(duration_total, (ts_t) (wid_powerup_window_created_ms))) {
+    if (game_time_have_x_ms_passed_since(duration_total, wid_powerup_window_created_ms)) {
       wid_powerup_destroy(g);
     }
     return;
@@ -131,14 +130,14 @@ static void wid_powerup_display(Gamep g)
   spoint br((int) (w), (int) (h));
 
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += (short) center;
-  br.x += (short) center;
+  tl.x += (short) (center);
+  br.x += (short) (center);
 
   auto      zoomed        = ((float) (user_visible_time_ms() - wid_powerup_window_created_ms)) / (float) (duration_total);
   int const zoom_w_amount = (int) (zoomed * w);
 
-  tl.x += (short) zoom_w_amount;
-  br.x -= (short) zoom_w_amount;
+  tl.x += (short) (zoom_w_amount);
+  br.x -= (short) (zoom_w_amount);
 
   if (tl.x > br.x) {
     wid_powerup_destroy(g);
@@ -176,7 +175,7 @@ static void wid_powerup_display(Gamep g)
     blit_flush();
   }
 
-  if (game_time_have_x_ms_passed_since(duration_total, (ts_t) (wid_powerup_window_created_ms))) {
+  if (game_time_have_x_ms_passed_since(duration_total, wid_powerup_window_created_ms)) {
     wid_powerup_destroy(g);
   }
 }

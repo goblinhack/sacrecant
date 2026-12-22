@@ -17,7 +17,6 @@
 #include "my_main.hpp"
 #include "my_music.hpp"
 #include "my_ramdisk.hpp"
-#include "my_random.hpp"
 #include "my_random_name.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
@@ -30,6 +29,7 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
+#include <strings.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -39,7 +39,6 @@
 #include <iostream>
 #include <locale>
 #include <print>
-#include <strings.h>
 
 //
 // Used to stop the compiler removing unused code I want to keep

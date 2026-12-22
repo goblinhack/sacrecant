@@ -452,8 +452,8 @@ static void game_display_game_over(Gamep g)
   spoint br((int) (w), (int) (h));
 
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += (short) center;
-  br.x += (short) center;
+  tl.x += (short) (center);
+  br.x += (short) (center);
 
   blit_init();
   tile_blit(tile_bg, tl, br, WHITE);

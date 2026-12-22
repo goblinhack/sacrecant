@@ -18,10 +18,10 @@
 #include "my_wid_keyboard.hpp"
 #include "my_wids.hpp"
 
+#include <strings.h>
 #include <cstddef>
 #include <cstdint>
 #include <string>
-#include <strings.h>
 
 /*
  * How keys appear on screen

@@ -15,7 +15,6 @@
 #include "my_wid.hpp"
 #include "my_wid_popup.hpp"
 #include "my_wids.hpp"
-#include <cstdint>
 
 static WidPopup *wid_leftbar;
 static bool      wid_leftbar_detail;
