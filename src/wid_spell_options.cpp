@@ -303,6 +303,13 @@ void wid_spell_options_show(Gamep g, Levelsp v, Levelp l, Thingp player, Thingp 
 {
   TRACE();
 
+  //
+  // We need a spell to know what the options are.
+  //
+  if (spell == nullptr) [[unlikely]] {
+    return;
+  }
+
   wid_spell_option_chosen = spell;
 
   if (wid_spell_options_window != nullptr) {
@@ -370,6 +377,14 @@ void wid_spell_options_show(Gamep g, Levelsp v, Levelp l, Thingp player, Thingp 
 
   auto index = 0;
   for (const auto &o : options) {
+    //
+    // The widget arrays and the shortcut keys only go so far.
+    //
+    if (index >= THING_SPELLBOOK_MAX) {
+      topcon("Too many spell options.");
+      break;
+    }
+
     auto option = o.second;
 
     //
