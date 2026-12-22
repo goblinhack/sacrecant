@@ -620,6 +620,13 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
       {
         sdl.event_count++;
         DBG("SDL: Joystick %d: Button %d pressed", event->jbutton.which, event->jbutton.button);
+
+        //
+        // The button number is a byte, but devices can report more buttons than we track.
+        //
+        if (event->jbutton.button >= SDL_MAX_BUTTONS) {
+          break;
+        }
         sdl.joy_buttons[ event->jbutton.button ] = 1U;
         (void) sdl_mouse_read_position(g);
         wid_joy_button(g, sdl.mouse_x, sdl.mouse_y);
@@ -629,6 +636,9 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
       {
         sdl.event_count++;
         DBG("SDL: Joystick %d: Button %d released", event->jbutton.which, event->jbutton.button);
+        if (event->jbutton.button >= SDL_MAX_BUTTONS) {
+          break;
+        }
         sdl.joy_buttons[ event->jbutton.button ] = 0U;
         break;
       }
