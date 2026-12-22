@@ -1760,6 +1760,11 @@ void Game::load_select()
     }
     wid_set_int_context(w, slot);
 
+    //
+    // The text can include a seed or error text, and % starts a markup code in displayed text.
+    //
+    std::erase(s, '%');
+
     wid_set_pos(w, tl, br);
     wid_set_text(w, s);
     y_at++;
