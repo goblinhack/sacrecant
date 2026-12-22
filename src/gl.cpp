@@ -329,11 +329,7 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
 
   DBG2("DesktopOpenGL: - glTexImage2D");
 
-#ifdef GLES_BUILD
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, tex_width, tex_height, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, nullptr);
-#else
   glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-#endif
   GL_ERROR_CHECK();
   glBindTexture(GL_TEXTURE_2D, 0);
   GL_ERROR_CHECK();
@@ -341,28 +337,28 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   //
   // Create a render buffer object.
   //
-#ifdef _WIN32
-  if (! glFramebufferTexture2D_EXT) {
-    CROAK("GlGenRenderbuffers_EXT is not present; fatal");
-    return;
+  // We never depth test, write or clear depth, so do not spend memory on a depth renderbuffer for each of
+  // the (many, often screen sized) FBOs. Only the colour texture is attached.
+  //
+  *render_buf_id = 0;
+
+  if (compiler_unused) {
+    DBG2("DesktopOpenGL: - glGenRenderbuffers_EXT");
+    glGenRenderbuffers_EXT(1, render_buf_id);
+    GL_ERROR_CHECK();
+
+    DBG2("DesktopOpenGL: - glBindRenderbuffer_EXT");
+    glBindRenderbuffer_EXT(GL_RENDERBUFFER, *render_buf_id);
+    GL_ERROR_CHECK();
+
+    DBG2("DesktopOpenGL: - glRenderbufferStorage_EXT");
+    glRenderbufferStorage_EXT(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, (GLsizei) (tex_width), (GLsizei) (tex_height));
+    GL_ERROR_CHECK();
+
+    DBG2("DesktopOpenGL: - glBindRenderbuffer_EXT");
+    glBindRenderbuffer_EXT(GL_RENDERBUFFER, 0);
+    GL_ERROR_CHECK();
   }
-#endif
-
-  DBG2("DesktopOpenGL: - glGenRenderbuffers_EXT");
-  glGenRenderbuffers_EXT(1, render_buf_id);
-  GL_ERROR_CHECK();
-
-  DBG2("DesktopOpenGL: - glBindRenderbuffer_EXT");
-  glBindRenderbuffer_EXT(GL_RENDERBUFFER, *render_buf_id);
-  GL_ERROR_CHECK();
-
-  DBG2("DesktopOpenGL: - glRenderbufferStorage_EXT");
-  glRenderbufferStorage_EXT(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, (GLsizei) (tex_width), (GLsizei) (tex_height));
-  GL_ERROR_CHECK();
-
-  DBG2("DesktopOpenGL: - glBindRenderbuffer_EXT");
-  glBindRenderbuffer_EXT(GL_RENDERBUFFER, 0);
-  GL_ERROR_CHECK();
 
   //
   // Create a frame buffer object.
@@ -375,6 +371,13 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   glBindFramebuffer_EXT(GL_FRAMEBUFFER, *fbo_id);
   GL_ERROR_CHECK();
 
+#ifdef _WIN32
+  if (! glFramebufferTexture2D_EXT) {
+    CROAK("glFramebufferTexture2D_EXT is not present; fatal");
+    return;
+  }
+#endif
+
   //
   // Attach the texture to FBO color attachment point
   //
@@ -384,16 +387,6 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
                              GL_TEXTURE_2D,        // 3. tex target: GL_TEXTURE_2D
                              *fbo_tex_id,          // 4. tex ID
                              0);                   // 5. mipmap level: 0(base)
-  GL_ERROR_CHECK();
-
-  //
-  // Attach the renderbuffer to depth attachment point
-  //
-  DBG2("DesktopOpenGL: - glFramebufferRenderbuffer_EXT");
-  glFramebufferRenderbuffer_EXT(GL_FRAMEBUFFER,      // 1. fbo target: GL_FRAMEBUFFER
-                                GL_DEPTH_ATTACHMENT, // 2. attachment point
-                                GL_RENDERBUFFER,     // 3. rbo target: GL_RENDERBUFFER
-                                *render_buf_id);     // 4. rbo ID
   GL_ERROR_CHECK();
 
   //
@@ -471,14 +464,14 @@ void gl_fini_fbo_(GLuint *render_buf_id, GLuint *fbo_id, GLuint *fbo_tex_id, GLu
   }
 
   if ((bool) (*fbo_id)) {
-    DBG2("GLES: - glDeleteFramebuffers");
+    DBG2("DesktopOpenGL: - glDeleteFramebuffers");
     glDeleteFramebuffers_EXT(1, fbo_id);
     GL_ERROR_CHECK();
     *fbo_id = 0;
   }
 
   if ((bool) (*render_buf_id)) {
-    DBG2("GLES: - glDeleteRenderbuffers");
+    DBG2("DesktopOpenGL: - glDeleteRenderbuffers");
     glDeleteRenderbuffers_EXT(1, render_buf_id);
     GL_ERROR_CHECK();
     *render_buf_id = 0;
