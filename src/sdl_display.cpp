@@ -135,6 +135,15 @@ static inline void sdl_list_video_size()
   }
 }
 
+//
+// glGetString returns null if the enum is not valid for this context (e.g. GL_EXTENSIONS on a core profile).
+//
+[[nodiscard]] static auto sdl_gl_string(GLenum name) -> const char *
+{
+  const auto *s = reinterpret_cast< const char * >(glGetString(name));
+  return (s != nullptr) ? s : "unknown";
+}
+
 [[nodiscard]] auto sdl_display_init(Gamep g) -> bool
 {
   int video_width  = 0;
@@ -357,9 +366,9 @@ static inline void sdl_list_video_size()
   SDL_RaiseWindow(sdl.window);
 
   con("SDL: Version         : %u.%u", SDL_MAJOR_VERSION, SDL_MINOR_VERSION);
-  con("SDL: OpenGL Vendor   : %s", glGetString(GL_VENDOR));
-  con("SDL: OpenGL Renderer : %s", glGetString(GL_RENDERER));
-  con("SDL: OpenGL Version  : %s", glGetString(GL_VERSION));
+  con("SDL: OpenGL Vendor   : %s", sdl_gl_string(GL_VENDOR));
+  con("SDL: OpenGL Renderer : %s", sdl_gl_string(GL_RENDERER));
+  con("SDL: OpenGL Version  : %s", sdl_gl_string(GL_VERSION));
 
   //
   // Do we really need to do this? it takes a small bit of time.
@@ -374,7 +383,7 @@ static inline void sdl_list_video_size()
     SDL_GL_SwapWindow(sdl.window);
   }
 
-  DBG("SDL: OpenGL Exts     : %s", glGetString(GL_EXTENSIONS));
+  DBG("SDL: OpenGL Exts     : %s", sdl_gl_string(GL_EXTENSIONS));
 
   return true;
 }

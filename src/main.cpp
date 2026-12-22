@@ -29,7 +29,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <strings.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -39,6 +38,7 @@
 #include <iostream>
 #include <locale>
 #include <print>
+#include <strings.h>
 
 //
 // Used to stop the compiler removing unused code I want to keep
@@ -545,7 +545,15 @@ static void parse_args(int argc, char *argv[])
   if (! g_opt_tests && ! g_opt_do_level_gen) {
     TRACE_DEBUG();
     if (! sdl_display_init(g)) {
-      ERR("SDL: Display init");
+      //
+      // Without a window and an OpenGL context nothing else we do will work; say why we stopped now
+      // rather than crash later in the first GL call.
+      //
+#ifdef GLES_BUILD
+      CROAK("SDL: Display init failed. No window / OpenGL ES 3.0 context; check the graphics driver supports it. See the log for details.");
+#else
+      CROAK("SDL: Display init failed. No window / Desktop OpenGL context; check the graphics driver supports it. See the log for details.");
+#endif
     }
   }
 
