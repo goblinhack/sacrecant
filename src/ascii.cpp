@@ -335,8 +335,8 @@ void ascii_putf_internal2(int x, int y, color fg, color bg, const std::string &t
     bg_set = 1;
   }
 
-  tile    = nullptr;
-  char ch = 0;
+  tile       = nullptr;
+  wchar_t ch = 0;
 
   const size_t size = text.size();
   size_t       pos  = 0;

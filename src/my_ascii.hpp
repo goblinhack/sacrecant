@@ -18,8 +18,8 @@ enum { TERM_WIDTH_MIN = 110, TERM_HEIGHT_MIN = 50 };
 class AsciiCell
 {
 public:
-  char  ch[ TILE_LAYER_ENUM_MAX ] {};
-  Tilep tile[ TILE_LAYER_ENUM_MAX ] {};
+  wchar_t ch[ TILE_LAYER_ENUM_MAX ] {};
+  Tilep   tile[ TILE_LAYER_ENUM_MAX ] {};
 
   Texp tex[ TILE_LAYER_ENUM_MAX ] {};
 
