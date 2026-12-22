@@ -94,13 +94,13 @@ static inline void GET_PIXEL(SDL_Surface *surface, uint16_t x, uint16_t y, color
 
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
   col.r = (uint8_t) ((rgb & 0xff000000) >> 24);
-  col.g = (rgb & 0x00ff0000) >> 16;
-  col.b = (rgb & 0x0000ff00) >> 8;
-  col.a = (rgb & 0x000000ff);
+  col.g = (uint8_t) ((rgb & 0x00ff0000) >> 16);
+  col.b = (uint8_t) ((rgb & 0x0000ff00) >> 8);
+  col.a = (uint8_t) (rgb & 0x000000ff);
 #else
-  col.r = (rgb & 0x000000ff);
-  col.g = (rgb & 0x0000ff00) >> 8;
-  col.b = (rgb & 0x00ff0000) >> 16;
+  col.r = (uint8_t) (rgb & 0x000000ff);
+  col.g = (uint8_t) ((rgb & 0x0000ff00) >> 8);
+  col.b = (uint8_t) ((rgb & 0x00ff0000) >> 16);
   col.a = (uint8_t) ((rgb & 0xff000000) >> 24);
 #endif
 
