@@ -316,21 +316,28 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
   //
   // Create a render buffer object.
   //
-  DBG2("GLES: - glGenRenderbuffers");
-  glGenRenderbuffers(1, render_buf_id);
-  GL_ERROR_CHECK();
+  // We never depth test, write or clear depth, so do not spend memory on a depth renderbuffer for each of
+  // the (many, often screen sized) FBOs; that is costly on the memory constrained devices GLES targets.
+  //
+  if (compiler_unused) {
+    DBG2("GLES: - glGenRenderbuffers");
+    glGenRenderbuffers(1, render_buf_id);
+    GL_ERROR_CHECK();
 
-  DBG2("GLES: - glBindRenderbuffer");
-  glBindRenderbuffer(GL_RENDERBUFFER, *render_buf_id);
-  GL_ERROR_CHECK();
+    DBG2("GLES: - glBindRenderbuffer");
+    glBindRenderbuffer(GL_RENDERBUFFER, *render_buf_id);
+    GL_ERROR_CHECK();
 
-  DBG2("GLES: - glRenderbufferStorage");
-  glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, (GLsizei) (tex_width), (GLsizei) (tex_height));
-  GL_ERROR_CHECK();
+    DBG2("GLES: - glRenderbufferStorage");
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, (GLsizei) (tex_width), (GLsizei) (tex_height));
+    GL_ERROR_CHECK();
 
-  DBG2("GLES: - glBindRenderbuffer");
-  glBindRenderbuffer(GL_RENDERBUFFER, 0);
-  GL_ERROR_CHECK();
+    DBG2("GLES: - glBindRenderbuffer");
+    glBindRenderbuffer(GL_RENDERBUFFER, 0);
+    GL_ERROR_CHECK();
+  } else {
+    *render_buf_id = 0;
+  }
 
   //
   // Create a frame buffer object.
@@ -352,16 +359,6 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
                          GL_TEXTURE_2D,        // 3. tex target: GL_TEXTURE_2D
                          *fbo_tex_id,          // 4. tex ID
                          0);                   // 5. mipmap level: 0(base)
-  GL_ERROR_CHECK();
-
-  //
-  // Attach the renderbuffer to depth attachment point
-  //
-  DBG2("GLES: - glFramebufferRenderbuffer");
-  glFramebufferRenderbuffer(GL_FRAMEBUFFER,      // 1. fbo target: GL_FRAMEBUFFER
-                            GL_DEPTH_ATTACHMENT, // 2. attachment point
-                            GL_RENDERBUFFER,     // 3. rbo target: GL_RENDERBUFFER
-                            *render_buf_id);     // 4. rbo ID
   GL_ERROR_CHECK();
 
   //
