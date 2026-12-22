@@ -366,9 +366,14 @@ void string_replace(std::string &input, const std::string &pattern, const std::s
     *len = (int) (t - tmp);
   }
 
-  Tpp tp = tp_find_mand(tmp);
+  //
+  // Do not use tp_find_mand here; it croaks, making the check below pointless. Like string2tile and
+  // string2color we log the error and let the caller cope with a null result, so a bad %tp= in some
+  // text (which can include text a player typed) cannot take the game down.
+  //
+  Tpp tp = tp_find_opt(tmp);
   if (tp == nullptr) [[unlikely]] {
-    ERR("thing template name [%s] not found", tmp) [[unlikely]];
+    ERR("thing template name [%s] not found", tmp);
   }
 
   return tp;
