@@ -10,12 +10,12 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
-#include <strings.h>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <numbers>
 #include <string>
+#include <strings.h>
 #include <unordered_map>
 #include <utility>
 
@@ -86,7 +86,7 @@ void color_fini()
 
   if (result == color_map.end()) {
     if (color_init_done) { // avoids color warnings due to very early errors
-      ERR("string2color: unknown color [%s]", tmp);
+      con("string2color: unknown color [%s]", tmp);
     }
     return WHITE;
   }
@@ -126,6 +126,7 @@ void color_fini()
   auto        iter = s.begin();
   std::string out;
 
+  fprintf(stderr, "ZZZ NEIL %s %s %d [%s]\n", __FILE__, __FUNCTION__, __LINE__, s.c_str());
   while (iter != s.end()) {
     auto c = *iter;
 
@@ -149,7 +150,7 @@ void color_fini()
 
   if (result == color_map.end()) {
     if (color_init_done) { // avoids color warnings due to very early errors
-      ERR("string2color(2): unknown color [%s]", out.c_str());
+      con("string2color(2): unknown color [%s]", out.c_str());
     }
     return WHITE;
   }

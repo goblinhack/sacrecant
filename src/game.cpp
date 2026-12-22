@@ -1154,8 +1154,19 @@ void Game::player_name_set(const char *maybe_player_name)
 {
   TRACE();
 
+  //
+  // The name is displayed as text where % starts a markup code (e.g. %%fg=red$). The on-screen keyboard can
+  // type %, so do not allow it, whether the name is new or came from a previous config.
+  //
   if (maybe_player_name != nullptr) {
     config.player_name = std::string(maybe_player_name);
+  }
+  std::erase(config.player_name, '%');
+
+  if (maybe_player_name != nullptr) {
+    if (config.player_name.empty()) {
+      config.player_name = "Ser Deadalot"; // codespell:ignore
+    }
     if (! g_opt_tests && ! g_opt_do_level_gen) {
       con("Set player name '%s' from ui", config.player_name.c_str());
     }

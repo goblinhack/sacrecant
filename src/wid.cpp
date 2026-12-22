@@ -32,7 +32,6 @@
 #include "my_wid_class.hpp"
 #include "my_wids.hpp"
 
-#include <strings.h>
 #include <array>
 #include <cstdarg>
 #include <cstddef>
@@ -41,6 +40,7 @@
 #include <cstring>
 #include <format>
 #include <string>
+#include <strings.h>
 #include <utility>
 #include <vector>
 
@@ -3805,7 +3805,7 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
   std::string const tmp;
   std::string       origtext;
   std::string       updatedtext;
-  std::string       newchar;
+  std::string       newtext;
   uint32_t          origlen = 0;
   uint32_t          cnt     = 0;
 
@@ -3816,9 +3816,19 @@ void wid_scroll_with_input(Gamep g, Widp w, const std::string &str)
 
   (void) sound_play(g, "keypress");
 
-  newchar += wid_event_to_char(key);
+  auto newchar = wid_event_to_char(key);
+  newtext += newchar;
   origtext = wid_get_text(w);
-  origlen  = (uint32_t) (origtext.length());
+
+  //
+  // Don't allow the player to enter things like %%tp=bla to crash the game
+  //
+  if (newchar == '%') {
+    std::erase(origtext, '%');
+    w->cursor = (uint16_t) ((uint32_t) (origtext.length()));
+  }
+
+  origlen = (uint32_t) (origtext.length());
 
   if (! (bool) (w->received_input)) {
     wid_set_received_input(w);
