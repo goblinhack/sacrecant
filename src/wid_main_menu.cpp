@@ -293,8 +293,8 @@ static void game_display_title_bg(Gamep g)
   // Center the tile
   //
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += center;
-  br.x += center;
+  tl.x += (short) center;
+  br.x += (short) center;
 
   blit_init();
   if (compiler_unused) {
@@ -334,8 +334,8 @@ static void game_display_title_fg(Gamep g)
   // Center the tile
   //
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += center;
-  br.x += center;
+  tl.x += (short) center;
+  br.x += (short) center;
 
   blit_init();
   tile_blit(tile, tl, br, fg);

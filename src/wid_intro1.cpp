@@ -100,8 +100,8 @@ static void wid_intro1_display(Gamep g)
   // Center the tile
   //
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += center;
-  br.x += center;
+  tl.x += (short) center;
+  br.x += (short) center;
 
   blit_init();
   tile_blit(tile, tl, br, fg);

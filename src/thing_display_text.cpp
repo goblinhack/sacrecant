@@ -42,13 +42,13 @@ void thing_blit_text(Gamep g, Levelsp v, Levelp l, spoint tl, spoint br, std::st
   h = (int) (((float) (h)) / (float) (POPUP_TEXT_SCALE_DOWN));
 
   auto pix_w = w * len;
-  tl.x -= pix_w / 2;
-  tl.x += ow / 2;
+  tl.x -= (short) (pix_w / 2);
+  tl.x += (short) (ow / 2);
 
   br.x = (short) (tl.x + w);
   br.y = (short) (tl.y + h);
 
-  tl.y += oh / 2;
+  tl.y += (short) (oh / 2);
   br.y = (short) (tl.y + h);
 
   //

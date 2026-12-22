@@ -89,18 +89,14 @@ static auto font_load(const std::string &name) -> Fontp
   return result->second;
 }
 
-[[nodiscard]] auto Font::font_get_tile(int u) -> Tilep
+[[nodiscard]] auto Font::font_get_tile(wchar_t u) -> Tilep
 {
   Font const *me = this;
   if (me == nullptr) [[unlikely]] {
     CROAK("no font");
   }
 
-  if (u < 0) {
-    u = -u;
-  }
-
-  if ((u < 0) || (u >= FONT_CHAR_MAX)) {
+  if (u >= FONT_CHAR_MAX) {
     if (u == '?') {
       CROAK("char 0x%X/%d -> bad index", u, u);
       return font_get_tile('?');

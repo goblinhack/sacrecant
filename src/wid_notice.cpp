@@ -51,7 +51,7 @@ void wid_notice(const std::string &s)
   spoint tl(0, 0);
   spoint br((int) (s.size() + 3), 8);
   spoint offset(m, n);
-  offset.x -= s.size() / 2;
+  offset.x -= (short) (s.size() / 2);
   tl += offset;
   br += offset;
 

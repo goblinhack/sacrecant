@@ -77,16 +77,16 @@ static void wid_transition_display(Gamep g)
   spoint br((int) (w), (int) (h));
 
   auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-  tl.x += center;
-  br.x += center;
+  tl.x += (short) center;
+  br.x += (short) center;
 
   const int   duration_total = 2000;
   float const zoomed         = ((float) (user_visible_time_ms() - wid_transition_window_created_ms)) / (float) (duration_total);
 
   int const zoom_w_amount = (int) (zoomed * w);
 
-  tl.x += zoom_w_amount;
-  br.x -= zoom_w_amount;
+  tl.x += (short) zoom_w_amount;
+  br.x -= (short) zoom_w_amount;
 
   if (tl.x > br.x) {
     wid_transition_destroy(g);

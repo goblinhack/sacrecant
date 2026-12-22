@@ -380,6 +380,7 @@ void level_select_assign_levels_to_grid(Gamep g, Levelsp v)
         auto *l = game_level_get(g, v, (LevelArrIdx) (n));
         if (l == nullptr) [[unlikely]] {
           CROAK("ran out of levels to assign to grid, %u", n);
+          return;
         }
 
         if (! l->is_initialized) {

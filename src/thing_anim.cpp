@@ -237,7 +237,7 @@ void thing_anim_time_step(Gamep g, Levelsp v, Levelp l, Thingp t, Tpp tp, int ti
   if (tile != nullptr) {
     t->tile_index = tile_global_index(tile);
 
-    t->anim_ms_remaining += tile_delay_ms(tile);
+    t->anim_ms_remaining += (int16_t) tile_delay_ms(tile);
     if (t->anim_ms_remaining < 0) {
       t->anim_ms_remaining = (int16_t) (tile_delay_ms(tile));
     }

@@ -187,18 +187,18 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         //
         // Rise up
         //
-        const auto tile_height   = br.y - tl.y;
-        auto       ascend_height = (int) (pct * (float) (tile_height) * (float) (POPUP_DURATION_TILE_HEIGHT));
-        tl.y -= ascend_height;
-        br.y -= ascend_height;
+        const int tile_height   = br.y - tl.y;
+        int       ascend_height = (int) (pct * (float) (tile_height) * (float) (POPUP_DURATION_TILE_HEIGHT));
+        tl.y -= (short) ascend_height;
+        br.y -= (short) ascend_height;
 
         //
         // Start the text above the player
         //
-        tl.y -= tile_height / 2;
-        br.y -= tile_height / 2;
-        tl.y -= i->y_offset;
-        br.y -= i->y_offset;
+        tl.y -= (short) tile_height / 2;
+        br.y -= (short) tile_height / 2;
+        tl.y -= (short) i->y_offset;
+        br.y -= (short) i->y_offset;
 
         br.y = (short) (tl.y + (tile_height / 2));
 
@@ -212,8 +212,8 @@ void game_popups_display(Gamep g, Levelsp v, Levelp l)
         while (((tl.y >= last_tl.y) && (tl.y <= last_br.y)) || ((br.y >= last_tl.y) && (br.y <= last_br.y))) {
           auto offset = 1;
           i->y_offset += (uint32_t) (offset);
-          tl.y -= offset;
-          br.y -= offset;
+          tl.y -= (short) offset;
+          br.y -= (short) offset;
 
           if (debug) {
             con("popup: changed to '%s' %u..%u last %u...%u", i->text.c_str(), tl.y, br.y, last_tl.y, last_br.y);

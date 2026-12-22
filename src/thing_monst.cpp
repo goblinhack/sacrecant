@@ -1702,5 +1702,5 @@ void thing_attacked_at_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint
   if ((int) (ext->_distance_avoid_target) - val <= 0) {
     return ext->_distance_avoid_target = 0;
   }
-  return ext->_distance_avoid_target -= val;
+  return ext->_distance_avoid_target -= (int8_t) val;
 }

@@ -910,8 +910,8 @@ static auto ascii_tile_blit(Tilep &tile, const spoint tl, const spoint br) -> bo
   spoint nbr = br;
 
   diff /= 2;
-  ntl.x += (int) (diff);
-  nbr.x -= (int) (diff);
+  ntl.x += (short) (diff);
+  nbr.x -= (short) (diff);
 
   //
   // bg
@@ -977,8 +977,8 @@ static auto ascii_tile_blit_section(Tilep &tile, const fpoint &tile_tl, const fp
   spoint nbr = br;
 
   diff /= 2;
-  ntl.x += (int) (diff);
-  nbr.x -= (int) (diff);
+  ntl.x += (short) (diff);
+  nbr.x -= (short) (diff);
 
   //
   // bg

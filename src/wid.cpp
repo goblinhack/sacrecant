@@ -3541,7 +3541,7 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
       }
 
       owner->offset.y = (short) ((int) (-miny));
-      owner->offset.y -= (int) ((pct * (child_height - height)));
+      owner->offset.y -= (short) ((pct * (child_height - height)));
 
       float const n       = ((float) (wid_get_tl_y(scrollbar->parent))) + (pct * ((trough_height - scrollbar_height)));
       scrollbar->key.tl.y = (short) ((int) (ceil(n)));
@@ -3566,7 +3566,7 @@ static void wid_adjust_scrollbar(Widp scrollbar, Widp owner)
       }
 
       owner->offset.x = (short) ((int) (-minx));
-      owner->offset.x -= (int) (pct * (child_width - width));
+      owner->offset.x -= (short) (pct * (child_width - width));
 
       float const n       = ((float) (wid_get_tl_x(scrollbar->parent))) + (pct * ((trough_width - scrollbar_width)));
       scrollbar->key.tl.x = (short) ((int) (ceil(n)));
@@ -5418,9 +5418,9 @@ static void wid_display(Gamep g, Widp w, uint8_t disable_scissor, uint8_t *updat
         //
         x = ((owidth - width) / 2) + otlx;
 
-        auto const c_width = (uint32_t) ((int) ((float) width / (float) (text.length())));
+        uint32_t c_width = (uint32_t) ((int) ((float) width / (float) (text.length())));
 
-        x -= (w->cursor - (text.length() / 2)) * c_width;
+        x -= (short) ((w->cursor - (text.length() / 2)) * c_width);
       } else if (wid_get_text_lhs(w)) {
         x = otlx;
       } else if (wid_get_text_rhs(w)) {

@@ -103,8 +103,8 @@ static void wid_intro2_display(Gamep g)
     spoint br((int) (w), (int) ((th / th_single_screen) * h));
 
     auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-    tl.x += center;
-    br.x += center;
+    tl.x += (short) center;
+    br.x += (short) center;
 
     if (wid_intro2_anim_vert_scroll_start == 0U) {
       wid_intro2_anim_vert_scroll_start = game_time_ms();
@@ -124,8 +124,8 @@ static void wid_intro2_display(Gamep g)
       }
     }
 
-    tl.y -= wid_intro2_anim_vert_scroll_offset;
-    br.y -= wid_intro2_anim_vert_scroll_offset;
+    tl.y -= (short) wid_intro2_anim_vert_scroll_offset;
+    br.y -= (short) wid_intro2_anim_vert_scroll_offset;
 
     if ((float) (wid_intro2_anim_vert_scroll_offset) > h * 3) {
       wid_intro2_anim_vert_scroll_offset = 0;
@@ -156,8 +156,8 @@ static void wid_intro2_display(Gamep g)
     spoint br((int) (w), (int) (h));
 
     auto center = (int) (((float) (game_window_pix_width_get(g)) - w) / 2);
-    tl.x += center;
-    br.x += center;
+    tl.x += (short) center;
+    br.x += (short) center;
 
     blit_init();
     tile_blit(tile, tl, br, fg);

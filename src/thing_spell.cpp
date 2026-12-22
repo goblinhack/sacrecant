@@ -274,7 +274,7 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
   if ((int) (ext->_spell_cost) - val <= 0) {
     return ext->_spell_cost = 0;
   }
-  return ext->_spell_cost -= val;
+  return ext->_spell_cost -= (uint8_t) val;
 }
 
 void thing_on_cast_request_set(Tpp tp, thing_on_cast_request_t callback)

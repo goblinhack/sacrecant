@@ -3506,7 +3506,14 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return 0;
   }
-  return t->_variant = (uint8_t) (val);
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wconversion"
+#endif
+  return t->_variant = (unsigned) (val);
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
 }
 
 [[nodiscard]] auto thing_priority(Thingp t) -> ThingPriorityType

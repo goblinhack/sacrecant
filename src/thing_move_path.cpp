@@ -214,7 +214,14 @@ static auto thing_move_path_confirmed(Gamep g, Levelsp v, Levelp l, Thingp me, c
   for (auto p : move_path) {
     ext->move_path.points[ index ].x = p.x;
     ext->move_path.points[ index ].y = p.y;
-    ext->move_path.size              = (uint8_t) (++index);
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wconversion"
+#endif
+    ext->move_path.size = (uint8_t) (++index);
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
     if (index >= ARRAY_SIZE(ext->move_path.points)) {
       break;
     }
