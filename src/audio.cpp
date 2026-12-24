@@ -106,7 +106,15 @@ void audio_fini()
   // playing music.
   //
   // int chunksize = 4096;
+#ifdef WEB_BUILD
+  //
+  // The browser adds its own buffering on top of this one, so use a smaller buffer to make up for it.
+  // Go back up to 1024 if sounds crackle.
+  //
+  int const chunksize = 512;
+#else
   int const chunksize = 1024; // less latency but might be choppy
+#endif
 
   if (! audio_init_done) {
     if (Mix_OpenAudio(audio_freq, audio_format, channels, chunksize) != 0) {
