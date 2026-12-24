@@ -2249,6 +2249,82 @@ static auto fragment_put(LevelGen *lg, class Fragment *f, bpoint at) -> Fragment
 }
 
 //
+// Map positions of each tile char, in row major order
+//
+using LevelGenCharIndex = std::array< std::vector< bpoint >, 256 >;
+
+static void level_gen_char_index_build(LevelGen *lg, LevelGenCharIndex &index)
+{
+  for (auto &i : index) {
+    i.clear();
+  }
+
+  for (int y = 0; y < lg->map_height; y++) {
+    for (int x = 0; x < lg->map_width; x++) {
+      index[ (uint8_t) (lg->data[ x ][ y ].c) ].emplace_back(x, y);
+    }
+  }
+}
+
+//
+// Find all places the fragment matches, in row major order. Rather than testing every map position, pick
+// the fragment tile that is rarest on the map and only test the positions that line up with it.
+//
+static void fragment_find_matches(LevelGen *lg, class Fragment *f, const LevelGenCharIndex &index, std::vector< bpoint > &cands)
+{
+  cands.clear();
+
+  const std::vector< bpoint > *anchors  = nullptr;
+  int                          anchor_x = 0;
+  int                          anchor_y = 0;
+
+  for (int ry = 0; ry < f->height; ry++) {
+    for (int rx = 0; rx < f->width; rx++) {
+      auto const c = fragment_char(f, rx, ry);
+      if (c == CHARMAP_WILDCARD) {
+        continue;
+      }
+
+      auto const &positions = index[ (uint8_t) (c) ];
+      if ((anchors == nullptr) || (positions.size() < anchors->size())) {
+        anchors  = &positions;
+        anchor_x = rx;
+        anchor_y = ry;
+      }
+    }
+  }
+
+  if (anchors == nullptr) {
+    //
+    // All wildcards; test everywhere
+    //
+    for (int y = 0; y < lg->map_height - f->height; y++) {
+      for (int x = 0; x < lg->map_width - f->width; x++) {
+        bpoint const at(x, y);
+        if (fragment_match(lg, f, at)) {
+          cands.push_back(at);
+        }
+      }
+    }
+    return;
+  }
+
+  for (auto const &p : *anchors) {
+    int const x = p.x - anchor_x;
+    int const y = p.y - anchor_y;
+
+    if ((x < 0) || (y < 0) || (x >= lg->map_width - f->width) || (y >= lg->map_height - f->height)) {
+      continue;
+    }
+
+    bpoint const at(x, y);
+    if (fragment_match(lg, f, at)) {
+      cands.push_back(at);
+    }
+  }
+}
+
+//
 // Add fragments if we find any matches
 //
 static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
@@ -2257,6 +2333,10 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
 
   int                          tries = 0;
   std::set< class Fragment * > tried;
+  std::vector< bpoint >        cands;
+
+  LevelGenCharIndex index;
+  bool              index_stale = true;
 
   while (tries++ < MAX_LEVEL_GEN_FRAGMENT_TRIES) {
     //
@@ -2279,16 +2359,12 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
     //
     // Find places to put the fragment
     //
-    std::vector< bpoint > cands;
-
-    for (int y = 0; y < lg->map_height - f->height; y++) {
-      for (int x = 0; x < lg->map_width - f->width; x++) {
-        bpoint const at(x, y);
-        if (fragment_match(lg, f, at)) {
-          cands.push_back(at);
-        }
-      }
+    if (index_stale) {
+      level_gen_char_index_build(lg, index);
+      index_stale = false;
     }
+
+    fragment_find_matches(lg, f, index, cands);
 
     if (cands.empty()) {
       continue;
@@ -2302,6 +2378,8 @@ static void level_gen_add_fragments(Gamep g, class LevelGen *lg)
       if (alt == nullptr) {
         continue;
       }
+
+      index_stale = true;
 
       if (lg->debug) [[unlikely]] {
         auto fragment_name
