@@ -1055,11 +1055,13 @@ log_info "Game version               : $MYVER"
 CC_VER=$( $CC --version | head -1 )
 log_info "Compiler version           :" $CC_VER
 
+###############################################################################
+# Build
+###############################################################################
 #
 # Useful for debugging
 #
 # cat $MAKEFILE
-
 log_info "Building..."
 cd ..
 
@@ -1073,6 +1075,9 @@ fi
 
 log_info "Compiled!"
 
+###############################################################################
+# Add debug symbols
+###############################################################################
 case "$MY_OS_NAME" in
   *Darwin*)
     if [[ $OPT_WEB_BUILD = "" ]]; then
@@ -1080,11 +1085,12 @@ case "$MY_OS_NAME" in
       dsymutil ./${TARGET} 
     fi
     ;;
+esac
 
-  *MING*|*MSYS*)
-    log_info "Run:"
-
-    cat >${TARGET}-create-release.sh <<%%
+###############################################################################
+# Create the release script
+###############################################################################
+cat >${TARGET}-create-release.sh <<%%
 #!/bin/sh
 ###############################################################################
 # Execute the following to build the release
@@ -1093,21 +1099,35 @@ case "$MY_OS_NAME" in
 # Clean up the old installs
 #
 echo \$0: remove old installers
-rm *installer.exe
+rm *installer${EXE}
 
 echo \$0: stripping the target
-ls -la ${TARGET}.exe
-strip ${TARGET}.exe
-ls -la ${TARGET}.exe
+ls -la ${TARGET}${EXE}
+strip ${TARGET}${EXE}
+ls -la ${TARGET}${EXE}
 
-#
+###############################################################################
 # Update the version
-#
+###############################################################################
 echo \$0: updating the version to $MYVER
-sed -i "s/<version>.*/<version>$MYVER<\/version>/g" build/windows/windows.xml
+sed -i "" "s/<version>.*/<version>$MYVER<\/version>/g" build/windows/windows.xml
+%%
+
+case "$MY_OS_NAME" in
+  *Darwin*)
+    ;;
+
+  *MING*|*MSYS*)
+cat >>${TARGET}-create-release.sh <<%%
 (cd build/windows/ ; ./windows.sh)
+%%
+    ;;
+esac
 
-
+###############################################################################
+# Complete the release script
+###############################################################################
+cat >>${TARGET}-create-release.sh <<%%
 #
 # All commits since last tag
 #
@@ -1123,21 +1143,22 @@ git push origin --tags
 
 echo \$0: all done
 %%
-     chmod +x ${TARGET}-create-release.sh
 
-     cat >${TARGET}.sh <<%%
+chmod +x ${TARGET}-create-release.sh
 
+###############################################################################
+# Create a .sh wrapper if needed
+###############################################################################
+cat >${TARGET}.sh <<%%
 #!/bin/sh
 ###############################################################################
 # Execute the following, or run ./${TARGET}.sh
 ###############################################################################
-./${TARGET}.exe \$*
+./${TARGET}${EXE} \$*
 %%
 
-     cat ${TARGET}.sh
-     chmod +x ${TARGET}.sh
-     ;;
-esac
+cat ${TARGET}.sh
+chmod +x ${TARGET}.sh
 
 log_info "Run:"
 if [[ $OPT_WEB_BUILD = "" ]]; then
