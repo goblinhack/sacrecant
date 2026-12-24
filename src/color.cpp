@@ -10,12 +10,12 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
-#include <strings.h>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <numbers>
 #include <string>
+#include <strings.h>
 #include <unordered_map>
 #include <utility>
 

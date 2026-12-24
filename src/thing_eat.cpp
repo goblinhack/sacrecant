@@ -48,6 +48,8 @@ static auto thing_eat_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp eat
 {
   TRACE();
 
+  auto *player = thing_player(g);
+
   if (! thing_is_edible(item)) {
     thing_err(g, v, l, eater, "unexpected non item thing, %s", __FUNCTION__);
     return false;
@@ -146,6 +148,26 @@ static auto thing_eat_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp eat
     if (thing_is_tick_on_eaten(item)) {
       (void) level_tick_begin_requested(g, v, l, "player ate an item");
     }
+  } else if (thing_is_monst(eater)) {
+    //
+    // Need to remove the item from the map
+    //
+    auto the_eater_thing = thing_name_long_The(g, v, l, eater);
+    auto the_item_thing  = thing_name_long_the(g, v, l, item);
+
+    auto new_event       = e;
+    new_event.event_type = THING_EVENT_EATEN;
+
+    //
+    // thing_item_killed will log this
+    //
+    if (compiler_unused) {
+      if (player && thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, eater))) {
+        topcon("%s ate %s.", the_eater_thing.c_str(), the_item_thing.c_str());
+      }
+    }
+
+    thing_dead(g, v, l, item, new_event);
   }
 
   return true;

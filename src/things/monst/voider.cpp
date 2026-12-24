@@ -118,8 +118,10 @@ static void tp_voider_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE();
 
   auto target = thing_monst_target(g, v, l, me);
-  if (level_is_player(g, v, l, target)) {
-    (void) thing_attack_at(g, v, l, me, target);
+  if (target.is_set) {
+    if (level_is_attackable_by_monst(g, v, l, target.target_at)) {
+      (void) thing_attack_at(g, v, l, me, target.target_at);
+    }
   }
 }
 

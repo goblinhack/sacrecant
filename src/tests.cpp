@@ -86,6 +86,7 @@
   if (!test_load_monst_door_locked()) { return false; }
   if (!test_load_monst_door_slam_attack()) { return false; }
   if (!test_load_monst_door_unlocked()) { return false; }
+  if (!test_load_monst_eat_food()) { return false; }
   if (!test_load_monst_fast()) { return false; }
   if (!test_load_monst_fish_jump()) { return false; }
   if (!test_load_monst_fish()) { return false; }

@@ -30,11 +30,11 @@
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
   std::string const expect2
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        "x........xx!...m..........x"
+        "x........xx!!..m..........x"
+        "x.......@mx!!!.g..........x"
+        "x........xx!!..mm.........x"
         "x........xx!..............x"
-        "x........xx!!.............x"
-        "x.......@mx!!!mg..........x"
-        "x........xx!!.............x"
-        "x........xx!...m....m.....x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
 
   LevelGenOverrides overrides;

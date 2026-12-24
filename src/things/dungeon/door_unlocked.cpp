@@ -125,9 +125,7 @@ static auto tp_door_unlocked_at_display_get_tile_info(Gamep g, Levelsp v, Levelp
 
   thing_sound_play(g, v, l, me, "door_open");
 
-  if (thing_is_player(opener)) {
-    (void) thing_noise_incr(g, v, l, me, THING_NOISE_DOOR_OPEN);
-  }
+  (void) thing_noise_incr(g, v, l, me, THING_NOISE_DOOR_OPEN);
 
   //
   // Door slam attack
@@ -135,28 +133,32 @@ static auto tp_door_unlocked_at_display_get_tile_info(Gamep g, Levelsp v, Levelp
   if (thing_is_player(opener)) {
     auto door_at = thing_at(g, v, l, me);
     if (level_is_attackable_by_player(g, v, l, door_at)) {
-      auto event_type = THING_EVENT_MELEE_DAMAGE;
-      auto damage     = thing_damage_calculate(g, v, l, me, event_type);
+      if (level_alive_is_monst(g, v, l, door_at)) {
+        auto event_type = THING_EVENT_MELEE_DAMAGE;
+        auto damage     = thing_damage_calculate(g, v, l, me, event_type);
 
-      ThingEvent e {
-          .reason     = "door slam", //
-          .event_type = event_type,  //
-          .damage     = damage,      //
-          .source     = opener,      //
-      };
+        ThingEvent e {
+            .reason     = "door slam", //
+            .event_type = event_type,  //
+            .damage     = damage,      //
+            .source     = opener,      //
+        };
 
-      if (thing_attack_at(g, v, l, me, door_at, &e)) {
-        topcon("You slam the door!");
-
-        //
-        // Door slam noise
-        //
-        if (thing_is_player(opener)) {
-          (void) thing_noise_incr(g, v, l, me, THING_NOISE_DOOR_SLAM);
+        if (thing_attack_at(g, v, l, me, door_at, &e)) {
+          //
+          // Door slam noise
+          //
+          topcon("You slam the door on the monster!");
+        } else {
+          topcon("You slam the door!");
         }
-        return true;
+      } else {
+        topcon("You slam the door!");
       }
     }
+
+    (void) thing_noise_incr(g, v, l, me, THING_NOISE_DOOR_SLAM);
+    return true;
   }
 
   if (thing_is_player(opener)) {

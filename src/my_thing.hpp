@@ -275,6 +275,22 @@ using ThingDmap = struct ThingDmap {
 };
 
 //
+// Used in monster targeting
+//
+using ThingScore = struct ThingScore {
+  //
+  // This is what the target *was*. It might have died in the interim.
+  //
+  ThingId id;
+  //
+  // This is where the target *was*. It might have moved in the interim.
+  //
+  bpoint  target_at;
+  float   score;
+  uint8_t is_set;
+};
+
+//
 // Per thing extended memory
 //
 using ThingExt = struct ThingExt {
@@ -366,7 +382,7 @@ using ThingExt = struct ThingExt {
   //
   // What we're chasing currently. Might be the player or some random tile.
   //
-  bpoint _monst_target;
+  ThingScore _monst_target;
   //
   // Unused for player.
   //
@@ -795,12 +811,12 @@ using Thing = struct Thing {
 };
 
 // begin sort marker1 {
-[[nodiscard]] [[nodiscard]] auto astar_solve(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint src, bpoint dst) -> std::vector< bpoint >;
-[[nodiscard]] auto               level_vision_blocker_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at) -> bool;
-[[nodiscard]] auto               monst_state_to_string(MonstState state) -> std::string;
-[[nodiscard]] auto               monst_state(Gamep g, Levelsp v, Levelp l, Thingp me) -> MonstState;
-[[nodiscard]] auto               player_check_if_target_needs_jump_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
-[[nodiscard]] auto               player_check_if_target_needs_move_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
+[[nodiscard]] auto astar_solve(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint src, bpoint dst) -> std::vector< bpoint >;
+[[nodiscard]] auto level_vision_blocker_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at) -> bool;
+[[nodiscard]] auto monst_state_to_string(MonstState state) -> std::string;
+[[nodiscard]] auto monst_state(Gamep g, Levelsp v, Levelp l, Thingp me) -> MonstState;
+[[nodiscard]] auto player_check_if_target_needs_jump_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
+[[nodiscard]] auto player_check_if_target_needs_move_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
 [[nodiscard]] auto player_fire(Gamep g, Levelsp v, Levelp l, int dx, int dy, Tpp fire_what = nullptr, bpoint target = bpoint(0, 0)) -> bool;
 [[nodiscard]] auto player_jump(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
 [[nodiscard]] auto player_mouse_down(Gamep, Levelsp, Levelp, int x, int y, uint32_t button) -> bool;
@@ -821,6 +837,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_and_tp_get_at_safe(Gamep g, Levelsp v, Levelp l, const bpoint &p, int slot, Tpp *out) -> Thingp;
 [[nodiscard]] auto thing_and_tp_get_at(Gamep g, Levelsp v, Levelp l, const bpoint &p, int slot, Tpp *out) -> Thingp;
 [[nodiscard]] auto thing_assess_landing_spot(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
+[[nodiscard]] auto thing_monst_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, const bool prefer_older_tiles) -> bool;
 [[nodiscard]] auto thing_at_no_owner(Gamep g, Levelsp v, Levelp l, Thingp me) -> bpoint;
 [[nodiscard]] auto thing_at(Gamep g, Levelsp v, Levelp l, Thingp me) -> bpoint;
 [[nodiscard]] auto thing_attack_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr) -> bool;
@@ -1453,7 +1470,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_mob_spawn_a_minion_at(Gamep g, Levelsp v, Levelp l, Thingp mob, Tpp tp_minion, const bpoint &at) -> Thingp;
 [[nodiscard]] auto thing_mob_spawn_a_minion(Gamep g, Levelsp v, Levelp l, Thingp mob, Tpp tp_minion) -> Thingp;
 [[nodiscard]] auto thing_monst_move_try(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
-[[nodiscard]] auto thing_monst_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> bpoint;
+[[nodiscard]] auto thing_monst_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> ThingScore;
 [[nodiscard]] auto thing_move_path_apply(Gamep g, Levelsp v, Levelp l, Thingp me, const std::vector< bpoint > &move_path) -> bool;
 [[nodiscard]] auto thing_move_path_confirmed(Gamep g, Levelsp v, Levelp l, Thingp me, const std::vector< bpoint > &move_path) -> bool;
 [[nodiscard]] auto thing_move_path_identical(Gamep g, Levelsp v, Levelp l, Thingp me, const std::vector< bpoint > &move_path) -> bool;
@@ -1620,8 +1637,10 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_worn_get(Gamep g, Levelsp v, Levelp l, Thingp owner, WornType /*w*/) -> Thingp;
 [[nodiscard]] auto to_death_reason_string(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e) -> std::string;
 [[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, ThingEvent &e) -> std::string;
+[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, ThingId me) -> std::string;
 [[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string;
 [[nodiscard]] auto to_string(Gamep g, Levelsp v, Thingp me) -> std::string;
+[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, const ThingScore &s) -> std::string;
 [[nodiscard]] auto tp_damage_types(Tpp tp) -> std::vector< ThingEventType >;
 [[nodiscard]] auto tp_vision_blocker(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp it) -> bool;
 [[nodiscard]] auto wid_get_thing_context(Gamep g, Levelsp v, Widp w, int which) -> Thingp;
@@ -1651,7 +1670,7 @@ using Thing = struct Thing {
     -> std::vector< bpoint >;
 
 [[nodiscard]] auto thing_attack_cands_get(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr)
-    -> std::vector< Thingp >;
+    -> std::vector< ThingScore >;
 
 // begin sort marker2 {
 auto level_vision_calculate_all(Gamep g, Levelsp v, Levelp l) -> void;
@@ -1754,7 +1773,8 @@ auto thing_melt(Gamep g, Levelsp v, Levelp l, Thingp t) -> void;
 auto thing_mob_dump_minions(Gamep g, Levelsp v, Levelp l, Thingp mob) -> void;
 auto thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_monst_target_clear(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
-auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &val) -> void;
+auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const ThingScore &score) -> void;
+auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at) -> void;
 auto thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_move_finish(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;

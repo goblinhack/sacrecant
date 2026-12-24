@@ -24,17 +24,17 @@
   std::string const start
       = "......."
         "......."
-        "......."
+        "..xxx.."
         "..@g..."
-        "......."
+        "..xxx.."
         "......."
         ".......";
   std::string const expect1
       = "......."
         "......."
-        "......."
+        "..xxx.."
         "...@g.."
-        "...m..."
+        "..xxx.."
         "......."
         ".......";
 
@@ -42,7 +42,7 @@
   // Create the level and start playing
   //
   LevelGenOverrides overrides;
-  overrides.o[ 'g' ].get_tp = [](char c, bpoint p) -> Tpp { return tp_find_mand("phantom_mob"); };
+  overrides.o[ 'g' ].get_tp = [](char c, bpoint p) -> Tpp { return tp_find_mand("haunt_mob"); };
   Levelp  l                 = nullptr;
   Levelsp v                 = game_test_init(g, &l, level_num, w, h, start.c_str(), overrides);
 

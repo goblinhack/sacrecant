@@ -350,11 +350,6 @@ static void thing_monst_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me,
     game_popup_text_add(g, at.x, at.y, msg, WHITE);
   }
 
-  if (! thing_vision_can_see_tile(g, v, l, player, at)) {
-    THING_DBG(g, v, l, player, "player cannot see monster infighting");
-    return;
-  }
-
   auto the_thing = string_capitalize_first(thing_name_long_the(g, v, l, me));
 
   std::string by_attacker;
@@ -364,6 +359,13 @@ static void thing_monst_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me,
       by_attacker = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, e.source);
     } else {
       by_attacker = thing_name_long_the(g, v, l, e.source);
+    }
+
+    if (thing_is_monst(e.source)) {
+      if (! thing_vision_can_see_tile(g, v, l, player, at)) {
+        THING_DBG(g, v, l, player, "player cannot see monster infighting");
+        return;
+      }
     }
 
     switch (e.event_type) {
@@ -403,7 +405,11 @@ static void thing_monst_killed_by_other(Gamep g, Levelsp v, Levelp l, Thingp me,
         topcon("%s is blasted to bits by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_EATEN : //
-        topcon("%s is eaten and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        if (thing_is_monst(me)) {
+          topcon("%s is eaten and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        } else {
+          topcon("%s is eaten by %s.", the_thing.c_str(), by_attacker.c_str());
+        }
         break;
       case THING_EVENT_CARRIED :          [[fallthrough]];
       case THING_EVENT_CARRIED_MERGED :   break;
@@ -534,24 +540,24 @@ static void thing_item_killed(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
         topcon("%s is crushed to death by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_ENGULF_DAMAGE : //
-        topcon("%s is engulfed and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        topcon("%s is engulfed by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_POISON_DAMAGE : //
-        topcon("%s is killed by poison.", the_thing.c_str());
+        topcon("%s is destroyed by poison.", the_thing.c_str());
         break;
       case THING_EVENT_THROWN_DAMAGE : [[fallthrough]];
       case THING_EVENT_SPELL_DAMAGE :  [[fallthrough]];
       case THING_EVENT_MELEE_DAMAGE : //
-        topcon("%s is killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        topcon("%s is destroyed by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_WATER_DAMAGE : //
-        topcon("%s is killed with water damage from %s.", the_thing.c_str(), by_attacker.c_str());
+        topcon("%s is destroyed with water damage from %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_GAS_DAMAGE : //
         topcon("%s is choked to death from %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_EXPLOSION_DAMAGE : //
-        topcon("%s is killed with blast damage from %s.", the_thing.c_str(), by_attacker.c_str());
+        topcon("%s is destroyed with blast damage from %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_FIRE_DAMAGE : //
         topcon("%s is incinerated by %s.", the_thing.c_str(), by_attacker.c_str());
@@ -560,7 +566,7 @@ static void thing_item_killed(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
         topcon("%s is blasted to bits by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_EATEN : //
-        topcon("%s is eaten and killed by %s.", the_thing.c_str(), by_attacker.c_str());
+        topcon("%s is eaten by %s.", the_thing.c_str(), by_attacker.c_str());
         break;
       case THING_EVENT_CARRIED :          [[fallthrough]];
       case THING_EVENT_USED :             [[fallthrough]];
@@ -591,24 +597,24 @@ static void thing_item_killed(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
         topcon("%s is crushed to death.", the_thing.c_str());
         break;
       case THING_EVENT_ENGULF_DAMAGE : //
-        topcon("%s is engulfed and killed.", the_thing.c_str());
+        topcon("%s is engulfed.", the_thing.c_str());
         break;
       case THING_EVENT_POISON_DAMAGE : //
-        topcon("%s is killed by poison.", the_thing.c_str());
+        topcon("%s is destroyed by poison.", the_thing.c_str());
         break;
       case THING_EVENT_THROWN_DAMAGE : [[fallthrough]];
       case THING_EVENT_SPELL_DAMAGE :  [[fallthrough]];
       case THING_EVENT_MELEE_DAMAGE : //
-        topcon("%s is hit and killed.", the_thing.c_str());
+        topcon("%s is hit and destroyed.", the_thing.c_str());
         break;
       case THING_EVENT_WATER_DAMAGE : //
-        topcon("%s is killed by water.", the_thing.c_str());
+        topcon("%s is destroyed by water.", the_thing.c_str());
         break;
       case THING_EVENT_GAS_DAMAGE : //
-        topcon("%s is gassed and killed.", the_thing.c_str());
+        topcon("%s is gassed and destroyed.", the_thing.c_str());
         break;
       case THING_EVENT_EXPLOSION_DAMAGE : //
-        topcon("%s is blasted and killed.", the_thing.c_str());
+        topcon("%s is blasted and destroyed.", the_thing.c_str());
         break;
       case THING_EVENT_FIRE_DAMAGE : //
         topcon("%s is incinerated.", the_thing.c_str());
@@ -617,7 +623,7 @@ static void thing_item_killed(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEven
         topcon("%s is blasted to bits.", the_thing.c_str());
         break;
       case THING_EVENT_EATEN : //
-        topcon("%s is eaten and killed.", the_thing.c_str());
+        topcon("%s is eaten.", the_thing.c_str());
         break;
       case THING_EVENT_CARRIED :          [[fallthrough]];
       case THING_EVENT_USED :             [[fallthrough]];

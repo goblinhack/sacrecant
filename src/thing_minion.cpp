@@ -158,35 +158,33 @@
   //
   // Keep trying to find a target
   //
-  bpoint target;
+  bpoint target_at;
   int    tries = 1;
 
   while (tries-- > 0) {
-    if (! thing_minion_get_mob_dmap_target_cand(g, v, l, me, mob_at, dmap, radius, target)) {
+    if (! thing_minion_get_mob_dmap_target_cand(g, v, l, me, mob_at, dmap, radius, target_at)) {
       continue;
     }
 
-    bool got_cand = {};
+    ThingScore cand = {};
 
-    for (auto *it : thing_attack_cands_get(g, v, l, me, target)) {
-      THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
-
-      got_cand = true;
+    for (auto a_cand : thing_attack_cands_get(g, v, l, me, target_at)) {
+      cand = a_cand;
       break;
     }
 
-    if (! got_cand) {
+    if (! cand.is_set) {
       continue;
     }
 
     THING_DBG(g, v, l, me, "astar thing_minion_choose_target_near_mob");
-    auto p = astar_solve(g, v, l, me, minion_at, target);
-    if (p.empty()) {
+    auto target_path = astar_solve(g, v, l, me, minion_at, target_at);
+    if (target_path.empty()) {
       continue;
     }
 
-    if (thing_move_path_apply(g, v, l, me, p)) {
-      thing_monst_target_set(g, v, l, me, target);
+    if (thing_move_path_apply(g, v, l, me, target_path)) {
+      thing_monst_target_set(g, v, l, me, cand);
       THING_DBG(g, v, l, me, "choose target: wander around mob");
       return true;
     }

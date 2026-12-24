@@ -30,11 +30,7 @@ static std::unordered_set< uint64_t > temperature_pair_interactions_this_tick;
 //
 // Reset the map of temperature interactions between pairs of objects
 //
-void level_temperature_reset()
-{
-  DBG("RESET");
-  temperature_pair_interactions_this_tick.clear();
-}
+void level_temperature_reset() { temperature_pair_interactions_this_tick.clear(); }
 
 //
 // Check we only check temperature interactions between pairs of objects once per tick

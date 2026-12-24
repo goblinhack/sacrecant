@@ -184,7 +184,7 @@
 //
 [[nodiscard]] static auto thing_follower_choose_attack_target_near_leader(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
-  THING_DBG(g, v, l, me, "choose leader target: best");
+  THING_DBG(g, v, l, me, "choose leader target:");
   TRACE_INDENT();
 
   auto *leader = thing_follower_leader_get(g, v, l, me);
@@ -197,9 +197,6 @@
     return false;
   }
 
-  THING_DBG(g, v, l, leader, "my leader");
-  TRACE_INDENT();
-
   auto at        = thing_at(g, v, l, me);
   auto leader_at = thing_at(g, v, l, leader);
 
@@ -208,9 +205,8 @@
     return false;
   }
 
-  bpoint best_target;
-  float  best_score = 0;
-  float  score      = 0;
+  THING_DBG(g, v, l, leader, "my leader, search radius %d", radius);
+  TRACE_INDENT();
 
   //
   // Could avoid memsetting this by using uninitialized memory but
@@ -218,99 +214,105 @@
   //
   bool tried[ MAP_WIDTH ][ MAP_HEIGHT ] = {{0}};
 
+  ThingScore best_target = {};
+  ThingScore target      = {};
+  auto       old_target  = thing_monst_target(g, v, l, me);
+
   for (auto y = leader_at.y - radius; y <= leader_at.y + radius; y++) {
     for (auto x = leader_at.x - radius; x <= leader_at.x + radius; x++) {
-      bpoint const target(x, y);
+      //
+      // Get a new target.
+      //
+      target             = {};
+      target.target_at.x = (int8_t) x;
+      target.target_at.y = (int8_t) y;
+      target.is_set      = true;
 
-      if (is_oob(target)) {
+      if (old_target.is_set) {
+        //
+        // Reuse and prefer the old target.
+        //
+        target = old_target;
+        target.score += 1000;
+        old_target.is_set = false;
+
+        if (old_target.id) {
+          auto old_thing = thing_find_optional(g, v, old_target.id);
+          if (old_thing && ! thing_is_dead(old_thing)) {
+            target.target_at = thing_at(g, v, l, old_thing);
+            target.score += 1000;
+          }
+        }
+      }
+
+      if (is_oob_or_border(target.target_at)) {
         continue;
       }
 
-      if (tried[ target.x ][ target.y ]) {
+      //
+      // Skip already tried tiles
+      //
+      if (tried[ target.target_at.x ][ target.target_at.y ]) {
         continue;
       }
-      tried[ target.x ][ target.y ] = true;
+      tried[ target.target_at.x ][ target.target_at.y ] = true;
 
-      if (target == leader_at) {
-        continue;
-      }
-
-      if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (x), (uint8_t) (y))) != 0U) {
-        score = 2;
-      } else if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (x), (uint8_t) (y))) != 0U) {
-        score = 1;
-      } else {
+      if (! thing_monst_assess_tile(g, v, l, me, target, false)) {
         continue;
       }
 
-      if (compiler_unused) {
-        THING_DBG(g, v, l, me, "choose leader target: consider %d,%d", x, y);
-      }
-
-      bool skip {};
-      switch (thing_assess_tile(g, v, l, target, me)) {
-        case THING_ENVIRON_HATES :    skip = true; break;
-        case THING_ENVIRON_DISLIKES : skip = true; break;
-        case THING_ENVIRON_NEUTRAL :  break;
-        case THING_ENVIRON_LIKES :    score *= 100; break;
-        case THING_ENVIRON_ENUM_MAX : break;
-      }
-
-      if (skip) {
-        THING_DBG(g, v, l, me, "choose leader target: skip");
-        continue;
-      }
-
-      bool   got_cand = {};
-      Thingp cand     = {};
-
-      for (auto *it : thing_attack_cands_get(g, v, l, me, target)) {
-        THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
-
-        got_cand = true;
-        cand     = it;
-        score += 200;
+      //
+      // Get the best attack cand at this tile
+      //
+      target.is_set = false;
+      for (auto cand : thing_attack_cands_get(g, v, l, me, target.target_at)) {
+        //
+        // Merge with the current score
+        //
+        cand.score += target.score;
+        target        = cand;
+        target.is_set = true;
         break;
       }
 
-      if (! got_cand) {
+      //
+      // No attack cand?
+      //
+      if (! target.is_set) {
         continue;
       }
 
-      auto p = thing_monst_ai_solve(g, v, l, me, at, target);
-      if (p.empty()) {
-        THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path)", to_string(g, v, l, cand).c_str(), target.x, target.y,
-                  (double) (best_score));
+      //
+      // Prefer tiles closer to the leader
+      //
+      target.score += ((int) MAP_WIDTH) - distance(leader_at, target.target_at);
+
+      //
+      // If we have a best target, avoid solving AI if it is worse
+      //
+      if (best_target.is_set && (target.score < best_target.score)) {
         continue;
       }
 
-      auto leader_distance = distance(leader_at, target);
-
-      score -= leader_distance;
-
-      THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) (leader dist %f) score %f (best %f)", to_string(g, v, l, cand).c_str(), target.x, target.y,
-                (double) (leader_distance), (double) (score), (double) (best_score));
-
-      if (score > best_score) {
-
-        if (! thing_move_path_apply(g, v, l, me, p)) {
-          THING_DBG(g, v, l, me, "cand attack: %s (%d,%d) score %f (no path to apply)", to_string(g, v, l, cand).c_str(), target.x, target.y,
-                    (double) (best_score));
-          continue;
-        }
-
-        best_score  = score;
-        best_target = target;
-        thing_monst_target_set(g, v, l, me, target);
-        THING_DBG(g, v, l, me, "best cand attack: %s (%d,%d) score %f", to_string(g, v, l, cand).c_str(), target.x, target.y,
-                  (double) (best_score));
+      //
+      // But can we reach this tile?
+      //
+      auto path_to_reach = thing_monst_ai_solve(g, v, l, me, at, target.target_at);
+      if (path_to_reach.empty()) {
+        continue;
       }
+
+      if (! thing_move_path_apply(g, v, l, me, path_to_reach)) {
+        continue;
+      }
+
+      best_target = target;
+      thing_monst_target_set(g, v, l, me, target);
     }
   }
 
-  if (best_score > 0) {
-    thing_monst_target_set(g, v, l, me, best_target);
-    THING_DBG(g, v, l, me, "chose leader target: best (%d,%d) score %f", best_target.x, best_target.y, (double) (best_score));
+  if (best_target.is_set) {
+    THING_DBG(g, v, l, me, "choose leader target, best: %s", to_string(g, v, l, best_target).c_str());
     return true;
   }
 
@@ -352,19 +354,23 @@
   //
   // Keep trying to find a target
   //
-  bpoint target;
+  bpoint target_at;
   int    tries = THING_MONST_AI_TRIES;
 
   while (tries-- > 0) {
-    if (! thing_follower_get_leader_dmap_target_cand(g, v, l, me, leader_at, dmap, radius, target)) {
+    if (! thing_follower_get_leader_dmap_target_cand(g, v, l, me, leader_at, dmap, radius, target_at)) {
       continue;
     }
 
-    THING_DBG(g, v, l, me, "astar thing_follower_choose_target_near_leader");
-    auto p = astar_solve(g, v, l, me, follower_at, target);
+    THING_DBG(g, v, l, me, "astar thing_follower_choose_wander_target_near_leader");
+    auto p = astar_solve(g, v, l, me, follower_at, target_at);
     if (p.empty()) {
       continue;
     }
+
+    ThingScore target {};
+    target.target_at = target_at;
+    target.is_set    = true;
 
     if (thing_move_path_apply(g, v, l, me, p)) {
       thing_monst_target_set(g, v, l, me, target);

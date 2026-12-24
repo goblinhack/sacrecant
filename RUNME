@@ -97,9 +97,9 @@ Build options:
 Usage: $0 [options]
 
 Compiler options:
-  [--rel]    Release build (DEFAULT)             (-O3, -g) (24 secs on M1 mac)
-  [--fsst]   Fastest build                       (-O0)     (40 secs on M1 mac)
-  [--dev]    Enable additional in game debugging (-Og)     (40 secs on M1 mac)
+  [--rel]    Release build (DEFAULT)             (-O3, -g)
+  [--fast]   Fastest build                       (-O0)
+  [--debug]  Enable additional in game debugging (-g3)
   [--sanity] Enable additional stack checking
 
 Target platform options:

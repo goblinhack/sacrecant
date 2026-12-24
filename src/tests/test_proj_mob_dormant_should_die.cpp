@@ -16,26 +16,18 @@
 
   LevelArrIdx const level_num = 0;
   auto              w         = 27;
-  auto              h         = 7;
+  auto              h         = 3;
 
   //
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxX"
-        "x.........................X"
-        "x.........................X"
         "x@.......................GX"
-        "x.........................X"
-        "x.........................X"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxX";
   std::string const expect1
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxX"
-        "x.........................X"
-        "x.........................X"
-        "x@..m.....................X"
-        "x.........................X"
-        "x.........................X"
+        "x@........................X"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxX";
 
   LevelGenOverrides overrides;

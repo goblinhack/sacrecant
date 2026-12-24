@@ -305,14 +305,14 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 //
 // Can we attack this tile potentially?
 //
-[[nodiscard]] auto thing_attack_proximity_check(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e) -> bool
+[[nodiscard]] auto thing_attack_proximity_check(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at, ThingEvent *e) -> bool
 {
-  THING_DBG(g, v, l, me, "attack proximity check at @%d,%d", target.x, target.y);
+  THING_DBG(g, v, l, me, "attack proximity check at @%d,%d", target_at.x, target_at.y);
   TRACE_INDENT();
 
   auto attacker_at = thing_at(g, v, l, me);
 
-  if (attacker_at == target) {
+  if (attacker_at == target_at) {
     //
     // Needed for engulfing and door slam attacks
     //
@@ -326,7 +326,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
       // Melee attack?
       //
       if ((e != nullptr) && (e->event_type == THING_EVENT_MELEE_DAMAGE)) {
-        if (adjacent(attacker_at, target)) {
+        if (adjacent(attacker_at, target_at)) {
           THING_DBG(g, v, l, me, "player melee attack");
         } else {
           THING_DBG(g, v, l, me, "player is not adjacent and cannot melee attack");
@@ -339,7 +339,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         if (thing_worn_get(g, v, l, me, WORN_TYPE_WEAPON) != nullptr) {
           THING_DBG(g, v, l, me, "player can fire weapons");
         } else {
-          if (adjacent(attacker_at, target)) {
+          if (adjacent(attacker_at, target_at)) {
             THING_DBG(g, v, l, me, "player melee as adjacent and cannot fire weapons");
           } else {
             THING_DBG(g, v, l, me, "player is not adjacent and cannot fire weapons");
@@ -353,7 +353,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
       //
       THING_DBG(g, v, l, me, "not adjacent, but can fire weapons");
     }
-  } else if (! adjacent(attacker_at, target)) {
+  } else if (! adjacent(attacker_at, target_at)) {
     //
     // Melee only monsters needs to be adjacent.
     //
@@ -372,9 +372,10 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 //
 // Get a vector of all the things we can attack here
 //
-[[nodiscard]] auto thing_attack_cands_get(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e) -> std::vector< Thingp >
+[[nodiscard]] auto thing_attack_cands_get(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at, ThingEvent *e)
+    -> std::vector< ThingScore >
 {
-  std::vector< Thingp > cands;
+  std::vector< ThingScore > cands;
 
   auto *attacker = me;
 
@@ -382,15 +383,20 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     attacker = e->source;
   }
 
-  THING_DBG(g, v, l, attacker, "attack cands get at @%d,%d", target.x, target.y);
-  TRACE_INDENT();
+  auto  my_health     = thing_health(g, v, l, attacker);
+  auto  my_health_max = thing_health_max(g, v, l, attacker);
+  auto *leader        = thing_follower_top_leader_get(g, v, l, attacker);
 
-  auto *leader = thing_follower_top_leader_get(g, v, l, attacker);
-
-  FOR_ALL_THINGS_AT_UNSAFE(g, v, l, o, target)
+  FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, target_at)
   {
-    if (o == attacker) {
-      THING_DBG(g, v, l, o, "ignore self");
+    ThingScore cand = {};
+
+    cand.target_at = target_at;
+    cand.id        = it->id;
+    cand.is_set    = true;
+
+    if (it == attacker) {
+      THING_DBG(g, v, l, attacker, "cand-ignore self: %s", to_string(g, v, l, cand).c_str());
       continue;
     }
 
@@ -401,20 +407,19 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
       //
       // Don't melee attack dead things
       //
-      if (thing_is_dead(o)) {
-        THING_DBG(g, v, l, o, "ignore dead cand");
+      if (thing_is_dead(it)) {
+        THING_DBG(g, v, l, attacker, "cand-ignore dead: %s", to_string(g, v, l, cand).c_str());
         continue;
       }
     } else {
       //
       // But allow beam weapons to hit corpses.
       //
-      if (thing_is_dead(o)) {
-        if (! thing_is_blasted_when_dead(o)) {
-          THING_DBG(g, v, l, o, "ignore dead cand");
+      if (thing_is_dead(it)) {
+        if (! thing_is_blasted_when_dead(it)) {
+          THING_DBG(g, v, l, attacker, "cand-ignore when dead: %s", to_string(g, v, l, cand).c_str());
           continue;
         }
-        THING_DBG(g, v, l, o, "hit dead cand");
       }
     }
 
@@ -422,31 +427,31 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     // Monster attacking a follower?
     //
     if (thing_is_follower(g, v, l, attacker)) {
-      if (leader == o) {
+      if (leader == it) {
         //
-        // I am a follower and o is my leader, do not attack it
+        // I am a follower and it is my leader, do not attack it
         //
-        THING_DBG(g, v, l, o, "ignore, my leader");
+        THING_DBG(g, v, l, attacker, "cand-ignore leader: %s", to_string(g, v, l, cand).c_str());
         continue;
       }
 
       //
       // If the same leader as me, do not attack fellow followers
       //
-      auto *o_leader = thing_follower_top_leader_get(g, v, l, o);
+      auto *o_leader = thing_follower_top_leader_get(g, v, l, it);
       if ((leader != nullptr) && (leader == o_leader)) {
         //
-        // I am a follower and o has the same leader, do not attack it
+        // I am a follower and it has the same leader, do not attack it
         //
-        THING_DBG(g, v, l, o, "ignore, same leader");
+        THING_DBG(g, v, l, attacker, "cand-ignore shared leader: %s", to_string(g, v, l, cand).c_str());
         continue;
       }
 
       if (attacker == o_leader) {
         //
-        // I am a follower and o is also following me, do not attack it
+        // I am a follower and it is also following me, do not attack it
         //
-        THING_DBG(g, v, l, o, "follower is following me");
+        THING_DBG(g, v, l, attacker, "cand-ignore my follower: %s", to_string(g, v, l, cand).c_str());
         continue;
       }
 
@@ -454,21 +459,23 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         //
         // I am a follower and my leader is the player. If the player would attack this thing, I can attack it.
         //
-        if (thing_is_attackable_by_player(o)) {
-          cands.push_back(o);
+        if (thing_is_attackable_by_player(it)) {
+          cand.score += 100;
+          THING_DBG(g, v, l, attacker, "cand-add, player leader can attack: %s", to_string(g, v, l, cand).c_str());
+          cands.push_back(cand);
           continue;
         }
-        THING_DBG(g, v, l, o, "ignore, not attackable by player");
 
       } else {
         //
         // I am a follower and my leader is a monster. If my leader would attack this thing, I can attack it.
         //
-        if (thing_is_attackable_by_monst(g, v, l, me, o)) {
-          cands.push_back(o);
+        if (thing_is_attackable_by_monst(g, v, l, attacker, it)) {
+          cand.score += 100;
+          THING_DBG(g, v, l, attacker, "cand-add, monst leader can attack: %s", to_string(g, v, l, cand).c_str());
+          cands.push_back(cand);
           continue;
         }
-        THING_DBG(g, v, l, o, "ignore, not attackable by monst");
       }
     }
 
@@ -476,20 +483,20 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
       //
       // If the same leader as me, do not attack fellow followers
       //
-      auto *o_leader = thing_follower_top_leader_get(g, v, l, o);
+      auto *o_leader = thing_follower_top_leader_get(g, v, l, it);
       if ((leader != nullptr) && (leader == o_leader)) {
         //
-        // I am a leader and o has the same leader, do not attack it
+        // I am a leader and it has the same leader, do not attack it
         //
-        THING_DBG(g, v, l, o, "ignore, same leader");
+        THING_DBG(g, v, l, attacker, "cand-ignore same leader: %s", to_string(g, v, l, cand).c_str());
         continue;
       }
 
       if (attacker == o_leader) {
         //
-        // I am a leader and o is following me, do not attack it
+        // I am a leader and it is following me, do not attack it
         //
-        THING_DBG(g, v, l, o, "ignore, my follower");
+        THING_DBG(g, v, l, attacker, "cand-ignore my follower: %s", to_string(g, v, l, cand).c_str());
         continue;
       }
 
@@ -497,62 +504,92 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         //
         // I am a leader and my own leader is the player. If the player would attack this thing, I can attack it.
         //
-        if (thing_is_attackable_by_player(o)) {
-          cands.push_back(o);
+        if (thing_is_attackable_by_player(it)) {
+          cand.score += 100;
+          THING_DBG(g, v, l, attacker, "cand-add, top player leader can attack: %s", to_string(g, v, l, cand).c_str());
+          cands.push_back(cand);
           continue;
         }
-        THING_DBG(g, v, l, o, "ignore, not attackable by player");
-
       } else {
         //
         // I am a leader and my own leader is a monster. If my leader would attack this thing, I can attack it.
         //
-        if (thing_is_attackable_by_monst(g, v, l, me, o)) {
-          cands.push_back(o);
+        if (thing_is_attackable_by_monst(g, v, l, attacker, it)) {
+          cand.score += 100;
+          THING_DBG(g, v, l, attacker, "cand-add, top monst leader can attack: %s", to_string(g, v, l, cand).c_str());
+          cands.push_back(cand);
           continue;
         }
-        THING_DBG(g, v, l, o, "ignore, not attackable by monst");
       }
     }
 
     if (thing_is_monst(attacker)) {
-      if (thing_is_attackable_by_monst(g, v, l, me, o)) {
-        cands.push_back(o);
-        continue;
-      }
+      auto it_health = thing_health(g, v, l, it);
 
-      if (thing_is_meat_eater(attacker) && thing_is_meat(o)) {
+      //
+      // Can we eats it?
+      //
+      if (thing_is_meat_eater(attacker) && thing_is_meat(it)) {
         //
         // Don't have monsters eating each other of the same species
         //
-        if (level_is_same_obj_type_at(g, v, l, target, thing_tp(attacker))) {
+        if (level_is_same_obj_type_at(g, v, l, target_at, thing_tp(attacker))) {
           //
           // Unless a cannibal
           //
           if (thing_is_cannibal(attacker)) {
-            if ((thing_health(g, v, l, o) <= thing_health(g, v, l, attacker) / 2)) {
-              THING_DBG(g, v, l, o, "can attack same species");
-            } else {
-              if (d100() < 20) {
-                THING_DBG(g, v, l, o, "can attack same species, take a chance");
-              } else {
-                THING_DBG(g, v, l, o, "can attack same species but is too strong");
-                continue;
-              }
+            if (it_health <= my_health / 2) {
+              cand.score += (float) it_health;
+              THING_DBG(g, v, l, attacker, "cand-add, cannibal: %s", to_string(g, v, l, cand).c_str());
+              cands.push_back(cand);
+              continue;
             }
-          } else {
-            THING_DBG(g, v, l, o, "don't attack same species");
+
+            if (d100() < 20) {
+              cand.score += (float) (it_health / 2);
+              THING_DBG(g, v, l, attacker, "cand-add, opportunistic cannibal: %s", to_string(g, v, l, cand).c_str());
+              cands.push_back(cand);
+              continue;
+            }
+
+            THING_DBG(g, v, l, attacker, "cand-ignore, cannibal, but too strong : %s", to_string(g, v, l, cand).c_str());
             continue;
           }
         }
 
-        THING_DBG(g, v, l, o, "add flesh candidate");
-        cands.push_back(o);
+        if (thing_is_monst(it) || thing_is_player(it)) {
+          //
+          // Prefer weaker candidates.
+          //
+          cand.score -= (float) it_health;
+          cands.push_back(cand);
+          THING_DBG(g, v, l, attacker, "cand-add meat monst: %s", to_string(g, v, l, cand).c_str());
+          continue;
+        }
+
+        //
+        // Eat when hungry.
+        //
+        if (my_health < my_health_max) {
+          cand.score += (float) it_health;
+          cands.push_back(cand);
+          THING_DBG(g, v, l, attacker, "cand-add food: %s", to_string(g, v, l, cand).c_str());
+          continue;
+        }
+
+        THING_DBG(g, v, l, attacker, "cand-ignore food: %s", to_string(g, v, l, cand).c_str());
+        continue;
+      }
+
+      if (thing_is_attackable_by_monst(g, v, l, attacker, it)) {
+        cands.push_back(cand);
+        THING_DBG(g, v, l, attacker, "cand-add default attackable: %s", to_string(g, v, l, cand).c_str());
         continue;
       }
     } else if (thing_is_player(attacker)) {
-      if (thing_is_attackable_by_player(o)) {
-        cands.push_back(o);
+      if (thing_is_attackable_by_player(it)) {
+        THING_DBG(g, v, l, attacker, "cand-add player-attack: %s", to_string(g, v, l, cand).c_str());
+        cands.push_back(cand);
       }
     }
   }
@@ -562,12 +599,27 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   }
 
   //
-  // Sort by priority
+  // Sort by priority and then score
   //
-  std::ranges::sort(cands, [](Thingp a, Thingp b) -> bool { return thing_priority(a) < thing_priority(b); });
+  std::ranges::sort(cands, [ = ](const ThingScore &a, const ThingScore &b) -> bool {
+    //
+    // Ensure things like monsters always win over for lesser targets, for example doors
+    //
+    auto ta = thing_find_optional(g, v, a.id);
+    if (ta) {
+      auto tb = thing_find_optional(g, v, b.id);
+      if (tb) {
+        if (thing_priority(ta) < thing_priority(tb)) {
+          return true;
+        }
+      }
+    }
 
-  for (auto *cand : cands) {
-    THING_DBG(g, v, l, cand, "prio %u", thing_priority(cand));
+    return a.score < b.score;
+  });
+
+  for (auto cand : cands) {
+    THING_DBG(g, v, l, attacker, "cand-sorted: %s", to_string(g, v, l, cand).c_str());
   }
 
   return cands;
@@ -576,28 +628,33 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 //
 // We're trying to attack at this tile. What do we hit first?
 //
-[[nodiscard]] auto thing_attack_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e) -> bool
+[[nodiscard]] auto thing_attack_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at, ThingEvent *e) -> bool
 {
-  THING_DBG(g, v, l, me, "attack at @%d,%d", target.x, target.y);
+  THING_DBG(g, v, l, me, "attack at @%d,%d", target_at.x, target_at.y);
   TRACE_INDENT();
 
-  if (! thing_attack_proximity_check(g, v, l, me, target, e)) {
+  if (! thing_attack_proximity_check(g, v, l, me, target_at, e)) {
     THING_DBG(g, v, l, me, "no, proximity check failed");
     return false;
   }
 
   TRACE_INDENT();
 
-  auto cands = thing_attack_cands_get(g, v, l, me, target, e);
+  auto cands = thing_attack_cands_get(g, v, l, me, target_at, e);
   if (cands.empty()) {
     return false;
   }
 
-  for (auto *cand : cands) {
-    THING_DBG(g, v, l, me, "attack cand");
+  for (auto cand : cands) {
+    auto victim = thing_find_optional(g, v, cand.id);
+    if (! victim) {
+      continue;
+    }
+
+    THING_DBG(g, v, l, me, "attack cand: %s", to_string(g, v, l, victim).c_str());
     TRACE_INDENT();
 
-    if (thing_attack_thing(g, v, l, me, cand, e)) {
+    if (thing_attack_thing(g, v, l, me, victim, e)) {
       THING_DBG(g, v, l, me, "monst: attack success");
       return true;
     }

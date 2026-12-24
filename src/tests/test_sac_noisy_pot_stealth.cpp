@@ -32,23 +32,13 @@
         "XXXXXXX";
   std::string const expect1
       = "XXXXXXX"
-        "X@```mX"
+        "X.``@`X"
         "X`````X"
         "X`````X"
         "X.....X"
         "X.....X"
         "X.....X"
-        "X.....X"
-        "XXXXXXX";
-  std::string const expect2
-      = "XXXXXXX"
-        "X@````X"
-        "Xm````X"
-        "X`````X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
-        "X.....X"
+        "X....mX"
         "XXXXXXX";
 
   //
@@ -132,19 +122,6 @@
   }
 
   //
-  // Check the level contents
-  //
-  level_dump(g, v, l, w, h);
-  TEST_PROGRESS(t);
-  {
-    TRACE();
-    if (! (result = level_match_contents(g, v, l, t, w, h, expect2.c_str()))) {
-      TEST_FAILED(t, "unexpected contents");
-      goto exit;
-    }
-  }
-
-  //
   // Move right
   //
   {
@@ -184,6 +161,41 @@
 
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
+      goto exit;
+    }
+  }
+
+  //
+  // Move right again to make more noise
+  //
+  {
+    level_dump(g, v, l, w, h);
+    TEST_PROGRESS(t);
+    TEST_LOG(t, "move right");
+    TRACE();
+    up = down = left = right = false;
+    right                    = true;
+
+    if (! (result = player_move_request(g, up, down, left, right, false /* fire */))) {
+      TEST_FAILED(t, "move fail");
+      goto exit;
+    }
+
+    if (! game_wait_for_tick_to_finish(g, v, l)) {
+      TEST_FAILED(t, "wait loop failed");
+      goto exit;
+    }
+  }
+
+  //
+  // Check the level contents
+  //
+  level_dump(g, v, l, w, h);
+  TEST_PROGRESS(t);
+  {
+    TRACE();
+    if (! (result = level_match_contents(g, v, l, t, w, h, expect1.c_str()))) {
+      TEST_FAILED(t, "unexpected contents");
       goto exit;
     }
   }

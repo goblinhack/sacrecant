@@ -29,7 +29,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <strings.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -39,6 +38,7 @@
 #include <iostream>
 #include <locale>
 #include <print>
+#include <strings.h>
 
 //
 // Used to stop the compiler removing unused code I want to keep
@@ -811,22 +811,6 @@ static void parse_args(int argc, char *argv[])
     SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
     GL_ERROR_CHECK();
   }
-
-#if 0
-  PCG_SRAND(1);
-  fprintf(stderr, "ZZZ NEIL %s %s %d PCG_RANDOM_RANGE_ORIG           %d \n", __FILE__, __FUNCTION__, __LINE__, PCG_RANDOM_RANGE_ORIG(0, 10));
-
-  PCG_SRAND(1);
-  fprintf(stderr, "ZZZ NEIL %s %s %d PCG_RANDOM_RANGE                %d \n", __FILE__, __FUNCTION__, __LINE__, PCG_RANDOM_RANGE(0, 10));
-
-  PCG_SRAND(1);
-  fprintf(stderr, "ZZZ NEIL %s %s %d PCG_RANDOM_RANGE_INCLUSIVE_ORIG %d \n", __FILE__, __FUNCTION__, __LINE__,
-          PCG_RANDOM_RANGE_INCLUSIVE_ORIG(0, 10));
-
-  PCG_SRAND(1);
-  fprintf(stderr, "ZZZ NEIL %s %s %d PCG_RANDOM_RANGE_INCLUSIVE      %d \n", __FILE__, __FUNCTION__, __LINE__,
-          PCG_RANDOM_RANGE_INCLUSIVE(0, 10));
-#endif
 
   g_opt_no_slow_log_flush = false;
 

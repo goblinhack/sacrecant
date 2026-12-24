@@ -753,8 +753,8 @@ elif [[ $OPT_FAST_BUILD != "" ]]; then
     COMPILER_DEBUG="-fno-standalone-debug -gline-tables-only"
     echo "COMPILER_FLAGS=$WERROR $CFLAGS -O0 $COMPILER_DEBUG " > $MAKEFILE
 else
-    COMPILER_DEBUG="-g"
-    echo "COMPILER_FLAGS=$WERROR $CFLAGS -Og $COMPILER_DEBUG " > $MAKEFILE
+    COMPILER_DEBUG="-g3"
+    echo "COMPILER_FLAGS=$WERROR $CFLAGS $COMPILER_DEBUG " > $MAKEFILE
 fi
 
 if [[ $OPT_SANITY_BUILD != "" ]]; then
@@ -1069,7 +1069,8 @@ log_info "Compiled!"
 case "$MY_OS_NAME" in
   *Darwin*)
     if [[ $OPT_WEB_BUILD = "" ]]; then
-      dsymutil ${TARGET} 
+      echo dsymutil ${TARGET} 
+      dsymutil ./${TARGET} 
     fi
     ;;
 

@@ -1145,7 +1145,7 @@ static auto level_populate_fixup_biome_underhell(class LevelPopulate &lp, Tpp tp
   //
   // Fill empty spaces with chasms
   //
-  if (! g_opt_tests) {
+  if (! g_opt_tests && ! g_level_opt.is_set) {
     for (auto y = 0; y < MAP_HEIGHT; y++) {
       for (auto x = 0; x < MAP_WIDTH; x++) {
         bpoint const p(x, y);

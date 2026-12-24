@@ -84,6 +84,7 @@ auto test_load_monst_crosses_water() -> bool;
 auto test_load_monst_door_locked() -> bool;
 auto test_load_monst_door_slam_attack() -> bool;
 auto test_load_monst_door_unlocked() -> bool;
+auto test_load_monst_eat_food() -> bool;
 auto test_load_monst_fast() -> bool;
 auto test_load_monst_fish_jump() -> bool;
 auto test_load_monst_fish() -> bool;

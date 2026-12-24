@@ -40,7 +40,7 @@
   std::string out
       = /* keep ( */ (std::format("{:08X}"
                                   /* level num                     */ " l{}"
-                                  /* tick                          */ " me{:3}"
+                                  /* tick                          */ " t{:<3}"
                                   /* thing_health                  */ " h{:<3}"
                                   /* at                            */ " @{:2},{:2}"
                                   /* name                          */ "{}"
@@ -88,6 +88,22 @@
   return out;
 }
 
+[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, ThingId me) -> std::string
+{
+  TRACE();
+
+  if (! me) {
+    return "";
+  }
+
+  auto it = thing_find_optional(g, v, me);
+  if (! it) {
+    return "";
+  }
+
+  return to_string(g, v, l, it);
+}
+
 //
 // This is mainly for error conditions
 //
@@ -107,7 +123,7 @@
   std::string out
       = /* keep ( */ (std::format("{:08X}"
                                   /* level num                     */ " l{}"
-                                  /* tick                          */ " me{:3}"
+                                  /* tick                          */ " t{:<3}"
                                   /* thing_health                  */ " h{:<3}"
                                   /* at                            */ " @{:2},{:2}"
                                   /* on map                        */ " {}"
@@ -291,4 +307,24 @@
   }
 
   return s;
+}
+
+[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, const ThingScore &s) -> std::string
+{
+  TRACE();
+
+  if (! s.is_set) {
+    return "";
+  }
+
+  if (! s.id) {
+    return std::format("target(@{:2},{:2} score {})", s.target_at.x, s.target_at.y, s.score);
+  }
+
+  auto it_s = to_string(g, v, l, s.id);
+  if (it_s.empty()) {
+    return std::format("target(@{:2},{:2} score {})", s.target_at.x, s.target_at.y, s.score);
+  }
+
+  return std::format("target({} was at @{:2},{:2} score {})", it_s.c_str(), s.target_at.x, s.target_at.y, s.score);
 }

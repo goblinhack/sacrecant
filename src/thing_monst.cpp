@@ -187,7 +187,7 @@
 //
 // Already over the player? Used for engulfers.
 //
-static auto thing_monst_over_target_player(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
+static auto thing_monst_is_over_target_player(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
   TRACE();
 
@@ -399,7 +399,6 @@ static auto thing_monst_choose_target_player(Gamep g, Levelsp v, Levelp l, Thing
   //
   // We can technically see the player. However, they might be hidden.
   //
-  THING_DBG(g, v, l, me, "choose target: can see player");
 
   //
   // Invisible
@@ -439,11 +438,69 @@ static auto thing_monst_choose_target_player(Gamep g, Levelsp v, Levelp l, Thing
 }
 
 //
+// Do some common assessment of this tile. Return false to ignore the tile.
+//
+auto thing_monst_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, bool prefer_older_tiles) -> bool
+{
+  TRACE();
+
+  if (is_oob_or_border(target.target_at)) {
+    return false;
+  }
+
+  //
+  // For tests, don't count empty spaces as an attempt
+  //
+  if (level_is_empty_bool(g, v, l, target.target_at)) {
+    return false;
+  }
+
+  auto *ext = thing_ext_struct(g, v, me);
+  if (ext == nullptr) [[unlikely]] {
+    return false;
+  }
+
+  if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) != 0U) {
+    //
+    // Prefer tiles we can see with a higher score
+    //
+    target.score = 2;
+  } else if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) != 0U) {
+    //
+    // Prefer tiles we have seen with a slightly lower higher score
+    //
+    if (prefer_older_tiles) {
+      target.score = 3;
+    } else {
+      target.score = 1;
+    }
+  } else {
+    //
+    // Ignore unseen tiles
+    //
+    return false;
+  }
+
+  //
+  // Assess this tile
+  //
+  switch (thing_assess_tile(g, v, l, target.target_at, me)) {
+    case THING_ENVIRON_HATES :    return false;
+    case THING_ENVIRON_DISLIKES : return false;
+    case THING_ENVIRON_NEUTRAL :  break;
+    case THING_ENVIRON_LIKES :    target.score *= 1000; break;
+    case THING_ENVIRON_ENUM_MAX : break;
+  }
+
+  return true;
+}
+
+//
 // If not the player, is there something we like
 //
 static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
-  THING_DBG(g, v, l, me, "choose target: best");
+  THING_DBG(g, v, l, me, "choose best target:");
   TRACE_INDENT();
 
   auto at = thing_at(g, v, l, me);
@@ -456,10 +513,6 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
   if (! thing_is_able_to_choose_targets(me)) {
     return false;
   }
-
-  bpoint best_target;
-  float  best_highest_score = 0;
-  float  score              = 0;
 
   auto *mob = thing_minion_mob_get(g, v, l, me);
 
@@ -479,9 +532,11 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     return false;
   }
 
-  auto diameter  = radius * 2;
-  auto tries     = 0;
-  auto max_tries = THING_MONST_AI_TRIES;
+  auto diameter = radius * 2;
+
+  auto tile_was_assessed = 0;
+  auto loop_count        = 0;
+  auto max_tries         = THING_MONST_AI_TRIES;
 
   //
   // Could avoid memsetting this by using uninitialized memory but
@@ -489,101 +544,118 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
   //
   bool tried[ MAP_WIDTH ][ MAP_HEIGHT ] = {{0}};
 
+  ThingScore best_target = {};
+  ThingScore target      = {};
+  auto       old_target  = thing_monst_target(g, v, l, me);
+
   //
   // Keep trying to find a target
   //
-  while (tries++ < max_tries) {
-    bpoint target;
+  while ((tile_was_assessed < max_tries) && (loop_count++ < max_tries * 10)) {
+    //
+    // Get a new target.
+    //
+    target             = {};
+    target.target_at.x = (int8_t) ((int) at.x - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.target_at.y = (int8_t) ((int) at.y - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.is_set      = true;
+
+    if (old_target.is_set) {
+      //
+      // Reuse and prefer the old target.
+      //
+      target = old_target;
+      target.score += 1000;
+      old_target.is_set = false;
+
+      if (old_target.id) {
+        auto old_thing = thing_find_optional(g, v, old_target.id);
+        if (old_thing && ! thing_is_dead(old_thing)) {
+          target.target_at = thing_at(g, v, l, old_thing);
+          target.score += 1000;
+        }
+      }
+    }
+
+    if (is_oob_or_border(target.target_at)) {
+      continue;
+    }
 
     //
-    // Get a valid tile.
+    // Skip already tried tiles
     //
-    target.x = (int8_t) ((int) (at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
-    target.y = (int8_t) ((int) (at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
+    if (tried[ target.target_at.x ][ target.target_at.y ]) {
+      continue;
+    }
+    tried[ target.target_at.x ][ target.target_at.y ] = true;
 
-    if (is_oob_or_border(target)) {
+    if (! thing_monst_assess_tile(g, v, l, me, target, false)) {
       continue;
     }
 
-    if (tried[ target.x ][ target.y ]) {
-      continue;
-    }
-    tried[ target.x ][ target.y ] = true;
+    tile_was_assessed++;
+
+    THING_DBG(g, v, l, me, "tile score: %s", to_string(g, v, l, target).c_str());
+    TRACE_INDENT();
 
     //
-    // For tests, don't count empty spaces as an attempt
+    // Get the best attack cand at this tile
     //
-    if (level_is_empty_bool(g, v, l, target)) {
-      tries--;
-      continue;
-    }
-
-    if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (target.x), (uint8_t) (target.y))) != 0U) {
-      score = 2;
-    } else if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (target.x), (uint8_t) (target.y))) != 0U) {
-      score = 1;
-    } else {
-      continue;
-    }
-
-    bool skip {};
-    switch (thing_assess_tile(g, v, l, target, me)) {
-      case THING_ENVIRON_HATES :    skip = true; break;
-      case THING_ENVIRON_DISLIKES : skip = true; break;
-      case THING_ENVIRON_NEUTRAL :  skip = true; break;
-      case THING_ENVIRON_LIKES :    score *= 100; break;
-      case THING_ENVIRON_ENUM_MAX : break;
-    }
-
-    if (skip) {
-      continue;
-    }
-
-    bool got_cand = {};
-
-    for (auto *it : thing_attack_cands_get(g, v, l, me, target)) {
-      THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
-
-      got_cand = true;
-      score += 200;
+    target.is_set = false;
+    for (auto cand : thing_attack_cands_get(g, v, l, me, target.target_at)) {
+      //
+      // Merge with the current score
+      //
+      cand.score += target.score;
+      target        = cand;
+      target.is_set = true;
       break;
     }
 
-    if (! got_cand) {
+    //
+    // No attack cand?
+    //
+    if (! target.is_set) {
+      THING_DBG(g, v, l, me, "no target set: %s", to_string(g, v, l, target).c_str());
       continue;
     }
 
-    score -= distance(at, target);
+    //
+    // Prefer closer tile
+    //
+    target.score += ((int) MAP_WIDTH) - distance(at, target.target_at);
 
-    if (compiler_unused) {
-      THING_DBG(g, v, l, me, "consider target: (%d,%d) score %f", target.x, target.y, (double) (best_highest_score));
-    }
+    THING_DBG(g, v, l, me, "final tile score: %s", to_string(g, v, l, target).c_str());
+    TRACE_INDENT();
 
-    if (score < best_highest_score) {
+    //
+    // If we have a best target, avoid solving AI if it is worse
+    //
+    if (best_target.is_set && (target.score < best_target.score)) {
+      THING_DBG(g, v, l, me, "no as good as best: %s", to_string(g, v, l, target).c_str());
       continue;
     }
 
-    auto p = thing_monst_ai_solve(g, v, l, me, at, target);
-    if (p.empty()) {
+    //
+    // But can we reach this tile?
+    //
+    auto path_to_reach = thing_monst_ai_solve(g, v, l, me, at, target.target_at);
+    if (path_to_reach.empty()) {
+      THING_DBG(g, v, l, me, "no path to: %s", to_string(g, v, l, target).c_str());
       continue;
     }
 
-    if (! thing_move_path_apply(g, v, l, me, p)) {
+    if (! thing_move_path_apply(g, v, l, me, path_to_reach)) {
+      THING_DBG(g, v, l, me, "apply path failed for: %s", to_string(g, v, l, target).c_str());
       continue;
     }
 
-    best_highest_score = score;
-    best_target        = target;
+    best_target = target;
     thing_monst_target_set(g, v, l, me, target);
-
-    if (tries > max_tries / 2) {
-      break;
-    }
   }
 
-  if (best_highest_score > 0) {
-    thing_monst_target_set(g, v, l, me, best_target);
-    THING_DBG(g, v, l, me, "choose target: best (%d,%d) score %f", best_target.x, best_target.y, (double) (best_highest_score));
+  if (best_target.is_set) {
+    THING_DBG(g, v, l, me, "choose target, best: %s", to_string(g, v, l, best_target).c_str());
     return true;
   }
 
@@ -595,7 +667,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
 //
 static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
-  THING_DBG(g, v, l, me, "choose target: something we can wander to");
+  THING_DBG(g, v, l, me, "choose wander target");
   TRACE_INDENT();
 
   auto at = thing_at(g, v, l, me);
@@ -605,13 +677,12 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return false;
   }
 
-  auto *mob = thing_minion_mob_get(g, v, l, me);
-
   //
   // How far to look for a target? We want to look beyond normal vision
   // when wandering as we want to explore uncharted areas
   //
-  int radius = 0;
+  int   radius = 0;
+  auto *mob    = thing_minion_mob_get(g, v, l, me);
   if (mob == nullptr) {
     radius = thing_distance_vision(g, v, l, me);
   } else {
@@ -626,12 +697,10 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return false;
   }
 
-  auto diameter  = radius * 2;
-  auto tries     = 0;
-  auto max_tries = THING_MONST_AI_TRIES;
-
-  int  best_lowest_score = 999999;
-  bool found_path        = false;
+  auto diameter          = radius * 2;
+  auto tile_was_assessed = 0;
+  auto loop_count        = 0;
+  auto max_tries         = THING_MONST_AI_TRIES;
 
   //
   // Could avoid memsetting this by using uninitialized memory but
@@ -639,32 +708,95 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   //
   bool tried[ MAP_WIDTH ][ MAP_HEIGHT ] = {{0}};
 
+  ThingScore best_target = {};
+  ThingScore target      = {};
+  auto       old_target  = thing_monst_target(g, v, l, me);
+
   //
   // Keep trying to find a target
   //
-  while (tries++ < max_tries) {
-    bpoint target;
-
+  while ((tile_was_assessed < max_tries) && (loop_count++ < max_tries * 10)) {
     //
-    // Get a valid tile.
+    // Get a new target.
     //
-    target.x = (int8_t) ((int) (at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
-    target.y = (int8_t) ((int) (at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target             = {};
+    target.target_at.x = (int8_t) ((int) (at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.target_at.y = (int8_t) ((int) (at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.is_set      = true;
 
-    if (is_oob_or_border(target)) {
+    if (old_target.is_set) {
+      //
+      // Reuse and prefer the old target.
+      //
+      target = old_target;
+      target.score += 1000;
+      old_target.is_set = false;
+
+      if (old_target.id) {
+        auto old_thing = thing_find_optional(g, v, old_target.id);
+        if (old_thing && ! thing_is_dead(old_thing)) {
+          target.target_at = thing_at(g, v, l, old_thing);
+          target.score += 1000;
+        }
+      }
+    }
+
+    if (is_oob_or_border(target.target_at)) {
       continue;
     }
 
-    if (tried[ target.x ][ target.y ]) {
+    //
+    // Skip already tried tiles
+    //
+    if (tried[ target.target_at.x ][ target.target_at.y ]) {
       continue;
     }
-    tried[ target.x ][ target.y ] = true;
+    tried[ target.target_at.x ][ target.target_at.y ] = true;
+
+    if (! thing_monst_assess_tile(g, v, l, me, target, true)) {
+      continue;
+    }
 
     //
-    // For tests, don't count empty spaces as an attempt
+    // If we get here for a minion, make sure the minion stays close to the mob
     //
-    if (level_is_empty_bool(g, v, l, target)) {
-      tries--;
+    if (mob != nullptr) {
+      if (distance(target.target_at, thing_at(g, v, l, mob)) >= (float) (thing_distance_minion_from_mob_max(g, v, l, me))) {
+        continue;
+      }
+    }
+
+    //
+    // Get the best attack cand at this tile. As this is a wander, there might not be any.
+    //
+    for (auto cand : thing_attack_cands_get(g, v, l, me, target.target_at)) {
+      //
+      // Merge with the current score
+      //
+      cand.score += target.score;
+      target        = cand;
+      target.is_set = true;
+      break;
+    }
+
+    //
+    // No attack cand?
+    //
+    if (! target.is_set) {
+      //
+      // No problem. We're just wandering.
+      //
+    }
+
+    //
+    // Prefer tiles further away.
+    //
+    target.score += distance(at, target.target_at);
+
+    //
+    // If we have a best target, avoid solving AI if it is worse
+    //
+    if (best_target.is_set && (target.score < best_target.score)) {
       continue;
     }
 
@@ -672,68 +804,32 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     // Check this is a tile we want to potentially walk to.
     // Just because we can see it, doesn't mean it's somewhere we want to go.
     //
-    if (! thing_can_move_to_ai(g, v, l, me, target)) {
+    if (! thing_can_move_to_ai(g, v, l, me, target.target_at)) {
       continue;
     }
 
-    THING_DBG(g, v, l, me, "choose target: try viable: (%d,%d)", target.x, target.y);
-    TRACE_INDENT();
-
     //
-    // If we get here for a minion, make sure the minion stays close to the mob
+    // But can we reach this tile?
     //
-    if (mob != nullptr) {
-      if (distance(target, thing_at(g, v, l, mob)) >= (float) (thing_distance_minion_from_mob_max(g, v, l, me))) {
-        continue;
-      }
-    }
-
-    //
-    // Prefer older tiles, so the monster explores more
-    //
-    int score = age_map_get(&ext->has_seen, (uint8_t) (target.x), (uint8_t) (target.y)) * 100;
-
-    //
-    // Prefer further away tiles for exploration
-    //
-    score += 100 - (int) (distance(target, at));
-
-    for (auto *it : thing_attack_cands_get(g, v, l, me, target)) {
-      THING_DBG(g, v, l, me, "cand attack: %s", to_string(g, v, l, it).c_str());
-
-      score -= 200;
-      break;
-    }
-
-    if (score >= best_lowest_score) {
+    auto path_to_reach = thing_monst_ai_solve(g, v, l, me, at, target.target_at);
+    if (path_to_reach.empty()) {
       continue;
     }
 
-    auto p = thing_monst_ai_solve(g, v, l, me, at, target);
-    if (p.empty()) {
-      THING_DBG(g, v, l, me, "best %d,%d score %d (no path)", target.x, target.y, score);
+    if (! thing_move_path_apply(g, v, l, me, path_to_reach)) {
       continue;
     }
 
-    if (! thing_move_path_apply(g, v, l, me, p)) {
-      THING_DBG(g, v, l, me, "best %d,%d score %d (apply failed)", target.x, target.y, score);
-      continue;
-    }
-
-    if (compiler_unused) {
-      THING_DBG(g, v, l, me, "best %d,%d score %d", target.x, target.y, score);
-    }
-
+    best_target = target;
     thing_monst_target_set(g, v, l, me, target);
-    best_lowest_score = score;
-    found_path        = true;
-
-    if (tries > max_tries / 2) {
-      break;
-    }
   }
 
-  return found_path;
+  if (best_target.is_set) {
+    THING_DBG(g, v, l, me, "choose wander target, best: %s", to_string(g, v, l, best_target).c_str());
+    return true;
+  }
+
+  return false;
 }
 
 //
@@ -962,7 +1058,11 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   TRACE_INDENT();
 
   auto target = thing_monst_target(g, v, l, me);
-  return thing_attack_at(g, v, l, me, target);
+  if (! target.is_set) {
+    return false;
+  }
+
+  return thing_attack_at(g, v, l, me, target.target_at);
 }
 
 //
@@ -973,7 +1073,11 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   TRACE();
 
   auto target = thing_monst_target(g, v, l, me);
-  THING_DBG(g, v, l, me, "move to next, target (%d,%d)", target.x, target.y);
+  if (! target.is_set) {
+    return false;
+  }
+
+  THING_DBG(g, v, l, me, "move to next (%s)", to_string(g, v, l, target).c_str());
   TRACE_INDENT();
 
   auto at = thing_at(g, v, l, me);
@@ -1061,7 +1165,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     }
   }
 
-  if (! thing_monst_move_try(g, v, l, me, target, nexthop)) {
+  if (! thing_monst_move_try(g, v, l, me, target.target_at, nexthop)) {
     //
     // If could not move, then abort the path walk
     //
@@ -1095,24 +1199,26 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return true;
   }
 
-  if (! thing_is_flying(g, v, l, me) && ! thing_is_levitating(g, v, l, me)) {
-    if (thing_is_able_to_jump(g, v, l, me)) {
-      //
-      // Jump over chasm?
-      //
-      if (level_is_chasm_bool(g, v, l, nexthop)) {
-        return thing_jump_to(g, v, l, me, target);
-      }
+  if (target.is_set) {
+    if (! thing_is_flying(g, v, l, me) && ! thing_is_levitating(g, v, l, me)) {
+      if (thing_is_able_to_jump(g, v, l, me)) {
+        //
+        // Jump over chasm?
+        //
+        if (level_is_chasm_bool(g, v, l, nexthop)) {
+          return thing_jump_to(g, v, l, me, target.target_at);
+        }
 
-      //
-      // Jump over lava or something else we hate?
-      //
-      switch (thing_assess_tile(g, v, l, nexthop, me)) {
-        case THING_ENVIRON_HATES :    return thing_jump_to(g, v, l, me, target);
-        case THING_ENVIRON_DISLIKES : break;
-        case THING_ENVIRON_NEUTRAL :  break;
-        case THING_ENVIRON_LIKES :    break;
-        case THING_ENVIRON_ENUM_MAX : break;
+        //
+        // Jump over lava or something else we hate?
+        //
+        switch (thing_assess_tile(g, v, l, nexthop, me)) {
+          case THING_ENVIRON_HATES :    return thing_jump_to(g, v, l, me, target.target_at);
+          case THING_ENVIRON_DISLIKES : break;
+          case THING_ENVIRON_NEUTRAL :  break;
+          case THING_ENVIRON_LIKES :    break;
+          case THING_ENVIRON_ENUM_MAX : break;
+        }
       }
     }
   }
@@ -1141,15 +1247,8 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return thing_follower_choose_target_near_leader(g, v, l, me);
   }
 
-  if (thing_monst_over_target_player(g, v, l, me)) {
+  if (thing_monst_is_over_target_player(g, v, l, me)) {
     THING_DBG(g, v, l, me, "choose target: over player");
-    TRACE_INDENT();
-    monst_state_change(g, v, l, me, MONST_STATE_CHASING);
-    return true;
-  }
-
-  if (thing_monst_choose_target_player(g, v, l, me)) {
-    THING_DBG(g, v, l, me, "choose target: found player target");
     TRACE_INDENT();
     monst_state_change(g, v, l, me, MONST_STATE_CHASING);
     return true;
@@ -1162,12 +1261,20 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return true;
   }
 
+  if (thing_monst_choose_target_player(g, v, l, me)) {
+    THING_DBG(g, v, l, me, "choose target: found player target");
+    TRACE_INDENT();
+    monst_state_change(g, v, l, me, MONST_STATE_CHASING);
+    return true;
+  }
+
   if (thing_is_minion(g, v, l, me)) {
     THING_DBG(g, v, l, me, "choose target: one near mob?");
     TRACE_INDENT();
 
     if (thing_minion_choose_target_near_mob(g, v, l, me)) {
-      THING_DBG(g, v, l, me, "choose target: minion found target near mob");
+      auto target = thing_monst_target(g, v, l, me);
+      THING_DBG(g, v, l, me, "choose target: minion found a target: %s", to_string(g, v, l, target).c_str());
       monst_state_change(g, v, l, me, MONST_STATE_WANDER);
       return true;
     }
@@ -1175,7 +1282,8 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
 
   THING_DBG(g, v, l, me, "choose target: one we can see?");
   if (thing_monst_choose_something_we_can_wander_to(g, v, l, me)) {
-    THING_DBG(g, v, l, me, "choose target: monst found a target it can reach");
+    auto target = thing_monst_target(g, v, l, me);
+    THING_DBG(g, v, l, me, "choose target: monst found a target: %s", to_string(g, v, l, target).c_str());
     TRACE_INDENT();
     monst_state_change(g, v, l, me, MONST_STATE_WANDER);
     return true;
@@ -1315,7 +1423,11 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
       // If we are unable to move, or we reach the target, move back to normal state so we can decide what to do.
       //
       if (! thing_monst_move_to_next(g, v, l, me)) {
-        THING_DBG(g, v, l, me, "end of move, old target (%d,%d)", old_target.x, old_target.y);
+        if (old_target.is_set) {
+          THING_DBG(g, v, l, me, "end of move, old target (%s)", to_string(g, v, l, old_target).c_str());
+        } else {
+          THING_DBG(g, v, l, me, "end of move, no old target");
+        }
 
         monst_state_change(g, v, l, me, MONST_STATE_NORMAL);
 
@@ -1323,7 +1435,8 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
         // To avoid one move of sitting idle, can we choose a new target and keep on moving?
         //
         at = thing_at(g, v, l, me);
-        if ((at == old_target) || adjacent(at, old_target)) {
+
+        if (old_target.is_set && ((at == old_target.target_at) || adjacent(at, old_target.target_at))) {
           //
           // We're probably lunging at the player right now. No need to try to move again.
           //
@@ -1333,11 +1446,11 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
           //
           // Can we engulf or eat the target?
           //
-          if (thing_can_move_to_attempt_by_engulfing(g, v, l, me, old_target)) {
+          if (thing_can_move_to_attempt_by_engulfing(g, v, l, me, old_target.target_at)) {
             THING_DBG(g, v, l, me, "move try: can engulf adjacent");
             TRACE_INDENT();
 
-            if (thing_move_to(g, v, l, me, old_target)) {
+            if (thing_move_to(g, v, l, me, old_target.target_at)) {
               break;
             }
           }
@@ -1345,7 +1458,7 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
           //
           // Can we attack here?
           //
-          if (thing_attack_at(g, v, l, me, old_target)) {
+          if (thing_attack_at(g, v, l, me, old_target.target_at)) {
             THING_DBG(g, v, l, me, "end of move: attack");
             break;
           }
@@ -1360,28 +1473,34 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
         }
 
         auto new_target = thing_monst_target(g, v, l, me);
-        if (old_target == new_target) {
-          //
-          // If it is the same target, do not try to fail to move to the same tile again.
-          //
-          THING_DBG(g, v, l, me, "end of move: same target as before");
-          monst_state_change(g, v, l, me, MONST_STATE_NORMAL);
+        if (new_target.is_set) {
+          THING_DBG(g, v, l, me, "new target (%s)", to_string(g, v, l, new_target).c_str());
+          TRACE_INDENT();
 
-          //
-          // Can we attack here?
-          //
-          if (thing_attack_at(g, v, l, me, new_target)) {
-            THING_DBG(g, v, l, me, "end of move: same target as before, attacked");
+          if (old_target.target_at == new_target.target_at) {
+            //
+            // If it is the same target, do not try to fail to move to the same tile again.
+            //
+            THING_DBG(g, v, l, me, "same target (%s)", to_string(g, v, l, new_target).c_str());
+            monst_state_change(g, v, l, me, MONST_STATE_NORMAL);
+
+            //
+            // Can we attack here?
+            //
+            if (thing_attack_at(g, v, l, me, new_target.target_at)) {
+              THING_DBG(g, v, l, me, "end of move: same target, attacked (%s)", to_string(g, v, l, new_target).c_str());
+              break;
+            }
+
+            THING_DBG(g, v, l, me, "end of move: same target, do not continue (%s)", to_string(g, v, l, new_target).c_str());
             break;
           }
 
-          THING_DBG(g, v, l, me, "end of move: same target as before, do not continue");
-          break;
+          (void) thing_monst_move_to_next(g, v, l, me);
+          THING_DBG(g, v, l, me, "end of move: done");
+        } else {
+          THING_DBG(g, v, l, me, "end of move, no new target");
         }
-
-        THING_DBG(g, v, l, me, "end of move: have a new target (%d,%d)", new_target.x, new_target.y);
-        (void) thing_monst_move_to_next(g, v, l, me);
-        THING_DBG(g, v, l, me, "end of move: done");
       }
       break;
     case MONST_STATE_ENUM_MAX : break;
@@ -1541,24 +1660,24 @@ void thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me)
   return tp_flag(thing_tp(me), is_monst2) != 0;
 }
 
-[[nodiscard]] auto thing_monst_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> bpoint
+[[nodiscard]] auto thing_monst_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> ThingScore
 {
   TRACE_DEBUG();
 
   if (me == nullptr) {
     no_thing_pointer();
-    return {0, 0};
+    return {};
   }
 
   auto *ext = thing_ext_struct(g, v, me);
   if (ext == nullptr) {
-    return {0, 0};
+    return {};
   }
 
   return ext->_monst_target;
 }
 
-void thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &val)
+void thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const ThingScore &val)
 {
   TRACE_DEBUG();
 
@@ -1572,9 +1691,35 @@ void thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoin
     return;
   }
 
+  if (! val.is_set) {
+    thing_err(g, v, l, me, "target not set: %s", to_string(g, v, l, ext->_monst_target).c_str());
+    return;
+  }
+
   ext->_monst_target = val;
 
-  THING_DBG(g, v, l, me, "target set: %d,%d", val.x, val.y);
+  THING_DBG(g, v, l, me, "target set: %s", to_string(g, v, l, ext->_monst_target).c_str());
+}
+
+void thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at)
+{
+  TRACE_DEBUG();
+
+  if (me == nullptr) {
+    no_thing_pointer();
+    return;
+  }
+
+  auto *ext = thing_ext_struct(g, v, me);
+  if (ext == nullptr) {
+    return;
+  }
+
+  ext->_monst_target           = {};
+  ext->_monst_target.target_at = target_at;
+  ext->_monst_target.is_set    = true;
+
+  THING_DBG(g, v, l, me, "target set: %s", to_string(g, v, l, ext->_monst_target).c_str());
 }
 
 void thing_monst_target_clear(Gamep g, Levelsp v, Levelp l, Thingp me)
