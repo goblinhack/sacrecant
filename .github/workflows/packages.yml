@@ -27,6 +27,20 @@ jobs:
             dist/*.deb
             *.snap
 
+  flatpak:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+      - run: sh packaging/flatpak/flatpak.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flatpak
+          path: dist/*.flatpak
+
   macos:
     runs-on: macos-latest
     steps:
@@ -119,7 +133,7 @@ jobs:
 
   # For version tags, gather every package onto a GitHub Release
   release:
-    needs: [ linux, macos, windows ]
+    needs: [ linux, flatpak, macos, windows ]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:

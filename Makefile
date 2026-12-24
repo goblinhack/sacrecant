@@ -91,9 +91,12 @@ snap:
 dmg:
 	@sh packaging/macos/dmg.sh
 
+flatpak:
+	@sh packaging/flatpak/flatpak.sh
+
 win-installer:
 	@sh packaging/windows/installer.sh
 
-.PHONY: all clean_files clean clobber format pre deb snap dmg win-installer
+.PHONY: all clean_files clean clobber format pre deb snap dmg win-installer flatpak
 
 .DEFAULT_GOAL := all
