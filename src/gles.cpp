@@ -678,7 +678,6 @@ static GLuint     gl_program;
 static GLuint     gl_vaos[ 3 ];      // one per vertex layout, configured on first use
 static bool       gl_vao_ready[ 3 ]; // has the VAO for this layout been configured yet
 static GLuint     gl_vbo;
-static GLsizeiptr gl_vbo_capacity; // bytes currently allocated for gl_vbo
 
 //
 // The last values we sent to the program, so we can skip redundant uniform uploads.
@@ -757,7 +756,6 @@ void gl_shader_init()
 
   glGenVertexArrays(3, gl_vaos);
   glGenBuffers(1, &gl_vbo);
-  gl_vbo_capacity   = 0;
   gl_uniforms_valid = false;
   for (auto &ready : gl_vao_ready) {
     ready = false;
@@ -783,7 +781,6 @@ void gl_shader_fini()
   for (auto &ready : gl_vao_ready) {
     ready = false;
   }
-  gl_vbo_capacity   = 0;
   gl_uniforms_valid = false;
   if (gl_program != 0) {
     glDeleteProgram(gl_program);
@@ -854,14 +851,9 @@ static void gl_draw(GLenum mode, int layout, const void *data, GLsizei stride, G
   glBindBuffer(GL_ARRAY_BUFFER, gl_vbo);
 
   auto const bytes = (GLsizeiptr) (stride) *nvertices;
-  if (bytes > gl_vbo_capacity) {
-    gl_vbo_capacity = 1 << 20; // 1 Mb minimum
-    while (gl_vbo_capacity < bytes) {
-      gl_vbo_capacity *= 2;
-    }
-  }
-  glBufferData(GL_ARRAY_BUFFER, gl_vbo_capacity, nullptr, GL_STREAM_DRAW);
-  glBufferSubData(GL_ARRAY_BUFFER, 0, bytes, data);
+  // Orphan and fill in one call, sized to this draw. Most draws are a few quads, so do not make the
+  // driver hand out a megabyte sized buffer for each one.
+  glBufferData(GL_ARRAY_BUFFER, bytes, data, GL_STREAM_DRAW);
 
   //
   // The attribute setup lives in the VAO, so only do it the first time we see each layout.
