@@ -12,6 +12,8 @@
 #include "my_thing_inlines.hpp" // NOLINT
 #include "my_types.hpp"
 
+#include <algorithm>
+#include <atomic>
 #include <thread>
 #include <vector>
 
@@ -40,7 +42,7 @@ void level_vision_calculate_all(Gamep g, Levelsp v, Levelp l)
 
   bool use_threads = true;
 
-  std::vector< std::thread > threads;
+  std::vector< Thingp > things_to_process;
 
 #ifdef WEB_BUILD
   use_threads = false;
@@ -71,20 +73,47 @@ void level_vision_calculate_all(Gamep g, Levelsp v, Levelp l)
       }
     }
 
-    if (use_threads) {
-      threads.emplace_back(thing_vision_calculate, g, v, l, t);
-    } else {
-      thing_vision_calculate(g, v, l, t);
-    }
+    things_to_process.push_back(t);
   }
 
   //
-  // Wait on threads
+  // Share the things out over at most one thread per core; starting a thread for each thing costs
+  // more than many of the field of view calculations themselves.
   //
+  size_t workers = 1;
   if (use_threads) {
-    for (auto &i : threads) {
-      i.join();
+    workers = std::min(things_to_process.size(), (size_t) (std::max(1U, std::thread::hardware_concurrency())));
+  }
+
+  std::atomic< size_t > next {0};
+
+  auto thing_thread_function = [ & ]() -> void {
+    //
+    // 'next' is shared between all the threads. When one thread finishes, it gets the next
+    // thing to look at and increases the counter.
+    //
+    for (size_t i = next++; i < things_to_process.size(); i = next++) {
+      thing_vision_calculate(g, v, l, things_to_process[ i ]);
     }
+  };
+
+  //
+  // Run one per thread, maxxed out by the number of hardware CPUs
+  //
+  // If threads are not supported, this is a no-op
+  //
+  std::vector< std::thread > threads;
+  for (size_t n = 1; n < workers; n++) {
+    threads.emplace_back(thing_thread_function);
+  }
+
+  //
+  // Run one on the main thread; also handle the non thread case
+  //
+  thing_thread_function();
+
+  for (auto &t : threads) {
+    t.join();
   }
 }
 
