@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sacrecant
+Comment=A roguelike dungeon game
+Exec=sacrecant
+Icon=sacrecant
+Terminal=false
+Categories=Game;RolePlaying;

@@ -1,0 +1,5 @@
+#!/bin/sh
+. "$(dirname "$0")/../common.sh"
+need snapcraft "snap install snapcraft --classic"
+sh packaging/linux/stage.sh
+snapcraft pack --output "$DIST/sacrecant_${MYVER}_amd64.snap"

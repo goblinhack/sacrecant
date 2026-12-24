@@ -1,0 +1,33 @@
+# Build with: make snap
+# The binary is built on the host first, so build on Ubuntu 24.04 to match the core24 base
+name: sacrecant
+base: core24
+adopt-info: sacrecant
+summary: Sacrecant roguelike dungeon game
+description: Sacrecant is a roguelike dungeon game.
+license: GPL-3.0
+grade: stable
+confinement: strict
+
+platforms:
+  amd64:
+
+apps:
+  sacrecant:
+    command: usr/bin/sacrecant
+    desktop: usr/share/applications/sacrecant.desktop
+    extensions: [gnome]
+    plugs: [opengl, wayland, x11, audio-playback, joystick]
+
+parts:
+  sacrecant:
+    plugin: dump
+    source: dist/stage
+    stage-packages:
+      - libsdl2-2.0-0
+      - libsdl2-mixer-2.0-0
+      - liblz4-1
+    override-pull: |
+      craftctl default
+      . "$CRAFT_PROJECT_DIR/build/VERSION"
+      craftctl set version="$MYVER"

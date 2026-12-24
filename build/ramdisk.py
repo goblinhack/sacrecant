@@ -7,6 +7,7 @@
 
 import collections
 import pathlib
+import shutil
 import re
 import os
 import sys
@@ -17,6 +18,10 @@ def is_old_clang_version():
 
     if os.name == 'nt':
         return False
+
+    # Without clang there is no version to check; gcc builds need the non #embed form
+    if shutil.which("clang++") is None:
+        return True
 
     check_clang = "clang++ --version | head -1 | sed -e 's/ (.*//g' -e 's/.* //g' -e 's/\\..*//g'"
     try:

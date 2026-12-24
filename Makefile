@@ -79,6 +79,21 @@ clobber: clean
 all: pre
 	@$(foreach var,$(DIRS), $(MAKE) -C $(var) $(CORES) $@; )
 
-.PHONY: all clean_files clean clobber format pre
+#
+# Installable packages, written to dist/. Build the game with ./RUNME first.
+#
+deb:
+	@sh packaging/linux/deb.sh
+
+snap:
+	@sh packaging/linux/snap.sh
+
+dmg:
+	@sh packaging/macos/dmg.sh
+
+win-installer:
+	@sh packaging/windows/installer.sh
+
+.PHONY: all clean_files clean clobber format pre deb snap dmg win-installer
 
 .DEFAULT_GOAL := all

@@ -64,3 +64,4 @@ sacrecant-create-release.sh
 sacrecant.pdb
 sacrecant.sh
 index.html
+dist/
