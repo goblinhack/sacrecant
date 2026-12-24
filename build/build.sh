@@ -514,7 +514,10 @@ if [[ $OPT_WEB_BUILD = "" ]]; then
         LDLIBS=$(echo $LDLIBS | sed -e 's/-lmingw32 //g')
         LDLIBS+=" -funwind-tables"
         LDLIBS+=" -lstdc++"
-        LDLIBS+=" -lstdc++exp"
+        # The clang environments (e.g. CLANGARM64) use LLVM's libc++ and have no GNU libraries
+        if [[ $MSYS_PATH != clang* ]]; then
+          LDLIBS+=" -lstdc++exp"
+        fi
 
         if [[ $OPT_GLES_BUILD = "" ]]; then
           LDLIBS+=" -lopengl32"
@@ -524,7 +527,10 @@ if [[ $OPT_WEB_BUILD = "" ]]; then
 
         LDLIBS+=" -lpthread"
         LDLIBS+=" /${MSYS_PATH}/lib/libSDL2_mixer.a"
-        LDLIBS+=" -L/${MSYS_PATH}/lib/binutils -lbfd -lintl -ldbghelp -liberty"
+        LDLIBS+=" -lintl -ldbghelp"
+        if [[ $MSYS_PATH != clang* ]]; then
+          LDLIBS+=" -L/${MSYS_PATH}/lib/binutils -lbfd -liberty"
+        fi
 
         if [ -f /${MSYS_PATH}/lib/libunwind.a ]; then
           LDLIBS+=" -lunwind"
