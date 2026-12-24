@@ -40,5 +40,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          mapfile -t files < <(find packages -type f)
+          # Fixed names, so that the README can link to releases/latest/download/<name>
+          mkdir release
+          find packages -type f | while read -r f; do
+            case "$f" in
+              *.deb)                 n=sacrecant-linux-amd64.deb ;;
+              *.snap)                n=sacrecant-linux-amd64.snap ;;
+              *.flatpak)             n=sacrecant-linux.flatpak ;;
+              *-arm64.dmg)           n=sacrecant-macos-arm64.dmg ;;
+              *-arm64-installer.exe) n=sacrecant-windows-arm64.exe ;;
+              *-installer.exe)       n=sacrecant-windows-x64.exe ;;
+              *) echo "no release name for $f" >&2; exit 1 ;;
+            esac
+            cp "$f" "release/$n"
+          done
+          mapfile -t files < <(find release -type f)
           gh release create "$GITHUB_REF_NAME" "${files[@]}" --title "$GITHUB_REF_NAME" --generate-notes
