@@ -42,7 +42,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           # Fixed names, so that the README can link to releases/latest/download/<name>
-          mkdir release
+          mkdir -p release packages
           find packages -type f | while read -r f; do
             case "$f" in
               *.deb)                 n=sacrecant-linux-amd64.deb ;;
@@ -55,6 +55,22 @@ jobs:
             esac
             cp "$f" "release/$n"
           done
+          # Build results for the "latest release" badges in the README, drawn by shields.io
+          status() {
+            case "$2" in
+              success) m=passing c=brightgreen ;;
+              *)       m=failing c=red ;;
+            esac
+            printf '{"schemaVersion":1,"label":"%s","message":"%s","color":"%s"}\n' \
+              "$GITHUB_REF_NAME" "$m" "$c" > "release/status-$1.json"
+          }
+          status deb           "${{ needs.deb.result }}"
+          status snap          "${{ needs.snap.result }}"
+          status flatpak       "${{ needs.flatpak.result }}"
+          status macos         "${{ needs.macos.result }}"
+          status windows       "${{ needs.windows.result }}"
+          status windows-arm64 "${{ needs['windows-arm64'].result }}"
+
           mapfile -t files < <(find release -type f)
           # Re-running failed jobs adds their packages to the release already made
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
