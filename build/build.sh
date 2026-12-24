@@ -729,6 +729,13 @@ log_info "Have llvm                  : $LLVM_PATH/bin"
 #
 #LDFLAGS+=" -flto"
 #CFLAGS+=" -flto"
+#
+# Opt in with LTO=1 to try link time optimization on release builds
+#
+if [[ ${LTO:-} == "1" && ${OPT_RELEASE_BUILD:-} != "" ]]; then
+  CFLAGS+=" -flto"
+  LDFLAGS+=" -flto"
+fi
 
 if [[ $OPT_WEB_BUILD != "" ]]; then
   CFLAGS+=" -fwasm-exceptions -s USE_SDL=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='[\"tga\"]'"
@@ -747,7 +754,7 @@ fi
 MAKEFILE=../build/Makefile.template
 
 if [[ $OPT_RELEASE_BUILD != "" ]]; then
-    COMPILER_DEBUG="-g"
+    COMPILER_DEBUG="-g0"
     echo "COMPILER_FLAGS=$WERROR $CFLAGS -O3 $COMPILER_DEBUG " > $MAKEFILE
 elif [[ $OPT_FAST_BUILD != "" ]]; then
     COMPILER_DEBUG="-fno-standalone-debug -gline-tables-only"
