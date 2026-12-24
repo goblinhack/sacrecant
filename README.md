@@ -1,4 +1,8 @@
-Currently playable and seeking feedback (goblinhack _at_ gmail _dot_ com)
+About
+------
+A game about sacrifice - specifically, yours...
+
+Sacrecant is a turn-based roguelike in which you sacrifice build quality in return for spell-casting power. Would you give up a leg to learn necromancy? Take double damage to cast arcane fire? It's a race to the bottom to see how much you're willing to make your sorcerer suffer...
 
 Builds
 ------

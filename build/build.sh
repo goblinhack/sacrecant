@@ -1164,6 +1164,7 @@ cat >${TARGET}.sh <<%%
 
 cat ${TARGET}.sh
 chmod +x ${TARGET}.sh
+cp ${TARGET}.sh packaging/linux/
 
 log_info "Run:"
 if [[ $OPT_WEB_BUILD = "" ]]; then
