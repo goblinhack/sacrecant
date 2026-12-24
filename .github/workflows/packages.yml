@@ -131,9 +131,45 @@ jobs:
           name: windows
           path: dist/*.exe
 
+  # Windows on ARM. The windows-11-arm runner is free for public repositories.
+  windows-arm64:
+    runs-on: windows-11-arm
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANGARM64
+          update: true
+          install: |
+            git
+            make
+            mingw-w64-clang-aarch64-binutils
+            mingw-w64-clang-aarch64-clang
+            mingw-w64-clang-aarch64-lld
+            mingw-w64-clang-aarch64-llvm
+            mingw-w64-clang-aarch64-python
+            mingw-w64-clang-aarch64-lz4
+            mingw-w64-clang-aarch64-SDL2
+            mingw-w64-clang-aarch64-SDL2_mixer
+            mingw-w64-clang-aarch64-gettext-runtime
+            mingw-w64-clang-aarch64-libiconv
+            mingw-w64-clang-aarch64-libunwind
+            mingw-w64-clang-aarch64-zlib
+            mingw-w64-clang-aarch64-zstd
+            mingw-w64-ucrt-x86_64-nsis
+      - run: ./RUNME --github
+      - run: make win-installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-arm64
+          path: dist/*.exe
+
   # For version tags, gather every package onto a GitHub Release
   release:
-    needs: [ linux, flatpak, macos, windows ]
+    needs: [ linux, flatpak, macos, windows, windows-arm64 ]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:

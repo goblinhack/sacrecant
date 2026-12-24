@@ -38,6 +38,11 @@ MINGW_PKG_TYPE=mingw-w64-clang
 MSYS_PATH=ucrt64  
 MINGW_PKG_TYPE=mingw-w64-ucrt
 
+# An MSYS2 shell says which environment it is, e.g. /clangarm64 for Windows on ARM
+if [[ ${MINGW_PREFIX:-} == /* ]]; then
+  MSYS_PATH=${MINGW_PREFIX#/}
+fi
+
 # Prefer gnu over freebsd coreutils
 PATH=/opt/local/libexec/gnubin:$PATH
 export PATH
