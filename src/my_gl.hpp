@@ -232,6 +232,12 @@ auto gl_color_set(GLubyte r, GLubyte g, GLubyte b, GLubyte a) -> void;
 auto gl_shader_init() -> void;
 auto gl_shader_fini() -> void;
 
+//
+// glGetError is a slow synchronous round trip in browsers, so skip it in web release builds
+//
+#if defined(WEB_BUILD) && ! defined(DEBUG_BUILD)
+#define GL_ERROR_CHECK() {}
+#else
 #define GL_ERROR_CHECK()                                                                                                                        \
   {                                                                                                                                             \
     auto errCode = glGetError();                                                                                                                \
@@ -241,6 +247,7 @@ auto gl_shader_fini() -> void;
       gl_error(errCode);                                                                                                                        \
     }                                                                                                                                           \
   }
+#endif
 
 #ifdef _WIN32
 extern PFNGLCREATEPROGRAMPROC           glCreateProgram_EXT;
