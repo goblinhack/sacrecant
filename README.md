@@ -1,5 +1,17 @@
 Currently playable and seeking feedback (goblinhack _at_ gmail _dot_ com)
 
+Builds
+------
+
+| Platform | Package | Status |
+|---|---|---|
+| Linux (Debian, Ubuntu) | .deb | [![Linux (Debian, Ubuntu)](https://github.com/goblinhack/sacrecant/actions/workflows/package-deb.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-deb.yml) |
+| Linux (Snap) | .snap | [![Linux (Snap)](https://github.com/goblinhack/sacrecant/actions/workflows/package-snap.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-snap.yml) |
+| Bazzite, Steam Deck (Flatpak) | .flatpak | [![Bazzite, Steam Deck (Flatpak)](https://github.com/goblinhack/sacrecant/actions/workflows/package-flatpak.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-flatpak.yml) |
+| macOS | .dmg | [![macOS](https://github.com/goblinhack/sacrecant/actions/workflows/package-macos.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-macos.yml) |
+| Windows x64 | installer .exe | [![Windows x64](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows.yml) |
+| Windows ARM64 | installer .exe | [![Windows ARM64](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows-arm64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows-arm64.yml) |
+
 <p align="center">
 <img alt="Pixel art" src="data/pics/screenshot.1.png">
 <img alt="Pixel art" src="data/pics/screenshot.2.png">

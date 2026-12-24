@@ -1,0 +1,46 @@
+name: package-windows-arm64
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths-ignore: [ "**.md" ]
+  pull_request:
+    branches: [ main ]
+    paths-ignore: [ "**.md" ]
+
+jobs:
+  build:
+    runs-on: windows-11-arm
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANGARM64
+          update: true
+          install: |
+            git
+            make
+            mingw-w64-clang-aarch64-binutils
+            mingw-w64-clang-aarch64-clang
+            mingw-w64-clang-aarch64-lld
+            mingw-w64-clang-aarch64-llvm
+            mingw-w64-clang-aarch64-python
+            mingw-w64-clang-aarch64-lz4
+            mingw-w64-clang-aarch64-SDL2
+            mingw-w64-clang-aarch64-SDL2_mixer
+            mingw-w64-clang-aarch64-gettext-runtime
+            mingw-w64-clang-aarch64-libiconv
+            mingw-w64-clang-aarch64-libunwind
+            mingw-w64-clang-aarch64-zlib
+            mingw-w64-clang-aarch64-zstd
+            mingw-w64-ucrt-x86_64-nsis
+      - run: ./RUNME --github
+      - run: make win-installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-arm64
+          path: dist/*.exe
