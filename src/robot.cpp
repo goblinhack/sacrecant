@@ -456,7 +456,7 @@ static void robot_mode_handler_playing(Gamep g, Robot *robot)
         thing_topcon(g, v, l, player, "goal: @%d,%d, pix %d,%d %s", goal.at.x, goal.at.y, pixel.x, pixel.y, goal.what.c_str());
       }
 
-      sdl_warp_mouse(pixel.x, pixel.y);
+      sdl_warp_mouse(g, pixel.x, pixel.y);
       e.type = SDL_MOUSEMOTION;
       robot_push_event(&e, key);
       e    = {};

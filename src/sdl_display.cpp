@@ -198,7 +198,7 @@ static inline void sdl_list_video_size()
   //
   // SDL_VIDEO_MAC_FULLSCREEN_SPACES=0 /Applications/Sacrecant.app/Contents/MacOS/sacrecant
   //
-  SDL_SetHint(SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES, "0");
+//  SDL_SetHint(SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES, "0");
 #endif
 
 #ifdef GLES_BUILD

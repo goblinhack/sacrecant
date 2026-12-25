@@ -39,7 +39,7 @@ auto sdl_display(Gamep g) -> void;
 auto sdl_display_reset(Gamep g) -> void;
 auto sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event) -> void;
 auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> unsigned int;
-void sdl_warp_mouse(int x, int y);
+void sdl_warp_mouse(Gamep, int x, int y);
 auto sdl_prepare_to_exit(Gamep g) -> void;
 auto sdl_fbo_dump(Gamep g, FboEnum fbo, const std::string &name) -> void;
 auto sdl_fbo_load(Gamep g, FboEnum fbo, const std::vector< uint8_t > &pixels) -> void;

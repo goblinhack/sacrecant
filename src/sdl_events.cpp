@@ -47,12 +47,63 @@ void sdl_get_drawable_size(int *x, int *y)
 #endif
 }
 
+//
+// How window co-ordinates, which SDL uses for the mouse, map to the pixels the game draws
+//
+struct SdlMouseMap {
+  float scale_x {};
+  float scale_y {};
+  int   offset_y {};
+};
+
+//
+// Work out how to convert between SDL mouse co-ordinates and game pixels.
+//
+// SDL reports the mouse in "window co-ordinates": relative to the top left of the window, wherever the
+// window is on the screen, so the window position must not be added. The game draws in pixels, and the
+// two differ on high DPI (e.g. Retina) displays, so we scale by drawable size / window size.
+//
+// The game's pixel size is read only when the window is created. The window height can change after
+// that, for instance when fullscreen is fitted around a MacBook notch. GL draws from the bottom left,
+// so the top of the game then no longer lines up with the top of the window, and offset_y is the
+// difference in pixels. It is zero when the size has not changed, and negative if the window shrank.
+//
+// To convert:
+//   game_x   = mouse_x * scale_x
+//   game_y   = mouse_y * scale_y - offset_y
+//   window_x = game_x / scale_x
+//   window_y = (game_y + offset_y) / scale_y
+//
+// Returns false, leaving m unusable, if SDL cannot yet report the window or drawable size.
+//
+[[nodiscard]] static auto sdl_mouse_map_get(Gamep g, SdlMouseMap &m) -> bool
+{
+  int drawable_w {};
+  int drawable_h {};
+  int window_w {};
+  int window_h {};
+
+  sdl_get_drawable_size(&drawable_w, &drawable_h);
+  SDL_GetWindowSize(sdl.window, &window_w, &window_h);
+  if ((drawable_w == 0) || (drawable_h == 0) || (window_w == 0) || (window_h == 0)) {
+    return false;
+  }
+
+  m.scale_x = (float) (drawable_w) / (float) (window_w);
+  m.scale_y = (float) (drawable_h) / (float) (window_h);
+
+  //
+  // The game's size is read when the window is created. GL draws from the bottom left, so if the window
+  // has since changed height (e.g. fitted around a notch) the game is no longer flush with the top.
+  //
+  m.offset_y = drawable_h - game_window_pix_height_get(g);
+
+  return true;
+}
+
 auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> unsigned int
 {
   TRACE();
-
-  float fx {};
-  float fy {};
 
   int mx {};
   int my {};
@@ -70,106 +121,35 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> unsigned int
     return button;
   }
 
-  if (compiler_unused) {
-    topcon("mouse %dx%d", mx, my);
-  }
-
-  int px {};
-  int py {};
-  SDL_GetWindowPosition(sdl.window, &px, &py);
-
-  if (compiler_unused) {
-    topcon("window offset %d,%d", px, py);
-  }
-
-  auto flags = SDL_GetWindowFlags(sdl.window);
-
-  //
-  // Account for window position
-  //
-  if (((flags & SDL_WINDOW_FULLSCREEN) != 0U) || ((flags & SDL_WINDOW_FULLSCREEN_DESKTOP) != 0U)) {
-    mx += px;
-    my += py;
-  }
-
-  fx = (float) (mx);
-  fy = (float) (my);
-
-  int w1 {};
-  int h1 {};
-  int w2 {};
-  int h2 {};
-
-  sdl_get_drawable_size(&w1, &h1);
-  if ((w1 == 0) || (h1 == 0)) {
+  SdlMouseMap m;
+  if (! sdl_mouse_map_get(g, m)) {
     return button;
   }
 
-  if (compiler_unused) {
-    topcon("drawable %dx%d", w1, h1);
-  }
+  //
+  // SDL gives the position relative to the window, wherever the window is on the screen
+  //
+  *x = (int) ((float) (mx) *m.scale_x);
+  *y = (int) ((float) (my) *m.scale_y) - m.offset_y;
 
-  SDL_GetWindowSize(sdl.window, &w2, &h2);
-  if ((w2 == 0) || (h2 == 0)) {
-    return button;
-  }
-
-  if (compiler_unused) {
-    topcon("window %dx%d", w2, h2);
-  }
-
-  fx *= (float) (w1) / (float) (w2);
-  fy *= (float) (h1) / (float) (h2);
-
-  if (compiler_unused) {
-    con("%dx%d %dx%d mouse %d,%d", w1, h1, w2, h2, *x, *y);
-  }
-
-  *x = (int) (fx);
-  *y = (int) (fy);
-
-  if (compiler_unused) {
-    con("%dx%d %dx%d mouse %d,%d final", w1, h1, w2, h2, *x, *y);
-  }
+  IF_DEBUG2 { topcon("mouse %d,%d -> %d,%d (offset %d)", mx, my, *x, *y, m.offset_y); }
 
   return button;
 }
 
-void sdl_warp_mouse(int x, int y)
+void sdl_warp_mouse(Gamep g, int x, int y)
 {
   TRACE();
 
-  float fx {};
-  float fy {};
-
-  fx = (float) (x);
-  fy = (float) (y);
-
-  int w1 {};
-  int h1 {};
-  int w2 {};
-  int h2 {};
-
-  sdl_get_drawable_size(&w1, &h1);
-  if ((w1 == 0) || (h1 == 0)) {
+  SdlMouseMap m;
+  if (! sdl_mouse_map_get(g, m)) {
     return;
   }
-
-  SDL_GetWindowSize(sdl.window, &w2, &h2);
-  if ((w2 == 0) || (h2 == 0)) {
-    return;
-  }
-
-  fx /= (float) (w1) / (float) (w2);
-  fy /= (float) (h1) / (float) (h2);
-
-  x = (int) (fx);
-  y = (int) (fy);
 
 #ifdef USE_SDL3
-  SDL_WarpMouseInWindow(sdl.window, fx, fy);
+  SDL_WarpMouseInWindow(sdl.window, ((float) (x) / m.scale_x), ((float) (y + m.offset_y) / m.scale_y));
 #else
-  SDL_WarpMouseInWindow(sdl.window, x, y);
+  SDL_WarpMouseInWindow(sdl.window, (int) ((float) (x) / m.scale_x), (int) ((float) (y + m.offset_y) / m.scale_y));
 #endif
 }
 

@@ -303,7 +303,7 @@ void sdl_mouse_warp(Gamep g, int x, int y)
     y = game_window_pix_height_get(g) - border;
   }
 
-  sdl_warp_mouse(x, y);
+  sdl_warp_mouse(g, x, y);
   sdl.mouse_x = x;
   sdl.mouse_y = y;
 }
