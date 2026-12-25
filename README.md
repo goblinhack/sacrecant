@@ -4,6 +4,11 @@ A game about sacrifice - specifically, yours...
 
 Sacrecant is a turn-based roguelike in which you sacrifice build quality in return for spell-casting power. Would you give up a leg to learn necromancy? Take double damage to cast arcane fire? It's a race to the bottom to see how much you're willing to make your sorcerer suffer...
 
+<p align="center">
+<img alt="Pixel art" src="data/pics/screenshot.1.png">
+<img alt="Pixel art" src="data/pics/screenshot.5.png">
+</p>
+
 Builds
 ------
 
@@ -28,14 +33,6 @@ Builds
 | macOS (Apple silicon) | .dmg | [![macOS (Apple silicon) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-macos.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-macos-arm64.dmg) |
 | Windows x64 | installer .exe | [![Windows x64 release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-windows.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-windows-x64.exe) |
 | Windows ARM64 | installer .exe | [![Windows ARM64 release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-windows-arm64.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-windows-arm64.exe) |
-
-<p align="center">
-<img alt="Pixel art" src="data/pics/screenshot.1.png">
-<img alt="Pixel art" src="data/pics/screenshot.2.png">
-<img alt="Pixel art" src="data/pics/screenshot.3.png">
-<img alt="Pixel art" src="data/pics/screenshot.4.png">
-<img alt="Pixel art" src="data/pics/screenshot.5.png">
-</p>
 
 Mac Install
 ===========
