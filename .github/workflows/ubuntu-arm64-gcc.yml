@@ -14,6 +14,11 @@ jobs:
     - name: dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y build-essential g++ libegl1 libfishsound1-dev libflac-dev libfluidsynth-dev libfreetype6-dev libgl1 libglvnd0 libglx0 libmikmod-dev liboggz2-dev libsdl2-2.0-0 libsdl2-dev libsdl2-mixer-2.0-0 libsdl2-mixer-dev libsmpeg-dev libx11-6 libxext6 gdb
+        sudo apt-get install -y build-essential g++ g++-14 libegl1 libfishsound1-dev libflac-dev libfluidsynth-dev libfreetype6-dev libgl1 libglvnd0 libglx0 libmikmod-dev liboggz2-dev libsdl2-2.0-0 libsdl2-dev libsdl2-mixer-2.0-0 libsdl2-mixer-dev libsmpeg-dev libx11-6 libxext6 gdb
+    - name: use g++ 14
+      run: |
+        # c++26 needs a newer compiler than the 24.04 default
+        mkdir -p "$HOME/shim" && ln -s /usr/bin/g++-14 "$HOME/shim/g++"
+        echo "$HOME/shim" >> "$GITHUB_PATH"
     - name: configure
       run: ./RUNME --github --sanity --gcc
