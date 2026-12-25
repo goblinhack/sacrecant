@@ -582,13 +582,6 @@ if [[ $OPT_WEB_BUILD = "" ]]; then
           LDLIBS+=" -lGLESv2"
         fi
 
-        #
-        # Run in the background as it is slow and is only needed for debugging
-        #
-        if [[ $OPT_WEB_BUILD = "" ]]; then
-          DSYM="dsymutil \${TARGET} &"
-        fi
-
         if [[ $OPT_SANITY_BUILD != "" ]]; then
             CFLAGS+="$EXTRA_CHECKS"
             LDFLAGS+="$EXTRA_CHECKS"
@@ -1069,76 +1062,100 @@ log_info "Compiler version           :" $CC_VER
 ###############################################################################
 # Build
 ###############################################################################
-#
-# Useful for debugging
-#
-# cat $MAKEFILE
-log_info "Building..."
-cd ..
+build_it()
+{
+  #
+  # Useful for debugging
+  #
+  # cat $MAKEFILE
+  log_info "Building..."
+  cd ..
 
-echo USE_PRECOMPILED=yep make -f Makefile $CORES "$@" all
-USE_PRECOMPILED=yep make -f Makefile $CORES "$@" all
+  echo USE_PRECOMPILED=yep make -f Makefile $CORES "$@" all
+  USE_PRECOMPILED=yep make -f Makefile $CORES "$@" all
 
-if [ $? -ne 0 ]; then
-  log_die "Build failed"
-  exit 1
-fi
+  if [ $? -ne 0 ]; then
+    log_die "Build failed"
+    exit 1
+  fi
 
-log_info "Compiled!"
+  log_info "Compiled!"
+}
 
 ###############################################################################
 # Add debug symbols
 ###############################################################################
-case "$MY_OS_NAME" in
+build_create_debug_info()
+{
+  if [[ $OPT_WEB_BUILD != "" ]]; then
+    return
+  fi
+
+  case "$MY_OS_NAME" in
   *Darwin*)
-    if [[ $OPT_WEB_BUILD = "" ]]; then
-      echo dsymutil ${TARGET} 
-      dsymutil ./${TARGET} 
-    fi
+      if [[ $OPT_WEB_BUILD = "" ]]; then
+        echo dsymutil ./${TARGET} 
+        dsymutil ./${TARGET} 
+      fi
     ;;
-esac
+  esac
+}
 
 ###############################################################################
-# Create the release script
+# Create the release script to push tags
 ###############################################################################
-cat >${TARGET}-create-release.sh <<%%
+create_release_script()
+{
+  cat >${TARGET}-create-release.sh <<%%
 #!/bin/sh
-###############################################################################
-# Execute the following to build the release
-###############################################################################
+#
+# Execute this script to push a new tag
+#
+%%
+
+  case "$MY_OS_NAME" in
+    *MING*|*MSYS*)
+      cat >>${TARGET}-create-release.sh <<%%
 #
 # Clean up the old installs
 #
 echo \$0: remove old installers
 rm *installer${EXE}
 
+#
+# Strip the target
+#
 echo \$0: stripping the target
 ls -la ${TARGET}${EXE}
 strip ${TARGET}${EXE}
 ls -la ${TARGET}${EXE}
 
-###############################################################################
+%%
+      ;;
+  esac
+
+  cat >>${TARGET}-create-release.sh <<%%
+#
 # Update the version
-###############################################################################
+#
 echo \$0: updating the version to $MYVER
 sed -i "" "s/<version>.*/<version>$MYVER<\/version>/g" build/windows/windows.xml
+
 %%
 
-case "$MY_OS_NAME" in
-  *Darwin*)
-    ;;
-
-  *MING*|*MSYS*)
-cat >>${TARGET}-create-release.sh <<%%
+  case "$MY_OS_NAME" in
+    *MING*|*MSYS*)
+      cat >>${TARGET}-create-release.sh <<%%
+#
+# Call installbuilder
+#
 (cd build/windows/ ; ./windows.sh)
-%%
-    ;;
-esac
 
-###############################################################################
-# Complete the release script
-###############################################################################
-cat >>${TARGET}-create-release.sh <<%%
+%%
+      ;;
+  esac
+
+  cat >>${TARGET}-create-release.sh <<%%
 #
 # All commits since last tag
 #
@@ -1155,12 +1172,15 @@ git push origin --tags
 echo \$0: all done
 %%
 
-chmod +x ${TARGET}-create-release.sh
+  chmod +x ${TARGET}-create-release.sh
+}
 
 ###############################################################################
-# Create a .sh wrapper if needed
+# Create a .sh wrapper if needed for packaging
 ###############################################################################
-cat >${TARGET}.sh <<%%
+create_packaging_script()
+{
+  cat >${TARGET}.sh <<%%
 #!/bin/sh
 ###############################################################################
 # Execute the following, or run ./${TARGET}.sh
@@ -1168,60 +1188,84 @@ cat >${TARGET}.sh <<%%
 ./${TARGET}${EXE} \$*
 %%
 
-cat ${TARGET}.sh
-chmod +x ${TARGET}.sh
-cp ${TARGET}.sh packaging/linux/
+  chmod +x ${TARGET}.sh
+  cp ${TARGET}.sh packaging/linux/
+}
 
-log_info "Run:"
-if [[ $OPT_WEB_BUILD = "" ]]; then
-  echo "  ./${TARGET} --debug           # enable a reasonable level of debugging"
-  echo "  ./${TARGET} --debug2          # include level generation debugging"
-  echo "  ./${TARGET} --seed weekly     # to play the weekly seed"
-  echo "  ./${TARGET} --seed daily      # to play the daily seed"
-  echo "  ./${TARGET} --seed someseed   # to play a specific seed"
-  echo "  ./${TARGET} --level <n>       # to start at level number <n>"
-  echo "  ./${TARGET} --quick-start     # to jump past the initial menus"
-  echo "  ./${TARGET} --tests           # to run unit tests"
-  echo "  ./${TARGET}                   # to play the game"
+###############################################################################
+# Execute unit tests?
+###############################################################################
+run_unit_tests()
+{
+  if [[ $OPT_GITHUB_BUILD != "" ]]; then
+      log_info "Running tests:"
 
-  case "$MY_OS_NAME" in
-    *MING*|*MSYS*)
-        echo "  ./${TARGET}-create-release.sh # to build a release"
-        echo "  ./${TARGET}.sh                # to execute on windows"
-      ;;
-  esac
-else
+      if [[ -f .o/${TARGET}.pdb ]]; then
+        cp .o/${TARGET}.pdb .
+      fi
+
+      LSAN_OPTIONS=max_leaks=10 ./${TARGET} --tests --debug --repeat 2
+      if [[ $? -ne 0 ]]; then
+          if [[ "$APPDATA" != "" ]]; then
+            ls -la $APPDATA
+            mkdir -p appdata
+            cp -r $APPDATA/${TARGET} appdata
+          fi
+
+          ls -la
+          cat appdata/${TARGET}/stdout.txt
+          exit 1
+      fi
+  fi
+}
+
+###############################################################################
+# Instructions to start the web server
+###############################################################################
+web_build_finished()
+{
   cp $TARGET.html index.html
   cp build/index.html index.html
   zip $TARGET.zip index.html $TARGET.wasm $TARGET.js
   echo "  python -m http.server"
   echo "then open localhost:8000"
-fi
+}
 
-rm -f Makefile.bak
+###############################################################################
+# Instructions to start the game
+###############################################################################
+build_finished()
+{
+  log_info "Run:"
+  if [[ $OPT_WEB_BUILD = "" ]]; then
+    echo "  ./${TARGET} --debug           # enable a reasonable level of debugging"
+    echo "  ./${TARGET} --debug2          # include level generation debugging"
+    echo "  ./${TARGET} --seed weekly     # to play the weekly seed"
+    echo "  ./${TARGET} --seed daily      # to play the daily seed"
+    echo "  ./${TARGET} --seed someseed   # to play a specific seed"
+    echo "  ./${TARGET} --level <n>       # to start at level number <n>"
+    echo "  ./${TARGET} --quick-start     # to jump past the initial menus"
+    echo "  ./${TARGET} --tests           # to run unit tests"
+    echo "  ./${TARGET}                   # to play the game"
 
-#
-# Execute unit tests?
-#
-if [[ $OPT_GITHUB_BUILD != "" ]]; then
-    log_info "Running tests:"
+    case "$MY_OS_NAME" in
+      *MING*|*MSYS*)
+          echo "  ./${TARGET}-create-release.sh # to build a release"
+          echo "  ./${TARGET}.sh                # to execute on windows"
+        ;;
+    esac
+  else
+    web_build_finished
+  fi
 
-    if [[ -f .o/${TARGET}.pdb ]]; then
-      cp .o/${TARGET}.pdb .
-    fi
+  rm -f Makefile.bak
+}
 
-    LSAN_OPTIONS=max_leaks=10 ./${TARGET} --tests --debug --repeat 2
-    if [[ $? -ne 0 ]]; then
-        if [[ "$APPDATA" != "" ]]; then
-          ls -la $APPDATA
-          mkdir -p appdata
-          cp -r $APPDATA/${TARGET} appdata
-        fi
-
-        ls -la
-        cat appdata/${TARGET}/stdout.txt
-        exit 1
-    fi
-fi
+build_it
+build_create_debug_info
+create_release_script
+create_packaging_script
+build_finished
+run_unit_tests
 
 exit 0
