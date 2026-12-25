@@ -2,6 +2,7 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include "my_build.hpp"
 #include "my_callstack.hpp"
 #include "my_color_defs.hpp"
 #include "my_game.hpp"
@@ -358,6 +359,8 @@ static inline void sdl_list_video_size()
   //
   // Work around macos focus issue, possibly caused by "iTerm2"
   //
+  // Seems more to be moving the trackpad during startup
+  //
   while (SDL_PollEvent(&evt) != 0) {}
 #endif
 
@@ -366,10 +369,27 @@ static inline void sdl_list_video_size()
   //
   SDL_RaiseWindow(sdl.window);
 
+  con("Build info");
+  con("==========");
+  con("Version : " MYVER);
+#ifdef MY_CFLAGS
+  con("CFLAGS  : " MY_CFLAGS);
+#endif
+#ifdef MY_LDFLAGS
+  con("LDFLAGS : " MY_LDFLAGS);
+#endif
+#ifdef MY_LDLIBS
+  con("LDLIBS  : " MY_LDLIBS);
+#endif
+  con("-");
+
+  con("Display info");
+  con("============");
   con("SDL: Version         : %u.%u", SDL_MAJOR_VERSION, SDL_MINOR_VERSION);
   con("SDL: OpenGL Vendor   : %s", sdl_gl_string(GL_VENDOR));
   con("SDL: OpenGL Renderer : %s", sdl_gl_string(GL_RENDERER));
   con("SDL: OpenGL Version  : %s", sdl_gl_string(GL_VERSION));
+  con("-");
 
   //
   // Do we really need to do this? it takes a small bit of time.

@@ -759,14 +759,15 @@ MAKEFILE=../build/Makefile.template
 
 if [[ $OPT_RELEASE_BUILD != "" ]]; then
     COMPILER_DEBUG="-g0"
-    echo "COMPILER_FLAGS=$WERROR $CFLAGS -O3 $COMPILER_DEBUG " > $MAKEFILE
+    COMPILER_FLAGS="$WERROR $CFLAGS -O3 $COMPILER_DEBUG"
 elif [[ $OPT_FAST_BUILD != "" ]]; then
     COMPILER_DEBUG="-fno-standalone-debug -gline-tables-only"
-    echo "COMPILER_FLAGS=$WERROR $CFLAGS -O0 $COMPILER_DEBUG " > $MAKEFILE
+    COMPILER_FLAGS="$WERROR $CFLAGS -O0 $COMPILER_DEBUG"
 else
     COMPILER_DEBUG="-g3"
-    echo "COMPILER_FLAGS=$WERROR $CFLAGS $COMPILER_DEBUG " > $MAKEFILE
+    COMPILER_FLAGS="$WERROR $CFLAGS $COMPILER_DEBUG"
 fi
+echo "COMPILER_FLAGS=$COMPILER_FLAGS" > $MAKEFILE
 
 if [[ $OPT_SANITY_BUILD != "" ]]; then
     GCC_STACK_CHECK="-fstack-protector-all -D_FORTIFY_SOURCE=2"
@@ -1037,6 +1038,15 @@ if [[ $CHOSEN_COMPILER = "gcc" ]]; then
 else
     echo "COMPILER_WARNINGS=\$(CLANG_COMPILER_WARNINGS)" >> $MAKEFILE
 fi
+
+MY_CFLAGS=$(echo CC:$CC COMPILER_FLAGS:$COMPILER_FLAGS | sed 's/\"//g')
+echo "#define MY_CFLAGS \"$MY_CFLAGS\"" > my_build.hpp
+
+MY_LDFLAGS=$(echo $LDFLAGS | sed 's/\"//g')
+echo "#define MY_LDFLAGS \"$MY_LDFLAGS\"" >> my_build.hpp
+
+MY_LDLIBS=$(echo $LDLIBS | sed 's/\"//g')
+echo "#define MY_LDLIBS \"$MY_LDLIBS\"" >> my_build.hpp
 
 log_info "CFLAGS                     : $CFLAGS"
 log_info "LDFLAGS                    :$LDFLAGS"

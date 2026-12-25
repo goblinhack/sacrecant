@@ -154,7 +154,7 @@ void wid_console_log(const std::string &s)
 
   int chars_per_line = UI_CONSOLE_WIDTH;
   if (chars_per_line <= 0) {
-    chars_per_line = 80;
+    chars_per_line = TERM_WIDTH_DEF;
   }
 
   auto d = string_split(s, chars_per_line);
