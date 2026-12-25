@@ -1,4 +1,4 @@
-name: package-snap
+name: package-snap-arm64
 on:
   workflow_call:
   workflow_dispatch:
@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
       - name: Dependencies
@@ -27,7 +27,7 @@ jobs:
       - uses: snapcore/action-build@v1
       - uses: actions/upload-artifact@v4
         with:
-          name: snap
+          name: snap-arm64
           path: "*.snap"
 
   # Keep the newest package from main on the "nightly" pre-release, for the README's download link
@@ -38,21 +38,21 @@ jobs:
     permissions:
       contents: write
     concurrency:
-      group: nightly-snap
+      group: nightly-snap-arm64
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: snap
+          name: snap-arm64
           path: package
       - name: Upload to the nightly pre-release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cp "$(find package -type f -name '*.snap' | head -1)" sacrecant-linux-amd64.snap
+          cp "$(find package -type f -name '*.snap' | head -1)" sacrecant-linux-arm64.snap
           # The other platforms may be creating the release at the same moment
           gh release view nightly >/dev/null 2>&1 ||
             gh release create nightly --prerelease --target "$GITHUB_SHA" --title "Latest commit" \
               --notes "Packages from the newest successful build of each platform on main." ||
             sleep 10
-          gh release upload nightly sacrecant-linux-amd64.snap --clobber
+          gh release upload nightly sacrecant-linux-arm64.snap --clobber

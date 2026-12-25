@@ -1,0 +1,52 @@
+name: package-flatpak-x64
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths-ignore: [ "**.md" ]
+  pull_request:
+    branches: [ main ]
+    paths-ignore: [ "**.md" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+      - run: sh packaging/flatpak/flatpak.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flatpak-x64
+          path: dist/*.flatpak
+
+  # Keep the newest package from main on the "nightly" pre-release, for the README's download link
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: nightly-flatpak-x64
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: flatpak-x64
+          path: package
+      - name: Upload to the nightly pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp "$(find package -type f -name '*.flatpak' | head -1)" sacrecant-linux-amd64.flatpak
+          # The other platforms may be creating the release at the same moment
+          gh release view nightly >/dev/null 2>&1 ||
+            gh release create nightly --prerelease --target "$GITHUB_SHA" --title "Latest commit" \
+              --notes "Packages from the newest successful build of each platform on main." ||
+            sleep 10
+          gh release upload nightly sacrecant-linux-amd64.flatpak --clobber

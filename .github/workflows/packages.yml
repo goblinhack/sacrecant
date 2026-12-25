@@ -9,14 +9,23 @@ permissions:
   contents: write
 
 jobs:
-  deb:
-    uses: ./.github/workflows/package-deb.yml
+  deb-x64:
+    uses: ./.github/workflows/package-deb-x64.yml
 
-  snap:
-    uses: ./.github/workflows/package-snap.yml
+  deb-arm64:
+    uses: ./.github/workflows/package-deb-arm64.yml
 
-  flatpak:
-    uses: ./.github/workflows/package-flatpak.yml
+  snap-x64:
+    uses: ./.github/workflows/package-snap-x64.yml
+
+  snap-arm64:
+    uses: ./.github/workflows/package-snap-arm64.yml
+
+  flatpak-x64:
+    uses: ./.github/workflows/package-flatpak-x64.yml
+
+  flatpak-arm64:
+    uses: ./.github/workflows/package-flatpak-arm64.yml
 
   macos:
     uses: ./.github/workflows/package-macos.yml
@@ -30,7 +39,7 @@ jobs:
   # For version tags, gather the packages onto a GitHub Release. A platform that fails to build is
   # left out, rather than stopping the others from being released.
   release:
-    needs: [ deb, snap, flatpak, macos, windows, windows-arm64 ]
+    needs: [ deb-x64, deb-arm64, snap-x64, snap-arm64, flatpak-x64, flatpak-arm64, macos, windows, windows-arm64 ]
     if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     permissions:
@@ -49,9 +58,12 @@ jobs:
           mkdir -p release packages
           find packages -type f | while read -r f; do
             case "$f" in
-              *.deb)                 n=sacrecant-linux-amd64.deb ;;
-              *.snap)                n=sacrecant-linux-amd64.snap ;;
-              *.flatpak)             n=sacrecant-linux.flatpak ;;
+              *_amd64.deb)           n=sacrecant-linux-amd64.deb ;;
+              *_amd64.snap)          n=sacrecant-linux-amd64.snap ;;
+              *-x86_64.flatpak)      n=sacrecant-linux-amd64.flatpak ;;
+              *_arm64.deb)           n=sacrecant-linux-arm64.deb ;;
+              *_arm64.snap)          n=sacrecant-linux-arm64.snap ;;
+              *-aarch64.flatpak)     n=sacrecant-linux-arm64.flatpak ;;
               *-arm64.dmg)           n=sacrecant-macos-arm64.dmg ;;
               *-arm64-installer.exe) n=sacrecant-windows-arm64.exe ;;
               *-installer.exe)       n=sacrecant-windows-x64.exe ;;
@@ -87,9 +99,12 @@ jobs:
           </svg>
           SVG
           }
-          status deb           "${{ needs.deb.result }}"
-          status snap          "${{ needs.snap.result }}"
-          status flatpak       "${{ needs.flatpak.result }}"
+          status deb-x64       "${{ needs['deb-x64'].result }}"
+          status deb-arm64     "${{ needs['deb-arm64'].result }}"
+          status snap-x64      "${{ needs['snap-x64'].result }}"
+          status snap-arm64    "${{ needs['snap-arm64'].result }}"
+          status flatpak-x64   "${{ needs['flatpak-x64'].result }}"
+          status flatpak-arm64 "${{ needs['flatpak-arm64'].result }}"
           status macos         "${{ needs.macos.result }}"
           status windows       "${{ needs.windows.result }}"
           status windows-arm64 "${{ needs['windows-arm64'].result }}"
@@ -124,3 +139,44 @@ jobs:
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
             commit -qm "README: latest release is ${GITHUB_REF_NAME}" README.md
           git push -q
+
+  # Send the packages of a new release to itch.io, using the API key in the ITCH secret
+  itch:
+    needs: release
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    env:
+      ITCH_GAME: goblinhackgmailcom/sacrecant
+    steps:
+      - name: Get the packages from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release download "$GITHUB_REF_NAME" --dir release --pattern 'sacrecant-*'
+      - name: Get butler, the itch.io upload tool
+        run: |
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+      - name: Upload to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCH }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then
+            echo "::error::the ITCH secret is empty or not set"
+            exit 1
+          fi
+          # One itch.io channel per package; "linux", "windows" and "osx" in the name set the platform
+          push() {
+            [ -f "release/$1" ] || { echo "::warning::$1 is not in this release"; return 0; }
+            butler/butler push "release/$1" "$ITCH_GAME:$2" --userversion "${GITHUB_REF_NAME#v}"
+          }
+          push sacrecant-linux-amd64.deb     linux-x64-deb
+          push sacrecant-linux-arm64.deb     linux-arm64-deb
+          push sacrecant-linux-amd64.snap    linux-x64-snap
+          push sacrecant-linux-arm64.snap    linux-arm64-snap
+          push sacrecant-linux-amd64.flatpak linux-x64-flatpak
+          push sacrecant-linux-arm64.flatpak linux-arm64-flatpak
+          push sacrecant-macos-arm64.dmg     osx-arm64
+          push sacrecant-windows-x64.exe     windows-x64
+          push sacrecant-windows-arm64.exe   windows-arm64

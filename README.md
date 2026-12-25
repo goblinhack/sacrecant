@@ -16,9 +16,12 @@ Builds
 
 | Platform | Package | Status | Download |
 |---|---|---|---|
-| Linux (Debian, Ubuntu) | .deb | [![Linux (Debian, Ubuntu)](https://github.com/goblinhack/sacrecant/actions/workflows/package-deb.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-deb.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux-amd64.deb) |
-| Linux (Snap) | .snap | [![Linux (Snap)](https://github.com/goblinhack/sacrecant/actions/workflows/package-snap.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-snap.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux-amd64.snap) |
-| Bazzite, Steam Deck (Flatpak) | .flatpak | [![Bazzite, Steam Deck (Flatpak)](https://github.com/goblinhack/sacrecant/actions/workflows/package-flatpak.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-flatpak.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux.flatpak) |
+| Linux x64 (Debian, Ubuntu) | .deb | [![Linux x64 (Debian, Ubuntu)](https://github.com/goblinhack/sacrecant/actions/workflows/package-deb-x64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-deb-x64.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux-amd64.deb) |
+| Linux ARM64 (Debian, Ubuntu) | .deb | [![Linux ARM64 (Debian, Ubuntu)](https://github.com/goblinhack/sacrecant/actions/workflows/package-deb-arm64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-deb-arm64.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux-arm64.deb) |
+| Linux x64 (Snap) | .snap | [![Linux x64 (Snap)](https://github.com/goblinhack/sacrecant/actions/workflows/package-snap-x64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-snap-x64.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux-amd64.snap) |
+| Linux ARM64 (Snap) | .snap | [![Linux ARM64 (Snap)](https://github.com/goblinhack/sacrecant/actions/workflows/package-snap-arm64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-snap-arm64.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux-arm64.snap) |
+| Bazzite, Steam Deck x64 (Flatpak) | .flatpak | [![Bazzite, Steam Deck x64 (Flatpak)](https://github.com/goblinhack/sacrecant/actions/workflows/package-flatpak-x64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-flatpak-x64.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux-amd64.flatpak) |
+| Linux ARM64 (Flatpak) | .flatpak | [![Linux ARM64 (Flatpak)](https://github.com/goblinhack/sacrecant/actions/workflows/package-flatpak-arm64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-flatpak-arm64.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-linux-arm64.flatpak) |
 | macOS (Apple silicon) | .dmg | [![macOS](https://github.com/goblinhack/sacrecant/actions/workflows/package-macos.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-macos.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-macos-arm64.dmg) |
 | Windows x64 | installer .exe | [![Windows x64](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-windows-x64.exe) |
 | Windows ARM64 | installer .exe | [![Windows ARM64](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows-arm64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows-arm64.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-windows-arm64.exe) |
@@ -27,19 +30,32 @@ Builds
 
 | Platform | Package | Status | Download |
 |---|---|---|---|
-| Linux (Debian, Ubuntu) | .deb | [![Linux (Debian, Ubuntu) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-deb.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux-amd64.deb) |
-| Linux (Snap) | .snap | [![Linux (Snap) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-snap.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux-amd64.snap) |
-| Bazzite, Steam Deck (Flatpak) | .flatpak | [![Bazzite, Steam Deck (Flatpak) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-flatpak.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux.flatpak) |
+| Linux x64 (Debian, Ubuntu) | .deb | [![Linux x64 (Debian, Ubuntu) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-deb-x64.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux-amd64.deb) |
+| Linux ARM64 (Debian, Ubuntu) | .deb | [![Linux ARM64 (Debian, Ubuntu) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-deb-arm64.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux-arm64.deb) |
+| Linux x64 (Snap) | .snap | [![Linux x64 (Snap) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-snap-x64.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux-amd64.snap) |
+| Linux ARM64 (Snap) | .snap | [![Linux ARM64 (Snap) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-snap-arm64.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux-arm64.snap) |
+| Bazzite, Steam Deck x64 (Flatpak) | .flatpak | [![Bazzite, Steam Deck x64 (Flatpak) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-flatpak-x64.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux-amd64.flatpak) |
+| Linux ARM64 (Flatpak) | .flatpak | [![Linux ARM64 (Flatpak) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-flatpak-arm64.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-linux-arm64.flatpak) |
 | macOS (Apple silicon) | .dmg | [![macOS (Apple silicon) release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-macos.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-macos-arm64.dmg) |
 | Windows x64 | installer .exe | [![Windows x64 release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-windows.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-windows-x64.exe) |
 | Windows ARM64 | installer .exe | [![Windows ARM64 release](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/status-windows-arm64.svg)](https://github.com/goblinhack/sacrecant/releases/latest) | [Download](https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-windows-arm64.exe) |
+
+Source build, no install needed
+===============================
+Build works on Ubuntu, MacOS/MacPorts, Windows/Msys:
+```
+git clone git@github.com:goblinhack/sacrecant.git
+cd sacrecant
+sh ./RUNME
+./sacrecant
+```
 
 Mac Install
 ===========
 To disable security checks on MacOS, as I'm not a registered Mac developer,
 go to System Settings → Privacy & Security and scroll down to Security.
 Next to the message about Sacrecant, click Open Anyway and confirm with your 
-password or Touch ID. Do this at your own risk.
+password or Touch ID.
 
 Or, in Terminal, you can remove the download flag that triggers the check:
 ```
