@@ -70,17 +70,13 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
     return (int) (button);
   }
 
-  if (compiler_unused) {
-    topcon("mouse %dx%d", mx, my);
-  }
+  IF_DEBUG2 { topcon("mouse %dx%d", mx, my); }
 
   int px {};
   int py {};
   SDL_GetWindowPosition(sdl.window, &px, &py);
 
-  if (compiler_unused) {
-    topcon("window offset %d,%d", px, py);
-  }
+  IF_DEBUG2 { topcon("window offset %d,%d", px, py); }
 
   auto flags = SDL_GetWindowFlags(sdl.window);
 
@@ -105,32 +101,24 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
     return (int) (button);
   }
 
-  if (compiler_unused) {
-    topcon("drawable %dx%d", w1, h1);
-  }
+  IF_DEBUG2 { topcon("drawable %dx%d", w1, h1); }
 
   SDL_GetWindowSize(sdl.window, &w2, &h2);
   if ((w2 == 0) || (h2 == 0)) {
     return (int) (button);
   }
 
-  if (compiler_unused) {
-    topcon("window %dx%d", w2, h2);
-  }
+  IF_DEBUG2 { topcon("window %dx%d", w2, h2); }
 
   fx *= (float) (w1) / (float) (w2);
   fy *= (float) (h1) / (float) (h2);
 
-  if (compiler_unused) {
-    con("%dx%d %dx%d mouse %d,%d", w1, h1, w2, h2, *x, *y);
-  }
+  IF_DEBUG2 { con("%dx%d %dx%d mouse %d,%d", w1, h1, w2, h2, *x, *y); }
 
   *x = (int) (fx);
   *y = (int) (fy);
 
-  if (compiler_unused) {
-    con("%dx%d %dx%d mouse %d,%d final", w1, h1, w2, h2, *x, *y);
-  }
+  IF_DEBUG2 { con("%dx%d %dx%d mouse %d,%d final", w1, h1, w2, h2, *x, *y); }
 
   return (int) (button);
 }

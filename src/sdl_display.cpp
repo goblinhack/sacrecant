@@ -20,6 +20,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <print>
 
 void sdl_display(Gamep g)
 {
@@ -204,7 +205,7 @@ static inline void sdl_list_video_size()
   log("SDL: Set SDL_WINDOW_OPENGL");
   video_flags = SDL_WINDOW_OPENGL;
 
-  log("SDL: Set SDL_WINDOW_OPENGL");
+  log("SDL: Set SDL_WINDOW_ALLOW_HIGHDPI");
   video_flags |= SDL_WINDOW_ALLOW_HIGHDPI;
 
   if (AN_ERROR_OCCURRED()) {
@@ -294,9 +295,9 @@ static inline void sdl_list_video_size()
   }
 
   if (AN_ERROR_OCCURRED()) {
-    log("SDL: Create safe mode window size %ux%u", video_width, video_height);
+    log("%s", std::format("SDL: Create (safe mode) window size {}x{} video_flags {}", video_width, video_height, video_flags).c_str());
   } else {
-    log("SDL: Create window size %ux%u", video_width, video_height);
+    log("%s", std::format("SDL: Create window size {}x{} video_flags {}", video_width, video_height, video_flags).c_str());
   }
 
   sdl.window = sdl_compat_create_window("sacrecant", video_width, video_height, video_flags);
@@ -312,20 +313,20 @@ static inline void sdl_list_video_size()
   int h = 0;
 
   SDL_GetWindowSize(sdl.window, &w, &h);
-  log("SDL: Created window size %ux%u", w, h);
+  log("SDL: SDL_GetWindowSize -> created window size %ux%u", w, h);
 
   game_config_pix_width_set(g, w);
   game_config_pix_height_set(g, h);
 
   if ((video_flags & SDL_WINDOW_ALLOW_HIGHDPI) != 0U) {
     sdl_get_drawable_size(&w, &h);
-    log("SDL: Created window drawable size %ux%u", w, h);
+    log("SDL: Created SDL_WINDOW_ALLOW_HIGHDPI window drawable size %ux%u", w, h);
   }
 
   game_window_pix_width_set(g, w);
   game_window_pix_height_set(g, h);
 
-  log("SDL: Call SDL_GL_CreateContext(%dx%d)", game_window_pix_width_get(g), game_window_pix_height_get(g));
+  log("SDL: Call create GL context (%dx%d)", game_window_pix_width_get(g), game_window_pix_height_get(g));
   sdl.context = SDL_GL_CreateContext(sdl.window);
   if (sdl.context == nullptr) {
     ERR("SDL_GL_CreateContext failed %s", SDL_GetError());
