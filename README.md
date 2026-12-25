@@ -23,7 +23,7 @@ Builds
 | Windows x64 | installer .exe | [![Windows x64](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-windows-x64.exe) |
 | Windows ARM64 | installer .exe | [![Windows ARM64](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows-arm64.yml/badge.svg?branch=main)](https://github.com/goblinhack/sacrecant/actions/workflows/package-windows-arm64.yml) | [Download](https://github.com/goblinhack/sacrecant/releases/download/nightly/sacrecant-windows-arm64.exe) |
 
-### Latest release v0.0.97 ![version](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/version.svg)
+### Latest release v0.0.98 ![version](https://raw.githubusercontent.com/goblinhack/sacrecant/badges/version.svg)
 
 | Platform | Package | Status | Download |
 |---|---|---|---|
