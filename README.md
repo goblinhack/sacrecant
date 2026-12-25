@@ -48,8 +48,6 @@ You only need to do this once for that copy. Or, in Terminal, you can remove the
 xattr -dr com.apple.quarantine /Applications/Sacrecant.app
 ```
 
-Your players will see the same warning. Removing it for normal downloads needs a paid Apple Developer account, so the app can be signed and notarised. The ad-hoc signature my packaging script adds doesn't do that.
-
 Without an account, another option is to offer a Terminal install, since files fetched with curl aren't normally flagged:
 
 ```
@@ -58,8 +56,6 @@ hdiutil attach /tmp/sacrecant.dmg
 cp -R /Volumes/Sacrecant/Sacrecant.app /Applications/
 hdiutil detach /Volumes/Sacrecant
 ```
-
-This skips Apple's malware check, so users are relying on trust in you and your GitHub releases. Say so wherever you publish it. I can add a short "Installing on macOS" section to your README with these steps if you like.
 
 Music
 -----
