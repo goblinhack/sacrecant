@@ -37,6 +37,33 @@ Builds
 <img alt="Pixel art" src="data/pics/screenshot.5.png">
 </p>
 
+Mac Install
+===========
+If you trust this developer, me. Click Done, not Move to Bin, then:
+
+Make sure Sacrecant has been copied to Applications, and try to open it once.
+Go to System Settings → Privacy & Security and scroll down to Security.
+Next to the message about Sacrecant, click Open Anyway and confirm with your password or Touch ID.
+
+You only need to do this once for that copy. Or, in Terminal, you can remove the download flag that triggers the check:
+
+```
+xattr -dr com.apple.quarantine /Applications/Sacrecant.app
+```
+
+Your players will see the same warning. Removing it for normal downloads needs a paid Apple Developer account, so the app can be signed and notarised. The ad-hoc signature my packaging script adds doesn't do that.
+
+Without an account, another option is to offer a Terminal install, since files fetched with curl aren't normally flagged:
+
+```
+curl -L -o /tmp/sacrecant.dmg https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-macos-arm64.dmg
+hdiutil attach /tmp/sacrecant.dmg
+cp -R /Volumes/Sacrecant/Sacrecant.app /Applications/
+hdiutil detach /Volumes/Sacrecant
+```
+
+This skips Apple's malware check, so users are relying on trust in you and your GitHub releases. Say so wherever you publish it. I can add a short "Installing on macOS" section to your README with these steps if you like.
+
 Music
 -----
 - Main music by the amazing C.E.McGill and
