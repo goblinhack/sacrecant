@@ -36,24 +36,36 @@ Builds
 
 Mac Install
 ===========
-To work around security checks on MacOS, as I'm not a registered Mac developer,
+To disable security checks on MacOS, as I'm not a registered Mac developer,
 go to System Settings → Privacy & Security and scroll down to Security.
-Next to the message about Sacrecant, click Open Anyway and confirm with your password or Touch ID.
+Next to the message about Sacrecant, click Open Anyway and confirm with your 
+password or Touch ID. Do this at your own risk.
 
 Or, in Terminal, you can remove the download flag that triggers the check:
 ```
-xattr -dr com.apple.quarantine /Applications/Sacrecant.app
+sudo xattr -dr com.apple.quarantine /Applications/Sacrecant.app
 ```
 
-Or,
+Linux Snap Install
+==================
 ```
-curl -L -o /tmp/sacrecant.dmg https://github.com/goblinhack/sacrecant/releases/latest/download/sacrecant-macos-arm64.dmg
-hdiutil attach /tmp/sacrecant.dmg
-cp -R /Volumes/Sacrecant/Sacrecant.app /Applications/
-hdiutil detach /Volumes/Sacrecant
+sudo snap install sacrecant-linux-amd64.snap --dangerous
+sudo snap install sacrecant-linux-arm64.snap --dangerous
 ```
 
-Obviously, do this at your own risk.
+Linux Flatpak Install
+=====================
+```
+sudo flatpak install sacrecant-linux-amd64.flatpak
+sudo flatpak install sacrecant-linux-arm64.flatpak
+```
+
+Linux Debian Install
+=====================
+```
+sudo dpkg install sacrecant-linux-amd64.deb
+sudo dpkg install sacrecant-linux-arm64.deb
+```
 
 Music
 -----
