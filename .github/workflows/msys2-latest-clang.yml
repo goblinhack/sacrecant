@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ "main" ]
 
+# A newer push replaces a build that is still queued or running; tag releases are left alone
+concurrency:
+  group: msys2-latest-clang-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
   msys2-ucrt64:
     runs-on: windows-latest
