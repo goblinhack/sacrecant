@@ -87,3 +87,30 @@ jobs:
         with:
           name: windows
           path: dist/*.exe
+
+  # Keep the newest package from main on the "nightly" pre-release, for the README's download link
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: nightly-windows
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: package
+      - name: Upload to the nightly pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp "$(find package -type f -name '*.exe' | head -1)" sacrecant-windows-x64.exe
+          # The other platforms may be creating the release at the same moment
+          gh release view nightly >/dev/null 2>&1 ||
+            gh release create nightly --prerelease --target "$GITHUB_SHA" --title "Latest commit" \
+              --notes "Packages from the newest successful build of each platform on main." ||
+            sleep 10
+          gh release upload nightly sacrecant-windows-x64.exe --clobber

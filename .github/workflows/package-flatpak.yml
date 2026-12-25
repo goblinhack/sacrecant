@@ -23,3 +23,30 @@ jobs:
         with:
           name: flatpak
           path: dist/*.flatpak
+
+  # Keep the newest package from main on the "nightly" pre-release, for the README's download link
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: nightly-flatpak
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: flatpak
+          path: package
+      - name: Upload to the nightly pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp "$(find package -type f -name '*.flatpak' | head -1)" sacrecant-linux.flatpak
+          # The other platforms may be creating the release at the same moment
+          gh release view nightly >/dev/null 2>&1 ||
+            gh release create nightly --prerelease --target "$GITHUB_SHA" --title "Latest commit" \
+              --notes "Packages from the newest successful build of each platform on main." ||
+            sleep 10
+          gh release upload nightly sacrecant-linux.flatpak --clobber
