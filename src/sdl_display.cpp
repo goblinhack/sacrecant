@@ -325,6 +325,17 @@ static inline void sdl_list_video_size()
     return false;
   }
 
+#ifdef USE_SDL3
+  //
+  // SDL3 applies fullscreen asynchronously, and on macOS the window can then shrink to fit below the menu
+  // bar and notch. Wait for that, or the sizes read below are those of a window that no longer exists.
+  //
+  if (! SDL_SyncWindow(sdl.window)) {
+    log("SDL: SDL_SyncWindow timed out");
+  }
+  SDL_PumpEvents();
+#endif
+
   int w = 0;
   int h = 0;
 
