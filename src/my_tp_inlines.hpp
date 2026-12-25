@@ -11,6 +11,8 @@
 #include "my_tp.hpp"
 #include "my_tp_class.hpp"
 
+#include <inttypes.h>
+
 [[nodiscard]] static inline auto tp_temperature_burns_at_get(Tpp tp) -> int
 {
   TRACE_DEBUG(); // expensive

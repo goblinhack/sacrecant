@@ -186,6 +186,21 @@ static inline void sdl_list_video_size()
   SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
   SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
 
+#ifdef __APPLE__
+  //
+  // This is wild. Why homebrew, why!
+  //
+  // Homebrew's sdl2 is now sdl2-compat, an SDL2-shaped wrapper around SDL3 that still reports 2.32.
+  // MacPorts should be giving the SDL2, so a difference in SDL3's macOS window handling gives the
+  // height of the notch.
+  //
+  // A workaround is to do:
+  //
+  // SDL_VIDEO_MAC_FULLSCREEN_SPACES=0 /Applications/Sacrecant.app/Contents/MacOS/sacrecant
+  //
+  SDL_SetHint(SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES, "0");
+#endif
+
 #ifdef GLES_BUILD
   //
   // We use OpenGL ES 3.0 everywhere. These must be set before the window is created.

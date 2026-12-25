@@ -165,7 +165,11 @@ static auto find_one(const std::string &alias) -> Music *
     return false;
   }
 
+#ifdef USE_SDL3
+  m->rw = SDL_RWFromMem(m->data, (size_t) m->len);
+#else
   m->rw = SDL_RWFromMem(m->data, m->len);
+#endif
   if (m->rw == nullptr) {
     CROAK("SDL_RWFromMem fail [%s]: %s %s", file, Mix_GetError(), SDL_GetError());
     SDL_ClearError();

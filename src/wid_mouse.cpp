@@ -289,7 +289,7 @@ void wid_set_on_mouse_over_end(Widp w, on_mouse_over_end_t fn)
   int dx = 0;
   int dy = 0;
 
-  bool const left = SDL_BUTTON(SDL_BUTTON_LEFT) & sdl_get_mouse_state(g, nullptr, nullptr);
+  unsigned int left = SDL_BUTTON(SDL_BUTTON_LEFT) & sdl_get_mouse_state(g, nullptr, nullptr);
   if (left || (wheely != 0) || (wheelx != 0)) {
     dy = (rely != 0) ? rely : -wheely;
     dx = (relx != 0) ? relx : -wheelx;

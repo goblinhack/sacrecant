@@ -251,7 +251,7 @@ static void sdl_init_joystick()
   return true;
 }
 
-[[nodiscard]] auto sdl_mouse_read_position(Gamep g) -> int
+[[nodiscard]] auto sdl_mouse_read_position(Gamep g) -> unsigned int
 {
   TRACE();
 
@@ -259,9 +259,9 @@ static void sdl_init_joystick()
     return 0;
   }
 
-  int       x      = 0;
-  int       y      = 0;
-  int const button = sdl_get_mouse_state(g, &x, &y);
+  int                x      = 0;
+  int                y      = 0;
+  unsigned int const button = sdl_get_mouse_state(g, &x, &y);
 
   if ((x == 0) && (y == 0)) {
     return button;

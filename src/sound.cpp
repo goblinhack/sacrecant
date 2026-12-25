@@ -104,7 +104,7 @@ static void sound_track_stopped(void *userdata, MIX_Track * /*track*/) { sound_f
 {
   TRACE();
 #ifdef USE_SDL3
-  for (auto c = 0; c < max_channels; c++) {
+  for (size_t c = 0; c < max_channels; c++) {
     tracks[ c ] = MIX_CreateTrack(audio_mixer_get());
     if (tracks[ c ] == nullptr) {
       ERR("MIX_CreateTrack fail: %s", SDL_GetError());
@@ -128,13 +128,15 @@ void sound_fade_out(Gamep g)
   TRACE();
 
   return;
-  for (auto c = 0; c < max_channels; c++) {
 #ifdef USE_SDL3
+  for (size_t c = 0; c < max_channels; c++) {
     MIX_StopTrack(tracks[ c ], MIX_TrackMSToFrames(tracks[ c ], 1000));
-#else
-    Mix_FadeOutChannel(c, 1000);
-#endif
   }
+#else
+  for (auto c = 0; c < max_channels; c++) {
+    Mix_FadeOutChannel(c, 1000);
+  }
+#endif
 }
 
 void sound_fini()
@@ -204,7 +206,11 @@ static auto find_one(const std::string &name_alias) -> Sound *
     return false;
   }
 
+#ifdef USE_SDL3
+  m->rw = SDL_RWFromMem(m->data, (size_t) m->len);
+#else
   m->rw = SDL_RWFromMem(m->data, m->len);
+#endif
   if (m->rw == nullptr) {
     ERR("SDL_RWFromMem fail [%s]: %s %s", name.c_str(), Mix_GetError(), SDL_GetError());
     SDL_ClearError();
@@ -272,15 +278,15 @@ static auto find_one(const std::string &name_alias) -> Sound *
   // Find a free track; this is what Mix_PlayChannel(-1,...) did for us.
   //
   int chan = -1;
-  for (auto c = 0; c < max_channels; c++) {
+  for (size_t c = 0; c < (size_t) max_channels; c++) {
     if ((tracks[ c ] != nullptr) && ! MIX_TrackPlaying(tracks[ c ])) {
-      chan = c;
+      chan = (int) c;
       break;
     }
   }
 
   if (chan != -1) {
-    auto            *track = tracks[ chan ];
+    auto            *track = tracks[ (size_t) chan ];
     SDL_PropertiesID props = SDL_CreateProperties();
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_LOOPS_NUMBER, loops);
     if (! MIX_SetTrackAudio(track, m->chunk) || ! MIX_SetTrackGain(track, volume / (float) (MIX_MAX_VOLUME)) || ! MIX_PlayTrack(track, props)) {

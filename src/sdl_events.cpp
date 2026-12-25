@@ -47,7 +47,7 @@ void sdl_get_drawable_size(int *x, int *y)
 #endif
 }
 
-auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
+auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> unsigned int
 {
   TRACE();
 
@@ -67,16 +67,20 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
 
   auto button = sdl_compat_get_mouse_state(&mx, &my);
   if ((x == nullptr) || (y == nullptr)) {
-    return (int) (button);
+    return button;
   }
 
-  IF_DEBUG2 { topcon("mouse %dx%d", mx, my); }
+  if (compiler_unused) {
+    topcon("mouse %dx%d", mx, my);
+  }
 
   int px {};
   int py {};
   SDL_GetWindowPosition(sdl.window, &px, &py);
 
-  IF_DEBUG2 { topcon("window offset %d,%d", px, py); }
+  if (compiler_unused) {
+    topcon("window offset %d,%d", px, py);
+  }
 
   auto flags = SDL_GetWindowFlags(sdl.window);
 
@@ -98,29 +102,37 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> int
 
   sdl_get_drawable_size(&w1, &h1);
   if ((w1 == 0) || (h1 == 0)) {
-    return (int) (button);
+    return button;
   }
 
-  IF_DEBUG2 { topcon("drawable %dx%d", w1, h1); }
+  if (compiler_unused) {
+    topcon("drawable %dx%d", w1, h1);
+  }
 
   SDL_GetWindowSize(sdl.window, &w2, &h2);
   if ((w2 == 0) || (h2 == 0)) {
-    return (int) (button);
+    return button;
   }
 
-  IF_DEBUG2 { topcon("window %dx%d", w2, h2); }
+  if (compiler_unused) {
+    topcon("window %dx%d", w2, h2);
+  }
 
   fx *= (float) (w1) / (float) (w2);
   fy *= (float) (h1) / (float) (h2);
 
-  IF_DEBUG2 { con("%dx%d %dx%d mouse %d,%d", w1, h1, w2, h2, *x, *y); }
+  if (compiler_unused) {
+    con("%dx%d %dx%d mouse %d,%d", w1, h1, w2, h2, *x, *y);
+  }
 
   *x = (int) (fx);
   *y = (int) (fy);
 
-  IF_DEBUG2 { con("%dx%d %dx%d mouse %d,%d final", w1, h1, w2, h2, *x, *y); }
+  if (compiler_unused) {
+    con("%dx%d %dx%d mouse %d,%d final", w1, h1, w2, h2, *x, *y);
+  }
 
-  return (int) (button);
+  return button;
 }
 
 void sdl_warp_mouse(int x, int y)
@@ -154,7 +166,11 @@ void sdl_warp_mouse(int x, int y)
   x = (int) (fx);
   y = (int) (fy);
 
+#ifdef USE_SDL3
+  SDL_WarpMouseInWindow(sdl.window, fx, fy);
+#else
   SDL_WarpMouseInWindow(sdl.window, x, y);
+#endif
 }
 
 [[nodiscard]] auto sdl_filter_events(void * /*userdata*/, SDL_Event *event) -> sdl_compat_event_filter_ret_t
@@ -311,7 +327,7 @@ static void __attribute__((noinline)) sdl_event_mousemotion(Gamep g, SDL_Event *
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down = (uint32_t) (sdl_mouse_read_position(g));
+  sdl.mouse_down = sdl_mouse_read_position(g);
   int        mx  = 0;
   int        my  = 0;
   static int last_mx;
@@ -344,7 +360,7 @@ static void __attribute__((noinline)) sdl_event_mousedown(Gamep g, SDL_Event *ev
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down                = (uint32_t) (sdl_mouse_read_position(g));
+  sdl.mouse_down                = sdl_mouse_read_position(g);
   sdl.last_mouse_held_down_when = game_time_ms();
   sdl.held_mouse_x              = sdl.mouse_x;
   sdl.held_mouse_y              = sdl.mouse_y;
@@ -365,7 +381,7 @@ static void __attribute__((noinline)) sdl_event_mouseup(Gamep g, SDL_Event *even
   TRACE_DEBUG();
 
   sdl.event_count++;
-  sdl.mouse_down                = (uint32_t) (sdl_mouse_read_position(g));
+  sdl.mouse_down                = sdl_mouse_read_position(g);
   sdl.last_mouse_held_down_when = 0;
   sdl.held_mouse_x              = 0;
   sdl.held_mouse_y              = 0;

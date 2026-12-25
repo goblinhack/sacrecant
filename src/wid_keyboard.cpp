@@ -245,7 +245,11 @@ static void wid_keyboard_event(Gamep g, Widp w, int focusx, int focusy, const SD
     (void) wid_receive_input(g, ctx->input, &key);
   } else {
     SDL_Keysym key = {};
-    key.sym        = add[ 0 ];
+#ifdef USE_SDL3
+    key.sym = (SDL_Keycode) add[ 0 ];
+#else
+    key.sym = add[ 0 ];
+#endif
     (void) wid_receive_input(g, ctx->input, &key);
   }
 
