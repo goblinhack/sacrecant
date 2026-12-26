@@ -56,15 +56,6 @@ static void wid_collect_mouse_over_begin(Gamep g, Widp w, int /*relx*/, int /*re
 {
   TRACE();
 
-  for (auto &n : wid_item) {
-    if (n != nullptr) {
-      if (n != wid_over) {
-        wid_set_style(n, UI_WID_STYLE_BUTTON_ROUNDED_SOLID);
-        wid_set_color(n, WID_COLOR_BG, GRAY20);
-      }
-    }
-  }
-
   auto *v = game_levels_get(g);
   if (v == nullptr) [[unlikely]] {
     return;
@@ -303,14 +294,6 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
             switch (c) {
               case 'a' :
                 (void) sound_play(g, "keypress");
-                for (auto &n : wid_item) {
-                  w = n;
-                  if (w != nullptr) {
-                    wid_set_style(w, UI_WID_STYLE_BUTTON_ROUNDED_SOLID);
-                    wid_set_color(w, WID_COLOR_BG, GRAY20);
-                  }
-                }
-
                 wid_unset_focus(g);
                 (void) wid_collect_all(g, w, -1, -1, 0);
                 return true;
@@ -340,14 +323,6 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
               case 'y' :
               case 'z' :
                 (void) sound_play(g, "keypress");
-                for (auto &n : wid_item) {
-                  w = n;
-                  if (w != nullptr) {
-                    wid_set_style(w, UI_WID_STYLE_BUTTON_ROUNDED_SOLID);
-                    wid_set_color(w, WID_COLOR_BG, GRAY20);
-                  }
-                }
-
                 wid_unset_focus(g);
 
                 w = wid_icon[ c - 'b' ];

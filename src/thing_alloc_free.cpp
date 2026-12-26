@@ -427,7 +427,7 @@ void thing_free(Gamep g, Levelsp v, Levelp l, Thingp me)
   //
   // If quitting we can't create new widgets, so don't try to
   //
-  if (! wid_safe()) {
+  if (wid_safe()) {
     //
     // Remove from descriptions
     //
