@@ -58,6 +58,7 @@ using on_display_t           = void (*)(Gamep, Widp, spoint tl, spoint br);
 [[nodiscard]] auto wid_get_height(Widp w) -> int;
 [[nodiscard]] auto wid_get_style(Widp w) -> int;
 [[nodiscard]] auto wid_get_tl_x(Widp w) -> int;
+[[nodiscard]] auto wid_safe() -> bool;
 [[nodiscard]] auto wid_get_tl_y(Widp w) -> int;
 [[nodiscard]] auto wid_get_width(Widp w) -> int;
 

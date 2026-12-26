@@ -425,14 +425,19 @@ void thing_free(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   //
-  // Remove from descriptions
+  // If quitting we can't create new widgets, so don't try to
   //
-  (void) level_cursor_describe_remove(g, v, me);
+  if (! wid_safe()) {
+    //
+    // Remove from descriptions
+    //
+    (void) level_cursor_describe_remove(g, v, me);
 
-  //
-  // Remove from menus
-  //
-  (void) wid_collect_remove(g, me);
+    //
+    // Remove from menus
+    //
+    (void) wid_collect_remove(g, me);
+  }
 
   (void) thing_pop(g, v, me);
 

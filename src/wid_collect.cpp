@@ -163,6 +163,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
   if (items.empty()) {
     wid_collect_destroy(g);
   } else {
+    con("Collect menu: collect all");
     wid_collect_show(g, v, l, player, items);
   }
 
@@ -201,9 +202,17 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
     items.erase(found);
   }
 
+  if (! wid_collect_window) {
+    //
+    // No need to update the widget as it's not shown
+    //
+    return true;
+  }
+
   if (items.empty()) {
     wid_collect_destroy(g);
   } else {
+    con("Collect menu: remove");
     wid_collect_show(g, v, l, player, items);
   }
 
@@ -266,6 +275,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
   if (items.empty()) {
     wid_collect_destroy(g);
   } else {
+    con("Collect menu: mouse down");
     wid_collect_show(g, v, l, player, items);
   }
 

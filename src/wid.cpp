@@ -168,10 +168,7 @@ void no_wid_pointer()
 //
 // Check if we are on the main thread and not exiting
 //
-[[nodiscard]] static auto wid_safe() -> bool
-{
-  return wid_init_done && ! wid_exiting && ! g_dying && ! g_quitting && (g_thread_id == MAIN_THREAD);
-}
+[[nodiscard]] auto wid_safe() -> bool { return wid_init_done && ! wid_exiting && ! g_dying && ! g_quitting && (g_thread_id == MAIN_THREAD); }
 
 [[nodiscard]] auto wid_init() -> bool
 {
