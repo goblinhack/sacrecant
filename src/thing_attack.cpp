@@ -63,28 +63,29 @@ static void thing_attack_missed_other(Gamep g, Levelsp v, Levelp l, Thingp attac
   TRACE();
 
   auto at = thing_at(g, v, l, victim);
-  game_popup_text_add(g, at.x, at.y, "Misses it!", WHITE);
 
   //
   // Player can see the infighting message?
   //
   auto *player = thing_player(g);
   if (player != nullptr) {
-    auto damage_name = e.special_attack.name;
-
-    std::string by_the_thing;
-    auto       *fired_by = thing_missile_fired_by_get(g, v, l, attacker);
-    if (fired_by != nullptr) {
-      if (fired_by == victim) {
-        by_the_thing = "its " + thing_name_long(g, v, l, attacker);
-      } else {
-        by_the_thing = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, attacker);
-      }
-    } else {
-      by_the_thing = thing_name_long_the(g, v, l, attacker);
-    }
-
     if (thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, victim))) {
+      auto damage_name = e.special_attack.name;
+
+      std::string by_the_thing;
+      auto       *fired_by = thing_missile_fired_by_get(g, v, l, attacker);
+      if (fired_by != nullptr) {
+        if (fired_by == victim) {
+          by_the_thing = "its " + thing_name_long(g, v, l, attacker);
+        } else {
+          by_the_thing = thing_name_apostrophize_the(g, v, l, fired_by) + " " + thing_name_long(g, v, l, attacker);
+        }
+      } else {
+        by_the_thing = thing_name_long_the(g, v, l, attacker);
+      }
+
+      game_popup_text_add(g, at.x, at.y, "Misses it!", WHITE);
+
       auto victim_the_thing = thing_name_long_the(g, v, l, victim);
 
       topcon(UI_WARN_FMT_STR "%s misses %s." UI_RESET_FMT, string_capitalize_first(by_the_thing).c_str(), victim_the_thing.c_str());
