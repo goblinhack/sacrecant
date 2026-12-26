@@ -409,6 +409,14 @@ static inline void sdl_list_video_size()
 #endif
   con("-");
 
+#ifdef MY_COMMITS
+  con("Commit info");
+  con("===========");
+  for (auto c : commits) {
+    con("%s", c.c_str());
+  }
+#endif
+
   con("Display info");
   con("============");
   con("SDL: Version         : %u.%u", SDL_MAJOR_VERSION, SDL_MINOR_VERSION);

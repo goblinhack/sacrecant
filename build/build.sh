@@ -1039,19 +1039,6 @@ else
     echo "COMPILER_WARNINGS=\$(CLANG_COMPILER_WARNINGS)" >> $MAKEFILE
 fi
 
-MY_CFLAGS=$(echo CC:$CC COMPILER_FLAGS:$COMPILER_FLAGS | sed 's/\"//g')
-echo "#define MY_CFLAGS \"$MY_CFLAGS\"" > my_build.hpp
-
-MY_LDFLAGS=$(echo $LDFLAGS | sed 's/\"//g')
-echo "#define MY_LDFLAGS \"$MY_LDFLAGS\"" >> my_build.hpp
-
-MY_LDLIBS=$(echo $LDLIBS | sed 's/\"//g')
-echo "#define MY_LDLIBS \"$MY_LDLIBS\"" >> my_build.hpp
-
-log_info "CFLAGS                     : $CFLAGS"
-log_info "LDFLAGS                    :$LDFLAGS"
-log_info "LDLIBS                     : $LDLIBS"
-
 #
 # Cleanup pre-build
 #
@@ -1254,6 +1241,55 @@ build_finished()
   rm -f Makefile.bak
 }
 
+###############################################################################
+# Add build info to the console output on launch
+###############################################################################
+build_info_add_for_console()
+{
+  cat >>my_build.hpp <<%%
+//
+// This is an auto generated file. Do not edit.
+//
+
+%%
+
+  ###############################################################################
+  # Add compilation flags to the console output on launch
+  ###############################################################################
+  MY_CFLAGS=$(echo CC:$CC COMPILER_FLAGS:$COMPILER_FLAGS | sed 's/\"//g')
+  echo "#define MY_CFLAGS \"$MY_CFLAGS\"" >> my_build.hpp
+
+  MY_LDFLAGS=$(echo $LDFLAGS | sed 's/\"//g')
+  echo "#define MY_LDFLAGS \"$MY_LDFLAGS\"" >> my_build.hpp
+
+  MY_LDLIBS=$(echo $LDLIBS | sed 's/\"//g')
+  echo "#define MY_LDLIBS \"$MY_LDLIBS\"" >> my_build.hpp
+
+  log_info "CFLAGS                     : $CFLAGS"
+  log_info "LDFLAGS                    :$LDFLAGS"
+  log_info "LDLIBS                     : $LDLIBS"
+
+  ###############################################################################
+  # Add recent commits to the console output on launch
+  ###############################################################################
+  cat >>my_build.hpp <<%%
+//
+// The last n commits. Helps identify the build in the wild.
+//
+#define MY_COMMITS
+#include <string>
+#include <initializer_list>
+const std::initializer_list< std::string > commits = {
+%%
+
+  git log --oneline | head -20 | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/' >> my_build.hpp
+
+  cat >>my_build.hpp <<%%
+};
+%%
+}
+
+build_info_add_for_console
 build_it
 build_create_debug_info
 create_release_script
