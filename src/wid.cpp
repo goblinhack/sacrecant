@@ -5007,7 +5007,7 @@ void wid_key_down(Gamep g, const struct SDL_Keysym *key, int x, int y)
   }
 
   {
-    DBG("WID: Key over by wid: %s for (%d,%d)", w->name.c_str(), ascii_mouse_x, ascii_mouse_y);
+    DBG("WID: Key over wid: %s for (%d,%d)", w->name.c_str(), ascii_mouse_x, ascii_mouse_y);
     if ((w->on_key_down)(g, w, key)) {
       wid_last_processed_key_event = user_visible_time_ms();
       DBG("WID: Key grabbed by wid: %s for (%d,%d)", w->name.c_str(), ascii_mouse_x, ascii_mouse_y);
