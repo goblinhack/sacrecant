@@ -3884,4 +3884,1812 @@ void rooms_prefab_secret(Gamep g)
            /* line */ "  .................. ",
            /* line */ "        ^            ",
            /* end */ nullptr);
+
+  //
+  // Generated secret pillar hall 1
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.L..B$.$B..L.Q ",
+           /* line */ " Q.L`.......`L.Q ",
+           /* line */ " Q...$.$.$.$...Q ",
+           /* line */ " Q.L`...$...`L.Q ",
+           /* line */ " Q.L$.B...B.$L.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 2
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$.$.$.Q ",
+           /* line */ " Q..g$g..Q ",
+           /* line */ " Q.$...$.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q...C...Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret pillar hall 3
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.L...L.Q ",
+           /* line */ " Q.L...L.Q ",
+           /* line */ " Q.$...$.Q ",
+           /* line */ " Q.$...$.Q ",
+           /* line */ " Q..$.$..Q ",
+           /* line */ " Q.L...L.Q ",
+           /* line */ " Q.Lt.tL.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 4
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$L$L$.Q ",
+           /* line */ " QLL=L=LLQ ",
+           /* line */ " QLb=L=bLQ ",
+           /* line */ " Q.$LLL$.Q ",
+           /* line */ " QLb=L=bLQ ",
+           /* line */ " QLL=L=LLQ ",
+           /* line */ " Q.$LLL$.Q ",
+           /* line */ " Q..LLL..Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 5
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q...$L$L$...Q ",
+           /* line */ " Q.$...L...$.Q ",
+           /* line */ " Q.....L.....Q ",
+           /* line */ " Q...$.L.$...Q ",
+           /* line */ " Q....LLL....Q ",
+           /* line */ " Q.....L.....Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 6
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$$$$$.Q ",
+           /* line */ " Q.$.W.$.Q ",
+           /* line */ " Q...W...Q ",
+           /* line */ " Q.W.W.W.Q ",
+           /* line */ " Q===W===Q ",
+           /* line */ " Q.W.W.W.Q ",
+           /* line */ " Q...W...Q ",
+           /* line */ " Q..$W$..Q ",
+           /* line */ " Q.t.W.t.Q ",
+           /* line */ " Q...W...Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret pillar hall 7
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..B...B..Q ",
+           /* line */ " Q.$.....$.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q....$....Q ",
+           /* line */ " Q..B.t.B..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret crossways 8
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.W.....W.Q ",
+           /* line */ " Q...|||...Q ",
+           /* line */ " Q.$.|||.$.Q ",
+           /* line */ " Q.$.|||.$.Q ",
+           /* line */ " Q...|||...Q ",
+           /* line */ " Q..$|||$..Q ",
+           /* line */ " Q.W$...$W.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 9
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q..CC...CC..Q ",
+           /* line */ " Q.rCC.t.CCr.Q ",
+           /* line */ " QCC\"`CCC`\"CCQ ",
+           /* line */ " Q.brC$.$Crb.Q ",
+           /* line */ " Q..CC$.$CC..Q ",
+           /* line */ " Q..CC$.$CC..Q ",
+           /* line */ " Q..CC...CC..Q ",
+           /* line */ " Q.brC$$$Crb.Q ",
+           /* line */ " QCC\"`CCC`\"CCQ ",
+           /* line */ " Q.rCC...CCr.Q ",
+           /* line */ " Q..CC...CC..Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 10
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.m.x...x.m.Q ",
+           /* line */ " Q..tx$.$xt..Q ",
+           /* line */ " Q.xDx...xDx.Q ",
+           /* line */ " Q.$.x.g.x.$.Q ",
+           /* line */ " Q.m.x...x.m.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret rings 11
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " Q..CCCCC..Q ",
+           /* line */ " Q..C...C..Q ",
+           /* line */ " Q..g.$.g..Q ",
+           /* line */ " Q..C...C..Q ",
+           /* line */ " Q..CCCCC..Q ",
+           /* line */ " Q....$....Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 12
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q...WW...WW...Q ",
+           /* line */ " Q.$tWW$$$WWt$.Q ",
+           /* line */ " QW=r|WrWrW|r=WQ ",
+           /* line */ " QW=WWWbWbWWW=WQ ",
+           /* line */ " QW=WWWWWWWWW=WQ ",
+           /* line */ " QW=WWWbWbWWW=WQ ",
+           /* line */ " QW=r|WrWrW|r=WQ ",
+           /* line */ " Q.$.WW$b$WW.$.Q ",
+           /* line */ " Q...WW...WW...Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret crossways 13
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.LLL...LLL.Q ",
+           /* line */ " Q.LLL$.$LLL.Q ",
+           /* line */ " Q.LLxxxxxLL.Q ",
+           /* line */ " Q...xxxxx...Q ",
+           /* line */ " Q...xxxxx...Q ",
+           /* line */ " Q...xxxxx...Q ",
+           /* line */ " Q.LLxxxxxLL.Q ",
+           /* line */ " Q.LLL.$.LLL.Q ",
+           /* line */ " Q.LLL...LLL.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 14
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.m..D...D..m.Q ",
+           /* line */ " Q....x...x....Q ",
+           /* line */ " Q.xxxx...xxxx.Q ",
+           /* line */ " Q.$...~~~...$.Q ",
+           /* line */ " Q.....~~~.....Q ",
+           /* line */ " Q.....~~~.....Q ",
+           /* line */ " Q.xxxx...xxxx.Q ",
+           /* line */ " Q...$x...x$...Q ",
+           /* line */ " Q.m..D...D..m.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 15
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.m$x...x$m.Q ",
+           /* line */ " Q.$$D...D$$.Q ",
+           /* line */ " Q.xxxfffxxx.Q ",
+           /* line */ " Q.g.$fff$.g.Q ",
+           /* line */ " Q.xxxfffxxx.Q ",
+           /* line */ " Q.$.D...D.$.Q ",
+           /* line */ " Q.m.x...x.m.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret moat 16
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q...$$$...Q ",
+           /* line */ " Q..LL=LL..Q ",
+           /* line */ " Q.tLL=LLt.Q ",
+           /* line */ " Q..LL.LL..Q ",
+           /* line */ " Q.$LL=LL$.Q ",
+           /* line */ " Q..LL=LL..Q ",
+           /* line */ " Q..$...$..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret moat 17
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q..$.$..Q ",
+           /* line */ " Q.$W=W$.Q ",
+           /* line */ " Q.$W=W$.Q ",
+           /* line */ " Q..WWW..Q ",
+           /* line */ " Q..W=W..Q ",
+           /* line */ " Q.$W=W$.Q ",
+           /* line */ " Q.g$z$g.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret moat 18
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " Q..CC=CC..Q ",
+           /* line */ " Q..CC=CC..Q ",
+           /* line */ " Q..CC|CC..Q ",
+           /* line */ " Q..CC$CC..Q ",
+           /* line */ " Q..CC|CC..Q ",
+           /* line */ " Q..CC=CC..Q ",
+           /* line */ " Q..CC=CC..Q ",
+           /* line */ " Q.$$$.$$$.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 19
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q....WW.WW....Q ",
+           /* line */ " Q....WWWWW....Q ",
+           /* line */ " Q...$WWWWW$...Q ",
+           /* line */ " Q.WWWW$W$WWWW.Q ",
+           /* line */ " QWWWWWWWWWWWWWQ ",
+           /* line */ " Q.WWWW.W.WWWW.Q ",
+           /* line */ " Q....WWWWW....Q ",
+           /* line */ " Q..t$WWWWW$t..Q ",
+           /* line */ " Q.$..WWWWW..$.Q ",
+           /* line */ " Q......W......Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret rings 20
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$...$.Q ",
+           /* line */ " Q..xxx..Q ",
+           /* line */ " Q..x$x..Q ",
+           /* line */ " Q.tx.xt.Q ",
+           /* line */ " Q...B...Q ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Q..xxx..Q ",
+           /* line */ " Q...z...Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret pillar hall 21
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..`.$.`..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..$.g.$..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..`$.$`..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret pillar hall 22
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.C.B$.$B.C.Q ",
+           /* line */ " Q.C|..$..|C.Q ",
+           /* line */ " Q.$.g...g.$.Q ",
+           /* line */ " Q.C|..$..|C.Q ",
+           /* line */ " Q.C.B$.$B.C.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 23
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q..\"...\"..Q ",
+           /* line */ " Q~$\"$.$\"$~Q ",
+           /* line */ " Q..\"g.g\"..Q ",
+           /* line */ " Q...x$x...Q ",
+           /* line */ " Q..\"...\"..Q ",
+           /* line */ " Q~t\"$.$\"t~Q ",
+           /* line */ " Q..\"~.~\"..Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 24
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.C.....C.Q ",
+           /* line */ " Qx...\"...xQ ",
+           /* line */ " Q.~.....~.Q ",
+           /* line */ " Q\"$$.\".$$\"Q ",
+           /* line */ " Q.~.....~.Q ",
+           /* line */ " Qx$..\"..$xQ ",
+           /* line */ " Q.C..~..C.Q ",
+           /* line */ " Q...\".\"...Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret rings 25
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q..RRRRRRRRR..Q ",
+           /* line */ " Q..R.......R..Q ",
+           /* line */ " Q..R.$...$.R..Q ",
+           /* line */ " Q......$......Q ",
+           /* line */ " Q..R.......R..Q ",
+           /* line */ " Q..R.......R..Q ",
+           /* line */ " Q..RRRRRRRRR..Q ",
+           /* line */ " Q.$.$..$..$.$.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret pillar hall 26
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.$.$...$.$.Q ",
+           /* line */ " Q..R.$.$.R..Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q....g.g....Q ",
+           /* line */ " Q.....$.....Q ",
+           /* line */ " Q..R.....R..Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 27
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.$..x...x..$.Q ",
+           /* line */ " Q....x...x....Q ",
+           /* line */ " Q.xxDx.g.xDxx.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.xxDx$.$xDxx.Q ",
+           /* line */ " Q...$x...x$...Q ",
+           /* line */ " Q.$.$x$.$x$.$.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret moat 28
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q...$...Q ",
+           /* line */ " Q..C=C..Q ",
+           /* line */ " Q..C=C..Q ",
+           /* line */ " Q..CCC..Q ",
+           /* line */ " Q..CCC..Q ",
+           /* line */ " Q..CCC..Q ",
+           /* line */ " Q.tC=Ct.Q ",
+           /* line */ " Q.$C=C$.Q ",
+           /* line */ " Q...Z...Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 29
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q..$.b...b.$..Q ",
+           /* line */ " QCCC=C`C`C=CCCQ ",
+           /* line */ " QCrCrCCCCCrCrCQ ",
+           /* line */ " Q.$.$b|.|b$.$.Q ",
+           /* line */ " QCrCrCCCCCrCrCQ ",
+           /* line */ " QCCC=C`C`C=CCCQ ",
+           /* line */ " Q..$$b.t.b$$..Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 30
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q..r.....r..Q ",
+           /* line */ " Q.r..C$C..r.Q ",
+           /* line */ " Q..$.r.r.$..Q ",
+           /* line */ " Q....rCr....Q ",
+           /* line */ " Qr.........rQ ",
+           /* line */ " Q..r.....r..Q ",
+           /* line */ " Qr.........rQ ",
+           /* line */ " Q....rCr....Q ",
+           /* line */ " Q.$..r.r..$.Q ",
+           /* line */ " Q.r..C$C..r.Q ",
+           /* line */ " Q..r.C.C.r..Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret rings 31
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.....t.....Q ",
+           /* line */ " Q..```````..Q ",
+           /* line */ " Q.$g..B..g$.Q ",
+           /* line */ " Q..```````..Q ",
+           /* line */ " Q...$.Z.$...Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 32
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$$$$$.Q ",
+           /* line */ " Q...x...Q ",
+           /* line */ " Q.xDxDx.Q ",
+           /* line */ " Q..|||..Q ",
+           /* line */ " Q..|||..Q ",
+           /* line */ " Q..|||..Q ",
+           /* line */ " Q.xDxDx.Q ",
+           /* line */ " Q...x...Q ",
+           /* line */ " Q.$.x.$.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 33
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...`...`...Q ",
+           /* line */ " Q...`$.$`...Q ",
+           /* line */ " Qww$.....$wwQ ",
+           /* line */ " Q.`w.....w`.Q ",
+           /* line */ " Q`w.g...g.w`Q ",
+           /* line */ " Q.`w.....w`.Q ",
+           /* line */ " Qww..$$$..wwQ ",
+           /* line */ " Q...`...`...Q ",
+           /* line */ " Q...`...`...Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret rings 34
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q..$.......$..Q ",
+           /* line */ " Q.....$.$.....Q ",
+           /* line */ " Q..$xxxxxxx$..Q ",
+           /* line */ " Q....g.Z.g....Q ",
+           /* line */ " Q...xxxxxxx...Q ",
+           /* line */ " Q....$...$....Q ",
+           /* line */ " Q......Z......Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 35
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.$.x.x.$.Q ",
+           /* line */ " Q...D$D...Q ",
+           /* line */ " Q.xxx.xxx.Q ",
+           /* line */ " Q.$$~~~$$.Q ",
+           /* line */ " Q.$.~~~.$.Q ",
+           /* line */ " Q.$.~~~.$.Q ",
+           /* line */ " Q.xxx.xxx.Q ",
+           /* line */ " Q...D.D...Q ",
+           /* line */ " Q.$.x.x.$.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 36
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..$.$.$..Q ",
+           /* line */ " QWb=`b`=bWQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..$g$g$..Q ",
+           /* line */ " QWb=`b`=bWQ ",
+           /* line */ " Q...$r$...Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 37
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q....CC.CC....Q ",
+           /* line */ " Q.$..C.=.C..$.Q ",
+           /* line */ " QCCCCCC=CCCCCCQ ",
+           /* line */ " Q....C$=$C....Q ",
+           /* line */ " Q.$..CC=CC..$.Q ",
+           /* line */ " Q......=......Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 38
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " QC`.w`...`w.`CQ ",
+           /* line */ " Qwt..x.$.x..twQ ",
+           /* line */ " Q.$.`$...$`.$.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q...`.....`...Q ",
+           /* line */ " Qw...x.`.x...wQ ",
+           /* line */ " QC`.w`w.w`w.`CQ ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 39
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.C...C.Q ",
+           /* line */ " Q..C$C..Q ",
+           /* line */ " Q.$$x$$.Q ",
+           /* line */ " Q,..t..,Q ",
+           /* line */ " Q...x...Q ",
+           /* line */ " Q..C.C..Q ",
+           /* line */ " Q.C.~.C.Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 40
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.$gx.$.$.xg$.Q ",
+           /* line */ " Q...x.....x...Q ",
+           /* line */ " Q.xDx$~~~$xDx.Q ",
+           /* line */ " Q.....~~~.....Q ",
+           /* line */ " Q.xDx.~~~.xDx.Q ",
+           /* line */ " Q...x.....x...Q ",
+           /* line */ " Q.$.x.$.$.x.$.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 41
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$b$b$.Q ",
+           /* line */ " QC=CCC=CQ ",
+           /* line */ " Q.|$|$|.Q ",
+           /* line */ " QC=CCC=CQ ",
+           /* line */ " Q.$bbb$.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 42
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.$.x.x.$.Q ",
+           /* line */ " Q...x.x...Q ",
+           /* line */ " Q.xDx$xDx.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.xDx.xDx.Q ",
+           /* line */ " Q..$xgx$..Q ",
+           /* line */ " Q.$.xtx.$.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 43
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q..RR$...$RR..Q ",
+           /* line */ " Q..rrW$W$Wrr..Q ",
+           /* line */ " Q.RR..x.x..RR.Q ",
+           /* line */ " Q.$...$.$...$.Q ",
+           /* line */ " Q.RR..x.x..RR.Q ",
+           /* line */ " Q..rrW.W.Wrr..Q ",
+           /* line */ " Q..RR..$..RR..Q ",
+           /* line */ " Q.....W.W.....Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 44
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$$.$$.Q ",
+           /* line */ " Q...C...Q ",
+           /* line */ " Q.C$C$C.Q ",
+           /* line */ " QCCCCCCCQ ",
+           /* line */ " Q.C.C.C.Q ",
+           /* line */ " Q...C...Q ",
+           /* line */ " Q...C...Q ",
+           /* line */ " Q...C...Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 45
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.L$.$L.Q ",
+           /* line */ " Q.w...w.Q ",
+           /* line */ " Q.`w$w`.Q ",
+           /* line */ " Q.w...w.Q ",
+           /* line */ " Q.`.g.`.Q ",
+           /* line */ " Q.w.$.w.Q ",
+           /* line */ " Q.`w.w`.Q ",
+           /* line */ " Q.w...w.Q ",
+           /* line */ " Q.L$.$L.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 46
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q..C...C..Q ",
+           /* line */ " Q.\"C\"$\"C\".Q ",
+           /* line */ " QCCCC=CCCCQ ",
+           /* line */ " QCCCC=CCCCQ ",
+           /* line */ " Q.\"Cb$bC\".Q ",
+           /* line */ " QCCCC=CCCCQ ",
+           /* line */ " QCCCC=CCCCQ ",
+           /* line */ " Q.\"C\"$\"C\".Q ",
+           /* line */ " Q..C...C..Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 47
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$r$r$.Q ",
+           /* line */ " QW\"=W=\"WQ ",
+           /* line */ " QW|=W=|WQ ",
+           /* line */ " QWW=`=WWQ ",
+           /* line */ " QW|=W=|WQ ",
+           /* line */ " QW\"=W=\"WQ ",
+           /* line */ " Q.$r$r$.Q ",
+           /* line */ " Q..W.W..Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 48
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.`..$..`.Q ",
+           /* line */ " QC`CCbCC`CQ ",
+           /* line */ " QCCC\"=\"CCCQ ",
+           /* line */ " QC`CCbCC`CQ ",
+           /* line */ " Q.`.$$$.`.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 49
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.$.D$.$D.$.Q ",
+           /* line */ " Q...x.$.x...Q ",
+           /* line */ " Q.xxx...xxx.Q ",
+           /* line */ " Q....$.$....Q ",
+           /* line */ " Q...t.g.t...Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.xxx...xxx.Q ",
+           /* line */ " Q...x...x...Q ",
+           /* line */ " Q.$.D...D.$.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret crossways 50
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.L.$.L.Q ",
+           /* line */ " Q.L...L.Q ",
+           /* line */ " Q.L...L.Q ",
+           /* line */ " Q..xxx..Q ",
+           /* line */ " Q..xxx..Q ",
+           /* line */ " Q.$xxx$.Q ",
+           /* line */ " Q.L...L.Q ",
+           /* line */ " Q.Lg.gL.Q ",
+           /* line */ " Q.L$.$L.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret crossways 51
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.WWWW...WWWW.Q ",
+           /* line */ " Q.WWWW...WWWW.Q ",
+           /* line */ " Q...$WWWWW$...Q ",
+           /* line */ " Q....WWWWW....Q ",
+           /* line */ " Q...$WWWWW$...Q ",
+           /* line */ " Q.WWWW...WWWW.Q ",
+           /* line */ " Q.WWWW...WWWW.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 52
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q...WW.WW...Q ",
+           /* line */ " Q.$.WW=WW.$.Q ",
+           /* line */ " Q.g.W.=.W.g.Q ",
+           /* line */ " Q.WWW.=.WWW.Q ",
+           /* line */ " Q...W.=.W...Q ",
+           /* line */ " Q...WW=WW...Q ",
+           /* line */ " Q.$.WW=WW.$.Q ",
+           /* line */ " Q.....=.....Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 53
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.$.x.....x.$.Q ",
+           /* line */ " Q...x..$..x...Q ",
+           /* line */ " Q.xDx.....xDx.Q ",
+           /* line */ " Q...x.t.t.x...Q ",
+           /* line */ " Q.$$x..z..x$$.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 54
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q.`ff...ff`.Q ",
+           /* line */ " Q..`$...$`..Q ",
+           /* line */ " Q....`.`....Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q...$L`L$...Q ",
+           /* line */ " Q.g.......g.Q ",
+           /* line */ " Q....`.`....Q ",
+           /* line */ " Q.$`..Z..`$.Q ",
+           /* line */ " Q.`ff...ff`.Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret rings 55
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.g$.$g.Q ",
+           /* line */ " Q..x$x..Q ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Q.txBxt.Q ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Q...Z...Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 56
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.$gb.$.$.bg$.Q ",
+           /* line */ " QLb=LrLLLrL=bLQ ",
+           /* line */ " Q..$|..$..|$..Q ",
+           /* line */ " QLb=LrLLLrL=bLQ ",
+           /* line */ " Q...b.$\"$.b...Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 57
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.r\".....\"r.Q ",
+           /* line */ " QLL=LLLLL=LLQ ",
+           /* line */ " Q.|.......|.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.$..$.$..$.Q ",
+           /* line */ " Q..$.....$..Q ",
+           /* line */ " Q.|...$...|.Q ",
+           /* line */ " QLL=LLLLL=LLQ ",
+           /* line */ " Q.r\".$z$.\"r.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 58
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q'''...'''Q ",
+           /* line */ " Q.,.....,.Q ",
+           /* line */ " Q....'....Q ",
+           /* line */ " Q.$..g..$.Q ",
+           /* line */ " Q.x.....x.Q ",
+           /* line */ " Q...$$$...Q ",
+           /* line */ " Q.$t.'.t$.Q ",
+           /* line */ " Q.,$...$,.Q ",
+           /* line */ " Q'''x.x'''Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 59
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.$.$.$.Q ",
+           /* line */ " Q...x...Q ",
+           /* line */ " Q.x|||x.Q ",
+           /* line */ " Q.t|||t.Q ",
+           /* line */ " Q.x|||x.Q ",
+           /* line */ " Q.$.x.$.Q ",
+           /* line */ " Q.$.x.$.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 60
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..$.$.$..Q ",
+           /* line */ " Q,$'.'.'$,Q ",
+           /* line */ " Q.,'...',.Q ",
+           /* line */ " Q..,,x,,..Q ",
+           /* line */ " Q.,'.$.',.Q ",
+           /* line */ " Q,$'.'.'$,Q ",
+           /* line */ " Q....t....Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 61
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q``.....``Q ",
+           /* line */ " Q.fx$.$xf.Q ",
+           /* line */ " Q`...f...`Q ",
+           /* line */ " Q.``g.g``.Q ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " Q.``...``.Q ",
+           /* line */ " Q`...f...`Q ",
+           /* line */ " Q.fx.$.xf.Q ",
+           /* line */ " Q``..`..``Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret crossways 62
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.LLL$$.$$LLL.Q ",
+           /* line */ " Q.LLL.....LLL.Q ",
+           /* line */ " Q.LLL.$.$.LLL.Q ",
+           /* line */ " Q...$!!!!!$...Q ",
+           /* line */ " Q....!!!!!....Q ",
+           /* line */ " Q....!!!!!....Q ",
+           /* line */ " Q.LLL.....LLL.Q ",
+           /* line */ " Q.LLL..g..LLL.Q ",
+           /* line */ " Q.LLL..$..LLL.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 63
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q...CC...CC...Q ",
+           /* line */ " Q...CC.C.CC...Q ",
+           /* line */ " Q.CCCC.C.CCCC.Q ",
+           /* line */ " Q.CCCC.C.CCCC.Q ",
+           /* line */ " Q...$C.C.C$...Q ",
+           /* line */ " Q.CCCC.C.CCCC.Q ",
+           /* line */ " Q.CCCC.C.CCCC.Q ",
+           /* line */ " Q...CC.C.CC...Q ",
+           /* line */ " Q.$$CC$C$CC$$.Q ",
+           /* line */ " Q......C......Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 64
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..g.$.g..Q ",
+           /* line */ " QL\"rL`Lr\"LQ ",
+           /* line */ " QLrL`L`LrLQ ",
+           /* line */ " QL\"rL`Lr\"LQ ",
+           /* line */ " Q..$.|.$..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 65
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.x.`$`.x.Q ",
+           /* line */ " Q...`.`...Q ",
+           /* line */ " Q.w``w``w.Q ",
+           /* line */ " Q.C.....C.Q ",
+           /* line */ " Q.`.....`.Q ",
+           /* line */ " Q.C.....C.Q ",
+           /* line */ " Q.w``w``w.Q ",
+           /* line */ " Q..$`.`$..Q ",
+           /* line */ " Q.x.`.`.x.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 66
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q....`$`....Q ",
+           /* line */ " QLLr\"LLL\"rLLQ ",
+           /* line */ " QLLL=LLL=LLLQ ",
+           /* line */ " QLLr\"LLL\"rLLQ ",
+           /* line */ " Q.$..`b`..$.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 67
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q.Rr.....rR.Q ",
+           /* line */ " Q..$rr.rr$..Q ",
+           /* line */ " QR.rR$g$Rr.RQ ",
+           /* line */ " Q..R.....R..Q ",
+           /* line */ " QR.rR.$.Rr.RQ ",
+           /* line */ " Q.$.rrWrr.$.Q ",
+           /* line */ " Q.Rr.R.R.rR.Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 68
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.$.C$C.$.Q ",
+           /* line */ " Q..$.C.$..Q ",
+           /* line */ " QCCCCCCCCCQ ",
+           /* line */ " Q...$C$...Q ",
+           /* line */ " Q.$.CCC.$.Q ",
+           /* line */ " Q....C....Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret crossways 69
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.C$$$C.Q ",
+           /* line */ " Q.`````.Q ",
+           /* line */ " Q.`````.Q ",
+           /* line */ " Q.`````.Q ",
+           /* line */ " Q.`````.Q ",
+           /* line */ " Q.`````.Q ",
+           /* line */ " Q.C$$$C.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 70
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.$.LLgLL.$.Q ",
+           /* line */ " Q..$L$L$L$..Q ",
+           /* line */ " QLLLLLLLLLLLQ ",
+           /* line */ " Q.$.L$L$L.$.Q ",
+           /* line */ " Q...LLLLL...Q ",
+           /* line */ " Q.....L.....Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret corner vaults 71
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.$.D$.$D.$.Q ",
+           /* line */ " Q.$.x.$.x.$.Q ",
+           /* line */ " Q.xxxCCCxxx.Q ",
+           /* line */ " Q..$.CCC.$..Q ",
+           /* line */ " Q.xxxCCCxxx.Q ",
+           /* line */ " Q...x$.$x...Q ",
+           /* line */ " Q.$.D...D.$.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 72
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.$$...$$.Q ",
+           /* line */ " QC=CCCCC=CQ ",
+           /* line */ " QC=CC|CC=CQ ",
+           /* line */ " Q..|.$.|..Q ",
+           /* line */ " QC=CC|CC=CQ ",
+           /* line */ " QC=CCCCC=CQ ",
+           /* line */ " Q..$t$t$..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret moat 73
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.$.$.$.$.Q ",
+           /* line */ " Q..WW=WW..Q ",
+           /* line */ " Q.$WW=WW$.Q ",
+           /* line */ " Q.$WWBWW$.Q ",
+           /* line */ " Q..WW.WW..Q ",
+           /* line */ " Q..WWBWW..Q ",
+           /* line */ " Q..WW=WW..Q ",
+           /* line */ " Q.tWW=WWt.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 74
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q..\"...\"..Q ",
+           /* line */ " Q...~.~...Q ",
+           /* line */ " Q\"$.~.~.$\"Q ",
+           /* line */ " Q.~.....~.Q ",
+           /* line */ " Q.W.....W.Q ",
+           /* line */ " Q.x.....x.Q ",
+           /* line */ " Q.W.....W.Q ",
+           /* line */ " Q.~.....~.Q ",
+           /* line */ " Q\"..~$~..\"Q ",
+           /* line */ " Q...~$~...Q ",
+           /* line */ " Q..\"W.W\"..Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 75
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q..xf...fx..Q ",
+           /* line */ " Q....x.x....Q ",
+           /* line */ " Q....fff....Q ",
+           /* line */ " Qfx..f`f..xfQ ",
+           /* line */ " Q`L...f...L`Q ",
+           /* line */ " Q.$.$...$.$.Q ",
+           /* line */ " Q`L$..f..$L`Q ",
+           /* line */ " Qfx..f`f..xfQ ",
+           /* line */ " Q....fff....Q ",
+           /* line */ " Q....x.x....Q ",
+           /* line */ " Q..xf...fx..Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret crossways 76
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.LL...LL.Q ",
+           /* line */ " Q.LL...LL.Q ",
+           /* line */ " Q...!!!...Q ",
+           /* line */ " Q..$!!!$..Q ",
+           /* line */ " Q...!!!...Q ",
+           /* line */ " Q...!!!...Q ",
+           /* line */ " Q.$.!!!.$.Q ",
+           /* line */ " Q.LL...LL.Q ",
+           /* line */ " Q.LL.Z.LL.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 77
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q...W.W...Q ",
+           /* line */ " Q...WWW...Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q.WW.$.WW.Q ",
+           /* line */ " Q.WW$.$WW.Q ",
+           /* line */ " Q.WW$.$WW.Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q...WWW...Q ",
+           /* line */ " Q..$WWW$..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 78
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q...W.W...Q ",
+           /* line */ " Q...W=W...Q ",
+           /* line */ " Q....=....Q ",
+           /* line */ " Q=========Q ",
+           /* line */ " Q.$$$=$$$.Q ",
+           /* line */ " Q...W=W...Q ",
+           /* line */ " Q..$W=W$..Q ",
+           /* line */ " Q....=....Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret crossways 79
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.CCCC$.$CCCC.Q ",
+           /* line */ " Q....xxxxx....Q ",
+           /* line */ " Q....xxxxx....Q ",
+           /* line */ " Q.$$.xxxxx.$$.Q ",
+           /* line */ " Q....xxxxx....Q ",
+           /* line */ " Q..$$xxxxx$$..Q ",
+           /* line */ " Q.CCCC.z.CCCC.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret moat 80
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.$.LLL=LLL.$.Q ",
+           /* line */ " Q...LLL=LLL...Q ",
+           /* line */ " Q...LL...LL...Q ",
+           /* line */ " Q...LL...LL...Q ",
+           /* line */ " Q..$LL...LL$..Q ",
+           /* line */ " Q...LLL=LLL...Q ",
+           /* line */ " Q.$.LLL=LLL.$.Q ",
+           /* line */ " Q.$...$.$...$.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 81
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.\"g|$.$|g\".Q ",
+           /* line */ " QLLLrL=LrLLLQ ",
+           /* line */ " Q.$.$.$.$.$.Q ",
+           /* line */ " QLLLrL=LrLLLQ ",
+           /* line */ " Q.\".|$.$|.\".Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 82
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..\"...\"..Q ",
+           /* line */ " QLbLLLLLbLQ ",
+           /* line */ " QL=LLLLL=LQ ",
+           /* line */ " Q..$`$`$..Q ",
+           /* line */ " Q...$`$...Q ",
+           /* line */ " Q...`.`...Q ",
+           /* line */ " QL=LLLLL=LQ ",
+           /* line */ " QLbLLLLLbLQ ",
+           /* line */ " Q..\"$.$\"..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 83
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Qxr$...$rxQ ",
+           /* line */ " Qr...r...rQ ",
+           /* line */ " Q..r...r..Q ",
+           /* line */ " Q.r.....r.Q ",
+           /* line */ " QW.......WQ ",
+           /* line */ " Q.r$...$r.Q ",
+           /* line */ " Q..r...r..Q ",
+           /* line */ " Qr.g.r.g.rQ ",
+           /* line */ " Qxr.....rxQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 84
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..r$.$r..Q ",
+           /* line */ " QL=LbLbL=LQ ",
+           /* line */ " QL`LLLLL`LQ ",
+           /* line */ " Q..b.b.b..Q ",
+           /* line */ " QL`LLLLL`LQ ",
+           /* line */ " QL=LbLbL=LQ ",
+           /* line */ " Q..r$.$r..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 85
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.`$.$`.Q ",
+           /* line */ " QWWW=WWWQ ",
+           /* line */ " QWbW=WbWQ ",
+           /* line */ " QWWW=WWWQ ",
+           /* line */ " Q..$$$..Q ",
+           /* line */ " QWWW=WWWQ ",
+           /* line */ " QWbW=WbWQ ",
+           /* line */ " QWWW=WWWQ ",
+           /* line */ " Q.`$.$`.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 86
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q..$WW.g.WW$..Q ",
+           /* line */ " Q..$WW.W.WW$..Q ",
+           /* line */ " Q======W======Q ",
+           /* line */ " Q...WW$W$WW...Q ",
+           /* line */ " Q..$WW.W.WW$..Q ",
+           /* line */ " Q......W......Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 87
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " QxLx.....xLxQ ",
+           /* line */ " Q..w.....w..Q ",
+           /* line */ " Q.....$.....Q ",
+           /* line */ " Q`w...$...w`Q ",
+           /* line */ " Q...L...L...Q ",
+           /* line */ " Q`w.$...$.w`Q ",
+           /* line */ " Q....$$$....Q ",
+           /* line */ " Q..w.....w..Q ",
+           /* line */ " QxLx.....xLxQ ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret pillar hall 88
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.CC.CC.Q ",
+           /* line */ " Q.CC.CC.Q ",
+           /* line */ " Q.B...B.Q ",
+           /* line */ " Q..$$$..Q ",
+           /* line */ " Q.$...$.Q ",
+           /* line */ " Q..$.$..Q ",
+           /* line */ " Q.B$.$B.Q ",
+           /* line */ " Q.CC.CC.Q ",
+           /* line */ " Q.CCZCC.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 89
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q..\"...\"..Q ",
+           /* line */ " Q\"$g\".\"g$\"Q ",
+           /* line */ " Q...C~C...Q ",
+           /* line */ " Q.$.$.$.$.Q ",
+           /* line */ " Q..$C~C$..Q ",
+           /* line */ " Q\"$.\"z\".$\"Q ",
+           /* line */ " Q..\".\".\"..Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 90
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.$$CC.CC$$.Q ",
+           /* line */ " Q..$CCCCC$..Q ",
+           /* line */ " Q.CCC$C$CCC.Q ",
+           /* line */ " Q.CCC.C.CCC.Q ",
+           /* line */ " Q.CCC.C.CCC.Q ",
+           /* line */ " Q..tCCCCCt..Q ",
+           /* line */ " Q...CCCCC...Q ",
+           /* line */ " Q.....C.....Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 91
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..$$$$$..Q ",
+           /* line */ " QWWW=b=WWWQ ",
+           /* line */ " QWbW=W=WbWQ ",
+           /* line */ " QWWW=b=WWWQ ",
+           /* line */ " Q.$$...$$.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 92
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q..$|.....|$..Q ",
+           /* line */ " QW=WWW|||WWW=WQ ",
+           /* line */ " QW=WWWWWWWWW=WQ ",
+           /* line */ " QW=WWW|||WWW=WQ ",
+           /* line */ " Q..$|$.$.$|$..Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 93
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q...`$`...Q ",
+           /* line */ " QCC|=C=|CCQ ",
+           /* line */ " QCCCr\"rCCCQ ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " QCCCr\"rCCCQ ",
+           /* line */ " QCC|=C=|CCQ ",
+           /* line */ " Q..$`b`$..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 94
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQQsQQQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.$$$t$$$.Q ",
+           /* line */ " QCrCCCCCrCQ ",
+           /* line */ " Q...b$b...Q ",
+           /* line */ " QCrCCCCCrCQ ",
+           /* line */ " Q.$.....$.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret river crossing 95
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q..$.`...`.$..Q ",
+           /* line */ " QLLLLLbLbLLLLLQ ",
+           /* line */ " QLLLLL=L=LLLLLQ ",
+           /* line */ " QL\"LrL=\"=LrL\"LQ ",
+           /* line */ " QLLLLL=L=LLLLLQ ",
+           /* line */ " QLLLLLbLbLLLLLQ ",
+           /* line */ " Q.g.$`$Z$`$.g.Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret moat 96
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q..LLL=LLL..Q ",
+           /* line */ " Q.gLLL=LLLg.Q ",
+           /* line */ " Q..LL...LL..Q ",
+           /* line */ " Q..LLL=LLL..Q ",
+           /* line */ " Q.$LLL=LLL$.Q ",
+           /* line */ " Q..$..Z..$..Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret islands 97
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQQsQQQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q..$t$..Q ",
+           /* line */ " Q...W...Q ",
+           /* line */ " Q...W...Q ",
+           /* line */ " Q===W===Q ",
+           /* line */ " Q.$$W$$.Q ",
+           /* line */ " Q.$$W$$.Q ",
+           /* line */ " Q...W...Q ",
+           /* line */ " Q...W...Q ",
+           /* line */ " QQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret pillar hall 98
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQQsQQQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q..|.|$|.|..Q ",
+           /* line */ " Q...B...B...Q ",
+           /* line */ " Q..|.....|..Q ",
+           /* line */ " Q.$..$.$..$.Q ",
+           /* line */ " Q..|$...$|..Q ",
+           /* line */ " Q...B...B...Q ",
+           /* line */ " Q..|.|.|.|..Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret moat 99
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.............Q ",
+           /* line */ " Q.....$.$.....Q ",
+           /* line */ " Q..LLLL.LLLL..Q ",
+           /* line */ " Q..LLLL.LLLL..Q ",
+           /* line */ " Q..LLLL$LLLL..Q ",
+           /* line */ " Q....$...$....Q ",
+           /* line */ " Q.............Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
+
+  //
+  // Generated secret grotto 100
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS | ROOM_FLAG_SECRET, __FUNCTION__, __LINE__,
+           /* line */ "        ^        ",
+           /* line */ " QQQQQQQsQQQQQQQ ",
+           /* line */ " Q.'..,...,..'.Q ",
+           /* line */ " Q...,..$..,...Q ",
+           /* line */ " Q..C..'.'..C..Q ",
+           /* line */ " Q.txx..$..xxt.Q ",
+           /* line */ " Qx$.''...''.$xQ ",
+           /* line */ " Q.$xx.....xx$.Q ",
+           /* line */ " Q..C..'.'..C..Q ",
+           /* line */ " Q...,..Z..,...Q ",
+           /* line */ " Q.'..,,',,..'.Q ",
+           /* line */ " QQQQQQQQQQQQQQQ ",
+           /* end */ nullptr);
 }

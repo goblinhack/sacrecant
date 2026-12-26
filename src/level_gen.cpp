@@ -1390,7 +1390,15 @@ static auto room_random_get(RoomType room_type) -> class Room *
     CROAK("no rooms of type %d", room_type);
   }
 
-  return room_all[ room_type ][ (size_t) (PCG_RANDOM_RANGE(0, (int) room_all[ room_type ].size())) ];
+  //
+  // Rooms with less than the normal chance are usually passed over when drawn
+  //
+  for (;;) {
+    auto *r = room_all[ room_type ][ (size_t) (PCG_RANDOM_RANGE(0, (int) room_all[ room_type ].size())) ];
+    if ((r->chance >= CHANCE_NORMAL) || ((int) PCG_RANDOM_RANGE(0, CHANCE_NORMAL) < r->chance)) {
+      return r;
+    }
+  }
 }
 
 //

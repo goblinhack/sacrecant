@@ -10968,4 +10968,1910 @@ void rooms_prefab(Gamep g)
            /* line */ " xxxxxx...xxxxxx ",
            /* line */ "        ^        ",
            /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 1
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q...g...Q ",
+           /* line */ " QtRR.RRtQ ",
+           /* line */ " .$R$$$R$. ",
+           /* line */ "^..R$B$R..^",
+           /* line */ " ..R$$$R.. ",
+           /* line */ " QgRR$RRgQ ",
+           /* line */ " Q..$.$..Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 2
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.WWWWWWWWW.Q ",
+           /* line */ " Q.Wg.....gW.Q ",
+           /* line */ " ..W..$$$..W.. ",
+           /* line */ "^.....$B$.....^",
+           /* line */ " .$W..$$$..W$. ",
+           /* line */ " Q.W.......W.Q ",
+           /* line */ " Q.WWWWWWWWW.Q ",
+           /* line */ " Q.$.......$.Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 3
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q$.g.g.$Q ",
+           /* line */ " Q...W...Q ",
+           /* line */ " QWWWWWWWQ ",
+           /* line */ " .WW$W$WW. ",
+           /* line */ "^..W$W$W..^",
+           /* line */ " .WW$W$WW. ",
+           /* line */ " QWWWWWWWQ ",
+           /* line */ " Q...W...Q ",
+           /* line */ " Q.g...g.Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 4
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q`.|$.$|.`Q ",
+           /* line */ " L=LLbLbLL=L ",
+           /* line */ " L=LLLLLLL=L ",
+           /* line */ " Q....g....Q ",
+           /* line */ " .$$.$$$.$$. ",
+           /* line */ "^.\"..$$$..\".^",
+           /* line */ " ....$$$.... ",
+           /* line */ " Q.........Q ",
+           /* line */ " L=LLLLLLL=L ",
+           /* line */ " L=LLbLbLL=L ",
+           /* line */ " Q`.|...|.`Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 5
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.xx.xx.Q ",
+           /* line */ " Q.x...x.Q ",
+           /* line */ " Q.xg$gx.Q ",
+           /* line */ " ..x$$$x.. ",
+           /* line */ "^.tx$$$xt.^",
+           /* line */ " ..x$$$x.. ",
+           /* line */ " Q.x...x.Q ",
+           /* line */ " Q.x$.$x.Q ",
+           /* line */ " Q.xx$xx.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 6
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q$.tgt.$Q ",
+           /* line */ " Q...C...Q ",
+           /* line */ " ...$C$... ",
+           /* line */ "^====C====^",
+           /* line */ " ...$C$... ",
+           /* line */ " Q...C...Q ",
+           /* line */ " Qg..$..gQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 7
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.t.....t.Q ",
+           /* line */ " Q..$...$..Q ",
+           /* line */ " ..gxx$xxg.. ",
+           /* line */ "^...x$$$x...^",
+           /* line */ " ...xx$xx... ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 8
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q|t$\"$t|Q ",
+           /* line */ " CCCC=CCCC ",
+           /* line */ " CCCCrCCCC ",
+           /* line */ " .$.$$$.$. ",
+           /* line */ "^.$b$r$b$.^",
+           /* line */ " ...$$$... ",
+           /* line */ " CCCCrCCCC ",
+           /* line */ " CCCC=CCCC ",
+           /* line */ " Q|.g\"g.|Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 9
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q..gLg..Q ",
+           /* line */ " .LL$L$LL. ",
+           /* line */ "^..L$L$L..^",
+           /* line */ " .LL$L$LL. ",
+           /* line */ " Q.$$L$$.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 10
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " QgW.'.WgQ ",
+           /* line */ " W...'...W ",
+           /* line */ " Q't...t'Q ",
+           /* line */ " ...$$$... ",
+           /* line */ "^..$$$$$..^",
+           /* line */ " ...$$$... ",
+           /* line */ " Q'.....'Q ",
+           /* line */ " W..g'g..W ",
+           /* line */ " Q.W.'.W.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault crossways 11
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " QW.....WQ ",
+           /* line */ " QW.t$t.WQ ",
+           /* line */ " QW.....WQ ",
+           /* line */ " QW..g..WQ ",
+           /* line */ " ...$$$... ",
+           /* line */ "^...$$$...^",
+           /* line */ " ...$$$... ",
+           /* line */ " QW.$.$.WQ ",
+           /* line */ " QW.....WQ ",
+           /* line */ " QW.....WQ ",
+           /* line */ " QW.....WQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 12
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQW...WQQ ",
+           /* line */ " Q|WgggW|Q ",
+           /* line */ " WWW`b`WWW ",
+           /* line */ " WWWW=WWWW ",
+           /* line */ " WWW|=|WWW ",
+           /* line */ "^.$W$$$W$.^",
+           /* line */ " WWW|=|WWW ",
+           /* line */ " WWWW=WWWW ",
+           /* line */ " WWW`b`WWW ",
+           /* line */ " Q|W$$$W|Q ",
+           /* line */ " QQW...WQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 13
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Qm.x...x.mQ ",
+           /* line */ " Q..x...x..Q ",
+           /* line */ " QxDx...xDxQ ",
+           /* line */ " ....$$$.... ",
+           /* line */ "^.$$.$$$.$$.^",
+           /* line */ " ....$$$.... ",
+           /* line */ " QxDx.g.xDxQ ",
+           /* line */ " Q..x...x..Q ",
+           /* line */ " Qm$x$g$x$mQ ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 14
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q....g.g....Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " ...xxx$xxx... ",
+           /* line */ "^..$x.$$$.x$..^",
+           /* line */ " ...xxx$xxx... ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 15
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.```````.Q ",
+           /* line */ " Q.`.....`.Q ",
+           /* line */ " Q.`.g.g.`.Q ",
+           /* line */ " ..`.$$$.`.. ",
+           /* line */ "^....$$$....^",
+           /* line */ " ..`.$$$.`.. ",
+           /* line */ " Q.`.$.$.`.Q ",
+           /* line */ " Qg`.....`gQ ",
+           /* line */ " Q.```````.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 16
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.gC.Cg.Q ",
+           /* line */ " Q..C.C..Q ",
+           /* line */ " ...C$C... ",
+           /* line */ "^...CZC...^",
+           /* line */ " ..$C$C$.. ",
+           /* line */ " Q..C.C..Q ",
+           /* line */ " Q..C.C..Q ",
+           /* line */ " Q$.....$Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 17
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q....$g$....Q ",
+           /* line */ " Q.R..R.R..R.Q ",
+           /* line */ " Q...B...B...Q ",
+           /* line */ " ..R..$$$..R.. ",
+           /* line */ "^.....$$$.....^",
+           /* line */ " .$R..$$$..R$. ",
+           /* line */ " Q...B...B...Q ",
+           /* line */ " Q$R..R.R..R$Q ",
+           /* line */ " Q..g.....g..Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 18
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q..g.....g..Q ",
+           /* line */ " Q.WWWW.WWWW.Q ",
+           /* line */ " .$WWWW$WWWW$. ",
+           /* line */ "^.$WW|$$$|WW$.^",
+           /* line */ " ..WWWW$WWWW.. ",
+           /* line */ " Q.WWWW.WWWW.Q ",
+           /* line */ " Qt..$$.$$..tQ ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 19
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " LQQQ...QQQL ",
+           /* line */ " r.........r ",
+           /* line */ " Q..x...x..Q ",
+           /* line */ " .$L.$$$.L$. ",
+           /* line */ "^..gr$$$rg..^",
+           /* line */ " .$L.$$$.L$. ",
+           /* line */ " Q..x.$.x..Q ",
+           /* line */ " r..t...t..r ",
+           /* line */ " LQQQ...QQQL ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 20
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " Q,QQQ...QQQ,Q ",
+           /* line */ " Q,,..$.$..,,Q ",
+           /* line */ " QW.........WQ ",
+           /* line */ " x$...~.~...$x ",
+           /* line */ " ...~.$$$.~... ",
+           /* line */ "^.....$$$.....^",
+           /* line */ " .$.~.$$$.~.$. ",
+           /* line */ " x....~$~....x ",
+           /* line */ " QWg...t...gWQ ",
+           /* line */ " Q,,.......,,Q ",
+           /* line */ " Q,QQQ...QQQ,Q ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 21
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Qb.$.$.bQ ",
+           /* line */ " WW=WWW=WW ",
+           /* line */ " ...$$$... ",
+           /* line */ "^.$$r$r$$.^",
+           /* line */ " ...$$$... ",
+           /* line */ " WW=WWW=WW ",
+           /* line */ " Qb.g.g.bQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 22
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q$..x...x..$Q ",
+           /* line */ " Q...x...x...Q ",
+           /* line */ " QxDxx...xxDxQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " ...g.$$$.g... ",
+           /* line */ "^.....$$$.....^",
+           /* line */ " ..g..$$$..g.. ",
+           /* line */ " Q....$.$....Q ",
+           /* line */ " QxDxx...xxDxQ ",
+           /* line */ " Q...x...x...Q ",
+           /* line */ " Q$..x...x..$Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 23
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q.....$.....Q ",
+           /* line */ " Q.CCCC$CCCC.Q ",
+           /* line */ " ..CCCC$CCCC.. ",
+           /* line */ "^..CC|$$$|CC..^",
+           /* line */ " ..CCCC$CCCC.. ",
+           /* line */ " Q.CCCC.CCCC.Q ",
+           /* line */ " Q..gg.$.gg..Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault crossways 24
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " QLLL...LLLQ ",
+           /* line */ " QLLL.g.LLLQ ",
+           /* line */ " ....$$$.... ",
+           /* line */ "^.$$.$$$.$$.^",
+           /* line */ " ...$$$$$... ",
+           /* line */ " QLLL...LLLQ ",
+           /* line */ " QLLLg.gLLLQ ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 25
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q..$.$..Q ",
+           /* line */ " Q.g...g.Q ",
+           /* line */ " Q..RRR..Q ",
+           /* line */ " ...R$R... ",
+           /* line */ "^...$$$...^",
+           /* line */ " ...R$R... ",
+           /* line */ " Q..RRR..Q ",
+           /* line */ " Q$..t..$Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 26
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " \"QQQ...QQQ\" ",
+           /* line */ " ~~..\".\"..~~ ",
+           /* line */ " Qg~.....~gQ ",
+           /* line */ " Q..\"...\"..Q ",
+           /* line */ " Q.g\"W.W\"g.Q ",
+           /* line */ " .$~t$$$t~$. ",
+           /* line */ "^....$$$....^",
+           /* line */ " .$~.$$$.~$. ",
+           /* line */ " Q..\"W.W\"..Q ",
+           /* line */ " Q..\"...\"..Q ",
+           /* line */ " Q.~..$..~.Q ",
+           /* line */ " ~~..\"$\"..~~ ",
+           /* line */ " \"QQQ...QQQ\" ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 27
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ.=.QQQ ",
+           /* line */ " Q.tC=Ct.Q ",
+           /* line */ " Qg.C=C.gQ ",
+           /* line */ " QCCC=CCCQ ",
+           /* line */ " .CC$=$CC. ",
+           /* line */ "^..CC=CC..^",
+           /* line */ " .CC$=$CC. ",
+           /* line */ " QCCC=CCCQ ",
+           /* line */ " Q$.C=C.$Q ",
+           /* line */ " Qg.C=C.gQ ",
+           /* line */ " QQQ.=.QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 28
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ.=.QQQQ ",
+           /* line */ " Q$..C=C..$Q ",
+           /* line */ " Q.$$C=C$$.Q ",
+           /* line */ " .CCC$=$CCC. ",
+           /* line */ "^.gCC$=$CCg.^",
+           /* line */ " .CCC$=$CCC. ",
+           /* line */ " Q$..C=C..$Q ",
+           /* line */ " Qgt.C=C.tgQ ",
+           /* line */ " QQQQ.=.QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 29
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " WQQQ...QQQW ",
+           /* line */ " r....$....r ",
+           /* line */ " Q..r.x.r..Q ",
+           /* line */ " Qt$.g.g.$tQ ",
+           /* line */ " rrg.....grr ",
+           /* line */ " ...r$$$r... ",
+           /* line */ "^..$.$$$.$..^",
+           /* line */ " ...r$$$r... ",
+           /* line */ " rr.......rr ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..r.x.r..Q ",
+           /* line */ " r.........r ",
+           /* line */ " WQQQ...QQQW ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 30
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q.w...w.Q ",
+           /* line */ " Q...`...Q ",
+           /* line */ " Q.$W.W$.Q ",
+           /* line */ " ``g$$$g`` ",
+           /* line */ "^`..$$$..`^",
+           /* line */ " ``.$$$.`` ",
+           /* line */ " Q..W.W..Q ",
+           /* line */ " Q...`...Q ",
+           /* line */ " Q.w...w.Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 31
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQrQQr.rQQrQQ ",
+           /* line */ " Q.R.L$$$L.R.Q ",
+           /* line */ " Qx..x...x..xQ ",
+           /* line */ " Q.R..RRR..R.Q ",
+           /* line */ " L.R..$$$..R.L ",
+           /* line */ "^..R.RRrRR.R..^",
+           /* line */ " LgR..$$$..RgL ",
+           /* line */ " Q.R..RRR..R.Q ",
+           /* line */ " Qx..x.t.x..xQ ",
+           /* line */ " QgR$L...L$RgQ ",
+           /* line */ " QQrQQr.rQQrQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault crossways 32
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " QCCt$tCCQ ",
+           /* line */ " QC`````CQ ",
+           /* line */ " .$`$$$`$. ",
+           /* line */ "^..`$$$`..^",
+           /* line */ " ..`$$$`.. ",
+           /* line */ " QC`````CQ ",
+           /* line */ " QCCg$gCCQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault crossways 33
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " QWWW...WWWQ ",
+           /* line */ " QWWW...WWWQ ",
+           /* line */ " Qt..$.$..tQ ",
+           /* line */ " ....$$$.... ",
+           /* line */ "^...$$$$$...^",
+           /* line */ " ....$$$.... ",
+           /* line */ " Q..g...g..Q ",
+           /* line */ " QWWW$.$WWWQ ",
+           /* line */ " QWWW...WWWQ ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault crossways 34
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " QCCCC...CCCCQ ",
+           /* line */ " QCCCC...CCCCQ ",
+           /* line */ " QCCCC...CCCCQ ",
+           /* line */ " Q.g$.....$g.Q ",
+           /* line */ " .....$$$..... ",
+           /* line */ "^.g...$$$...g.^",
+           /* line */ " .....$$$..... ",
+           /* line */ " Q..$.....$..Q ",
+           /* line */ " QCCCC...CCCCQ ",
+           /* line */ " QCCCC$.$CCCCQ ",
+           /* line */ " QCCCC.t.CCCCQ ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 35
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Qm..x...x..mQ ",
+           /* line */ " Q...D...D...Q ",
+           /* line */ " Q.$$x...x$$.Q ",
+           /* line */ " Qxxxx...xxxxQ ",
+           /* line */ " .....$$$..... ",
+           /* line */ "^.....$$$.....^",
+           /* line */ " ..$g$$$$$g$.. ",
+           /* line */ " Qxxxx...xxxxQ ",
+           /* line */ " Q...x...x...Q ",
+           /* line */ " Q...D...D...Q ",
+           /* line */ " Qm..x.g.x..mQ ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 36
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " QmgD.DgmQ ",
+           /* line */ " Q..x$x..Q ",
+           /* line */ " .xxx$xxx. ",
+           /* line */ "^..g$$$g..^",
+           /* line */ " .xxx$xxx. ",
+           /* line */ " Q.$x$x$.Q ",
+           /* line */ " Qm.D.D.mQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 37
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Qg.....gQ ",
+           /* line */ " Q$CC.CC$Q ",
+           /* line */ " ..CC$CC.. ",
+           /* line */ "^.$CC$CC$.^",
+           /* line */ " ..CC$CC.. ",
+           /* line */ " Q.CC.CC.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 38
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q..$.$..Q ",
+           /* line */ " Q.B.$.B.Q ",
+           /* line */ " ...$$$... ",
+           /* line */ "^...$$$...^",
+           /* line */ " ..g$$$g.. ",
+           /* line */ " Q.B...B.Q ",
+           /* line */ " Q..$$$..Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 39
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q....$....Q ",
+           /* line */ " ,,.C...C.,, ",
+           /* line */ " Q~g~t.t~g~Q ",
+           /* line */ " .~..$$$..~. ",
+           /* line */ "^....$$$....^",
+           /* line */ " .~..$$$..~. ",
+           /* line */ " Q~.~...~.~Q ",
+           /* line */ " ,,.C...C.,, ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 40
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ`.`QQQQQ ",
+           /* line */ " Q..w.$.$.w..Q ",
+           /* line */ " Q....w.w....Q ",
+           /* line */ " Q.W.......W.Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " .w..$$$$$..w. ",
+           /* line */ "^.`..$$$$$..`.^",
+           /* line */ " .wg..$$$..gw. ",
+           /* line */ " Q.g.......g.Q ",
+           /* line */ " QtW.......WtQ ",
+           /* line */ " Q....w.w....Q ",
+           /* line */ " Q..w.....w..Q ",
+           /* line */ " QQQQQ`.`QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 41
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q.$LLL.LLL$.Q ",
+           /* line */ " Q$$LLLLLLL$$Q ",
+           /* line */ " .LLLL$L$LLLL. ",
+           /* line */ "^..LLLLLLLLL..^",
+           /* line */ " .LLLL$L$LLLL. ",
+           /* line */ " Qt.LLLLLLL.tQ ",
+           /* line */ " Qg.LLL.LLL.gQ ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 42
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQfQQ...QQfQQ ",
+           /* line */ " Qff...f...ffQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " `.`..W.W..`.` ",
+           /* line */ " f..`.....`..f ",
+           /* line */ " .....$$$..... ",
+           /* line */ "^`.ff.$$$.ff.`^",
+           /* line */ " ....$$$$$.... ",
+           /* line */ " f..`..$..`..f ",
+           /* line */ " `.`..W.W..`.` ",
+           /* line */ " Q..g.....g..Q ",
+           /* line */ " Qff...f...ffQ ",
+           /* line */ " QQfQQ...QQfQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 43
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ.=.QQQQQ ",
+           /* line */ " Q.$WWW=WWW$.Q ",
+           /* line */ " Q.gWWW=WWWg.Q ",
+           /* line */ " QWWWWW=WWWWWQ ",
+           /* line */ " QWWWWW=WWWWWQ ",
+           /* line */ " .WWWW$=$WWWW. ",
+           /* line */ "^.$.WW$=$WW.$.^",
+           /* line */ " .WWWW$=$WWWW. ",
+           /* line */ " QWWWWW=WWWWWQ ",
+           /* line */ " QWWWWW=WWWWWQ ",
+           /* line */ " Q..WWW=WWW..Q ",
+           /* line */ " Q$gWWW=WWWg$Q ",
+           /* line */ " QQQQQ.=.QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 44
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Qt...$$$...tQ ",
+           /* line */ " LLLLLL`LLLLLL ",
+           /* line */ " LLLLLL=LLLLLL ",
+           /* line */ " LrLLL\"=\"LLLrL ",
+           /* line */ "^.....$$$.....^",
+           /* line */ " LrLLL\"=\"LLLrL ",
+           /* line */ " LLLLLL=LLLLLL ",
+           /* line */ " LLLLLL`LLLLLL ",
+           /* line */ " Q.$g..$..g$.Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 45
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.RRRRRRR.Q ",
+           /* line */ " .tR.$$$.Rt. ",
+           /* line */ "^....$$$....^",
+           /* line */ " ..R.$$$.R.. ",
+           /* line */ " QgRRRRRRRgQ ",
+           /* line */ " Q$..$.$..$Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 46
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Qgt.$.tgQ ",
+           /* line */ " Q...L...Q ",
+           /* line */ " Q...L...Q ",
+           /* line */ " QLLLLLLLQ ",
+           /* line */ " .LL$$$LL. ",
+           /* line */ "^..LLLLL..^",
+           /* line */ " .LL$$$LL. ",
+           /* line */ " QLLLLLLLQ ",
+           /* line */ " Q..$L$..Q ",
+           /* line */ " Q...L...Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault crossways 47
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " QCCC.....CCCQ ",
+           /* line */ " QCCC$.g.$CCCQ ",
+           /* line */ " .....$$$..... ",
+           /* line */ "^.g...$$$...g.^",
+           /* line */ " ..t..$$$..t.. ",
+           /* line */ " QCCC.....CCCQ ",
+           /* line */ " QCCC.....CCCQ ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 48
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " QG.x$x.GQ ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " QxDx$xDxQ ",
+           /* line */ " ..$|||$.. ",
+           /* line */ "^...|||...^",
+           /* line */ " .t.|||.t. ",
+           /* line */ " QxDx.xDxQ ",
+           /* line */ " Qg$x.x$gQ ",
+           /* line */ " QG.x.x.GQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 49
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ.=.QQQQ ",
+           /* line */ " Q$.gL=Lg.$Q ",
+           /* line */ " Q$..L=L..$Q ",
+           /* line */ " QLLLL=LLLLQ ",
+           /* line */ " QLLLL=LLLLQ ",
+           /* line */ " ...L$=$L... ",
+           /* line */ "^.$.L$=$L.$.^",
+           /* line */ " ...L$=$L... ",
+           /* line */ " QLLLL=LLLLQ ",
+           /* line */ " QLLLL=LLLLQ ",
+           /* line */ " Q$..L=L..$Q ",
+           /* line */ " Q...L=L...Q ",
+           /* line */ " QQQQ.=.QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 50
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ.=.QQQ ",
+           /* line */ " Q$tL=Lt$Q ",
+           /* line */ " Q$.L=L.$Q ",
+           /* line */ " QLLL=LLLQ ",
+           /* line */ " .LL$=$LL. ",
+           /* line */ "^.gL$=$Lg.^",
+           /* line */ " .LL$=$LL. ",
+           /* line */ " QLLL=LLLQ ",
+           /* line */ " Q$$L=L$$Q ",
+           /* line */ " Q.gL=Lg.Q ",
+           /* line */ " QQQ.=.QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 51
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q..g.g..Q ",
+           /* line */ " Q.CCCCC.Q ",
+           /* line */ " Q$C...C$Q ",
+           /* line */ " ..C$$$C.. ",
+           /* line */ "^..$$Z$$..^",
+           /* line */ " .gC$$$Cg. ",
+           /* line */ " Q.C...C.Q ",
+           /* line */ " Q$CCCCC$Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 52
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQCQ...QCQQ ",
+           /* line */ " Q$C..$..C$Q ",
+           /* line */ " CbCC=C=CCbC ",
+           /* line */ " CCb|=C=|bCC ",
+           /* line */ "^.$|C=C=C|$.^",
+           /* line */ " CCb|=C=|bCC ",
+           /* line */ " CbCC=C=CCbC ",
+           /* line */ " QgC.t$t.CgQ ",
+           /* line */ " QQCQ...QCQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 53
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " fQ`fff`Qf ",
+           /* line */ " Q.`.f.`.Q ",
+           /* line */ " `$`.t.`$` ",
+           /* line */ " Q...`...Q ",
+           /* line */ " ...$$$... ",
+           /* line */ "^.`f$$$f`.^",
+           /* line */ " ...$$$... ",
+           /* line */ " Q$$$`$$$Q ",
+           /* line */ " `.`.g.`.` ",
+           /* line */ " Q.`.f.`.Q ",
+           /* line */ " fQ`fff`Qf ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 54
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q....$....Q ",
+           /* line */ " Q.CCCCCCC.Q ",
+           /* line */ " Q.CCCCCCC.Q ",
+           /* line */ " ..CC|$|CC.. ",
+           /* line */ "^....$$$....^",
+           /* line */ " .gCC|$|CCg. ",
+           /* line */ " Q.CCCCCCC.Q ",
+           /* line */ " Q.CCCCCCC.Q ",
+           /* line */ " Q..g...g..Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 55
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQw`...`wQQ ",
+           /* line */ " Q$..$.$..$Q ",
+           /* line */ " Q....w....Q ",
+           /* line */ " Q.g.....g.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " `.`.$$$.`.` ",
+           /* line */ "^`..w$$$w..`^",
+           /* line */ " `.`.$$$.`.` ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q....w....Q ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " QQw`...`wQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault crossways 56
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " QCC...CCQ ",
+           /* line */ " QCC.$.CCQ ",
+           /* line */ " QCC...CCQ ",
+           /* line */ " Q.$xxx$.Q ",
+           /* line */ " ...xxx... ",
+           /* line */ "^..$xxx$..^",
+           /* line */ " ...xxx... ",
+           /* line */ " Q..xxx..Q ",
+           /* line */ " QCC.g.CCQ ",
+           /* line */ " QCC$.$CCQ ",
+           /* line */ " QCC...CCQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 57
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q...`.`...Q ",
+           /* line */ " CC=CCCCC=CC ",
+           /* line */ " Q$.\"`g`\".$Q ",
+           /* line */ " .$..$$$..$. ",
+           /* line */ "^..`.$$$.`..^",
+           /* line */ " ....$$$.... ",
+           /* line */ " Q..\"`.`\"..Q ",
+           /* line */ " CC=CCCCC=CC ",
+           /* line */ " Q.$.`$`.$.Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 58
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q$x...x$Q ",
+           /* line */ " Q.g...g.Q ",
+           /* line */ " ..xx$xx.. ",
+           /* line */ "^...$$$...^",
+           /* line */ " ..xx$xx.. ",
+           /* line */ " Q$.....$Q ",
+           /* line */ " Q.x$.$x.Q ",
+           /* line */ " Q$g...g$Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 59
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.xxxx.xxxx.Q ",
+           /* line */ " Q.x...$...x.Q ",
+           /* line */ " ..x..$$$..x.. ",
+           /* line */ "^.gx..$$$..xg.^",
+           /* line */ " ..xt.$$$.tx.. ",
+           /* line */ " Q.x.......x.Q ",
+           /* line */ " Q.xxxx.xxxx.Q ",
+           /* line */ " Q.g.......g.Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 60
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q.$.......$.Q ",
+           /* line */ " WW\"WWWWWWW\"WW ",
+           /* line */ " ..t..$$$..t.. ",
+           /* line */ "^.....$b$.....^",
+           /* line */ " ....g$$$g.... ",
+           /* line */ " WW\"WWWWWWW\"WW ",
+           /* line */ " Q...$...$...Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 61
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q...C.C...Q ",
+           /* line */ " Q$.tCCCt.$Q ",
+           /* line */ " ....$$$.... ",
+           /* line */ "^===========^",
+           /* line */ " ....$$$.... ",
+           /* line */ " Q...CCC...Q ",
+           /* line */ " Q.$.CgC.$.Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 62
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q.$.......$.Q ",
+           /* line */ " WWWW=WWW=WWWW ",
+           /* line */ " WWb|=WWW=|bWW ",
+           /* line */ " W\"WW=WWW=WW\"W ",
+           /* line */ " .....$$$..... ",
+           /* line */ "^...g.$$$.g...^",
+           /* line */ " .....$$$..... ",
+           /* line */ " W\"WW=WWW=WW\"W ",
+           /* line */ " WWb|=WWW=|bWW ",
+           /* line */ " WWWW=WWW=WWWW ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault crossways 63
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " QWWWt$tWWWQ ",
+           /* line */ " QWWW...WWWQ ",
+           /* line */ " ....$$$.... ",
+           /* line */ "^..g.$$$.g..^",
+           /* line */ " ...g$$$g... ",
+           /* line */ " QWWW...WWWQ ",
+           /* line */ " QWWW...WWWQ ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 64
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q$.CC.CC.$Q ",
+           /* line */ " Q$.CCCCC.$Q ",
+           /* line */ " Q..CCCCC..Q ",
+           /* line */ " .CCC$C$CCC. ",
+           /* line */ "^..CCCCCCC..^",
+           /* line */ " .CCC$C$CCC. ",
+           /* line */ " Q$.CCCCC.$Q ",
+           /* line */ " QggCCCCCggQ ",
+           /* line */ " Q$.CC.CC.$Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 65
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QrQQ...QQrQ ",
+           /* line */ " Q..r$.$r..Q ",
+           /* line */ " Qr.xr.rx.rQ ",
+           /* line */ " Qg$.....$gQ ",
+           /* line */ " r.r$rxr$r.r ",
+           /* line */ " rr..$$$..rr ",
+           /* line */ "^....r$r....^",
+           /* line */ " rr..$$$..rr ",
+           /* line */ " r.r.rxr.r.r ",
+           /* line */ " Q.g.t.t.g.Q ",
+           /* line */ " Qr.xr.rx.rQ ",
+           /* line */ " Q..r...r..Q ",
+           /* line */ " QrQQ...QQrQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 66
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q$.......$Q ",
+           /* line */ " Q.x.....x.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " ..x.$$$.x.. ",
+           /* line */ "^.$..$$$..$.^",
+           /* line */ " ..x.$$$.x.. ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.x.g$g.x.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 67
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " WWWW=|=WWWW ",
+           /* line */ " WWWW=W=WWWW ",
+           /* line */ " Q.........Q ",
+           /* line */ " ...g$$$g... ",
+           /* line */ "^....$|$....^",
+           /* line */ " ....$$$.... ",
+           /* line */ " Q.g..$..g.Q ",
+           /* line */ " WWWW=W=WWWW ",
+           /* line */ " WWWW=|=WWWW ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 68
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Qt$.$.$tQ ",
+           /* line */ " Q.WW=WW.Q ",
+           /* line */ " Q.WW=WW.Q ",
+           /* line */ " ..WW$WW.. ",
+           /* line */ "^..WW$WW..^",
+           /* line */ " ..WW$WW.. ",
+           /* line */ " Q.WW=WW.Q ",
+           /* line */ " Q.WW=WW.Q ",
+           /* line */ " Qg$.$.$gQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 69
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.|$.....$|.Q ",
+           /* line */ " Q..$.....$..Q ",
+           /* line */ " Q...B...B...Q ",
+           /* line */ " .$|..$$$..|$. ",
+           /* line */ "^.....$$$.....^",
+           /* line */ " ..|g.$$$.g|.. ",
+           /* line */ " Q...B...B...Q ",
+           /* line */ " Q...........Q ",
+           /* line */ " Q.|.......|.Q ",
+           /* line */ " Q..g.....g..Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 70
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " xQQ~.~QQx ",
+           /* line */ " QL$.g.$LQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " ..g$$$g.. ",
+           /* line */ "^.~L$$$L~.^",
+           /* line */ " ...$$$... ",
+           /* line */ " Qt.....tQ ",
+           /* line */ " QL.....LQ ",
+           /* line */ " xQQ~.~QQx ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 71
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Qbg|...|gbQ ",
+           /* line */ " WW=WWWWW=WW ",
+           /* line */ " WW=WWWWW=WW ",
+           /* line */ " WW=WWWWW=WW ",
+           /* line */ "^.$$$$$$$$$.^",
+           /* line */ " WW=WWWWW=WW ",
+           /* line */ " WW=WWWWW=WW ",
+           /* line */ " WW=WWWWW=WW ",
+           /* line */ " Qb.|...|.bQ ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 72
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " QC$.....$CQ ",
+           /* line */ " Q.|.|||.|.Q ",
+           /* line */ " ....$$$.... ",
+           /* line */ "^...g$$$g...^",
+           /* line */ " ...t$$$t... ",
+           /* line */ " Q.|.|||.|.Q ",
+           /* line */ " QC.......CQ ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault islands 73
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q..W$W..Q ",
+           /* line */ " Q..WWW..Q ",
+           /* line */ " ...$W$... ",
+           /* line */ "^.$W$W$W$.^",
+           /* line */ " .g$$W$$g. ",
+           /* line */ " Q..WWW..Q ",
+           /* line */ " Q..W.W..Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 74
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q..$...$..Q ",
+           /* line */ " Q.|.|.|.|.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..B...B..Q ",
+           /* line */ " .$|.$$$.|$. ",
+           /* line */ "^....$$$....^",
+           /* line */ " .$|.$$$.|$. ",
+           /* line */ " Q..B...B..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.|.|.|.|.Q ",
+           /* line */ " Q...gtg...Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 75
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q$.x$$$x.$Q ",
+           /* line */ " Q..x...x..Q ",
+           /* line */ " .xDx$$$xDx. ",
+           /* line */ "^...g$$$g...^",
+           /* line */ " .xDx$$$xDx. ",
+           /* line */ " Q.gx...xg.Q ",
+           /* line */ " Q$.x$.$x.$Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 76
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Qm.x...x.mQ ",
+           /* line */ " Qg.x...x.gQ ",
+           /* line */ " Q..xg.gx..Q ",
+           /* line */ " QxDx...xDxQ ",
+           /* line */ " ...t$$$t... ",
+           /* line */ "^....$$$....^",
+           /* line */ " ....$$$.... ",
+           /* line */ " QxDx...xDxQ ",
+           /* line */ " Q..x$.$x..Q ",
+           /* line */ " Q..x...x..Q ",
+           /* line */ " Qm.x...x.mQ ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 77
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q....g.g....Q ",
+           /* line */ " L=LLLL`LLLL=L ",
+           /* line */ " LbLL`LLL`LLbL ",
+           /* line */ " Q\"tr.....rt\"Q ",
+           /* line */ " .....$$$..... ",
+           /* line */ "^.....$$$.....^",
+           /* line */ " ...$.$$$.$... ",
+           /* line */ " Q\".r.....r.\"Q ",
+           /* line */ " LbLL`LLL`LLbL ",
+           /* line */ " L=LLLL`LLLL=L ",
+           /* line */ " Q...........Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 78
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q$WWB.BWW$Q ",
+           /* line */ " .$WW$$$WW$. ",
+           /* line */ "^..g.$$$.g..^",
+           /* line */ " ..WW$$$WW.. ",
+           /* line */ " Q.WWB.BWW.Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 79
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " QC$...$CQ ",
+           /* line */ " Q.|$g$|.Q ",
+           /* line */ " Q$B.$.B$Q ",
+           /* line */ " ...$$$... ",
+           /* line */ "^...$$$...^",
+           /* line */ " ...$$$... ",
+           /* line */ " Q.B...B.Q ",
+           /* line */ " Q.|g.g|.Q ",
+           /* line */ " QC.....CQ ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault rings 80
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q....$....Q ",
+           /* line */ " Q..$g.g$..Q ",
+           /* line */ " Q..`````..Q ",
+           /* line */ " ...`$$$`... ",
+           /* line */ "^....$$$....^",
+           /* line */ " ...`$$$`... ",
+           /* line */ " Q..`````..Q ",
+           /* line */ " Q...$.$...Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 81
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " w.W.t.t.W.w ",
+           /* line */ " xwg`...`gwx ",
+           /* line */ " `...$$$...` ",
+           /* line */ "^...WxxxW...^",
+           /* line */ " `..$$$$$..` ",
+           /* line */ " xw.`...`.wx ",
+           /* line */ " w.Wg...gW.w ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 82
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q$..t..$Q ",
+           /* line */ " Q.LL=LL.Q ",
+           /* line */ " Q.LL=LL.Q ",
+           /* line */ " ..LL$LL.. ",
+           /* line */ "^..LL$LL..^",
+           /* line */ " .$LL$LL$. ",
+           /* line */ " Q.LL=LL.Q ",
+           /* line */ " Q.LL=LL.Q ",
+           /* line */ " Q.g...g.Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 83
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.$.....$.Q ",
+           /* line */ " Q..b...b..Q ",
+           /* line */ " C=|CCCCC|=C ",
+           /* line */ " Q...g$g...Q ",
+           /* line */ " ....$$$.... ",
+           /* line */ "^.`|.|$|.|`.^",
+           /* line */ " ....$$$.... ",
+           /* line */ " Q....$....Q ",
+           /* line */ " C=|CCCCC|=C ",
+           /* line */ " Q..b$g$b..Q ",
+           /* line */ " Q.........Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 84
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q.LLL.LLL.Q ",
+           /* line */ " QtLLL.LLLtQ ",
+           /* line */ " QgLL...LLgQ ",
+           /* line */ " ..LL$$$LL.. ",
+           /* line */ "^..LL$$$LL..^",
+           /* line */ " ..LL$$$LL.. ",
+           /* line */ " Q.LL...LL.Q ",
+           /* line */ " Q.LLL.LLL.Q ",
+           /* line */ " Q.LLL.LLL.Q ",
+           /* line */ " Q..$...$..Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 85
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " ~QQQQ~.~QQQQ~ ",
+           /* line */ " \"..$$.$.$$..\" ",
+           /* line */ " Q.....g.....Q ",
+           /* line */ " ..\"~.$$$.~\".. ",
+           /* line */ "^\".~..$$$..~.\"^",
+           /* line */ " ..\"~.$$$.~\".. ",
+           /* line */ " Q$.........$Q ",
+           /* line */ " \"...........\" ",
+           /* line */ " ~QQQQ~.~QQQQ~ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 86
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q$.D.D.$Q ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Qxxx.xxxQ ",
+           /* line */ " .g.$$$.g. ",
+           /* line */ "^...$$$...^",
+           /* line */ " ...$$$... ",
+           /* line */ " Qxxx.xxxQ ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Q$.x.x.$Q ",
+           /* line */ " Q$.D.D.$Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 87
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Qmt$D...D$tmQ ",
+           /* line */ " Q...x...x...Q ",
+           /* line */ " .xxxx$$$xxxx. ",
+           /* line */ "^....g$$$g....^",
+           /* line */ " .xxxx$$$xxxx. ",
+           /* line */ " Q.$$x...x$$.Q ",
+           /* line */ " Qm..D...D..mQ ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 88
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQCCQ...QCCQQ ",
+           /* line */ " Q.CC.$.$.CC.Q ",
+           /* line */ " CC=CCCCCCC=CC ",
+           /* line */ " Cr=`CCCCC`=rC ",
+           /* line */ " ..rCr$|$rCr.. ",
+           /* line */ "^..CC.$r$.CC..^",
+           /* line */ " ..rCr$|$rCr.. ",
+           /* line */ " Cr=`CCCCC`=rC ",
+           /* line */ " CC=CCCCCCC=CC ",
+           /* line */ " Q.CC.g.g.CC.Q ",
+           /* line */ " QQCCQ...QCCQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 89
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q..$.....$..Q ",
+           /* line */ " Q.LLLLLLLLL.Q ",
+           /* line */ " Q.LLLLLLLLL.Q ",
+           /* line */ " Q.LL$...$LL.Q ",
+           /* line */ " ..LL.$$$.LL.. ",
+           /* line */ "^.g...$$$...g.^",
+           /* line */ " ..LL$$$$$LL.. ",
+           /* line */ " Q.LL.....LL.Q ",
+           /* line */ " Q.LLLLLLLLL.Q ",
+           /* line */ " Q.LLLLLLLLL.Q ",
+           /* line */ " Q....$.$....Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 90
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQC...CQQ ",
+           /* line */ " QbC$.$CbQ ",
+           /* line */ " CCCC=CCCC ",
+           /* line */ " CCrCrCrCC ",
+           /* line */ " CCC`=`CCC ",
+           /* line */ " .tC$$$Ct. ",
+           /* line */ "^..C$$$C..^",
+           /* line */ " ..C$$$C.. ",
+           /* line */ " CCC`=`CCC ",
+           /* line */ " CCrCrCrCC ",
+           /* line */ " CCCC=CCCC ",
+           /* line */ " QbC.g.CbQ ",
+           /* line */ " QQC...CQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 91
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " WW`W=W=W`WW ",
+           /* line */ " WWWW=W=WWWW ",
+           /* line */ " WWWW=W=WWWW ",
+           /* line */ " .r..|$|..r. ",
+           /* line */ "^....$$$....^",
+           /* line */ " .r$g|$|g$r. ",
+           /* line */ " WWWW=W=WWWW ",
+           /* line */ " WWWW=W=WWWW ",
+           /* line */ " WW`W=W=W`WW ",
+           /* line */ " Q.$.....$.Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 92
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQC...CQQ ",
+           /* line */ " Q$bbgbb$Q ",
+           /* line */ " CCC=C=CCC ",
+           /* line */ " C|C=|=C|C ",
+           /* line */ "^.$Cr$rC$.^",
+           /* line */ " C|C=|=C|C ",
+           /* line */ " CCC=C=CCC ",
+           /* line */ " Q$bb$bb$Q ",
+           /* line */ " QQC...CQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 93
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^       ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ " Q$..x...x..$Q ",
+           /* line */ " Q...D...D...Q ",
+           /* line */ " Qxxxx...xxxxQ ",
+           /* line */ " .$.t.fff.t.$. ",
+           /* line */ "^..g.$fff$.g..^",
+           /* line */ " .....fff..... ",
+           /* line */ " Qxxxx...xxxxQ ",
+           /* line */ " Q...D...D...Q ",
+           /* line */ " Q$..x...x..$Q ",
+           /* line */ " QQQQQ...QQQQQ ",
+           /* line */ "       ^       ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault corner vaults 94
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q$gx.xg$Q ",
+           /* line */ " Q.$x.x$.Q ",
+           /* line */ " QxDx.xDxQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " ..g$$$g.. ",
+           /* line */ "^..$$$$$..^",
+           /* line */ " ...$$$... ",
+           /* line */ " Q...$...Q ",
+           /* line */ " QxDx.xDxQ ",
+           /* line */ " Q..x.x..Q ",
+           /* line */ " Q$.x.x.$Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault moat 95
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.g.....g.Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " ..WW$$$WW.. ",
+           /* line */ "^..==$$$==..^",
+           /* line */ " ..WW$$$WW.. ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q.WWWWWWW.Q ",
+           /* line */ " Q..$...$..Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 96
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " Q`wQ...Qw`Q ",
+           /* line */ " Qww..w..wwQ ",
+           /* line */ " Q..$...$..Q ",
+           /* line */ " ....$$$.... ",
+           /* line */ "^....$$$....^",
+           /* line */ " ...g$$$g... ",
+           /* line */ " Q.........Q ",
+           /* line */ " Qww..w..wwQ ",
+           /* line */ " Q`wQ...Qw`Q ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault grotto 97
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ`.`QQQ ",
+           /* line */ " `x.f.f.x` ",
+           /* line */ " QL..f..LQ ",
+           /* line */ " L..$.$..L ",
+           /* line */ " fx..L..xf ",
+           /* line */ " `.ff$ff.` ",
+           /* line */ "^.f`$$$`f.^",
+           /* line */ " `.ff$ff.` ",
+           /* line */ " fx..L..xf ",
+           /* line */ " L.......L ",
+           /* line */ " QLg.f.gLQ ",
+           /* line */ " `xgf.fgx` ",
+           /* line */ " QQQ`.`QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 98
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q....g....Q ",
+           /* line */ " WW=WW|WW=WW ",
+           /* line */ " ....|b|.... ",
+           /* line */ "^...b$$$b...^",
+           /* line */ " ....|b|.... ",
+           /* line */ " WW=WW|WW=WW ",
+           /* line */ " Q$$.....$$Q ",
+           /* line */ " Q$t.g$g.t$Q ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault pillar hall 99
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.`g.g`.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " ..`$$$`.. ",
+           /* line */ "^.$$$$$$$.^",
+           /* line */ " ..`$$$`.. ",
+           /* line */ " Q.......Q ",
+           /* line */ " Q.`...`.Q ",
+           /* line */ " Q.......Q ",
+           /* line */ " QQQ...QQQ ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Generated treasure vault river crossing 100
+  //
+  room_add(g, CHANCE_UNLIKELY, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQLQ...QLQQ ",
+           /* line */ " Q$`.....`$Q ",
+           /* line */ " LLLL\"=\"LLLL ",
+           /* line */ " LLL|L=L|LLL ",
+           /* line */ " LLbLL=LLbLL ",
+           /* line */ "^.$L.$$$.L$.^",
+           /* line */ " LLbLL=LLbLL ",
+           /* line */ " LLL|L=L|LLL ",
+           /* line */ " LLLL\"=\"LLLL ",
+           /* line */ " Q$`.g.g.`$Q ",
+           /* line */ " QQLQ...QLQQ ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
 }
