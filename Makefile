@@ -94,9 +94,12 @@ dmg:
 flatpak:
 	@sh packaging/flatpak/flatpak.sh
 
+web:
+	@sh packaging/web/package.sh
+
 win-installer:
 	@sh packaging/windows/installer.sh
 
-.PHONY: all clean_files clean clobber format pre deb snap dmg win-installer flatpak
+.PHONY: all clean_files clean clobber format pre deb snap dmg win-installer flatpak web
 
 .DEFAULT_GOAL := all

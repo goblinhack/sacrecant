@@ -1,0 +1,60 @@
+name: package-web
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths-ignore: [ "**.md" ]
+  pull_request:
+    branches: [ main ]
+    paths-ignore: [ "**.md" ]
+
+# A newer push replaces a build that is still queued or running; tag releases are left alone
+concurrency:
+  group: package-web-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.9
+          actions-cache-folder: emsdk-cache
+      # ramdisk.py picks how to embed the game data from the version of clang++ on the path
+      - run: echo "$EMSDK/upstream/bin" >> "$GITHUB_PATH"
+      - run: ./RUNME --web
+      - run: make web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: dist/sacrecant.zip
+
+  # Keep the newest package from main on the "nightly" pre-release, for the README's download link
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: nightly-web
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: package
+      - name: Upload to the nightly pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp "$(find package -type f -name '*.zip' | head -1)" sacrecant-web.zip
+          # The other platforms may be creating the release at the same moment
+          gh release view nightly >/dev/null 2>&1 ||
+            gh release create nightly --prerelease --target "$GITHUB_SHA" --title "Latest commit" \
+              --notes "Packages from the newest successful build of each platform on main." ||
+            sleep 10
+          gh release upload nightly sacrecant-web.zip --clobber

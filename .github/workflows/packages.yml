@@ -27,6 +27,9 @@ jobs:
   flatpak-arm64:
     uses: ./.github/workflows/package-flatpak-arm64.yml
 
+  web:
+    uses: ./.github/workflows/package-web.yml
+
   macos:
     uses: ./.github/workflows/package-macos.yml
 
@@ -39,7 +42,7 @@ jobs:
   # For version tags, gather the packages onto a GitHub Release. A platform that fails to build is
   # left out, rather than stopping the others from being released.
   release:
-    needs: [ deb-x64, deb-arm64, snap-x64, snap-arm64, flatpak-x64, flatpak-arm64, macos, windows, windows-arm64 ]
+    needs: [ deb-x64, deb-arm64, snap-x64, snap-arm64, flatpak-x64, flatpak-arm64, web, macos, windows, windows-arm64 ]
     if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     permissions:
@@ -64,6 +67,7 @@ jobs:
               *_arm64.deb)           n=sacrecant-linux-arm64.deb ;;
               *_arm64.snap)          n=sacrecant-linux-arm64.snap ;;
               *-aarch64.flatpak)     n=sacrecant-linux-arm64.flatpak ;;
+              */sacrecant.zip)       n=sacrecant-web.zip ;;
               *-arm64.dmg)           n=sacrecant-macos-arm64.dmg ;;
               *-arm64-installer.exe) n=sacrecant-windows-arm64.exe ;;
               *-installer.exe)       n=sacrecant-windows-x64.exe ;;
@@ -105,6 +109,7 @@ jobs:
           status snap-arm64    "${{ needs['snap-arm64'].result }}"
           status flatpak-x64   "${{ needs['flatpak-x64'].result }}"
           status flatpak-arm64 "${{ needs['flatpak-arm64'].result }}"
+          status web           "${{ needs.web.result }}"
           status macos         "${{ needs.macos.result }}"
           status windows       "${{ needs.windows.result }}"
           status windows-arm64 "${{ needs['windows-arm64'].result }}"
@@ -180,3 +185,4 @@ jobs:
           push sacrecant-macos-arm64.dmg     osx-arm64
           push sacrecant-windows-x64.exe     windows-x64
           push sacrecant-windows-arm64.exe   windows-arm64
+          push sacrecant-web.zip             html5
