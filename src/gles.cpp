@@ -674,10 +674,10 @@ static constexpr GLuint ATTR_COLOR = 2;
 static constexpr GLint FLAG_TEXTURE      = 1;
 static constexpr GLint FLAG_VERTEX_COLOR = 2;
 
-static GLuint     gl_program;
-static GLuint     gl_vaos[ 3 ];      // one per vertex layout, configured on first use
-static bool       gl_vao_ready[ 3 ]; // has the VAO for this layout been configured yet
-static GLuint     gl_vbo;
+static GLuint gl_program;
+static GLuint gl_vaos[ 3 ];      // one per vertex layout, configured on first use
+static bool   gl_vao_ready[ 3 ]; // has the VAO for this layout been configured yet
+static GLuint gl_vbo;
 
 //
 // The last values we sent to the program, so we can skip redundant uniform uploads.

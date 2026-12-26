@@ -430,6 +430,7 @@ static inline void sdl_list_video_size()
   for (auto c : commits) {
     con("%s", c.c_str());
   }
+  con("-");
 #endif
 
   con("Display info");

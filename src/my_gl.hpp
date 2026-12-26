@@ -236,7 +236,9 @@ auto gl_shader_fini() -> void;
 // glGetError is a slow synchronous round trip in browsers, so skip it in web release builds
 //
 #if defined(WEB_BUILD) && ! defined(DEBUG_BUILD)
-#define GL_ERROR_CHECK() {}
+#define GL_ERROR_CHECK()                                                                                                                        \
+  {                                                                                                                                             \
+  }
 #else
 #define GL_ERROR_CHECK()                                                                                                                        \
   {                                                                                                                                             \

@@ -694,85 +694,291 @@ static void room_scan(class Room *r)
 }
 
 //
-// Recursive flood fill walkable tiles from the room entrance
+// How the player can get around a room. CHASM_50 and FLOOR_50 are assumed to turn out badly, and
+// empty space may become a chasm, so none of these can be relied upon to stand on.
 //
-static void room_mark_tiles_on_path_entrance_to_exit(class Room *r, int x, int y)
+static const int ROOM_CHECK_JUMP_DISTANCE = 3; // the lowest jump distance of any player class
+
+//
+// Cannot be walked into, nor jumped over
+//
+[[nodiscard]] static auto room_char_is_solid_cannot_be_walked_into_nor_jumped_over(char c) -> bool
 {
-  //
-  // Already walked?
-  //
-  if (r->walked[ x ][ y ]) {
-    return;
-  }
-  r->walked[ x ][ y ] = true;
-
-  auto c = room_char(r, x, y);
-
-  if (! level_char_is_traversable(c)) {
-    return;
-  }
-
-  r->traversable[ x ][ y ] = true;
-
-  if (x > 0) {
-    room_mark_tiles_on_path_entrance_to_exit(r, x - 1, y);
-  }
-  if (x < r->width - 1) {
-    room_mark_tiles_on_path_entrance_to_exit(r, x + 1, y);
-  }
-  if (y > 0) {
-    room_mark_tiles_on_path_entrance_to_exit(r, x, y - 1);
-  }
-  if (y < r->height - 1) {
-    room_mark_tiles_on_path_entrance_to_exit(r, x, y + 1);
+  switch (c) {
+    case CHARMAP_WALL :               return true;
+    case CHARMAP_WALL_DO_NOT_REMOVE : return true;
+    case CHARMAP_PILLAR :             return true;
+    case CHARMAP_ROCK :               return true;
+    case CHARMAP_BORDER :             return true;
+    case CHARMAP_VAULT :              return true;
+    default :                         return false;
   }
 }
 
 //
-// Check if the room is traversable
+// Can be opened and walked through, but not jumped over
+//
+[[nodiscard]] static auto room_char_is_door(char c) -> bool
+{
+  switch (c) {
+    case CHARMAP_DOOR_LOCKED :   return true;
+    case CHARMAP_DOOR_UNLOCKED : return true;
+    case CHARMAP_DOOR_SECRET :   return false; // It is a door, but we can land on these tiles
+    case CHARMAP_MAGIC_WALL :    return true;
+    default :                    return false;
+  }
+}
+
+//
+// Can only be crossed by jumping
+//
+[[nodiscard]] static auto room_char_is_gap(char c) -> bool
+{
+  TRACE_DEBUG();
+  return level_char_is_hazard(c) || (c == CHARMAP_FLOOR_50) || (c == CHARMAP_EMPTY);
+}
+
+//
+// A tile we can traverse
+//
+[[nodiscard]] static auto room_char_is_walkable(char c) -> bool
+{
+  TRACE_DEBUG();
+
+  switch (c) {
+    case CHARMAP_DEEP_WATER : return true;
+    case CHARMAP_WATER :      return true;
+    default :                 break;
+  }
+
+  return ! room_char_is_solid_cannot_be_walked_into_nor_jumped_over(c) && ! room_char_is_gap(c);
+}
+
+//
+// A tile we can land on
+//
+[[nodiscard]] static auto room_char_is_landable(char c) -> bool
+{
+  TRACE_DEBUG();
+
+  switch (c) {
+    case CHARMAP_BRIDGE :      return true;
+    case CHARMAP_CORRIDOR :    return true;
+    case CHARMAP_DEEP_WATER :  return true;
+    case CHARMAP_DIRT :        return true;
+    case CHARMAP_ENTRANCE :    return true;
+    case CHARMAP_EXIT :        return true;
+    case CHARMAP_FIRE :        return true;
+    case CHARMAP_FOLIAGE :     return true;
+    case CHARMAP_FUNGUS :      return true;
+    case CHARMAP_GRASS :       return true;
+    case CHARMAP_KEY :         return true;
+    case CHARMAP_OBSIDIAN :    return true;
+    case CHARMAP_REEDS :       return true;
+    case CHARMAP_SMOKE :       return true;
+    case CHARMAP_SPELL_STONE : return true;
+    case CHARMAP_SPIDERWEB :   return true;
+    case CHARMAP_STEAM :       return true;
+    case CHARMAP_TRAP :        return true;
+    case CHARMAP_TREASURE :    return true;
+    case CHARMAP_WATER :       return true;
+    case CHARMAP_WEAPON :      return true;
+    case CHARMAP_DOOR_SECRET : return true; // We can land on secret doors
+    case CHARMAP_BARREL :      return false;
+    case CHARMAP_BRAZIER :     return false;
+    case CHARMAP_RUBBLE :      return false;
+    default :                  return room_char_is_walkable(c) && ! room_char_is_door(c);
+  }
+}
+
+//
+// Same line walk as draw_line(), which rejects room edge co-ordinates so cannot be used here
+//
+[[nodiscard]] static auto room_jump_is_clear(class Room *r, bpoint from, bpoint to) -> bool
+{
+  int x = from.x;
+  int y = from.y;
+
+  int const dx = abs(to.x - x);
+  int const dy = -abs(to.y - y);
+  int const sx = x < to.x ? 1 : -1;
+  int const sy = y < to.y ? 1 : -1;
+
+  int err = dx + dy;
+
+  while ((x != to.x) || (y != to.y)) {
+    int const e2 = 2 * err;
+
+    if (e2 >= dy) {
+      err += dy;
+      x += sx;
+    }
+
+    if (e2 <= dx) {
+      err += dx;
+      y += sy;
+    }
+
+    auto const c = room_char(r, x, y);
+    if (room_char_is_solid_cannot_be_walked_into_nor_jumped_over(c) || room_char_is_door(c)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+//
+// Mark all the tiles the player can reach, by walking or jumping, from the given tile
+//
+static void room_flood_from(class Room *r, bpoint start, std::vector< uint8_t > &seen)
+{
+  seen.assign((size_t) (r->width * r->height), 0);
+
+  std::vector< bpoint > todo;
+  auto                  visit = [ & ](int x, int y) -> void {
+    auto &was_seen = seen[ (size_t) ((y * r->width) + x) ];
+    if (was_seen == 0U) {
+      was_seen = 1U;
+      todo.emplace_back(x, y);
+    }
+  };
+
+  visit(start.x, start.y);
+
+  while (! todo.empty()) {
+    bpoint const at = todo.back();
+    todo.pop_back();
+    auto const here = room_char(r, at.x, at.y);
+
+    //
+    // Teleports lead to one another
+    //
+    if (here == CHARMAP_TELEPORT) {
+      for (int y = 0; y < r->height; y++) {
+        for (int x = 0; x < r->width; x++) {
+          if (room_char(r, x, y) == CHARMAP_TELEPORT) {
+            visit(x, y);
+          }
+        }
+      }
+    }
+
+    for (int dy = -ROOM_CHECK_JUMP_DISTANCE; dy <= ROOM_CHECK_JUMP_DISTANCE; dy++) {
+      for (int dx = -ROOM_CHECK_JUMP_DISTANCE; dx <= ROOM_CHECK_JUMP_DISTANCE; dx++) {
+        int const x = at.x + dx;
+        int const y = at.y + dy;
+
+        if ((x < 0) || (y < 0) || (x >= r->width) || (y >= r->height)) {
+          continue;
+        }
+
+        if ((abs(dx) <= 1) && (abs(dy) <= 1)) {
+          //
+          // Walk. A diagonal step cannot squeeze between two solid tiles.
+          //
+          if (! room_char_is_walkable(room_char(r, x, y))) {
+            continue;
+          }
+          if ((dx != 0) && (dy != 0) && room_char_is_solid_cannot_be_walked_into_nor_jumped_over(room_char(r, x, at.y))
+              && room_char_is_solid_cannot_be_walked_into_nor_jumped_over(room_char(r, at.x, y))) {
+            continue;
+          }
+          visit(x, y);
+          continue;
+        }
+
+        //
+        // Jump. Distances are rounded down, as in thing_jump_truncate()
+        //
+        if ((dx * dx) + (dy * dy) >= (ROOM_CHECK_JUMP_DISTANCE + 1) * (ROOM_CHECK_JUMP_DISTANCE + 1)) {
+          continue;
+        }
+
+        if (room_char_is_landable(room_char(r, x, y)) && room_jump_is_clear(r, at, bpoint(x, y))) {
+          visit(x, y);
+        }
+      }
+    }
+  }
+}
+
+//
+// Check that the player can get from every join to every other join, and that no part of the room is
+// cut off
 //
 static void room_check_is_traversable(class Room *r)
 {
   TRACE();
 
-  memset(r->walked, 0, SIZEOF(r->walked));
-  memset(r->traversable, 0, SIZEOF(r->traversable));
+  std::vector< bpoint > joins;
+  std::vector< bpoint > teleports;
 
   for (int y = 0; y < r->height; y++) {
     for (int x = 0; x < r->width; x++) {
-      auto c = room_char(r, x, y);
-
-      switch (c) {
-        case CHARMAP_JOIN :
-        case CHARMAP_TELEPORT :
-          if (level_char_is_traversable(c)) {
-            room_mark_tiles_on_path_entrance_to_exit(r, x, y);
-          }
-          break;
+      switch (room_char(r, x, y)) {
+        case CHARMAP_TELEPORT : teleports.emplace_back(x, y); break;
+        case CHARMAP_JOIN :     joins.emplace_back(x, y); break;
       }
+    }
+  }
+
+  std::vector< uint8_t > seen;
+  std::vector< uint8_t > reached((size_t) (r->width * r->height), 0);
+
+  //
+  // Flood fill from room joins
+  //
+  for (auto const &from : joins) {
+    room_flood_from(r, from, seen);
+
+    for (size_t i = 0; i < seen.size(); i++) {
+      reached[ i ] |= seen[ i ];
+    }
+
+    for (auto const &to : joins) {
+      if (seen[ (size_t) ((to.y * r->width) + to.x) ] == 0U) {
+        con("room has no route from join %d,%d to join %d,%d in room @ %s:%d", from.x, from.y, to.x, to.y, r->file, r->line);
+        room_dump_con(r);
+        return;
+      }
+    }
+  }
+
+  //
+  // Flood fill from teleports
+  //
+  for (auto const &from : teleports) {
+    room_flood_from(r, from, seen);
+
+    for (size_t i = 0; i < seen.size(); i++) {
+      reached[ i ] |= seen[ i ];
     }
   }
 
   for (int y = 0; y < r->height; y++) {
     for (int x = 0; x < r->width; x++) {
-      auto c = room_char(r, x, y);
+      if (room_char_is_landable(room_char(r, x, y)) && (reached[ (size_t) ((y * r->width) + x) ] == 0U)) {
 
-      if (level_char_is_traversable(c)) {
-        if (level_char_is_hazard(c)) {
-          continue;
+        //
+        // Dump reachability
+        //
+        for (int ry = 0; ry < r->height; ry++) {
+          std::string tmp;
+          for (int rx = 0; rx < r->width; rx++) {
+            if (reached[ (size_t) ((ry * r->width) + rx) ]) {
+              tmp += ".";
+            } else {
+              tmp += " ";
+            }
+          }
+          con("reachability: [%s]", tmp.c_str());
         }
 
-        if (! r->walked[ x ][ y ]) {
-          con("room has unwalked tile at %d,%d in room @ %s:%d", x, y, r->file, r->line);
-          room_dump_con(r);
-          return;
-        }
-
-        if (! r->traversable[ x ][ y ]) {
-          con("room has unreachable tile at %d,%d in room @ %s:%d", x, y, r->file, r->line);
-          room_dump_con(r);
-          return;
-        }
+        con("-");
+        con("room has unreachable tile '%c' at %d,%d in room @ %s:%d", room_char(r, x, y), x, y, r->file, r->line);
+        room_dump_con(r);
+        return;
       }
     }
   }
@@ -1081,7 +1287,7 @@ void room_add(Gamep g, int chance, int room_flags, const char *file, int line, .
   // Sanity check on exits that we have no tiles in the same column or row
   // as an exit; it makes it harder to join rooms together
   //
-  IF_DEBUG2
+  IF_DEBUG
   {
     if ((room_flags & ROOM_FLAG_CHECK_EXITS) != 0) {
       for (int y = 0; y < r->height; y++) {

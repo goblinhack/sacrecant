@@ -665,7 +665,7 @@ void rooms_prefab_exit(Gamep g)
            /* line */ "  x$...~~.x",
            /* line */ " QQQQQQQQsQ",
            /* line */ " QC..$CCC.Q",
-           /* line */ " QCm..CCC.Q",
+           /* line */ " QCm...CC.Q",
            /* line */ " QCCCCCCCCQ",
            /* line */ " QQQQQQQQQQ",
            /* end */ nullptr);
@@ -916,7 +916,7 @@ void rooms_prefab_exit(Gamep g)
            /* line */ "  x$...~~.x",
            /* line */ " QQQQQQQQsQ",
            /* line */ " QC..$CCC.Q",
-           /* line */ " QCm..CCC.Q",
+           /* line */ " QCm...CC.Q",
            /* line */ " QCCCCCCCCQ",
            /* line */ " QQQQQQQQQQ",
            /* end */ nullptr);
@@ -1583,7 +1583,7 @@ void rooms_prefab_exit(Gamep g)
            /* line */ "    ^       ",
            /* line */ " QQQ.xxxxxx ",
            /* line */ " Q$Q......x ",
-           /* line */ " QLQ.......^",
+           /* line */ " Q.Q.......^",
            /* line */ " QLQ...M..x ",
            /* line */ " QLQ......x ",
            /* line */ " QsQ...CCCx ",
