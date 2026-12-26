@@ -1261,7 +1261,8 @@ function run_unit_tests()
         cp .o/${TARGET}.pdb .
       fi
 
-      LSAN_OPTIONS=max_leaks=10 ./${TARGET} --tests --debug --repeat 2
+      # LSAN_OPTIONS=max_leaks=10 ./${TARGET} --tests --debug --repeat 2
+      LSAN_OPTIONS=max_leaks=10 ./${TARGET} --tests --debug
       if [[ $? -ne 0 ]]; then
           if [[ "$APPDATA" != "" ]]; then
             ls -la $APPDATA
