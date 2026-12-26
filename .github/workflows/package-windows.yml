@@ -86,7 +86,7 @@ jobs:
             mingw-w64-ucrt-x86_64-xz
             mingw-w64-ucrt-x86_64-zlib
             mingw-w64-ucrt-x86_64-nsis
-      - run: ./RUNME --rel --lto --github
+      - run: ./RUNME --rel --github
       - run: make win-installer
       - uses: actions/upload-artifact@v4
         with:

@@ -661,6 +661,10 @@ if [[ $OPT_WEB_BUILD != "" ]]; then
     CFLAGS+=" -DWEB_BUILD"
 fi
 
+if [[ $OPT_WEB_THREADS_BUILD != "" ]]; then
+    CFLAGS+=" -DWEB_THREADS_BUILD"
+fi
+
 if [[ $OPT_GLES_BUILD != "" ]]; then
     CFLAGS+=" -DGLES_BUILD"
 fi
@@ -741,7 +745,27 @@ fi
 
 if [[ $OPT_WEB_BUILD != "" ]]; then
   CFLAGS+=" -fwasm-exceptions -s USE_SDL=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='[\"tga\"]'"
-  LDFLAGS+=" -fwasm-exceptions --profiling-funcs -s ASSERTIONS=2 -s USE_WEBGL2=1 -s STACK_SIZE=655360 -s ALLOW_MEMORY_GROWTH -s GL_UNSAFE_OPTS -s GL_FFP_ONLY -s LEGACY_GL_EMULATION=1 -s WASM=1 -s USE_SDL_MIXER=2 -s USE_SDL=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='[\"tga\"]'"
+
+  LDFLAGS+=" -fwasm-exceptions \
+    --profiling-funcs \
+    -s ALLOW_MEMORY_GROWTH \
+    -s ASSERTIONS=2 \
+    -s GL_FFP_ONLY \
+    -s GL_UNSAFE_OPTS \
+    -s LEGACY_GL_EMULATION=1 \
+    -s SDL2_IMAGE_FORMATS='[\"tga\"]' \
+    -s STACK_SIZE=655360 \
+    -s USE_SDL_IMAGE=2 \
+    -s USE_SDL_MIXER=2 \
+    -s USE_SDL=2 \
+    -s USE_WEBGL2=1 \
+    -s WASM=1 \
+    "
+
+  if [[ ${OPT_WEB_THREADS_BUILD:-} != "" ]]; then
+    CFLAGS+=" -pthread"
+    LDFLAGS+=" -s TOTAL_MEMORY=256MB"
+  fi
 fi
 
 #
@@ -850,7 +874,18 @@ case "$MY_OS_NAME" in
     ;;
 esac
 
+#
+# Opt in with OPT_WEB_THREADS=1. The page must then be served with cross origin isolation headers, see
+# build/web-serve.py
+#
+if [[ $OPT_WEB_BUILD != "" && ${OPT_WEB_THREADS_BUILD:-} != "" ]]; then
+  log_info "Have web threads enabled   : Yes"
+  CFLAGS+=" -pthread"
+  LDFLAGS+=" -pthread -s PTHREAD_POOL_SIZE=navigator.hardwareConcurrency -s DEFAULT_PTHREAD_STACK_SIZE=655360 -Wno-pthreads-mem-growth"
+fi
+
 if [[ $OPT_WEB_BUILD != "" ]]; then
+  log_info "Have web build enabled     : Yes"
   echo "CC=em++" >> $MAKEFILE
   CC=em++
   CHOSEN_COMPILER="em++"

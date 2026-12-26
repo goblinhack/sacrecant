@@ -23,6 +23,7 @@
 #include "my_types.hpp"
 
 #include <array>
+#include <atomic>
 #include <cmath>
 #include <cstdarg>
 #include <cstddef>
@@ -6147,10 +6148,32 @@ void level_gen_create_levels(Gamep g, Levelsp v)
   DBG("LEVELGEN: level generation (max %u)", s->level_count);
   TRACE_INDENT();
 
-#ifdef WEB_BUILD
+#if defined(WEB_BUILD) && ! defined(__EMSCRIPTEN_PTHREADS__)
   v->is_generating_levels = true;
   for (auto level_arr_idx = 0; level_arr_idx < max_threads; level_arr_idx++) {
     level_gen_create_fixed_or_proc_gen_level(g, lga, (LevelArrIdx) level_arr_idx);
+  }
+  v->is_generating_levels = false;
+#elif defined(__EMSCRIPTEN_PTHREADS__)
+  //
+  // The browser cannot start a new worker while the main thread is blocked in join(), so never use more
+  // threads than were created up front (PTHREAD_POOL_SIZE); the main thread does a share of the work.
+  //
+  std::atomic< int > next {0};
+  auto               work = [ & ]() -> void {
+    for (int i = next++; i < max_threads; i = next++) {
+      level_gen_create_fixed_or_proc_gen_level(g, lga, (LevelArrIdx) i);
+    }
+  };
+
+  v->is_generating_levels = true;
+  std::vector< std::thread > threads;
+  for (unsigned n = 1; n < std::thread::hardware_concurrency(); n++) {
+    threads.emplace_back(work);
+  }
+  work();
+  for (auto &t : threads) {
+    t.join();
   }
   v->is_generating_levels = false;
 #else

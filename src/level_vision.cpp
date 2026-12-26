@@ -44,7 +44,7 @@ void level_vision_calculate_all(Gamep g, Levelsp v, Levelp l)
 
   std::vector< Thingp > things_to_process;
 
-#ifdef WEB_BUILD
+#if defined(WEB_BUILD) && ! defined(__EMSCRIPTEN_PTHREADS__)
   use_threads = false;
 #endif
 

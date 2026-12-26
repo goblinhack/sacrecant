@@ -22,6 +22,7 @@
 #include <cstdint>
 #include <cstring>
 #include <print>
+#include <thread>
 
 void sdl_display(Gamep g)
 {
@@ -407,6 +408,20 @@ static inline void sdl_list_video_size()
 #ifdef MY_LDLIBS
   con("LDLIBS  : " MY_LDLIBS);
 #endif
+  con("-");
+
+  con("Thread info");
+  con("===========");
+#ifdef __EMSCRIPTEN_PTHREADS__
+  con("__EMSCRIPTEN_PTHREADS__  : enabled");
+#endif
+#if defined(WEB_BUILD)
+  con("WEB_BUILD                : enabled");
+#endif
+#if defined(WEB_THREADS_BUILD)
+  con("WEB_THREADS_BUILD        : enabled");
+#endif
+  con("thread count             : %d", std::thread::hardware_concurrency());
   con("-");
 
 #ifdef MY_COMMITS

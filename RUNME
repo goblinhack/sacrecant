@@ -124,6 +124,7 @@ OPT_LTO_BUILD=
 OPT_RELEASE_BUILD="yes"
 
 OPT_WEB_BUILD=
+OPT_WEB_THREADS_BUILD=
 OPT_GLES_BUILD=
 OPT_PROFILE_BUILD=
 OPT_GCC=
@@ -182,6 +183,10 @@ read_opts()
                 OPT_GLES_BUILD="yes"
                 shift
                 ;;
+            -*web-threads)
+                OPT_WEB_THREADS_BUILD="yes"
+                shift
+                ;;
             -*gles)
                 OPT_GLES_BUILD="yes"
                 shift
@@ -221,6 +226,7 @@ export OPT_DEBUG_BUILD
 export OPT_LTO_BUILD
 export OPT_FAST_BUILD
 export OPT_WEB_BUILD
+export OPT_WEB_THREADS_BUILD
 export OPT_GLES_BUILD
 export OPT_RELEASE_BUILD
 export OPT_GITHUB_BUILD
