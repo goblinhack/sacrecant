@@ -26,4 +26,4 @@ jobs:
         mkdir -p "$HOME/shim" && ln -s /usr/bin/g++-14 "$HOME/shim/g++"
         echo "$HOME/shim" >> "$GITHUB_PATH"
     - name: configure
-      run: ./RUNME --github --sanity --gcc
+      run: ./RUNME --unit-test --github --sanity --gcc

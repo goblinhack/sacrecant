@@ -1207,7 +1207,7 @@ create_packaging_script()
 ###############################################################################
 run_unit_tests()
 {
-  if [[ $OPT_GITHUB_BUILD != "" ]]; then
+  if [[ $OPT_UNIT_TEST_BUILD != "" ]]; then
       log_info "Running tests:"
 
       if [[ -f .o/${TARGET}.pdb ]]; then

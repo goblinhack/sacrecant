@@ -106,11 +106,12 @@ Target platform options:
   [--web]    Enable emscripten build
 
 Lesser used options:
-  [--prof]   Enable gprof
-  [--gcc]    Prefer g++ over clang
-  [--github] CI/CD build (turns off modification of README)
-  [--sdl3]   Build against SDL3 and SDL3_mixer instead of SDL2
-  [--gles]   Enable GLES build
+  [--prof]      Enable gprof
+  [--gcc]       Prefer g++ over clang
+  [--github]    CI/CD build (turns off modification of README)
+  [--unit-test] Run unit tests
+  [--sdl3]      Build against SDL3 and SDL3_mixer instead of SDL2
+  [--gles]      Enable GLES build
 %%
 }
 
@@ -127,6 +128,7 @@ OPT_PROFILE_BUILD=
 OPT_GCC=
 OPT_SDL3=
 OPT_GITHUB_BUILD=
+OPT_UNIT_TEST_BUILD=
 
 reset_compiler_options() {
     OPT_RELEASE_BUILD=
@@ -193,6 +195,10 @@ read_opts()
                 OPT_GITHUB_BUILD="yes"
                 shift
                 ;;
+            -*unit-test)
+                OPT_UNIT_TEST_BUILD="yes"
+                shift
+                ;;
             *)
 
                 log_err "Unknown argument: [$option]"
@@ -210,6 +216,7 @@ export OPT_WEB_BUILD
 export OPT_GLES_BUILD
 export OPT_RELEASE_BUILD
 export OPT_GITHUB_BUILD
+export OPT_UNIT_TEST_BUILD
 export OPT_PROFILE_BUILD
 export OPT_GCC
 export OPT_SDL3
