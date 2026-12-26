@@ -807,7 +807,7 @@ function build_compiler_flags()
   fi
 
   if [[ $OPT_WEB_BUILD != "" ]]; then
-    CFLAGS+=" -fwasm-exceptions -s USE_SDL=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='[\"tga\"]'"
+    CFLAGS+=" -fwasm-exceptions -s USE_SDL=2 -s USE_SDL_MIXER=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='[\"tga\"]'"
 
     LDFLAGS+=" -fwasm-exceptions \
       --profiling-funcs \

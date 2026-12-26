@@ -19,6 +19,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential g++-14 dpkg-dev libsdl2-dev libsdl2-mixer-dev liblz4-dev libgl1-mesa-dev
+          # c++26 needs a newer compiler than the 24.04 default
+          mkdir -p "$HOME/shim" && ln -s /usr/bin/g++-14 "$HOME/shim/g++"
+          echo "$HOME/shim" >> "$GITHUB_PATH"
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: 4.0.9
