@@ -729,14 +729,12 @@ fi
 log_info "Have llvm                  : $LLVM_PATH/bin"
 
 #
-# Doesn't seem to work yet - at least on macos
-#
-#LDFLAGS+=" -flto"
-#CFLAGS+=" -flto"
-#
 # Opt in with LTO=1 to try link time optimization on release builds
 #
-if [[ ${LTO:-} == "1" && ${OPT_RELEASE_BUILD:-} != "" ]]; then
+if [[ $OPT_LTO_BUILD != "" ]]; then
+  CFLAGS+=" -flto"
+  LDFLAGS+=" -flto"
+elif [[ ${LTO:-} == "1" && ${OPT_RELEASE_BUILD:-} != "" ]]; then
   CFLAGS+=" -flto"
   LDFLAGS+=" -flto"
 fi
@@ -1246,7 +1244,7 @@ build_finished()
 ###############################################################################
 build_info_add_for_console()
 {
-  cat >>my_build.hpp <<%%
+  cat >my_build.hpp <<%%
 //
 // This is an auto generated file. Do not edit.
 //

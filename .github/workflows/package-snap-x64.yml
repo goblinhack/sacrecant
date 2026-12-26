@@ -26,7 +26,7 @@ jobs:
           # c++26 needs a newer compiler than the 24.04 default
           mkdir -p "$HOME/shim" && ln -s /usr/bin/g++-14 "$HOME/shim/g++"
           echo "$HOME/shim" >> "$GITHUB_PATH"
-      - run: ./RUNME --github --gcc
+      - run: ./RUNME --rel --lto --github --gcc
       - run: sh packaging/linux/stage.sh
       # The snap packs the files that stage.sh laid out
       - uses: snapcore/action-build@v1

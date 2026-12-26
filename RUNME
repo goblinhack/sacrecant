@@ -119,6 +119,7 @@ OPT_RELEASE_BUILD=
 OPT_FAST_BUILD=
 OPT_SANITY_BUILD=
 OPT_DEBUG_BUILD=
+OPT_LTO_BUILD=
 
 OPT_RELEASE_BUILD="yes"
 
@@ -135,6 +136,7 @@ reset_compiler_options() {
     OPT_FAST_BUILD=
     OPT_SANITY_BUILD=
     OPT_DEBUG_BUILD=
+    OPT_LTO_BUILD=
 }
 
 read_opts()
@@ -163,6 +165,11 @@ read_opts()
             -*rel)
                 reset_compiler_options
                 OPT_RELEASE_BUILD="yes"
+                shift
+                ;;
+            -*lto)
+                reset_compiler_options
+                OPT_LTO_BUILD="yes"
                 shift
                 ;;
             -*prof)
@@ -211,6 +218,7 @@ read_opts()
 
 export OPT_SANITY_BUILD
 export OPT_DEBUG_BUILD
+export OPT_LTO_BUILD
 export OPT_FAST_BUILD
 export OPT_WEB_BUILD
 export OPT_GLES_BUILD

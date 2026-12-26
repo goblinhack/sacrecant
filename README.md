@@ -65,6 +65,7 @@ sudo xattr -dr com.apple.quarantine /Applications/Sacrecant.app
 Linux Snap Install
 ==================
 ```
+sudo apt install snapd # if needed, usually pre-installed
 sudo snap install sacrecant-linux-amd64.snap --dangerous
 sudo snap install sacrecant-linux-arm64.snap --dangerous
 ```
@@ -72,6 +73,7 @@ sudo snap install sacrecant-linux-arm64.snap --dangerous
 Linux Flatpak Install
 =====================
 ```
+sudo apt install flatpak # if needed
 sudo flatpak install sacrecant-linux-amd64.flatpak
 sudo flatpak install sacrecant-linux-arm64.flatpak
 ```
