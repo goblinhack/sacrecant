@@ -650,6 +650,10 @@ static void thing_damage_by_other(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
 
   auto at = thing_at(g, v, l, me);
 
+  if (! thing_vision_can_see_tile(g, v, l, player, at)) {
+    return;
+  }
+
   //
   // Popup for damage to monsters
   //
@@ -661,10 +665,6 @@ static void thing_damage_by_other(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
       msg = "-" + std::to_string(e.damage);
     }
     game_popup_text_add(g, at.x, at.y, msg, WHITE);
-  }
-
-  if (! thing_vision_can_see_tile(g, v, l, player, at)) {
-    return;
   }
 
   auto the_thing = string_capitalize_first(thing_name_long_the(g, v, l, me));
