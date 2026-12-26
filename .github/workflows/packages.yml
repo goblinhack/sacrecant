@@ -1,3 +1,8 @@
+# Builds every package and, for a version tag (v*), publishes them as a GitHub Release.
+#
+# itch.io: ONLY the packages of the latest tagged release are uploaded, by the "itch" job at the end of
+# this file. Nothing else in these workflows sends anything to itch.io. Builds of commits on main go to
+# the "nightly" GitHub pre-release only, never to itch.io.
 name: Packages
 on:
   workflow_dispatch:
@@ -145,10 +150,17 @@ jobs:
             commit -qm "README: latest release is ${GITHUB_REF_NAME}" README.md
           git push -q
 
-  # Send the packages of a new release to itch.io, using the API key in the ITCH secret
+  # Send the packages of a new release to itch.io, using the API key in the ITCH secret.
+  #
+  # This is the only upload to itch.io, and it only happens for the latest tagged release:
+  #   - the run must be for a version tag (never a branch or pull request)
+  #   - the release job must have published that tag
+  #   - the tag must be GitHub's latest release, so that re-running the workflow of an older tag does
+  #     not replace a newer version on itch.io
+  # The files are taken from the release itself, not from the build.
   itch:
     needs: release
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.release.result == 'success' }}
     runs-on: ubuntu-latest
     env:
       ITCH_GAME: goblinhackgmailcom/sacrecant
@@ -166,7 +178,13 @@ jobs:
       - name: Upload to itch.io
         env:
           BUTLER_API_KEY: ${{ secrets.ITCH }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          if [ "$latest" != "$GITHUB_REF_NAME" ]; then
+            echo "::notice::not uploading to itch.io: $GITHUB_REF_NAME is not the latest release ($latest)"
+            exit 0
+          fi
           if [ -z "$BUTLER_API_KEY" ]; then
             echo "::error::the ITCH secret is empty or not set"
             exit 1

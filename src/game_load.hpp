@@ -1802,24 +1802,7 @@ auto game_load_last_config(const char *appdata) -> bool
   log("GAME: load the config");
   auto config_error = game->load_config();
 
-  std::string const version = "" MYVER "";
-
-  if (game->config.version != version) {
-    if (sdl.window != nullptr) {
-      warn("Config version change. Will need to reset config. Found version [%s]. Expected version [%s].", game->config.version.c_str(),
-           version.c_str());
-    } else {
-      sdl_msg_box("Config version change. Will need to reset config. Found version [%s]. Expected version [%s].", game->config.version.c_str(),
-                  version.c_str());
-    }
-    OLDPTR(MTYPE_GAME, game);
-    delete game;
-    game = new Game(std::string(appdata));
-    NEWPTR(MTYPE_GAME, game, "game (1)");
-    reset_globals();
-    game_save_config(game);
-    g_errored_thread_id = -1;
-  } else if (! config_error.empty()) {
+  if (! config_error.empty()) {
     if (sdl.window != nullptr) {
       warn("Config error: %s. Will need to reset config.", config_error.c_str());
     } else {
