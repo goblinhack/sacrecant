@@ -1980,4 +1980,209 @@ void rooms_prefab_exit(Gamep g)
            /* line */ "      Q.Q      ",
            /* line */ "       ^       ",
            /* end */ nullptr);
+
+  //
+  // The warden
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " xxxx...xxxx ",
+           /* line */ " x.........x ",
+           /* line */ " x.|.....|.x ",
+           /* line */ " x.........x ",
+           /* line */ "^....B.B....^",
+           /* line */ " x.........x ",
+           /* line */ " x.|..M..|.x ",
+           /* line */ " x..B.E.B..x ",
+           /* line */ " xxxxxxxxxxx ",
+           /* line */ "             ",
+           /* end */ nullptr);
+
+  //
+  // Moated keep
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "       ^      ",
+           /* line */ " ..........xx ",
+           /* line */ " .CCCCCCCCC.x ",
+           /* line */ " .CQQQ=QQQC.x ",
+           /* line */ " .CQg...gQC.x ",
+           /* line */ "^.CQ..E..QC.x ",
+           /* line */ " .CQQQ.QQQC.x ",
+           /* line */ " .CCCC=CCCC.x ",
+           /* line */ " ...........x ",
+           /* line */ " .m.......m.x ",
+           /* line */ "       ^      ",
+           /* end */ nullptr);
+
+  //
+  // Lava causeway
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " LLLL...LLLL ",
+           /* line */ " LLLLL.LLLLL ",
+           /* line */ " LL..g.g..LL ",
+           /* line */ " LL.LLLLL.LL ",
+           /* line */ "^.....E.....^",
+           /* line */ " LL.LLLLL.LL ",
+           /* line */ " LL..g.g..LL ",
+           /* line */ " LLLLL.LLLLL ",
+           /* line */ " LLLL...LLLL ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Sunken temple
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " xx.......xx ",
+           /* line */ " x.~~~~~~~.x ",
+           /* line */ " x.~WWWWW~.x ",
+           /* line */ " x.~W...W~.x ",
+           /* line */ "^..~=.E.=~..^",
+           /* line */ " x.~W...W~.x ",
+           /* line */ " x.~WW=WW~.x ",
+           /* line */ " x.~~~=~~~.x ",
+           /* line */ " xxx.....xxx ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Gauntlet
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " xxxx...xxxx ",
+           /* line */ " x.t.....t.x ",
+           /* line */ " x.xxx.xxx.x ",
+           /* line */ " x.x.......x ",
+           /* line */ "^....xxx....^",
+           /* line */ " x.......x.x ",
+           /* line */ " x.xxx.xxx.x ",
+           /* line */ " x.t..g..t.x ",
+           /* line */ " xxxx.E.xxxx ",
+           /* line */ "             ",
+           /* end */ nullptr);
+
+  //
+  // Crypt of the sleepers
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " QQQQ...QQQQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Qg.QQ.QQ.gQ ",
+           /* line */ " Q..Q$.$Q..Q ",
+           /* line */ "^....Q.Q....^",
+           /* line */ " Qg.QQ.QQ.gQ ",
+           /* line */ " Q.........Q ",
+           /* line */ " Q..|.E.|..Q ",
+           /* line */ " QQQQQQQQQQQ ",
+           /* line */ "             ",
+           /* end */ nullptr);
+
+  //
+  // Island of the way down
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "     ^     ",
+           /* line */ " ......... ",
+           /* line */ " .WWWWWWW. ",
+           /* line */ " .WW...WW. ",
+           /* line */ " .W..g..W. ",
+           /* line */ "^.W..E..W.^",
+           /* line */ " .W.....W. ",
+           /* line */ " .WW...WW. ",
+           /* line */ " .WWW.WWW. ",
+           /* line */ " ......... ",
+           /* line */ "     ^     ",
+           /* end */ nullptr);
+
+  //
+  // Hoard guardian
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " xxxx...xxxx ",
+           /* line */ " x.........x ",
+           /* line */ " x.xxx.xxx.x ",
+           /* line */ " x.x$$.$$x.x ",
+           /* line */ "^..x$.M.$x..^",
+           /* line */ " x.x..E..x.x ",
+           /* line */ " x.xx...xx.x ",
+           /* line */ " x.........x ",
+           /* line */ " xxxx...xxxx ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Twin sentries
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " xxxx...xxxx ",
+           /* line */ " x....g....x ",
+           /* line */ " x.QQ...QQ.x ",
+           /* line */ " x.Qm...mQ.x ",
+           /* line */ "^....QDQ....^",
+           /* line */ " x...Q.Q...x ",
+           /* line */ " x.g.Q.Q.g.x ",
+           /* line */ " x...QEQ...x ",
+           /* line */ " xxxxxxxxxxx ",
+           /* line */ "             ",
+           /* end */ nullptr);
+
+  //
+  // The spiral
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " ........... ",
+           /* line */ " .xxxxxxxxx. ",
+           /* line */ " .x.......x. ",
+           /* line */ " .x.xxxxx.x. ",
+           /* line */ " .x.x.E.x.x. ",
+           /* line */ "^.x.x...x.x.^",
+           /* line */ " .x.xx.xx.x. ",
+           /* line */ " .x...g...x. ",
+           /* line */ " .xxxx.xxxx. ",
+           /* line */ " ........... ",
+           /* line */ "      ^      ",
+           /* end */ nullptr);
+
+  //
+  // Spider throne
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " xxxx...xxxx ",
+           /* line */ " x``w...w``x ",
+           /* line */ " x`ww...ww`x ",
+           /* line */ " xw..xxx..wx ",
+           /* line */ "^....x$x....^",
+           /* line */ " x.g.....g.x ",
+           /* line */ " xw...E...wx ",
+           /* line */ " x`w.....w`x ",
+           /* line */ " xxxxxxxxxxx ",
+           /* line */ "             ",
+           /* end */ nullptr);
+
+  //
+  // Chasm leap
+  //
+  room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
+           /* line */ "      ^      ",
+           /* line */ " CCCC...CCCC ",
+           /* line */ " CC.......CC ",
+           /* line */ " CC.CCCCC.CC ",
+           /* line */ " CCCC...CCCC ",
+           /* line */ "^....CgC....^",
+           /* line */ " CCCC...CCCC ",
+           /* line */ " CC.CCCCC.CC ",
+           /* line */ " CC.......CC ",
+           /* line */ " CCCC.E.CCCC ",
+           /* line */ "             ",
+           /* end */ nullptr);
 }
