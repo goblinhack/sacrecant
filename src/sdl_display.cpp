@@ -433,6 +433,15 @@ static inline void sdl_list_video_size()
   con("-");
 #endif
 
+#ifdef MY_FIXES
+  con("Bugfix info");
+  con("===========");
+  for (auto c : fixes) {
+    con("%s", c.c_str());
+  }
+  con("-");
+#endif
+
   con("Display info");
   con("============");
   con("SDL: Version         : %u.%u", SDL_MAJOR_VERSION, SDL_MINOR_VERSION);

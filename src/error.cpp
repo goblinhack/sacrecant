@@ -3,6 +3,7 @@
 //
 
 #include "my_backtrace.hpp"
+#include "my_build.hpp"
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_globals.hpp"
@@ -52,6 +53,14 @@ static void error_message_do(Gamep g, std::string &tech_support)
   tech_support += "\n";
   tech_support += callstack_string();
   tech_support += "\n";
+
+#ifdef MY_COMMITS
+  for (auto c : commits) {
+    tech_support += c;
+    tech_support += "\n";
+  }
+#endif
+
   tech_support += "The goblin responsible for this shall be punished!\n";
 
   con("%s", tech_support.c_str());

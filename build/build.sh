@@ -47,7 +47,7 @@ fi
 PATH=/opt/local/libexec/gnubin:$PATH
 export PATH
 
-help_full()
+function help_full()
 {
     case $(uname) in
     Linux)
@@ -275,6 +275,47 @@ help_full()
     esac
 }
 
+function sdl_help()
+{
+    log_err "I need SDL2 and SDL2 mixer installed"
+    help_full
+    exit 1
+}
+
+function gcc_help()
+{
+    log_err "No g++ or clang compiler found"
+    help_full
+    exit 1
+}
+
+###############################################################################
+# How many cores?
+###############################################################################
+function get_core_count()
+{
+  case "$MY_OS_NAME" in
+      *Darwin*)
+        CORES=$(/usr/sbin/system_profiler -detailLevel full SPHardwareDataType 2>/dev/null | grep Cores | sed 's/.*: //g' | awk '{print $1}')
+      ;;
+      *inux*)
+        CORES=$(grep -E -c "cpu cores|processor" /proc/cpuinfo)
+      ;;
+      *MING*|*MSYS*)
+        CORES=$(grep -E -c "cpu cores|processor" /proc/cpuinfo)
+      ;;
+  esac
+
+  if [ "$CORES" != "" ]
+  then
+      log_info "Using ($CORES cpus)"
+
+      CORES="-j $CORES"
+  else
+      log_info "Using single core"
+  fi
+}
+
 # https://superuser.com/questions/1156036/how-to-tell-whether-it-is-fedora-or-debian-using-a-shell-script
 known_compatible_distros=(
                         "wifislax"
@@ -296,9 +337,12 @@ known_compatible_distros=(
                         "darwin"
                     )
 
+###############################################################################
 # Determine OS platform
 # https://askubuntu.com/questions/459402/how-to-know-if-the-running-platform-is-ubuntu-or-centos-with-help-of-a-bash-scri
-function detect_distro_phase0() {
+###############################################################################
+function detect_distro_phase0() 
+{
   UNAME=$(uname | tr "[:upper:]" "[:lower:]")
   # If Linux, try to determine specific distribution
   if [ "$UNAME" == "linux" ]; then
@@ -316,9 +360,11 @@ function detect_distro_phase0() {
   unset UNAME
 }
 
-#First phase of Linux distro detection based on uname output
-function detect_distro_phase1() {
-
+###############################################################################
+# First phase of Linux distro detection based on uname output
+###############################################################################
+function detect_distro_phase1() 
+{
     for i in "${known_compatible_distros[@]}"; do
         uname -a | grep "${i}" -i > /dev/null
         if [ "$?" = "0" ]; then
@@ -328,8 +374,11 @@ function detect_distro_phase1() {
     done
 }
 
-#Second phase of Linux distro detection based on architecture and version file
-function detect_distro_phase2() {
+###############################################################################
+# Second phase of Linux distro detection based on architecture and version file
+###############################################################################
+function detect_distro_phase2() 
+{
     osversionfile_dir=/etc/
 
     if [ "${DISTRO}" = "Unknown Linux" ]; then
@@ -349,587 +398,578 @@ function detect_distro_phase2() {
     fi
 }
 
-detect_distro_phase0
-detect_distro_phase1
-detect_distro_phase2
-log_info "Distro/os                  : $DISTRO"
-
-MY_OS_NAME=$(uname)
-case "$MY_OS_NAME" in
-    *MING*|*MSYS*)
-        for i in \
-            $(which sdl2-config) \
-            /${MSYS_PATH}/bin/sdl2-config
-        do
-            if [ -x "$i" ]; then
-                SDL2_CONFIG=$i
-                break
-            fi
-        done
-    ;;
-    *)
-        for i in \
-            $(which sdl2-config) \
-            /opt/local/bin/sdl2-config \
-            /usr/bin/sdl2-config
-        do
-            if [ -x "$i" ]; then
-                SDL2_CONFIG=$i
-                break
-            fi
-        done
-    ;;
-esac
-
-sdl_help()
+###############################################################################
+# Detect distro
+###############################################################################
+function detect_distro() 
 {
-    log_err "I need SDL2 and SDL2 mixer installed"
-    help_full
-    exit 1
+  detect_distro_phase0
+  detect_distro_phase1
+  detect_distro_phase2
+  log_info "Distro/os                  : $DISTRO"
 }
 
-gcc_help()
+###############################################################################
+# Detect SDL
+###############################################################################
+function detect_sdl() 
 {
-    log_err "No g++ or clang compiler found"
-    help_full
-    exit 1
-}
+  case "$MY_OS_NAME" in
+      *MING*|*MSYS*)
+          for i in \
+              $(which sdl2-config) \
+              /${MSYS_PATH}/bin/sdl2-config
+          do
+              if [ -x "$i" ]; then
+                  SDL2_CONFIG=$i
+                  break
+              fi
+          done
+      ;;
+      *)
+          for i in \
+              $(which sdl2-config) \
+              /opt/local/bin/sdl2-config \
+              /usr/bin/sdl2-config
+          do
+              if [ -x "$i" ]; then
+                  SDL2_CONFIG=$i
+                  break
+              fi
+          done
+      ;;
+  esac
 
-if [[ $OPT_SDL3 != "" ]]; then
-    #
-    # Build against SDL3 and SDL3_mixer instead of SDL2. This defines USE_SDL3 for the sources.
-    #
-    if [[ $OPT_WEB_BUILD != "" ]]; then
-        log_err "The web build does not support SDL3 yet; drop --sdl3 or --web"
-        exit 1
-    fi
-
-    if ! pkg-config --exists sdl3 sdl3-mixer 2>/dev/null; then
-        log_err "I need SDL3 and SDL3 mixer installed (pkg-config must find sdl3 and sdl3-mixer)"
-        help_full
-        exit 1
-    fi
-
-    SDL2_INC_PATH=$(pkg-config --variable=includedir sdl3)
-
-    log_info "SDL3 version               : "$(pkg-config --modversion sdl3)
-    log_info "SDL3 mixer version         : "$(pkg-config --modversion sdl3-mixer)
-    log_info "SDL3 CFLAGS                : "$(pkg-config --cflags sdl3 sdl3-mixer)
-    log_info "SDL3 libs                  : "$(pkg-config --libs sdl3 sdl3-mixer)
-
-    CFLAGS+=" "$(pkg-config --cflags sdl3 sdl3-mixer | sed 's/ \-D_REENTRANT//g')
-    CFLAGS+=" -DUSE_SDL3"
-    LDLIBS=$(pkg-config --libs sdl3 sdl3-mixer)
-else
-  SDL2_SCORE=0
-
-  if [ "$SDL2_CONFIG" != "" ]; then
+  if [[ $OPT_SDL3 != "" ]]; then
       #
-      # Handle -I/x/y/z xxxxx
+      # Build against SDL3 and SDL3_mixer instead of SDL2. This defines USE_SDL3 for the sources.
       #
-      SDL2_INC_PATH=$($SDL2_CONFIG --cflags | sed -e 's/.*-I\([a-zA-Z\/@_0-9:\.]*\) .*/\1/g' -e 's/\-.*//g')
-
-      #
-      # Try again, but assume there is only one arg e.g. -I/x/y/z
-      #
-      if [[ "$SDL2_INC_PATH" = "" ]]; then
-        SDL2_INC_PATH=$($SDL2_CONFIG --cflags | sed -e 's/.*-I\([a-zA-Z\/@_0-9:\.]*\) */\1/g' -e 's/\-.*//g')
+      if [[ $OPT_WEB_BUILD != "" ]]; then
+          log_err "The web build does not support SDL3 yet; drop --sdl3 or --web"
+          exit 1
       fi
 
-      if [[ "$SDL2_INC_PATH" != "" ]]; then
-          find "$SDL2_INC_PATH" | grep -q SDL_mixer.h
-          if [ $? -eq 0 ]; then
-              SDL2_SCORE=$((SDL2_SCORE + 1))
-              SDL2_MIXER=$(find "$SDL2_INC_PATH" -name SDL_mixer.h)
+      if ! pkg-config --exists sdl3 sdl3-mixer 2>/dev/null; then
+          log_err "I need SDL3 and SDL3 mixer installed (pkg-config must find sdl3 and sdl3-mixer)"
+          help_full
+          exit 1
+      fi
+
+      SDL2_INC_PATH=$(pkg-config --variable=includedir sdl3)
+
+      log_info "SDL3 version               : "$(pkg-config --modversion sdl3)
+      log_info "SDL3 mixer version         : "$(pkg-config --modversion sdl3-mixer)
+      log_info "SDL3 CFLAGS                : "$(pkg-config --cflags sdl3 sdl3-mixer)
+      log_info "SDL3 libs                  : "$(pkg-config --libs sdl3 sdl3-mixer)
+
+      CFLAGS+=" "$(pkg-config --cflags sdl3 sdl3-mixer | sed 's/ \-D_REENTRANT//g')
+      CFLAGS+=" -DUSE_SDL3"
+      LDLIBS=$(pkg-config --libs sdl3 sdl3-mixer)
+  else
+      SDL2_SCORE=0
+
+      if [ "$SDL2_CONFIG" != "" ]; then
+          #
+          # Handle -I/x/y/z xxxxx
+          #
+          SDL2_INC_PATH=$($SDL2_CONFIG --cflags | sed -e 's/.*-I\([a-zA-Z\/@_0-9:\.]*\) .*/\1/g' -e 's/\-.*//g')
+
+          #
+          # Try again, but assume there is only one arg e.g. -I/x/y/z
+          #
+          if [[ "$SDL2_INC_PATH" = "" ]]; then
+              SDL2_INC_PATH=$($SDL2_CONFIG --cflags | sed -e 's/.*-I\([a-zA-Z\/@_0-9:\.]*\) */\1/g' -e 's/\-.*//g')
           fi
+
+          if [[ "$SDL2_INC_PATH" != "" ]]; then
+              find "$SDL2_INC_PATH" | grep -q SDL_mixer.h
+              if [ $? -eq 0 ]; then
+                  SDL2_SCORE=$((SDL2_SCORE + 1))
+                  SDL2_MIXER=$(find "$SDL2_INC_PATH" -name SDL_mixer.h)
+              fi
+          fi
+      fi
+
+      log_info "SDL2 config                : $SDL2_CONFIG"
+      log_info "SDL2 version               : "$($SDL2_CONFIG --version 2>/dev/null)
+      log_info "SDL2 libs                  : "$($SDL2_CONFIG --libs 2>/dev/null)
+      log_info "SDL2 static libs           : "$($SDL2_CONFIG --static-libs 2>/dev/null)
+      log_info "SDL2 CFLAGS                : "$($SDL2_CONFIG --cflags 2>/dev/null)
+      log_info "SDL2 prefix                : "$($SDL2_CONFIG --prefix 2>/dev/null)
+      log_info "SDL2 exec-prefix           : "$($SDL2_CONFIG --exec-prefix 2>/dev/null)
+      log_info "SDL2 include path          : $SDL2_INC_PATH"
+      log_info "SDL2 mixer.h               : $SDL2_MIXER"
+      #log_info "SDL2 found                 : $SDL2_SCORE"
+
+      if [[ $SDL2_SCORE != "1" ]]; then
+          sdl_help
+          exit 1
+      fi
+
+      if [[ $OPT_WEB_BUILD = "" ]]; then
+          #
+          # Gives warnings at runtime on MACOS
+          #
+          SDL_LIBS=$($SDL2_CONFIG --libs)
+          if [ $? -ne 0 ]
+          then
+              sdl_help
+              exit 1
+          fi
+          
+          CFLAGS+=$($SDL2_CONFIG --cflags | sed 's/ \-D_REENTRANT//g')
+          if [ $? -ne 0 ]
+          then
+              sdl_help
+              exit 1
+          fi
+
+          #
+          # -funwind-tables and -rdynamic for backtrace info on linux.
+          # But it seemed to help little.
+          #
+          LDLIBS="$SDL_LIBS"
+          LDLIBS+=" -lSDL2_mixer"
       fi
   fi
 
-  log_info "SDL2 config                : $SDL2_CONFIG"
-  log_info "SDL2 version               : "$($SDL2_CONFIG --version 2>/dev/null)
-  log_info "SDL2 libs                  : "$($SDL2_CONFIG --libs 2>/dev/null)
-  log_info "SDL2 static libs           : "$($SDL2_CONFIG --static-libs 2>/dev/null)
-  log_info "SDL2 CFLAGS                : "$($SDL2_CONFIG --cflags 2>/dev/null)
-  log_info "SDL2 prefix                : "$($SDL2_CONFIG --prefix 2>/dev/null)
-  log_info "SDL2 exec-prefix           : "$($SDL2_CONFIG --exec-prefix 2>/dev/null)
-  log_info "SDL2 include path          : $SDL2_INC_PATH"
-  log_info "SDL2 mixer.h               : $SDL2_MIXER"
-  #log_info "SDL2 found                 : $SDL2_SCORE"
+}
 
-  if [[ $SDL2_SCORE != "1" ]]; then
-      sdl_help
+###############################################################################
+# Common config file
+###############################################################################
+function build_config_file() 
+{
+    CONFIG_H=src/cfg.hpp
+    echo "#include \"my_cfg.hpp\"" > $CONFIG_H
+    CFLAGS+=" -include cfg.hpp"
+    rm -f src/precompiled.hpp.gch
+
+    echo "#define MYVER \"$MYVER\"" >> $CONFIG_H
+}
+
+###############################################################################
+# Build LZ4 info
+###############################################################################
+function build_lz4_info() 
+{
+  if [[ -f /usr/include/lz4.h ]]; then
+      OPT_LZ4=1
+  elif [[ -f /opt/local/include/lz4.h ]]; then
+      CFLAGS+=" -I/opt/local/include"
+      OPT_LZ4=1
+  elif [[ -f /${MSYS_PATH}/include/lz4.h ]]; then
+      CFLAGS+=" -I/${MSYS_PATH}/include"
+      OPT_LZ4=1
+  elif [[ -f $SDL2_INC_PATH/../lz4.h ]]; then
+      #
+      # last resort
+      #
+      CFLAGS+=" -I$SDL2_INC_PATH/.."
+      OPT_LZ4=1
+  fi
+
+  if [[ $OPT_LZ4 != "" ]]; then
+      #
+      # LZ0 to LZ4 comparisons:
+      #
+      # LZ0 compressed 1239Mb (1299692095 bytes) -> 17Mb (18108144 bytes) took 122 ms
+      # LZ0 decompress 17Mb (18108144 bytes) -> 1239Mb (1299692095 bytes) took 1311 ms (appdata/sacrecant/saved-slot-0)
+      #
+      # LZ4 compressed 1239Mb (1299692095 bytes) -> 15Mb (15982242 bytes) took 121 ms
+      # LZ4 decompress 15Mb (15982242 bytes) -> 1239Mb (1299692095 bytes) took 63 ms (appdata/sacrecant/saved-slot-0)
+      #
+      CFLAGS+=" -DUSE_LZ4"
+      LDLIBS+=" -llz4"
+
+      log_info "Have LZ4                   : Yes"
+  else
+      log_info "Have LZ4                   : No"
+  fi
+}
+
+###############################################################################
+# Common config file
+###############################################################################
+function build_compiler_flags() 
+{
+  EXTRA_CHECKS=" -fsanitize=address -fsanitize=undefined -fno-omit-frame-pointer -fno-common"
+
+  if [[ $OPT_WEB_BUILD = "" ]]; then
+    case "$MY_OS_NAME" in
+      *MSYS*)
+          log_err "Please compile for ming64, not msys"
+          exit 1
+          ;;
+      *MING*|*MSYS*)
+          PATH=/${MSYS_PATH}/bin:$PATH
+          EXE=".exe"
+          CFLAGS+=" -I/${MSYS_PATH}/ginclude "
+          LDLIBS+=" -L/${MSYS_PATH}/glib/"
+          LDLIBS=$(echo $LDLIBS | sed -e 's/-lmingw32 //g')
+          LDLIBS+=" -funwind-tables"
+          LDLIBS+=" -lstdc++"
+          # The clang environments (e.g. CLANGARM64) use LLVM's libc++ and have no GNU libraries
+          if [[ $MSYS_PATH != clang* ]]; then
+            LDLIBS+=" -lstdc++exp"
+          fi
+
+          if [[ $OPT_GLES_BUILD = "" ]]; then
+            LDLIBS+=" -lopengl32"
+          else
+            LDLIBS+=" -lGLESv2"
+          fi
+
+          LDLIBS+=" -lpthread"
+          LDLIBS+=" /${MSYS_PATH}/lib/libSDL2_mixer.a"
+          LDLIBS+=" -lintl -ldbghelp"
+          if [[ $MSYS_PATH != clang* ]]; then
+            LDLIBS+=" -L/${MSYS_PATH}/lib/binutils -lbfd -liberty"
+          fi
+
+          if [ -f /${MSYS_PATH}/lib/libunwind.a ]; then
+            LDLIBS+=" -lunwind"
+            log_info "Have libunwind             : Yes"
+          else
+            log_info "Have libunwind             : No"
+          fi
+
+          #
+          # Clang supports PDB debug file creation, but you need to do the following to enable it.
+          #
+          # -fno-emulated-tls is needed to work around a thread_local issue with lld
+          #
+          CFLAGS+=" -g"
+          if [[ $OPT_GCC = "" ]]; then
+            #
+            # GCC says cannot be used with precompiled headers
+            #
+            CFLAGS+=" -gcodeview"
+            #
+            # GCC does not like
+            #
+            CFLAGS+=" -fno-emulated-tls"
+          fi
+
+          #
+          # The space after pdb= is intentional to use the executable name for PDB file generation.
+          #
+          LDFLAGS+=" -g -Wl,--pdb= "
+          if [[ $OPT_GCC = "" ]]; then
+            #
+            # GCC does not like
+            #
+            LDFLAGS+=" -fno-emulated-tls"
+            #
+            # Clang linker
+            #
+            LDFLAGS+=" -fuse-ld=lld "
+          fi
+
+          ;;
+      *Darwin*)
+          EXE=""
+          LDLIBS+=" -funwind-tables"
+
+          if [[ $OPT_GLES_BUILD = "" ]]; then
+            LDLIBS+=" -Wl,-framework,Opengl"
+          else
+            LDLIBS+=" -lGLESv2"
+          fi
+
+          if [[ $OPT_SANITY_BUILD != "" ]]; then
+              CFLAGS+="$EXTRA_CHECKS"
+              LDFLAGS+="$EXTRA_CHECKS"
+          fi
+          LDFLAGS+=" -rdynamic"
+
+          if [[ -f /opt/local/libexec/llvm-devel/lib/libunwind/libunwind.a ]]; then
+            #
+            # Can't seem to link it and get it to work!
+            #
+            # LDLIBS+=" -L/opt/local/libexec/llvm-devel/lib/libunwind -lunwind"
+            log_info "Have libunwind             : Yes"
+          else
+            log_info "Have libunwind             : No"
+          fi
+          ;;
+      *inux*)
+          EXE=""
+          if [[ $OPT_GLES_BUILD = "" ]]; then
+            LDLIBS+=" -lGL"
+          else
+            LDLIBS+=" -lGLESv2"
+          fi
+
+          if [[ $OPT_SANITY_BUILD != "" ]]; then
+              CFLAGS+="$EXTRA_CHECKS"
+              LDFLAGS+="$EXTRA_CHECKS"
+          fi
+          LDFLAGS+=" -rdynamic"
+
+          pkg-config --print-provides libunwind >/dev/null 2>/dev/null
+          if [[ $? -eq 0 ]]; then
+            LDLIBS+=" -lunwind"
+            log_info "Have libunwind             : Yes"
+          else
+            log_info "Have libunwind             : No"
+          fi
+          ;;
+      *)
+          EXE=""
+          ;;
+    esac
+  fi
+
+  if [[ $OPT_WEB_BUILD != "" ]]; then
+    EXE=".html"
+  fi
+
+  #
+  # Better to leave off for production
+  #
+  # Windows builds also fail due to missing headers
+  #
+  WERROR=""
+  if [[ $OPT_DEBUG_BUILD != "" ]]; then
+      WERROR="-Werror"
+  fi
+
+  cd src || exit
+
+  if [[ $OPT_PROFILE_BUILD != "" ]]; then
+      CFLAGS+=" -pg"
+      LDFLAGS+=" -pg"
+  fi
+
+  if [[ $OPT_SANITY_BUILD != "" ]]; then
+      CFLAGS+=" -DSANITY_BUILD"
+  fi
+
+  if [[ $OPT_DEBUG_BUILD != "" || $OPT_SANITY_BUILD != "" ]]; then
+      CFLAGS+=" -DDEBUG_BUILD"
+  else
+      CFLAGS+=" -DRELEASE_BUILD"
+  fi
+
+  if [[ $OPT_WEB_BUILD != "" ]]; then
+      CFLAGS+=" -DWEB_BUILD"
+  fi
+
+  if [[ $OPT_WEB_THREADS_BUILD != "" ]]; then
+      CFLAGS+=" -DWEB_THREADS_BUILD"
+  fi
+
+  if [[ $OPT_GLES_BUILD != "" ]]; then
+      CFLAGS+=" -DGLES_BUILD"
+  fi
+
+  if [[ $OPT_GITHUB_BUILD != "" ]]; then
+      CFLAGS+=" -DGITHUB_BUILD"
+  fi
+
+  build_lz4_info
+
+  #
+  # LLD is faster
+  #
+  # Needed to create PDB files
+  #
+  LLVM_PATH=$(clang++ -v 2>&1 | grep InstalledDir | sed 's/^.* //g' | sed 's/\(^.*\)\/.*/\1/g')
+  LLVM_PATH=/Applications/Xcode.app/Contents/Developer/
+
+  if [[ $(which xxxx_mold 2>/dev/null) ]]; then # binary seems to hang when using mold
+    LDFLAGS+=" -fuse-ld=mold"
+    log_info "Have mold                  : Yes"
+  elif [[ $(which xxxx_ld64.lld-mp-21 2>/dev/null) ]]; then
+    # Need in path first /opt/local/bin/
+    LDFLAGS+=" -fuse-ld=lld"
+    log_info "Have lld                   : Yes"
+  elif [ -x $LLVM_PATH/bin/lld ]; then
+    LDFLAGS+=" -fuse-ld=lld"
+    log_info "Have lld                   : Yes"
+  else
+    log_info "Have mold                  : No"
+    log_info "Have lld                   : No"
+  fi
+
+  log_info "Have llvm                  : $LLVM_PATH/bin"
+
+  #
+  # Opt in with LTO=1 to try link time optimization on release builds
+  #
+  if [[ $OPT_LTO_BUILD != "" ]]; then
+    CFLAGS+=" -flto"
+    LDFLAGS+=" -flto"
+  elif [[ ${LTO:-} == "1" && ${OPT_RELEASE_BUILD:-} != "" ]]; then
+    CFLAGS+=" -flto"
+    LDFLAGS+=" -flto"
+  fi
+
+  if [[ $OPT_WEB_BUILD != "" ]]; then
+    CFLAGS+=" -fwasm-exceptions -s USE_SDL=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='[\"tga\"]'"
+
+    LDFLAGS+=" -fwasm-exceptions \
+      --profiling-funcs \
+      -s ALLOW_MEMORY_GROWTH \
+      -s ASSERTIONS=2 \
+      -s GL_FFP_ONLY \
+      -s GL_UNSAFE_OPTS \
+      -s LEGACY_GL_EMULATION=1 \
+      -s SDL2_IMAGE_FORMATS='[\"tga\"]' \
+      -s STACK_SIZE=655360 \
+      -s USE_SDL_IMAGE=2 \
+      -s USE_SDL_MIXER=2 \
+      -s USE_SDL=2 \
+      -s USE_WEBGL2=1 \
+      -s WASM=1 \
+      "
+
+    if [[ ${OPT_WEB_THREADS_BUILD:-} != "" ]]; then
+      CFLAGS+=" -pthread"
+      LDFLAGS+=" -s TOTAL_MEMORY=256MB"
+    fi
+  fi
+
+  #
+  # Hard code on for me
+  #
+  $(grep -q goblinhack ~/.gitconfig 2>/dev/null)
+  GOBLINHACK=$?
+  if [[ $GOBLINHACK -eq 0 ]]; then # 0 means ~/.gitconfig mentions goblinhack; any value, even 1, is a non-empty string
+    WERROR="-Werror"
+  fi
+
+  MAKEFILE=../build/Makefile.template
+
+  if [[ $OPT_RELEASE_BUILD != "" ]]; then
+      COMPILER_DEBUG="-g0"
+      COMPILER_FLAGS="$WERROR $CFLAGS -O3 $COMPILER_DEBUG"
+  elif [[ $OPT_FAST_BUILD != "" ]]; then
+      COMPILER_DEBUG="-fno-standalone-debug -gline-tables-only"
+      COMPILER_FLAGS="$WERROR $CFLAGS -O0 $COMPILER_DEBUG"
+  else
+      COMPILER_DEBUG="-g3"
+      COMPILER_FLAGS="$WERROR $CFLAGS $COMPILER_DEBUG"
+  fi
+  echo "COMPILER_FLAGS=$COMPILER_FLAGS" > $MAKEFILE
+
+  if [[ $OPT_SANITY_BUILD != "" ]]; then
+      GCC_STACK_CHECK="-fstack-protector-all -D_FORTIFY_SOURCE=2"
+      GCC_STACK_CHECK="-fstack-protector-all"
+  else
+      GCC_STACK_CHECK=
+  fi
+
+  CHOSEN_COMPILER=
+
+  case "$MY_OS_NAME" in
+      *MING*|*MSYS*)
+          echo "MINGW=1" >> $MAKEFILE
+
+          #
+          # Defaults
+          #
+          if [[ $CHOSEN_COMPILER = "" ]]; then
+            CC=/${MSYS_PATH}/bin/g++.exe
+            if [[ -x $CC ]]; then
+              echo "CC=/${MSYS_PATH}/bin/g++.exe" >> $MAKEFILE
+              CHOSEN_COMPILER="gcc"
+            fi
+          fi
+
+          if [[ $CHOSEN_COMPILER = "" ]]; then
+            CC=/${MSYS_PATH}/bin/clang++.exe
+            if [[ -x $CC ]]; then
+              echo "CC=/${MSYS_PATH}/bin/clang++.exe" >> $MAKEFILE
+              CHOSEN_COMPILER="clang"
+            fi
+          fi
+
+          #
+          # Choice
+          #
+          if [[ $OPT_GCC = "" ]]; then
+            CC=/${MSYS_PATH}/bin/clang++.exe
+            if [[ -x $CC ]]; then
+              echo "CC=/${MSYS_PATH}/bin/clang++.exe" >> $MAKEFILE
+              CHOSEN_COMPILER="clang"
+            fi
+          fi
+
+          #
+          # To resolve WinMain, add these at the end again
+          #
+          LDLIBS+=" -lmingw32 -mwindows /${MSYS_PATH}/lib/libSDL2main.a -L/${MSYS_PATH}/lib -lSDL2main -lSDL2"
+      ;;
+      *)
+          #
+          # Defaults
+          #
+          g++ --version > /dev/null 2>/dev/null
+          if [ $? -eq 0 ]
+          then
+              echo "CC=g++" >> $MAKEFILE
+              CC=g++
+              CHOSEN_COMPILER="gcc"
+          fi
+
+          if [[ $CHOSEN_COMPILER = "" ]]; then
+              clang++ --version > /dev/null 2>/dev/null
+              if [ $? -eq 0 ]; then
+                  echo "CC=clang++" >> $MAKEFILE
+                  CC=clang++
+                  CHOSEN_COMPILER="clang"
+              fi
+          fi
+
+          #
+          # Choice
+          #
+          if [[ $OPT_GCC = "" ]]; then
+              clang++ --version > /dev/null 2>/dev/null
+              if [ $? -eq 0 ]; then
+                  echo "CC=clang++" >> $MAKEFILE
+                  CC=clang++
+                  CHOSEN_COMPILER="clang"
+              fi
+          fi
+      ;;
+  esac
+
+  #
+  # Opt in with OPT_WEB_THREADS=1. The page must then be served with cross origin isolation headers, see
+  # build/web-serve.py
+  #
+  if [[ $OPT_WEB_BUILD != "" && ${OPT_WEB_THREADS_BUILD:-} != "" ]]; then
+    log_info "Have web threads enabled   : Yes"
+    CFLAGS+=" -pthread"
+    LDFLAGS+=" -pthread -s PTHREAD_POOL_SIZE=navigator.hardwareConcurrency -s DEFAULT_PTHREAD_STACK_SIZE=655360 -Wno-pthreads-mem-growth"
+  fi
+
+  if [[ $OPT_WEB_BUILD != "" ]]; then
+    log_info "Have web build enabled     : Yes"
+    echo "CC=em++" >> $MAKEFILE
+    CC=em++
+    CHOSEN_COMPILER="em++"
+  fi
+
+  if [[ $CHOSEN_COMPILER = "" ]]; then
+      log_err "No compiler found"
       exit 1
   fi
 
-  if [[ $OPT_WEB_BUILD = "" ]]; then
-    #
-    # Gives warnings at runtime on MACOS
-    #
-    SDL_LIBS=$($SDL2_CONFIG --libs)
-    if [ $? -ne 0 ]
-    then
-        sdl_help
-        exit 1
-    fi
-    
-    CFLAGS+=$($SDL2_CONFIG --cflags | sed 's/ \-D_REENTRANT//g')
-    if [ $? -ne 0 ]
-    then
-        sdl_help
-        exit 1
-    fi
-
-    #
-    # -funwind-tables and -rdynamic for backtrace info on linux.
-    # But it seemed to help little.
-    #
-    LDLIBS="$SDL_LIBS"
-    LDLIBS+=" -lSDL2_mixer"
+  if [[ $OPT_WEB_BUILD != "" ]]; then
+    LDLIBS=
   fi
-fi
+}
 
-#
-# Common config file
-#
-CONFIG_H=src/cfg.hpp
-echo "#include \"my_cfg.hpp\"" > $CONFIG_H
-CFLAGS+=" -include cfg.hpp"
-rm -f src/precompiled.hpp.gch
-
-EXTRA_CHECKS=" -fsanitize=address -fsanitize=undefined -fno-omit-frame-pointer -fno-common"
-
-echo "#define MYVER \"$MYVER\"" >> $CONFIG_H
-
-if [[ $OPT_WEB_BUILD = "" ]]; then
-  case "$MY_OS_NAME" in
-    *MSYS*)
-        log_err "Please compile for ming64, not msys"
-        exit 1
-        ;;
-    *MING*|*MSYS*)
-        PATH=/${MSYS_PATH}/bin:$PATH
-        EXE=".exe"
-        CFLAGS+=" -I/${MSYS_PATH}/ginclude "
-        LDLIBS+=" -L/${MSYS_PATH}/glib/"
-        LDLIBS=$(echo $LDLIBS | sed -e 's/-lmingw32 //g')
-        LDLIBS+=" -funwind-tables"
-        LDLIBS+=" -lstdc++"
-        # The clang environments (e.g. CLANGARM64) use LLVM's libc++ and have no GNU libraries
-        if [[ $MSYS_PATH != clang* ]]; then
-          LDLIBS+=" -lstdc++exp"
-        fi
-
-        if [[ $OPT_GLES_BUILD = "" ]]; then
-          LDLIBS+=" -lopengl32"
-        else
-          LDLIBS+=" -lGLESv2"
-        fi
-
-        LDLIBS+=" -lpthread"
-        LDLIBS+=" /${MSYS_PATH}/lib/libSDL2_mixer.a"
-        LDLIBS+=" -lintl -ldbghelp"
-        if [[ $MSYS_PATH != clang* ]]; then
-          LDLIBS+=" -L/${MSYS_PATH}/lib/binutils -lbfd -liberty"
-        fi
-
-        if [ -f /${MSYS_PATH}/lib/libunwind.a ]; then
-          LDLIBS+=" -lunwind"
-          log_info "Have libunwind             : Yes"
-        else
-          log_info "Have libunwind             : No"
-        fi
-
-        #
-        # Clang supports PDB debug file creation, but you need to do the following to enable it.
-        #
-        # -fno-emulated-tls is needed to work around a thread_local issue with lld
-        #
-        CFLAGS+=" -g"
-        if [[ $OPT_GCC = "" ]]; then
-          #
-          # GCC says cannot be used with precompiled headers
-          #
-          CFLAGS+=" -gcodeview"
-          #
-          # GCC does not like
-          #
-          CFLAGS+=" -fno-emulated-tls"
-        fi
-
-        #
-        # The space after pdb= is intentional to use the executable name for PDB file generation.
-        #
-        LDFLAGS+=" -g -Wl,--pdb= "
-        if [[ $OPT_GCC = "" ]]; then
-          #
-          # GCC does not like
-          #
-          LDFLAGS+=" -fno-emulated-tls"
-          #
-          # Clang linker
-          #
-          LDFLAGS+=" -fuse-ld=lld "
-        fi
-
-        ;;
-    *Darwin*)
-        EXE=""
-        LDLIBS+=" -funwind-tables"
-
-        if [[ $OPT_GLES_BUILD = "" ]]; then
-          LDLIBS+=" -Wl,-framework,Opengl"
-        else
-          LDLIBS+=" -lGLESv2"
-        fi
-
-        if [[ $OPT_SANITY_BUILD != "" ]]; then
-            CFLAGS+="$EXTRA_CHECKS"
-            LDFLAGS+="$EXTRA_CHECKS"
-        fi
-        LDFLAGS+=" -rdynamic"
-
-        if [[ -f /opt/local/libexec/llvm-devel/lib/libunwind/libunwind.a ]]; then
-          #
-          # Can't seem to link it and get it to work!
-          #
-          # LDLIBS+=" -L/opt/local/libexec/llvm-devel/lib/libunwind -lunwind"
-          log_info "Have libunwind             : Yes"
-        else
-          log_info "Have libunwind             : No"
-        fi
-        ;;
-    *inux*)
-        EXE=""
-        if [[ $OPT_GLES_BUILD = "" ]]; then
-          LDLIBS+=" -lGL"
-        else
-          LDLIBS+=" -lGLESv2"
-        fi
-
-        if [[ $OPT_SANITY_BUILD != "" ]]; then
-            CFLAGS+="$EXTRA_CHECKS"
-            LDFLAGS+="$EXTRA_CHECKS"
-        fi
-        LDFLAGS+=" -rdynamic"
-
-        pkg-config --print-provides libunwind >/dev/null 2>/dev/null
-        if [[ $? -eq 0 ]]; then
-          LDLIBS+=" -lunwind"
-          log_info "Have libunwind             : Yes"
-        else
-          log_info "Have libunwind             : No"
-        fi
-        ;;
-    *)
-        EXE=""
-        ;;
-  esac
-fi
-
-if [[ $OPT_WEB_BUILD != "" ]]; then
-  EXE=".html"
-fi
-
-#
-# Better to leave off for production
-#
-# Windows builds also fail due to missing headers
-#
-WERROR=""
-if [[ $OPT_DEBUG_BUILD != "" ]]; then
-    WERROR="-Werror"
-fi
-
-cd src || exit
-
-if [[ $OPT_PROFILE_BUILD != "" ]]; then
-    CFLAGS+=" -pg"
-    LDFLAGS+=" -pg"
-fi
-
-if [[ $OPT_SANITY_BUILD != "" ]]; then
-    CFLAGS+=" -DSANITY_BUILD"
-fi
-
-if [[ $OPT_DEBUG_BUILD != "" || $OPT_SANITY_BUILD != "" ]]; then
-    CFLAGS+=" -DDEBUG_BUILD"
-else
-    CFLAGS+=" -DRELEASE_BUILD"
-fi
-
-if [[ $OPT_WEB_BUILD != "" ]]; then
-    CFLAGS+=" -DWEB_BUILD"
-fi
-
-if [[ $OPT_WEB_THREADS_BUILD != "" ]]; then
-    CFLAGS+=" -DWEB_THREADS_BUILD"
-fi
-
-if [[ $OPT_GLES_BUILD != "" ]]; then
-    CFLAGS+=" -DGLES_BUILD"
-fi
-
-if [[ $OPT_GITHUB_BUILD != "" ]]; then
-    CFLAGS+=" -DGITHUB_BUILD"
-fi
-
-if [[ -f /usr/include/lz4.h ]]; then
-    OPT_LZ4=1
-elif [[ -f /opt/local/include/lz4.h ]]; then
-    CFLAGS+=" -I/opt/local/include"
-    OPT_LZ4=1
-elif [[ -f /${MSYS_PATH}/include/lz4.h ]]; then
-    CFLAGS+=" -I/${MSYS_PATH}/include"
-    OPT_LZ4=1
-elif [[ -f $SDL2_INC_PATH/../lz4.h ]]; then
-    #
-    # last resort
-    #
-    CFLAGS+=" -I$SDL2_INC_PATH/.."
-    OPT_LZ4=1
-fi
-
-if [[ $OPT_LZ4 != "" ]]; then
-    #
-    # LZ0 to LZ4 comparisons:
-    #
-    # LZ0 compressed 1239Mb (1299692095 bytes) -> 17Mb (18108144 bytes) took 122 ms
-    # LZ0 decompress 17Mb (18108144 bytes) -> 1239Mb (1299692095 bytes) took 1311 ms (appdata/sacrecant/saved-slot-0)
-    #
-    # LZ4 compressed 1239Mb (1299692095 bytes) -> 15Mb (15982242 bytes) took 121 ms
-    # LZ4 decompress 15Mb (15982242 bytes) -> 1239Mb (1299692095 bytes) took 63 ms (appdata/sacrecant/saved-slot-0)
-    #
-    CFLAGS+=" -DUSE_LZ4"
-    LDLIBS+=" -llz4"
-
-    log_info "Have LZ4                   : Yes"
-else
-    log_info "Have LZ4                   : No"
-fi
-
-#
-# LLD is faster
-#
-# Needed to create PDB files
-#
-LLVM_PATH=$(clang++ -v 2>&1 | grep InstalledDir | sed 's/^.* //g' | sed 's/\(^.*\)\/.*/\1/g')
-LLVM_PATH=/Applications/Xcode.app/Contents/Developer/
-
-if [[ $(which xxxx_mold 2>/dev/null) ]]; then # binary seems to hang when using mold
-  LDFLAGS+=" -fuse-ld=mold"
-  log_info "Have mold                  : Yes"
-elif [[ $(which xxxx_ld64.lld-mp-21 2>/dev/null) ]]; then
-  # Need in path first /opt/local/bin/
-  LDFLAGS+=" -fuse-ld=lld"
-  log_info "Have lld                   : Yes"
-elif [ -x $LLVM_PATH/bin/lld ]; then
-  LDFLAGS+=" -fuse-ld=lld"
-  log_info "Have lld                   : Yes"
-else
-  log_info "Have mold                  : No"
-  log_info "Have lld                   : No"
-fi
-
-log_info "Have llvm                  : $LLVM_PATH/bin"
-
-#
-# Opt in with LTO=1 to try link time optimization on release builds
-#
-if [[ $OPT_LTO_BUILD != "" ]]; then
-  CFLAGS+=" -flto"
-  LDFLAGS+=" -flto"
-elif [[ ${LTO:-} == "1" && ${OPT_RELEASE_BUILD:-} != "" ]]; then
-  CFLAGS+=" -flto"
-  LDFLAGS+=" -flto"
-fi
-
-if [[ $OPT_WEB_BUILD != "" ]]; then
-  CFLAGS+=" -fwasm-exceptions -s USE_SDL=2 -s USE_SDL_IMAGE=2 -s SDL2_IMAGE_FORMATS='[\"tga\"]'"
-
-  LDFLAGS+=" -fwasm-exceptions \
-    --profiling-funcs \
-    -s ALLOW_MEMORY_GROWTH \
-    -s ASSERTIONS=2 \
-    -s GL_FFP_ONLY \
-    -s GL_UNSAFE_OPTS \
-    -s LEGACY_GL_EMULATION=1 \
-    -s SDL2_IMAGE_FORMATS='[\"tga\"]' \
-    -s STACK_SIZE=655360 \
-    -s USE_SDL_IMAGE=2 \
-    -s USE_SDL_MIXER=2 \
-    -s USE_SDL=2 \
-    -s USE_WEBGL2=1 \
-    -s WASM=1 \
-    "
-
-  if [[ ${OPT_WEB_THREADS_BUILD:-} != "" ]]; then
-    CFLAGS+=" -pthread"
-    LDFLAGS+=" -s TOTAL_MEMORY=256MB"
-  fi
-fi
-
-#
-# Hard code on for me
-#
-$(grep -q goblinhack ~/.gitconfig 2>/dev/null)
-GOBLINHACK=$?
-if [[ $GOBLINHACK -eq 0 ]]; then # 0 means ~/.gitconfig mentions goblinhack; any value, even 1, is a non-empty string
-  WERROR="-Werror"
-fi
-
-MAKEFILE=../build/Makefile.template
-
-if [[ $OPT_RELEASE_BUILD != "" ]]; then
-    COMPILER_DEBUG="-g0"
-    COMPILER_FLAGS="$WERROR $CFLAGS -O3 $COMPILER_DEBUG"
-elif [[ $OPT_FAST_BUILD != "" ]]; then
-    COMPILER_DEBUG="-fno-standalone-debug -gline-tables-only"
-    COMPILER_FLAGS="$WERROR $CFLAGS -O0 $COMPILER_DEBUG"
-else
-    COMPILER_DEBUG="-g3"
-    COMPILER_FLAGS="$WERROR $CFLAGS $COMPILER_DEBUG"
-fi
-echo "COMPILER_FLAGS=$COMPILER_FLAGS" > $MAKEFILE
-
-if [[ $OPT_SANITY_BUILD != "" ]]; then
-    GCC_STACK_CHECK="-fstack-protector-all -D_FORTIFY_SOURCE=2"
-    GCC_STACK_CHECK="-fstack-protector-all"
-else
-    GCC_STACK_CHECK=
-fi
-
-CHOSEN_COMPILER=
-
-case "$MY_OS_NAME" in
-    *MING*|*MSYS*)
-        echo "MINGW=1" >> $MAKEFILE
-
-        #
-        # Defaults
-        #
-        if [[ $CHOSEN_COMPILER = "" ]]; then
-          CC=/${MSYS_PATH}/bin/g++.exe
-          if [[ -x $CC ]]; then
-            echo "CC=/${MSYS_PATH}/bin/g++.exe" >> $MAKEFILE
-            CHOSEN_COMPILER="gcc"
-          fi
-        fi
-
-        if [[ $CHOSEN_COMPILER = "" ]]; then
-          CC=/${MSYS_PATH}/bin/clang++.exe
-          if [[ -x $CC ]]; then
-            echo "CC=/${MSYS_PATH}/bin/clang++.exe" >> $MAKEFILE
-            CHOSEN_COMPILER="clang"
-          fi
-        fi
-
-        #
-        # Choice
-        #
-        if [[ $OPT_GCC = "" ]]; then
-          CC=/${MSYS_PATH}/bin/clang++.exe
-          if [[ -x $CC ]]; then
-            echo "CC=/${MSYS_PATH}/bin/clang++.exe" >> $MAKEFILE
-            CHOSEN_COMPILER="clang"
-          fi
-        fi
-
-        #
-        # To resolve WinMain, add these at the end again
-        #
-        LDLIBS+=" -lmingw32 -mwindows /${MSYS_PATH}/lib/libSDL2main.a -L/${MSYS_PATH}/lib -lSDL2main -lSDL2"
-    ;;
-    *)
-        #
-        # Defaults
-        #
-        g++ --version > /dev/null 2>/dev/null
-        if [ $? -eq 0 ]
-        then
-            echo "CC=g++" >> $MAKEFILE
-            CC=g++
-            CHOSEN_COMPILER="gcc"
-        fi
-
-        if [[ $CHOSEN_COMPILER = "" ]]; then
-            clang++ --version > /dev/null 2>/dev/null
-            if [ $? -eq 0 ]; then
-                echo "CC=clang++" >> $MAKEFILE
-                CC=clang++
-                CHOSEN_COMPILER="clang"
-            fi
-        fi
-
-        #
-        # Choice
-        #
-        if [[ $OPT_GCC = "" ]]; then
-            clang++ --version > /dev/null 2>/dev/null
-            if [ $? -eq 0 ]; then
-                echo "CC=clang++" >> $MAKEFILE
-                CC=clang++
-                CHOSEN_COMPILER="clang"
-            fi
-        fi
-    ;;
-esac
-
-#
-# Opt in with OPT_WEB_THREADS=1. The page must then be served with cross origin isolation headers, see
-# build/web-serve.py
-#
-if [[ $OPT_WEB_BUILD != "" && ${OPT_WEB_THREADS_BUILD:-} != "" ]]; then
-  log_info "Have web threads enabled   : Yes"
-  CFLAGS+=" -pthread"
-  LDFLAGS+=" -pthread -s PTHREAD_POOL_SIZE=navigator.hardwareConcurrency -s DEFAULT_PTHREAD_STACK_SIZE=655360 -Wno-pthreads-mem-growth"
-fi
-
-if [[ $OPT_WEB_BUILD != "" ]]; then
-  log_info "Have web build enabled     : Yes"
-  echo "CC=em++" >> $MAKEFILE
-  CC=em++
-  CHOSEN_COMPILER="em++"
-fi
-
-if [[ $CHOSEN_COMPILER = "" ]]; then
-    log_err "No compiler found"
-    exit 1
-fi
-
-#
-# How many cores?
-#
-PBERF=""
-
-case "$MY_OS_NAME" in
-    *Darwin*)
-      CORES=$(/usr/sbin/system_profiler -detailLevel full SPHardwareDataType 2>/dev/null | grep Cores | sed 's/.*: //g' | awk '{print $1}')
-    ;;
-    *inux*)
-      CORES=$(grep -E -c "cpu cores|processor" /proc/cpuinfo)
-    ;;
-    *MING*|*MSYS*)
-      CORES=$(grep -E -c "cpu cores|processor" /proc/cpuinfo)
-    ;;
-esac
-
-if [ "$CORES" != "" ]
-then
-    log_info "Compiling ($CORES cpus)"
-
-    CORES="-j $CORES"
-else
-    log_info "Compiling"
-fi
-
-if [[ $OPT_WEB_BUILD != "" ]]; then
-  LDLIBS=
-fi
-
-#
-# Create the makefile
-#
-cat >>$MAKEFILE <<%%
+###############################################################################
+# Build the makefile
+###############################################################################
+function build_makefile() 
+{
+  cat >>$MAKEFILE <<%%
 TARGET=$TARGET
 CHOSEN_COMPILER=$CHOSEN_COMPILER
 CORES=$CORES
@@ -1066,33 +1106,37 @@ CLANG_COMPILER_WARNINGS=\${CPP_STANDARD} \${CLANG_WARNING_FLAGS} \${COMMON_WARNI
 LDFLAGS=$LDFLAGS
 %%
 
-if [[ $CHOSEN_COMPILER = "gcc" ]]; then
-    echo "COMPILER_WARNINGS=\$(GCC_COMPILER_WARNINGS)" >> $MAKEFILE
-else
-    echo "COMPILER_WARNINGS=\$(CLANG_COMPILER_WARNINGS)" >> $MAKEFILE
-fi
+    if [[ $CHOSEN_COMPILER = "gcc" ]]; then
+        echo "COMPILER_WARNINGS=\$(GCC_COMPILER_WARNINGS)" >> $MAKEFILE
+    else
+        echo "COMPILER_WARNINGS=\$(CLANG_COMPILER_WARNINGS)" >> $MAKEFILE
+    fi
+}
 
-#
+###############################################################################
 # Cleanup pre-build
-#
-log_info "Cleaning"
-(cd .. ; make clobber) | sed 's/^/  /g'
+###############################################################################
+function build_clean()
+{
+  log_info "Cleaning"
+  (cd .. ; make clobber) | sed 's/^/  /g'
 
-log_info "OS version                 :"
-cat /etc/*-release 2>/dev/null
-lsb_release -a 2>/dev/null
-cat /proc/version 2>/dev/null
-uname -a
+  log_info "OS version                 :"
+  cat /etc/*-release 2>/dev/null
+  lsb_release -a 2>/dev/null
+  cat /proc/version 2>/dev/null
+  uname -a
 
-log_info "Game version               : $MYVER"
+  log_info "Game version               : $MYVER"
 
-CC_VER=$( $CC --version | head -1 )
-log_info "Compiler version           :" $CC_VER
+  CC_VER=$( $CC --version | head -1 )
+  log_info "Compiler version           :" $CC_VER
+}
 
 ###############################################################################
 # Build
 ###############################################################################
-build_it()
+function build_it()
 {
   #
   # Useful for debugging
@@ -1115,7 +1159,7 @@ build_it()
 ###############################################################################
 # Add debug symbols
 ###############################################################################
-build_create_debug_info()
+function build_create_debug_info()
 {
   if [[ $OPT_WEB_BUILD != "" ]]; then
     return
@@ -1134,7 +1178,7 @@ build_create_debug_info()
 ###############################################################################
 # Create the release script to push tags
 ###############################################################################
-create_release_script()
+function create_release_script()
 {
   cat >${TARGET}-create-release.sh <<%%
 #!/bin/sh
@@ -1208,7 +1252,7 @@ echo \$0: all done
 ###############################################################################
 # Execute unit tests?
 ###############################################################################
-run_unit_tests()
+function run_unit_tests()
 {
   if [[ $OPT_UNIT_TEST_BUILD != "" ]]; then
       log_info "Running tests:"
@@ -1235,7 +1279,7 @@ run_unit_tests()
 ###############################################################################
 # Instructions to start the web server
 ###############################################################################
-web_build_finished()
+function build_finished_web()
 {
   cp $TARGET.html index.html
   cp build/index.html index.html
@@ -1247,7 +1291,7 @@ web_build_finished()
 ###############################################################################
 # Instructions to start the game
 ###############################################################################
-build_finished()
+function build_finished()
 {
   log_info "Run:"
   if [[ $OPT_WEB_BUILD = "" ]]; then
@@ -1268,7 +1312,7 @@ build_finished()
         ;;
     esac
   else
-    web_build_finished
+    build_finished_web
   fi
 
   rm -f Makefile.bak
@@ -1277,7 +1321,7 @@ build_finished()
 ###############################################################################
 # Add build info to the console output on launch
 ###############################################################################
-build_info_add_for_console()
+function build_info_add_for_console()
 {
   cat >my_build.hpp <<%%
 //
@@ -1315,13 +1359,42 @@ build_info_add_for_console()
 const std::initializer_list< std::string > commits = {
 %%
 
-  git log --oneline | head -20 | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/' >> my_build.hpp
+  git log --oneline | head -4 | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/' >> my_build.hpp
 
   cat >>my_build.hpp <<%%
 };
 %%
+
+  ###############################################################################
+  # Add recent fixes
+  ###############################################################################
+  cat >>my_build.hpp <<%%
+//
+// The last n fixes. Helps identify the build in the wild.
+//
+#define MY_FIXES
+#include <string>
+#include <initializer_list>
+const std::initializer_list< std::string > fixes = {
+%%
+
+  LATEST_VER=$(git describe --tags --abbrev=0)
+  git log ${LATEST_VER}..HEAD --oneline | grep -E "feat:|bug:" | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/' >> my_build.hpp
+
+  cat >>my_build.hpp <<%%
+};
+%%
+  # cat my_build.hpp 
 }
 
+MY_OS_NAME=$(uname)
+detect_distro
+detect_sdl
+build_config_file
+build_compiler_flags
+build_makefile
+get_core_count
+build_clean
 build_info_add_for_console
 build_it
 build_create_debug_info
