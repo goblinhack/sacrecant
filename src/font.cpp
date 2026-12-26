@@ -99,32 +99,20 @@ static auto font_load(const std::string &name) -> Fontp
   //
   // Massive hack until all the wid code is updated to wstring
   //
-  int char_index = (int) (u);
+  int16_t char_index = (int16_t) (u);
   if (char_index < 0) {
-    char_index = -char_index;
+    char_index = (int16_t) -char_index;
   }
 
   if (char_index >= FONT_CHAR_MAX) {
-    if (char_index == '?') {
-      CROAK("char 0x%X/%d -> bad index", char_index, char_index);
-      return font_get_tile('?');
-    }
-    CROAK("char 0x%X/%d -> bad index", char_index, char_index);
-    return font_get_tile('?');
-
+    IF_DEBUG { CROAK("char 0x%X/%d -> bad index", char_index, char_index); }
     return font_get_tile('?');
   }
 
   auto index = this->u_to_c[ (size_t) (char_index) ];
 
   if ((index < 0) || (index >= FONT_CHAR_MAX)) {
-    if (char_index == '?') {
-      CROAK("char 0x%X/%d -> bad index %d", char_index, char_index, index);
-      return font_get_tile('?');
-    }
-    CROAK("char 0x%X/%d -> bad index %d", char_index, char_index, index);
-    return font_get_tile('?');
-
+    IF_DEBUG { CROAK("char 0x%X/%d -> bad index %d", char_index, char_index, index); }
     return font_get_tile('?');
   }
 
@@ -138,11 +126,7 @@ static auto font_load(const std::string &name) -> Fontp
 
   tile = tile_find(tile_name);
   if (tile == nullptr) [[unlikely]] {
-    if (u == '?') {
-      CROAK("char 0x%X/%d -> not found as tile %s", u, u, tile_name);
-      return font_get_tile('?');
-    }
-    CROAK("char 0x%X/%d -> not found as tile %s", u, u, tile_name);
+    IF_DEBUG { CROAK("char 0x%X/%d -> not found as tile %s", u, u, tile_name); }
     return font_get_tile('?');
   }
 
