@@ -1186,23 +1186,6 @@ echo \$0: all done
 }
 
 ###############################################################################
-# Create a .sh wrapper if needed for packaging
-###############################################################################
-create_packaging_script()
-{
-  cat >${TARGET}.sh <<%%
-#!/bin/sh
-###############################################################################
-# Execute the following, or run ./${TARGET}.sh
-###############################################################################
-./${TARGET}${EXE} \$*
-%%
-
-  chmod +x ${TARGET}.sh
-  cp ${TARGET}.sh packaging/linux/
-}
-
-###############################################################################
 # Execute unit tests?
 ###############################################################################
 run_unit_tests()
@@ -1274,7 +1257,6 @@ build_finished()
 build_it
 build_create_debug_info
 create_release_script
-create_packaging_script
 build_finished
 run_unit_tests
 

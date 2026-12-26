@@ -19,6 +19,9 @@ apps:
     desktop: usr/share/applications/sacrecant.desktop
     extensions: [gnome]
     plugs: [opengl, wayland, x11, audio-playback, joystick]
+    environment:
+      # libpulse keeps a private library in this sub-folder
+      LD_LIBRARY_PATH: $LD_LIBRARY_PATH:$SNAP/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/pulseaudio
 
 parts:
   sacrecant:

@@ -4,7 +4,7 @@ set -eu
 P=$1
 ID=io.github.goblinhack.sacrecant
 install -D -m 755 sacrecant "$P/lib/sacrecant/sacrecant"
-install -D -m 755 packaging/linux/sacrecant.sh "$P/bin/sacrecant"
+install -D -m 755 packaging/linux/launcher.sh "$P/bin/sacrecant"
 install -D -m 644 packaging/linux/sacrecant.desktop "$P/share/applications/$ID.desktop"
 sed -i "s/^Icon=.*/Icon=$ID/" "$P/share/applications/$ID.desktop"
 install -D -m 644 packaging/sacrecant.png "$P/share/icons/hicolor/256x256/apps/$ID.png"
