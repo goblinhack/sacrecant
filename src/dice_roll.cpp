@@ -24,7 +24,16 @@ Dice::Dice(const std::string &s)
   //
   // 1d6+1
   //
-  for (const auto &x : string_split_tokens(s, '+')) {
+  // A minus sign starts a new term too, so that 1d6-1 does not silently lose the -1
+  //
+  std::string terms = s;
+  string_replace(terms, "-", "+-");
+
+  for (const auto &x : string_split_tokens(terms, '+')) {
+    if (x.empty()) {
+      continue;
+    }
+
     auto sp = string_split_tokens(x, 'd');
     if (sp.size() == 2) {
       //
