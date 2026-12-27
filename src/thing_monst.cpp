@@ -2,7 +2,6 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_age_map_inlines.hpp"
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_dice_rolls.hpp"
@@ -465,7 +464,7 @@ auto thing_monst_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore
     // Prefer tiles we can see with a higher score
     //
     target.score = 2;
-  } else if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) != 0U) {
+  } else if ((uint32_t) (fov_map_get(&ext->has_seen, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) != 0U) {
     //
     // Prefer tiles we have seen with a slightly lower higher score
     //

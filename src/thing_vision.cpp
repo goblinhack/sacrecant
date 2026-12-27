@@ -2,7 +2,6 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_age_map_inlines.hpp"
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_fov_map.hpp"
@@ -140,7 +139,7 @@ void thing_vision_reset(Gamep g, Levelsp v, Levelp l, Thingp t)
 
   auto *ext = thing_ext_struct(g, v, t);
   if (ext != nullptr) {
-    ext->has_seen = {{{0}}};
+    ext->has_seen = {{0}};
     ext->can_see  = {{0}};
   }
 
@@ -219,7 +218,7 @@ void thing_can_see_dump(Gamep g, Levelsp v, Levelp l, Thingp t)
         continue;
       }
 
-      if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U) {
+      if ((uint32_t) (fov_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U) {
         debug += "o";
         continue;
       }
@@ -257,7 +256,7 @@ void thing_has_seen_dump(Gamep g, Levelsp v, Levelp l, Thingp t)
         continue;
       }
 
-      if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U) {
+      if ((uint32_t) (fov_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U) {
         debug += "*";
         continue;
       }

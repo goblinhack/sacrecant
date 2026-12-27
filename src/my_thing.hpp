@@ -5,7 +5,6 @@
 #ifndef MY_THING_HPP
 #define MY_THING_HPP
 
-#include "my_age_map.hpp"
 #include "my_bpoint.hpp"
 #include "my_color.hpp"
 #include "my_dmap.hpp"
@@ -406,7 +405,7 @@ using ThingExt = struct ThingExt {
   //
   // What we have ever seen
   //
-  AgeMap has_seen;
+  FovMap has_seen;
   //
   // What we can currently see
   //

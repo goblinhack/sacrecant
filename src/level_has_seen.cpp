@@ -2,7 +2,6 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_age_map_inlines.hpp"
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_game_defs.hpp"
@@ -32,7 +31,7 @@
     return false;
   }
 
-  return (uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U;
+  return (uint32_t) (fov_map_get(&ext->has_seen, (uint8_t) (p.x), (uint8_t) (p.y))) != 0U;
 }
 
 //
@@ -54,7 +53,7 @@ void level_has_seen_update(Gamep g, Levelsp v, Levelp l)
 
   for (auto x = 0; x < MAP_WIDTH; x++) {
     for (auto y = 0; y < MAP_HEIGHT; y++) {
-      if ((uint32_t) (age_map_get(&ext->has_seen, (uint8_t) (x), (uint8_t) (y))) != 0U) {
+      if ((uint32_t) (fov_map_get(&ext->has_seen, (uint8_t) (x), (uint8_t) (y))) != 0U) {
         l->player_has_seen_tile_cache[ x ][ y ] = 1U;
       } else {
         //

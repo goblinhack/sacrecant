@@ -38,7 +38,6 @@
 // Changed by goblinhack@gmail.com
 //
 
-#include "my_age_map_inlines.hpp"
 #include "my_callstack.hpp"
 #include "my_fov_map_inlines.hpp"
 #include "my_globals.hpp"
@@ -148,7 +147,7 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
         //
         // Has seen this tile
         //
-        age_map_incr(ctx.has_seen_tile, (uint8_t) (p.x), (uint8_t) (p.y), 1U);
+        fov_map_set(ctx.has_seen_tile, (uint8_t) (p.x), (uint8_t) (p.y), 1U);
       }
     }
 
@@ -373,6 +372,6 @@ void level_fov(const FovContext &ctx)
   }
 
   if (ctx.has_seen_tile != nullptr) {
-    age_map_incr(ctx.has_seen_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y), 1U);
+    fov_map_set(ctx.has_seen_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y), 1U);
   }
 }

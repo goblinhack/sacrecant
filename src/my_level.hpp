@@ -912,7 +912,7 @@ using FovContext = struct FovContext {
   spoint                       thing_at_in_pixels       = {};
   int                          max_radius               = {};
   FovMap                      *can_see_tile             = {};
-  AgeMap                      *has_seen_tile            = {};
+  FovMap                      *has_seen_tile            = {};
   level_fov_can_see_callback_t can_see_callback         = {};
 };
 

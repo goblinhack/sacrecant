@@ -2,7 +2,6 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_age_map_inlines.hpp"
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_color_defs.hpp"
@@ -188,7 +187,7 @@ static void level_raycast_light_tile(const bpoint &tile, ThingPlayerp light, Thi
   //
   if (! fov_map_get(&light->is_lit, (uint8_t) (tile.x), (uint8_t) (tile.y))) {
     fov_map_set(&light->is_lit, (uint8_t) (tile.x), (uint8_t) (tile.y), 1U);
-    age_map_set(&ext->has_seen, (uint8_t) (tile.x), (uint8_t) (tile.y), 1U);
+    fov_map_set(&ext->has_seen, (uint8_t) (tile.x), (uint8_t) (tile.y), 1U);
     fov_map_set(&ext->can_see, (uint8_t) (tile.x), (uint8_t) (tile.y), 1U);
   }
 }
