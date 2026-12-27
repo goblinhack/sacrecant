@@ -5314,12 +5314,14 @@ static void level_gen_add_missing_teleports(class LevelGen *lg)
 {
   TRACE();
 
-  if (lg->info.teleport_count == 0) {
+  //
+  // Only a lone teleport needs a partner. With two or more there is no need to add another.
+  //
+  if (lg->info.teleport_count != 1) {
     return;
   }
 
   std::vector< bpoint > cands;
-  int                   reachable_teleports = 0;
 
   //
   // Find floor tiles with floor space around them, candidates for placing items
@@ -5336,12 +5338,6 @@ static void level_gen_add_missing_teleports(class LevelGen *lg)
       }
 
       switch (c) {
-        case CHARMAP_TELEPORT :
-          //
-          // We need at least one teleport in a reachable room
-          //
-          reachable_teleports++;
-          break;
         case CHARMAP_FLOOR :
           if (/* top left  */ lg->data[ x - 1 ][ y - 1 ].c == CHARMAP_FLOOR &&
               /* bot right */ lg->data[ x - 1 ][ y + 1 ].c == CHARMAP_FLOOR &&
@@ -5415,25 +5411,12 @@ static void level_gen_add_missing_teleports(class LevelGen *lg)
 
   if (lg->debug) [[unlikely]] {
     DBG("LEVELGEN: teleport count:      %d", lg->info.teleport_count);
-    DBG("LEVELGEN: reachable teleports: %d", reachable_teleports);
     DBG("LEVELGEN: teleport cands:      %d", (int) (cands.size()));
   }
 
   //
-  // Place an additional teleport
+  // Place the partner teleport
   //
-  if ((lg->info.teleport_count > 0) || (reachable_teleports == 0)) {
-    auto tries = MAX_LEVEL_GEN_PLACE_ADDITIONAL_TELEPORT_TRIES;
-    while (tries-- > 0) {
-      if (level_gen_add_missing_teleport_do(lg, cands)) {
-        if (lg->debug) [[unlikely]] {
-          DBG("LEVELGEN: added missing reachable teleport");
-        }
-        return;
-      }
-    }
-  }
-
   auto tries = MAX_LEVEL_GEN_PLACE_ADDITIONAL_TELEPORT_TRIES;
   while (tries-- > 0) {
     if (level_gen_add_missing_teleport_do(lg, cands)) {
