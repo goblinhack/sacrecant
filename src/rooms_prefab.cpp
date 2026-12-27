@@ -13073,9 +13073,9 @@ void rooms_prefab(Gamep g)
            /* line */ " ....xx....... ",
            /* line */ "^...xx...C....^",
            /* line */ " ......CCC.... ",
-           /* line */ " ..!..CC....xx ",
+           /* line */ " ..!..CC....xs ",
            /* line */ " ....CC....xx. ",
-           /* line */ " ...CC..!..x.. ",
+           /* line */ " ...CC..!..x.$ ",
            /* line */ "       ^       ",
            /* end */ nullptr);
 
@@ -13084,7 +13084,7 @@ void rooms_prefab(Gamep g)
   //
   room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
            /* line */ "       ^       ",
-           /* line */ " .xxxxx.xxxxx. ",
+           /* line */ "  xxxxx.xxxxx  ",
            /* line */ " xx.........xx ",
            /* line */ " x..|.....|..x ",
            /* line */ " x...........x ",
@@ -13092,7 +13092,7 @@ void rooms_prefab(Gamep g)
            /* line */ " x...........x ",
            /* line */ " x..|.....|..x ",
            /* line */ " xx.........xx ",
-           /* line */ " .xxxxx.xxxxx. ",
+           /* line */ "  xxxxx.xxxxx  ",
            /* line */ "       ^       ",
            /* end */ nullptr);
 

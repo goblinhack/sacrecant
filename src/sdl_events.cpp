@@ -132,7 +132,9 @@ auto sdl_get_mouse_state(Gamep g, int *x, int *y) -> unsigned int
   *x = (int) ((float) (mx) *m.scale_x);
   *y = (int) ((float) (my) *m.scale_y) - m.offset_y;
 
-  IF_DEBUG2 { topcon("mouse %d,%d -> %d,%d (offset %d)", mx, my, *x, *y, m.offset_y); }
+  if (compiler_unused) {
+    topcon("mouse %d,%d -> %d,%d (offset %d)", mx, my, *x, *y, m.offset_y);
+  }
 
   return button;
 }
