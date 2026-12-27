@@ -1475,6 +1475,21 @@ auto Game::load_config() const -> std::string
   return game_load_error;
 }
 
+//
+// The old game is gone and the new one may be only partly read, so we cannot carry on playing. Throw it
+// all away and go back to the main menu.
+//
+void Game::load_failed(const std::string &file_to_load)
+{
+  const std::string error = game_load_error;
+
+  fini();
+  state_change(STATE_MAIN_MENU, "load failed");
+
+  (void) sound_play(this, "error");
+  wid_error(this, "failed to load " + file_to_load + ": " + error);
+}
+
 auto Game::load(int slot) -> bool
 {
   log("GAME: load slot: %d", slot);
@@ -1527,13 +1542,11 @@ auto Game::load(int slot) -> bool
     game_load_error = "could not read the save file";
   }
 
-  state_change(STATE_LOADED, "reset");
-  state_change(STATE_PLAYING, "loaded game");
-
   if (! game_load_error.empty()) {
-    (void) sound_play(this, "error");
-    topcon("failed to load the game from %s: '%s'", this_save_file.c_str(), game_load_error.c_str());
+    load_failed(this_save_file);
   } else {
+    state_change(STATE_LOADED, "reset");
+    state_change(STATE_PLAYING, "loaded game");
     topcon("Loaded the game from '%s'", this_save_file.c_str());
   }
 
@@ -1568,12 +1581,10 @@ auto Game::load_snapshot() -> bool
     game_load_error = "could not read the save file";
   }
 
-  state_change(STATE_PLAYING, "loaded snapshot");
-
   if (! game_load_error.empty()) {
-    (void) sound_play(this, "error");
-    topcon("failed to load the snapshot from '%s': %s", this_save_file.c_str(), game_load_error.c_str());
+    load_failed(this_save_file);
   } else {
+    state_change(STATE_PLAYING, "loaded snapshot");
     con("Loaded snapshot from '%s'", this_save_file.c_str());
     topcon("Loaded the game from %s", this_save_file.c_str());
   }

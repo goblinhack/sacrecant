@@ -908,48 +908,51 @@ auto Game::save_config() -> bool
   //
   this->compiler_non_const_hack = true;
 
-  auto          filename = saved_dir + "config";
-  std::ofstream out(filename, std::ios::binary);
+  //
+  // Write to a temporary file and only then replace the real config, so a crash or a full disk cannot
+  // leave a truncated config behind.
+  //
+  auto write_config = [](const std::string &filename) -> bool {
+    const std::string tmp_file = filename + ".tmp";
 
-  if (out) {
-    log("GAME: opened '%s' for writing", filename.c_str());
-
-    con("Saving config to '%s'", filename.c_str());
-    const Config &c = game->config;
-    out << bits(c);
-    out << std::flush;
+    std::ofstream out(tmp_file, std::ios::binary);
     if (! out) {
-      ERR("failed to write config to '%s': %s", filename.c_str(), strerror(errno));
       return false;
     }
+
+    const Config &c = game->config;
+    out << bits(c);
+    out.close();
+
+    std::error_code ec;
+    if (out) {
+      std::filesystem::rename(tmp_file, filename, ec);
+    }
+
+    if (! out || ec) {
+      (void) remove(tmp_file.c_str());
+      return false;
+    }
+
+    return true;
+  };
+
+  auto filename = saved_dir + "config";
+  con("Saving config to '%s'", filename.c_str());
+  if (write_config(filename)) {
     con("Saved config to '%s'", filename.c_str());
     return true;
   }
 
-  const auto   *filename_fallback = "config";
-  std::ofstream out_fallback(filename_fallback, std::ios::binary);
-
-  if (! out_fallback) {
-    ERR("failed to open '%s' or '%s' for writing: %s", filename.c_str(), filename_fallback, strerror(errno));
-    return false;
-  }
-
-  log("GAME: opened fallback of '%s' for writing", filename_fallback);
-
-  //
-  // Write to the stream that is actually open; the first one failed to open.
-  //
+  const auto *filename_fallback = "config";
   con("Saving config to fallback '%s'", filename_fallback);
-  const Config &c = game->config;
-  out_fallback << bits(c);
-  out_fallback << std::flush;
-  if (! out_fallback) {
-    ERR("failed to write config to '%s': %s", filename_fallback, strerror(errno));
-    return false;
+  if (write_config(filename_fallback)) {
+    con("Saved config to fallback '%s'", filename_fallback);
+    return true;
   }
-  con("Saved config to fallback '%s'", filename_fallback);
 
-  return true;
+  ERR("failed to write '%s' or '%s': %s", filename.c_str(), filename_fallback, strerror(errno));
+  return false;
 }
 
 void wid_save_destroy(Gamep g)

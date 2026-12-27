@@ -396,6 +396,7 @@ public:
   Game() = default;
 
 #ifndef WEB_BUILD
+  void load_failed(const std::string &file_to_load);
   auto               load_snapshot() -> bool;
   auto               load(const std::string &file_to_load, class Game &target) -> bool;
   auto               load(int slot) -> bool;
