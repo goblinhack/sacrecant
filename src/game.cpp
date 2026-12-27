@@ -1219,6 +1219,12 @@ void Game::create_levels()
   //
   // Create the grid of empty levels. No actual levels exist yet.
   //
+  //
+  // Reseed here. Menus such as the lucky dip player choice draw random numbers after the seed was set,
+  // which would otherwise give a different dungeon for the same seed.
+  //
+  PCG_SRAND(g_opt_tests ? config.seed_num % LEVEL_TEST_MAX : config.seed_num);
+
   level_select_grid_of_empty_levels(g);
 
   //
