@@ -1430,6 +1430,8 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     }
     free(dst);
     free(src);
+    VERIFY(MTYPE_GAME, this);
+    wid_progress_bar_destroy(this);
     return false;
   }
 
