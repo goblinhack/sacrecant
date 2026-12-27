@@ -661,7 +661,9 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
     auto at = thing_at(g, v, l, t);
 
     for (auto f = 0; f < THING_FLAG_ENUM_MAX; f++) {
-      l->flag[ at.x ][ at.y ][ f ] = (uint8_t) (l->flag[ at.x ][ at.y ][ f ] | (tp->flag[ f ]));
+      if (tp->flag[ f ] != 0) {
+        l->flag[ at.x ][ at.y ][ f / 8 ] = (uint8_t) (l->flag[ at.x ][ at.y ][ f / 8 ] | (1U << (f % 8)));
+      }
     }
   }
 }
@@ -674,7 +676,7 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
     return false;
   }
 
-  return l->flag[ p.x ][ p.y ][ f ] != 0;
+  return (l->flag[ p.x ][ p.y ][ f / 8 ] & (1U << (f % 8))) != 0;
 }
 
 [[nodiscard]] auto level_flag(Gamep g, Levelsp v, Levelp l, ThingFlagType f, bpoint p, Thingp me) -> Thingp

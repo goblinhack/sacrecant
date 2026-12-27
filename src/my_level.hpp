@@ -291,7 +291,7 @@ using Level = struct Level {
   //
   // Level flag cache
   //
-  uint8_t flag[ MAP_WIDTH ][ MAP_HEIGHT ][ THING_FLAG_ENUM_MAX ];
+  uint8_t flag[ MAP_WIDTH ][ MAP_HEIGHT ][ (THING_FLAG_ENUM_MAX + 7) / 8 ]; // one bit per flag
   //
   // Original character map when the level was generated
   //
