@@ -1909,10 +1909,10 @@
   return tp_flag(tp, is_spider_baby) != 0;
 }
 
-[[nodiscard]] auto tp_is_able_to_choose_targets(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_intelligent(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_able_to_choose_targets) != 0;
+  return tp_flag(tp, is_intelligent) != 0;
 }
 
 [[nodiscard]] auto tp_is_meat_eater(Tpp tp) -> bool

@@ -274,7 +274,7 @@ const std::initializer_list< std::string > tests = {
     "spell_watery_grave",
     "spell_wildfire_storm",
     "spiderweb_monst_not_trapped_due_to_ethereal",
-    "spiderweb_monst_not_trapped_due_to_levitation",
+    "spiderweb_monst_not_trapped_due_to_levit",
     "spiderweb_monst_trapped",
     "spiderweb_player_trapped",
     "teleport_chasm_bad_luck",

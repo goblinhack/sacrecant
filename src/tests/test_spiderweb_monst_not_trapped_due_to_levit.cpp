@@ -7,7 +7,7 @@
 #include "../my_main.hpp"
 #include "../my_test.hpp"
 
-[[nodiscard]] static auto test_spiderweb_monst_not_trapped_due_to_levitation(Gamep g, Testp t) -> bool
+[[nodiscard]] static auto test_spiderweb_monst_not_trapped_due_to_levit(Gamep g, Testp t) -> bool
 {
   TEST_LOG(t, "begin");
   TRACE();
@@ -93,9 +93,9 @@ exit:
 {
   TRACE();
 
-  Testp test = test_load("spiderweb_monst_not_trapped_due_to_levitation");
+  Testp test = test_load("spiderweb_monst_not_trapped_due_to_levit");
 
-  test_callback_set(test, test_spiderweb_monst_not_trapped_due_to_levitation);
+  test_callback_set(test, test_spiderweb_monst_not_trapped_due_to_levit);
 
   return true;
 }

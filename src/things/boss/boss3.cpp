@@ -270,7 +270,6 @@ static void tp_boss3_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_flag_set(tp, is_able_to_be_invisible);
   tp_flag_set(tp, is_able_to_be_teleported);
   tp_flag_set(tp, is_able_to_breathe);
-  tp_flag_set(tp, is_able_to_choose_targets);
   tp_flag_set(tp, is_able_to_fall);
   tp_flag_set(tp, is_able_to_fire_weapons);
   tp_flag_set(tp, is_able_to_jump);
@@ -289,6 +288,7 @@ static void tp_boss3_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
   tp_flag_set(tp, is_insectoid);
+  tp_flag_set(tp, is_intelligent);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);

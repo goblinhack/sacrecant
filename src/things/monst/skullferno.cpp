@@ -176,6 +176,7 @@ static void tp_skullferno_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
   tp_flag_set(tp, is_ethereal);
+  tp_flag_set(tp, is_intelligent);
   tp_flag_set(tp, is_levitating);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_memory_ext);

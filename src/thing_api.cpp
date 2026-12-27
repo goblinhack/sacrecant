@@ -2215,7 +2215,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_spider_baby) != 0;
 }
 
-[[nodiscard]] auto thing_is_able_to_choose_targets(Thingp t) -> bool
+[[nodiscard]] auto thing_is_intelligent(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -2223,7 +2223,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_able_to_choose_targets) != 0;
+  return tp_flag(thing_tp(t), is_intelligent) != 0;
 }
 
 [[nodiscard]] auto thing_is_meat_eater(Thingp t) -> bool

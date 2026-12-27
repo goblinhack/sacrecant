@@ -66,6 +66,9 @@ static bool tp_argusul_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacke
 {
   TRACE();
 
+  THING_DBG(g, v, l, attacker, "on attacking");
+  TRACE_INDENT();
+
   TpSpecialAttack d;
 
   if (thing_special_attack_get_random(g, v, l, attacker, target, d)) {
@@ -163,8 +166,10 @@ static void tp_argusul_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_flag_set(tp, is_corpse_on_death);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
+  tp_flag_set(tp, is_intelligent);
   tp_flag_set(tp, is_levitating);
   tp_flag_set(tp, is_loggable);
+  tp_flag_set(tp, is_meat_eater);
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_monst);

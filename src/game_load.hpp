@@ -1428,7 +1428,6 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     return false;
   }
 
-
   if (! game_headers_only) {
     VERIFY(MTYPE_GAME, this);
     wid_progress_bar(this, "Loaded", 1.0);

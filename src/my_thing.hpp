@@ -979,7 +979,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_able_to_be_teleported(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
 [[nodiscard]] auto thing_is_able_to_breathe(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_able_to_cast_spells(Thingp me) -> bool;
-[[nodiscard]] auto thing_is_able_to_choose_targets(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_able_to_collect_items(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_able_to_collect_keys(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_able_to_collect_spell_stones(Thingp t) -> bool;
@@ -1171,6 +1170,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_immune_to(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEventType val) -> bool;
 [[nodiscard]] auto thing_is_indestructible(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_insectoid(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_intelligent(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_internal(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_inventory_item(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_invisible(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;

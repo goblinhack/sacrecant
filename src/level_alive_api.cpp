@@ -1880,10 +1880,10 @@
   return level_alive(g, v, l, is_spider_baby, p);
 }
 
-[[nodiscard]] auto level_alive_is_able_to_choose_targets(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
+[[nodiscard]] auto level_alive_is_intelligent(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp
 {
   TRACE_DEBUG();
-  return level_alive(g, v, l, is_able_to_choose_targets, p);
+  return level_alive(g, v, l, is_intelligent, p);
 }
 
 [[nodiscard]] auto level_alive_is_meat_eater(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> Thingp

@@ -384,9 +384,11 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     attacker = e->source;
   }
 
-  auto  my_health     = thing_health(g, v, l, attacker);
-  auto  my_health_max = thing_health_max(g, v, l, attacker);
-  auto *leader        = thing_follower_top_leader_get(g, v, l, attacker);
+  auto  my_health      = thing_health(g, v, l, attacker);
+  auto  my_health_max  = thing_health_max(g, v, l, attacker);
+  auto *leader         = thing_follower_top_leader_get(g, v, l, attacker);
+  auto  at             = thing_at(g, v, l, attacker);
+  auto  distance_avoid = thing_distance_avoid_target(g, v, l, attacker);
 
   FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, target_at)
   {
@@ -399,6 +401,17 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     if (it == attacker) {
       THING_DBG(g, v, l, attacker, "cand-ignore self: %s", to_string(g, v, l, cand).c_str());
       continue;
+    }
+
+    //
+    // Don't let argusul get too close
+    //
+    if (distance_avoid) {
+      auto dist = (int) ceil(distance(at, target_at));
+      if (dist <= distance_avoid) {
+        THING_DBG(g, v, l, attacker, "cand-ignore too close: %s", to_string(g, v, l, cand).c_str());
+        continue;
+      }
     }
 
     //
@@ -559,6 +572,14 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         }
 
         if (thing_is_monst(it) || thing_is_player(it)) {
+          //
+          // Until we allow monsters to eat corpses
+          //
+          if (thing_is_dead(it)) {
+            THING_DBG(g, v, l, attacker, "cand-ignore meat monst: %s", to_string(g, v, l, cand).c_str());
+            continue;
+          }
+
           //
           // Prefer weaker candidates.
           //

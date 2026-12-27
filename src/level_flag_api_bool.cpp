@@ -1986,10 +1986,10 @@
   return level_flag_bool(g, v, l, is_spider_baby, p, me);
 }
 
-[[nodiscard]] auto level_is_able_to_choose_targets_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
+[[nodiscard]] auto level_is_intelligent_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_bool(g, v, l, is_able_to_choose_targets, p, me);
+  return level_flag_bool(g, v, l, is_intelligent, p, me);
 }
 
 [[nodiscard]] auto level_is_meat_eater_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool

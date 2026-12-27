@@ -1881,10 +1881,10 @@
   return level_count(g, v, l, is_spider_baby, p);
 }
 
-[[nodiscard]] auto level_count_is_able_to_choose_targets(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
+[[nodiscard]] auto level_count_is_intelligent(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t
 {
   TRACE_DEBUG();
-  return level_count(g, v, l, is_able_to_choose_targets, p);
+  return level_count(g, v, l, is_intelligent, p);
 }
 
 [[nodiscard]] auto level_count_is_meat_eater(Gamep g, Levelsp v, Levelp l, const bpoint &p) -> uint32_t

@@ -156,7 +156,6 @@ static bool tp_spider_baby_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attac
   tp_flag_set(tp, is_able_to_be_levitated);
   tp_flag_set(tp, is_able_to_be_teleported);
   tp_flag_set(tp, is_able_to_breathe);
-  tp_flag_set(tp, is_able_to_choose_targets);
   tp_flag_set(tp, is_able_to_fall_sound);
   tp_flag_set(tp, is_able_to_fall);
   tp_flag_set(tp, is_able_to_heal);
@@ -180,6 +179,7 @@ static bool tp_spider_baby_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attac
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
   tp_flag_set(tp, is_insectoid);
+  tp_flag_set(tp, is_intelligent);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_meat_eater);
   tp_flag_set(tp, is_meat);

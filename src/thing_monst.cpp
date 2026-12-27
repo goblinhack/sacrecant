@@ -509,7 +509,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     return false;
   }
 
-  if (! thing_is_able_to_choose_targets(me)) {
+  if (! thing_is_intelligent(me)) {
     return false;
   }
 

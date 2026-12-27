@@ -29,7 +29,7 @@
       list_macro(is_able_to_be_levitated, "is_able_to_be_levitated"),                       /* newline */                                       \
       list_macro(is_able_to_be_teleported, "is_able_to_be_teleported"),                     /* newline */                                       \
       list_macro(is_able_to_cast_spells, "is_able_to_cast_spells"),                         /* newline */                                       \
-      list_macro(is_able_to_choose_targets, "is_able_to_choose_targets"),                   /* newline */                                       \
+      list_macro(is_intelligent, "is_intelligent"),                                         /* newline */                                       \
       list_macro(is_able_to_collect_items, "is_able_to_collect_items"),                     /* newline */                                       \
       list_macro(is_able_to_collect_keys, "is_able_to_collect_keys"),                       /* newline */                                       \
       list_macro(is_able_to_crush_grass, "is_able_to_crush_grass"),                         /* newline */                                       \
@@ -901,7 +901,6 @@ class Tp;
 [[nodiscard]] auto tp_is_able_to_be_teleported(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_breathe(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_cast_spells(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_able_to_choose_targets(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_collect_items(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_collect_keys(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_collect_spell_stones(Tpp tp) -> bool;
@@ -1076,6 +1075,7 @@ class Tp;
 [[nodiscard]] auto tp_is_immune_to(Tpp tp, ThingEventType val) -> bool;
 [[nodiscard]] auto tp_is_indestructible(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_insectoid(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_intelligent(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_internal(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_inventory_item(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_invisible(Tpp tp) -> bool;

@@ -143,6 +143,7 @@ static bool tp_mummy_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacker, T
   tp_flag_set(tp, is_corpse_on_death);
   tp_flag_set(tp, is_described_cursor);
   tp_flag_set(tp, is_described_when_killed);
+  tp_flag_set(tp, is_intelligent);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
