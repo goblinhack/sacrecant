@@ -1291,6 +1291,13 @@ void tp_flag_set(Tpp tp, ThingFlagType f, int val)
     return;
   }
   tp->flag[ f ] = val;
+
+  auto const bit = (uint8_t) (1U << (f % 8));
+  if (val != 0) {
+    tp->flag_bits[ f / 8 ] = (uint8_t) (tp->flag_bits[ f / 8 ] | bit);
+  } else {
+    tp->flag_bits[ f / 8 ] = (uint8_t) (tp->flag_bits[ f / 8 ] & ~bit);
+  }
 }
 
 void tp_z_depth_set(Tpp tp, MapZDepthType val)

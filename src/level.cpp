@@ -646,6 +646,10 @@ void level_destroy(Gamep g, Levelsp v, Levelp l)
   return out;
 }
 
+//
+// For all things, OR in the bitmap of flags this thing has set
+// This allows fast checking of what is on a tile
+//
 void level_update_flags(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
@@ -655,19 +659,18 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   FOR_ALL_THINGS_ON_LEVEL_NO_BREAK_UNSAFE(g, v, l, t)
   {
     auto *tp = thing_tp(t);
-    if (tp == nullptr) [[unlikely]] {
-      continue;
-    }
-    auto at = thing_at(g, v, l, t);
+    auto  at = thing_at(g, v, l, t);
 
-    for (auto f = 0; f < THING_FLAG_ENUM_MAX; f++) {
-      if (tp->flag[ f ] != 0) {
-        l->flag[ at.x ][ at.y ][ f / 8 ] = (uint8_t) (l->flag[ at.x ][ at.y ][ f / 8 ] | (1U << (f % 8)));
-      }
+    auto *tile_flags = l->flag[ at.x ][ at.y ];
+    for (size_t i = 0; i < sizeof(tp->flag_bits); i++) {
+      tile_flags[ i ] = (uint8_t) (tile_flags[ i ] | tp->flag_bits[ i ]);
     }
   }
 }
 
+//
+// Is this flag set at this tile in the cache?
+//
 [[nodiscard]] auto level_flag_cached(Gamep g, Levelsp v, Levelp l, ThingFlagType f, bpoint p) -> bool
 {
   TRACE_DEBUG();
@@ -679,6 +682,9 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   return (l->flag[ p.x ][ p.y ][ f / 8 ] & (1U << (f % 8))) != 0;
 }
 
+//
+// Is this flag set at this tile?
+//
 [[nodiscard]] auto level_flag(Gamep g, Levelsp v, Levelp l, ThingFlagType f, bpoint p, Thingp me) -> Thingp
 {
   TRACE_DEBUG();

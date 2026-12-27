@@ -29,13 +29,13 @@ enum {
   //
   // If you increase this, lava_bg will need resized
   //
-  MAP_HEIGHT = 80,
-  MAP_WIDTH  = 80,
+  MAP_HEIGHT = 64,
+  MAP_WIDTH  = 64,
   //
   // Medium level
   //
-  MAP_MED_HEIGHT = 60,
-  MAP_MED_WIDTH  = 60,
+  MAP_MED_HEIGHT = 56,
+  MAP_MED_WIDTH  = 56,
   //
   // Small level
   //
@@ -78,6 +78,11 @@ enum {
   // Scroll speed when teleported
   //
   MAP_SCROLL_TELEPORT_SPEED = 200,
+
+  //
+  // For random teleporting, the minimum distance
+  //
+  MAP_TELEPORT_MIN_DISTANCE = 10,
 
   //
   // How many on screen tiles we aim to have

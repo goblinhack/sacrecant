@@ -508,7 +508,7 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
     // If on the same level then do not teleport too close
     //
     if (curr_level == l) {
-      if (distance(to, at) < MAP_WIDTH / 2) {
+      if (distance(to, at) < (float) MAP_TELEPORT_MIN_DISTANCE) {
         IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; too close"); }
         continue;
       }
@@ -556,7 +556,7 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
         // If on the same level then do not teleport too close
         //
         if (curr_level == l) {
-          if (distance(to, at) < MAP_WIDTH / 2) {
+          if (distance(to, at) < (float) MAP_TELEPORT_MIN_DISTANCE) {
             IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; too close"); }
             continue;
           }
@@ -612,7 +612,7 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
         // If on the same level then do not teleport too close
         //
         if (curr_level == l) {
-          if (distance(to, at) < MAP_WIDTH / 2) {
+          if (distance(to, at) < (float) MAP_TELEPORT_MIN_DISTANCE) {
             IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; too close"); }
             continue;
           }
@@ -671,7 +671,7 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
         // If on the same level then do not teleport too close
         //
         if (curr_level == l) {
-          if (distance(to, at) < MAP_WIDTH / 2) {
+          if (distance(to, at) < (float) MAP_TELEPORT_MIN_DISTANCE) {
             IF_DEBUG3 { THING_DBG(g, v, l, me, "teleport, no; too close"); }
             continue;
           }

@@ -34,6 +34,8 @@ public:
   // See ThingFlagType
   //
   int flag[ THING_FLAG_ENUM_MAX ] = {};
+  // The same flags as one bit each, in the layout used by Level::flag. Kept in step by tp_flag_set.
+  uint8_t flag_bits[ (THING_FLAG_ENUM_MAX + 7) / 8 ] = {};
 
   //
   // Animation tiles

@@ -15,14 +15,14 @@
 
   LevelArrIdx const level_num = 0;
   auto              w         = 48;
-  auto              h         = 47;
+  auto              h         = 45;
 
   //
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
+        "x@LLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
@@ -35,8 +35,6 @@
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLxxxxxxxxxxxxxxxxxxxxxxLLLLLLLLLLLLLLLLLLx"  //
-        "x......................@.......................x"  //
-        "x..............................................x"  //
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
@@ -70,7 +68,7 @@
         "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; //
   std::string const expect1
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "xLLLLLLx@LLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
+        "x.LLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
@@ -83,8 +81,6 @@
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLxxxxxxxxxxxxxxxxxxxxxxLLLLLLLLLLLLLLLLLLx"
-        "x..............................................x"
-        "x..............................................x"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
@@ -111,7 +107,7 @@
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"
+        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL@x"
         "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"
         "x...........................x..................x"
         "x.............................................Ex"
@@ -129,6 +125,11 @@
   bool result {};
   int  use_count = 0;
 
+  const std::initializer_list< std::string > carried_items = {
+      "clown_meat", //
+      "clown_meat", //
+      "clown_meat", //
+  };
   const std::initializer_list< std::string > usable_items = {
       "pot_disloc", //
   };
@@ -139,41 +140,40 @@
     goto exit;
   }
 
+  if (! thing_carry(g, v, l, player, carried_items)) {
+    TEST_FAILED(t, "no item carried");
+    goto exit;
+  }
+
   if (! thing_carry(g, v, l, player, usable_items)) {
     TEST_FAILED(t, "no item carried");
     goto exit;
   }
 
-  for (;;) {
-    bool got_item {};
+  FOR_ALL_INVENTORY_ITEMS(g, v, l, player, an_item)
+  {
+    ThingEvent e {
+        .reason     = "user used item",           //
+        .event_type = THING_EVENT_USER_INITIATED, //
+        .source     = player,                     //
+    };
 
-    FOR_ALL_INVENTORY_ITEMS(g, v, l, player, an_item)
-    {
-      got_item = true;
-
-      ThingEvent e {
-          .reason     = "user used item",           //
-          .event_type = THING_EVENT_USER_INITIATED, //
-          .source     = player,                     //
-      };
-
-      TEST_ASSERT(t, thing_use(g, v, l, player, an_item, e), "failed to use");
-
-      TRACE();
-      level_dump(g, v, l, w, h);
-      TEST_ASSERT(t, game_event_wait(g), "failed to wait");
-
-      if (! game_wait_for_tick_to_finish(g, v, l)) {
-        TEST_FAILED(t, "wait loop failed");
-        goto exit;
-      }
-
-      use_count++;
+    if (! thing_is_usable(an_item)) {
+      continue;
     }
 
-    if (! got_item) {
-      break;
+    TEST_ASSERT(t, thing_use(g, v, l, player, an_item, e), "failed to use");
+
+    TRACE();
+    level_dump(g, v, l, w, h);
+    TEST_ASSERT(t, game_event_wait(g), "failed to wait");
+
+    if (! game_wait_for_tick_to_finish(g, v, l)) {
+      TEST_FAILED(t, "wait loop failed");
+      goto exit;
     }
+
+    use_count++;
   }
 
   TEST_ASSERT(t, use_count == (int) (usable_items.size()), "did not use expected item amount");
