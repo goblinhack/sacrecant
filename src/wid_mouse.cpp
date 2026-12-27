@@ -138,7 +138,8 @@ void wid_mouse_over_end(Gamep g)
   }
 
   if ((w->on_mouse_over_begin == nullptr) && (w->on_mouse_down == nullptr)) {
-    if (((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_BG ])) || ((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_TEXT_FG ]))) {
+    if (((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_BG ]))
+        || ((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_TEXT_FG ]))) {
       //
       // Changes appearance on mouse over, so choose this wid even
       // if it has no over callback.
@@ -289,8 +290,8 @@ void wid_set_on_mouse_over_end(Widp w, on_mouse_over_end_t fn)
   int dx = 0;
   int dy = 0;
 
-  unsigned int left = SDL_BUTTON(SDL_BUTTON_LEFT) & sdl_get_mouse_state(g, nullptr, nullptr);
-  if (left || (wheely != 0) || (wheelx != 0)) {
+  unsigned int const left = SDL_BUTTON(SDL_BUTTON_LEFT) & sdl_get_mouse_state(g, nullptr, nullptr);
+  if ((left != 0U) || (wheely != 0) || (wheelx != 0)) {
     dy = (rely != 0) ? rely : -wheely;
     dx = (relx != 0) ? relx : -wheelx;
 

@@ -359,7 +359,8 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_player_and_sacrfifice_select_player_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_player_and_sacrfifice_select_player_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button)
+    -> bool
 {
   TRACE();
 
@@ -489,7 +490,8 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_end(Gamep 
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_player_and_sacrfifice_select_sacrifice_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_player_and_sacrfifice_select_sacrifice_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button)
+    -> bool
 {
   TRACE();
 
@@ -586,7 +588,8 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_end(Gamep g, W
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_player_and_sacrfifice_select_boost_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_player_and_sacrfifice_select_boost_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button)
+    -> bool
 {
   TRACE();
 

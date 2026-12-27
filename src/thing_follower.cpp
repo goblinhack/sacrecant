@@ -5,13 +5,10 @@
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_dmap.hpp"
-#include "my_fov_map_inlines.hpp"
 #include "my_game_defs.hpp"
 #include "my_level_inlines.hpp"
-#include "my_main.hpp"
 #include "my_random.hpp"
 #include "my_thing.hpp"
-#include "my_thing_callbacks.hpp"
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
@@ -223,21 +220,21 @@
       // Get a new target.
       //
       target             = {};
-      target.target_at.x = (int8_t) x;
-      target.target_at.y = (int8_t) y;
-      target.is_set      = true;
+      target.target_at.x = (int8_t) (x);
+      target.target_at.y = (int8_t) (y);
+      target.is_set      = 1U;
 
-      if (old_target.is_set) {
+      if (old_target.is_set != 0U) {
         //
         // Reuse and prefer the old target.
         //
         target = old_target;
         target.score += 1000;
-        old_target.is_set = false;
+        old_target.is_set = 0U;
 
-        if (old_target.id) {
-          auto old_thing = thing_find_optional(g, v, old_target.id);
-          if (old_thing && ! thing_is_dead(old_thing)) {
+        if (old_target.id != 0U) {
+          auto *old_thing = thing_find_optional(g, v, old_target.id);
+          if ((old_thing != nullptr) && ! thing_is_dead(old_thing)) {
             target.target_at = thing_at(g, v, l, old_thing);
             target.score += 1000;
           }
@@ -263,33 +260,33 @@
       //
       // Get the best attack cand at this tile
       //
-      target.is_set = false;
+      target.is_set = 0U;
       for (auto cand : thing_attack_cands_get(g, v, l, me, target.target_at)) {
         //
         // Merge with the current score
         //
         cand.score += target.score;
         target        = cand;
-        target.is_set = true;
+        target.is_set = 1U;
         break;
       }
 
       //
       // No attack cand?
       //
-      if (! target.is_set) {
+      if (target.is_set == 0U) {
         continue;
       }
 
       //
       // Prefer tiles closer to the leader
       //
-      target.score += ((int) MAP_WIDTH) - distance(leader_at, target.target_at);
+      target.score += ((int) (MAP_WIDTH)) - distance(leader_at, target.target_at);
 
       //
       // If we have a best target, avoid solving AI if it is worse
       //
-      if (best_target.is_set && (target.score < best_target.score)) {
+      if ((best_target.is_set != 0U) && (target.score < best_target.score)) {
         continue;
       }
 
@@ -310,7 +307,7 @@
     }
   }
 
-  if (best_target.is_set) {
+  if (best_target.is_set != 0U) {
     THING_DBG(g, v, l, me, "choose leader target, best: %s", to_string(g, v, l, best_target).c_str());
     return true;
   }
@@ -369,7 +366,7 @@
 
     ThingScore target {};
     target.target_at = target_at;
-    target.is_set    = true;
+    target.is_set    = 1U;
 
     if (thing_move_path_apply(g, v, l, me, p)) {
       thing_monst_target_set(g, v, l, me, target);

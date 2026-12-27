@@ -55,7 +55,7 @@ static void error_message_do(Gamep g, std::string &tech_support)
   tech_support += "\n";
 
 #ifdef MY_COMMITS
-  for (auto c : commits) {
+  for (const auto &c : commits) {
     tech_support += c;
     tech_support += "\n";
   }

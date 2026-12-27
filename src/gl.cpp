@@ -35,7 +35,8 @@ void gl_matrix_identity() { glLoadIdentity(); }
 
 void gl_matrix_ortho(float left, float right, float bottom, float top, float near_val, float far_val)
 {
-  glOrtho((GLdouble) (left), (GLdouble) (right), (GLdouble) (bottom), (GLdouble) (top), (GLdouble) (near_val), (GLdouble) (far_val));
+  glOrtho((GLdouble) (left), (GLdouble) (right), (GLdouble) (bottom), (GLdouble) (top),
+          (GLdouble) (near_val), (GLdouble) (far_val));
 }
 
 void gl_matrix_translate(float x, float y, float z) { glTranslatef(x, y, z); }
@@ -329,7 +330,8 @@ void gl_init_fbo_(FboEnum fbo, GLuint *render_buf_id, GLuint *fbo_id, GLuint *fb
 
   DBG2("DesktopOpenGL: - glTexImage2D");
 
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, (GLsizei) (tex_width), (GLsizei) (tex_height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
+               nullptr);
   GL_ERROR_CHECK();
   glBindTexture(GL_TEXTURE_2D, 0);
   GL_ERROR_CHECK();
@@ -561,15 +563,15 @@ void blit_flush()
                   GL_SHORT, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D),
                   (reinterpret_cast< char * >(gl_array_buf))
                       + ((ptrdiff_t) (SIZEOF(GLfloat) * // skip (u,v)
-                                      NUMBER_DIMENSIONS_PER_COORD_2D)));
+                                                  NUMBER_DIMENSIONS_PER_COORD_2D)));
 
   glColorPointer(NUMBER_COMPONENTS_PER_COLOR, // (r,g,b,a)
                  GL_UNSIGNED_BYTE, (GLsizei) (NUMBER_BYTES_PER_VERTEX_2D),
                  (reinterpret_cast< char * >(gl_array_buf))
                      + ((ptrdiff_t) (SIZEOF(GLshort) * // skip (x,y)
-                                     NUMBER_DIMENSIONS_PER_COORD_2D))
+                                                 NUMBER_DIMENSIONS_PER_COORD_2D))
                      + ((ptrdiff_t) (SIZEOF(GLfloat) * // skip (u,v)
-                                     NUMBER_DIMENSIONS_PER_COORD_2D)));
+                                                 NUMBER_DIMENSIONS_PER_COORD_2D)));
 
 #ifdef DEBUG_BUILD
   GL_ERROR_CHECK();
@@ -605,7 +607,7 @@ void blit_flush_colored_triangle_fan(float *b, const float *e)
                  GL_UNSIGNED_BYTE, stride,
                  (reinterpret_cast< char * >(b))
                      + ((ptrdiff_t) (SIZEOF(GLshort) * // skip (x,y)
-                                     NUMBER_DIMENSIONS_PER_COORD_2D)));
+                                                 NUMBER_DIMENSIONS_PER_COORD_2D)));
 
   GL_ERROR_CHECK();
   glDrawArrays(GL_TRIANGLE_FAN, 0, (GLsizei) (nvertices));

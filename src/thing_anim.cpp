@@ -124,7 +124,7 @@ void thing_anim_init(Gamep g, Levelsp v, Levelp l, Thingp t, ThingAnimType anim_
               //
               // But gameplay needs to be predictable when playing and animation is time based
               //
-              index_new = (uint32_t) OS_RANDOM_RANGE_INCLUSIVE(0, (int) ntiles - 1);
+              index_new = (uint32_t)  OS_RANDOM_RANGE_INCLUSIVE(0, (int) ntiles - 1);
             }
             t->anim_index = (AnimIndex) (index_new);
           }

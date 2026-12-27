@@ -162,7 +162,7 @@ static auto thing_eat_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp eat
     // thing_item_killed will log this
     //
     if (compiler_unused) {
-      if (player && thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, eater))) {
+      if ((player != nullptr) && thing_vision_can_see_tile(g, v, l, player, thing_at(g, v, l, eater))) {
         topcon("%s ate %s.", the_eater_thing.c_str(), the_item_thing.c_str());
       }
     }

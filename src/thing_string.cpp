@@ -92,12 +92,12 @@
 {
   TRACE();
 
-  if (! me) {
+  if (me == 0U) {
     return "";
   }
 
-  auto it = thing_find_optional(g, v, me);
-  if (! it) {
+  auto *it = thing_find_optional(g, v, me);
+  if (it == nullptr) {
     return "";
   }
 
@@ -313,11 +313,11 @@
 {
   TRACE();
 
-  if (! s.is_set) {
+  if (s.is_set == 0U) {
     return "";
   }
 
-  if (! s.id) {
+  if (s.id == 0U) {
     return std::format("target(@{:2},{:2} score {})", s.target_at.x, s.target_at.y, s.score);
   }
 
@@ -326,5 +326,5 @@
     return std::format("target(@{:2},{:2} score {})", s.target_at.x, s.target_at.y, s.score);
   }
 
-  return std::format("target({} was at @{:2},{:2} score {})", it_s.c_str(), s.target_at.x, s.target_at.y, s.score);
+  return std::format("target({} was at @{:2},{:2} score {})", it_s, s.target_at.x, s.target_at.y, s.score);
 }

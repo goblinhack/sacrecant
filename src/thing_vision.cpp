@@ -191,7 +191,7 @@ void thing_can_see_dump(Gamep g, Levelsp v, Levelp l, Thingp t)
       bpoint const p(x, y);
 
       auto target = thing_monst_target(g, v, l, t);
-      if (target.is_set) {
+      if (target.is_set != 0U) {
         if (p == target.target_at) {
           debug += "G";
           continue;

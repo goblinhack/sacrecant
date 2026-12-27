@@ -173,7 +173,7 @@
       break;
     }
 
-    if (! cand.is_set) {
+    if (cand.is_set == 0U) {
       continue;
     }
 

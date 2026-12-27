@@ -459,12 +459,15 @@ auto thing_monst_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore
     return false;
   }
 
-  if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) != 0U) {
+  if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y)))
+      != 0U) {
     //
     // Prefer tiles we can see with a higher score
     //
     target.score = 2;
-  } else if ((uint32_t) (fov_map_get(&ext->has_seen, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) != 0U) {
+  } else if ((uint32_t) (
+                 fov_map_get(&ext->has_seen, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y)))
+             != 0U) {
     //
     // Prefer tiles we have seen with a slightly lower higher score
     //
@@ -555,21 +558,21 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     // Get a new target.
     //
     target             = {};
-    target.target_at.x = (int8_t) ((int) at.x - radius + PCG_RANDOM_RANGE(0, diameter));
-    target.target_at.y = (int8_t) ((int) at.y - radius + PCG_RANDOM_RANGE(0, diameter));
-    target.is_set      = true;
+    target.target_at.x = (int8_t) ((int) (at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.target_at.y = (int8_t) ((int) (at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
+    target.is_set      = 1U;
 
-    if (old_target.is_set) {
+    if (old_target.is_set != 0U) {
       //
       // Reuse and prefer the old target.
       //
       target = old_target;
       target.score += 1000;
-      old_target.is_set = false;
+      old_target.is_set = 0U;
 
-      if (old_target.id) {
-        auto old_thing = thing_find_optional(g, v, old_target.id);
-        if (old_thing && ! thing_is_dead(old_thing)) {
+      if (old_target.id != 0U) {
+        auto *old_thing = thing_find_optional(g, v, old_target.id);
+        if ((old_thing != nullptr) && ! thing_is_dead(old_thing)) {
           target.target_at = thing_at(g, v, l, old_thing);
           target.score += 1000;
         }
@@ -600,21 +603,21 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     //
     // Get the best attack cand at this tile
     //
-    target.is_set = false;
+    target.is_set = 0U;
     for (auto cand : thing_attack_cands_get(g, v, l, me, target.target_at)) {
       //
       // Merge with the current score
       //
       cand.score += target.score;
       target        = cand;
-      target.is_set = true;
+      target.is_set = 1U;
       break;
     }
 
     //
     // No attack cand?
     //
-    if (! target.is_set) {
+    if (target.is_set == 0U) {
       THING_DBG(g, v, l, me, "no target set: %s", to_string(g, v, l, target).c_str());
       continue;
     }
@@ -622,7 +625,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     //
     // Prefer closer tile
     //
-    target.score += ((int) MAP_WIDTH) - distance(at, target.target_at);
+    target.score += ((int) (MAP_WIDTH)) - distance(at, target.target_at);
 
     THING_DBG(g, v, l, me, "final tile score: %s", to_string(g, v, l, target).c_str());
     TRACE_INDENT();
@@ -630,7 +633,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     //
     // If we have a best target, avoid solving AI if it is worse
     //
-    if (best_target.is_set && (target.score < best_target.score)) {
+    if ((best_target.is_set != 0U) && (target.score < best_target.score)) {
       THING_DBG(g, v, l, me, "no as good as best: %s", to_string(g, v, l, target).c_str());
       continue;
     }
@@ -653,7 +656,7 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     thing_monst_target_set(g, v, l, me, target);
   }
 
-  if (best_target.is_set) {
+  if (best_target.is_set != 0U) {
     THING_DBG(g, v, l, me, "choose target, best: %s", to_string(g, v, l, best_target).c_str());
     return true;
   }
@@ -721,19 +724,19 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     target             = {};
     target.target_at.x = (int8_t) ((int) (at.x) - radius + PCG_RANDOM_RANGE(0, diameter));
     target.target_at.y = (int8_t) ((int) (at.y) - radius + PCG_RANDOM_RANGE(0, diameter));
-    target.is_set      = true;
+    target.is_set      = 1U;
 
-    if (old_target.is_set) {
+    if (old_target.is_set != 0U) {
       //
       // Reuse and prefer the old target.
       //
       target = old_target;
       target.score += 1000;
-      old_target.is_set = false;
+      old_target.is_set = 0U;
 
-      if (old_target.id) {
-        auto old_thing = thing_find_optional(g, v, old_target.id);
-        if (old_thing && ! thing_is_dead(old_thing)) {
+      if (old_target.id != 0U) {
+        auto *old_thing = thing_find_optional(g, v, old_target.id);
+        if ((old_thing != nullptr) && ! thing_is_dead(old_thing)) {
           target.target_at = thing_at(g, v, l, old_thing);
           target.score += 1000;
         }
@@ -774,14 +777,14 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
       //
       cand.score += target.score;
       target        = cand;
-      target.is_set = true;
+      target.is_set = 1U;
       break;
     }
 
     //
     // No attack cand?
     //
-    if (! target.is_set) {
+    if (target.is_set == 0U) {
       //
       // No problem. We're just wandering.
       //
@@ -795,7 +798,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     //
     // If we have a best target, avoid solving AI if it is worse
     //
-    if (best_target.is_set && (target.score < best_target.score)) {
+    if ((best_target.is_set != 0U) && (target.score < best_target.score)) {
       continue;
     }
 
@@ -823,7 +826,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     thing_monst_target_set(g, v, l, me, target);
   }
 
-  if (best_target.is_set) {
+  if (best_target.is_set != 0U) {
     THING_DBG(g, v, l, me, "choose wander target, best: %s", to_string(g, v, l, best_target).c_str());
     return true;
   }
@@ -1057,7 +1060,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   TRACE_INDENT();
 
   auto target = thing_monst_target(g, v, l, me);
-  if (! target.is_set) {
+  if (target.is_set == 0U) {
     return false;
   }
 
@@ -1072,7 +1075,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   TRACE();
 
   auto target = thing_monst_target(g, v, l, me);
-  if (! target.is_set) {
+  if (target.is_set == 0U) {
     return false;
   }
 
@@ -1198,7 +1201,7 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return true;
   }
 
-  if (target.is_set) {
+  if (target.is_set != 0U) {
     if (! thing_is_flying(g, v, l, me) && ! thing_is_levitating(g, v, l, me)) {
       if (thing_is_able_to_jump(g, v, l, me)) {
         //
@@ -1426,7 +1429,7 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
       // If we are unable to move, or we reach the target, move back to normal state so we can decide what to do.
       //
       if (! thing_monst_move_to_next(g, v, l, me)) {
-        if (old_target.is_set) {
+        if (old_target.is_set != 0U) {
           THING_DBG(g, v, l, me, "end of move, old target (%s)", to_string(g, v, l, old_target).c_str());
         } else {
           THING_DBG(g, v, l, me, "end of move, no old target");
@@ -1439,7 +1442,7 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
         //
         at = thing_at(g, v, l, me);
 
-        if (old_target.is_set && ((at == old_target.target_at) || adjacent(at, old_target.target_at))) {
+        if ((old_target.is_set != 0U) && ((at == old_target.target_at) || adjacent(at, old_target.target_at))) {
           //
           // We're probably lunging at the player right now. No need to try to move again.
           //
@@ -1476,7 +1479,7 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
         }
 
         auto new_target = thing_monst_target(g, v, l, me);
-        if (new_target.is_set) {
+        if (new_target.is_set != 0U) {
           THING_DBG(g, v, l, me, "new target (%s)", to_string(g, v, l, new_target).c_str());
           TRACE_INDENT();
 
@@ -1694,7 +1697,7 @@ void thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const Thing
     return;
   }
 
-  if (! val.is_set) {
+  if (val.is_set == 0U) {
     thing_err(g, v, l, me, "target not set: %s", to_string(g, v, l, ext->_monst_target).c_str());
     return;
   }
@@ -1720,7 +1723,7 @@ void thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoin
 
   ext->_monst_target           = {};
   ext->_monst_target.target_at = target_at;
-  ext->_monst_target.is_set    = true;
+  ext->_monst_target.is_set    = 1U;
 
   THING_DBG(g, v, l, me, "target set: %s", to_string(g, v, l, ext->_monst_target).c_str());
 }

@@ -328,16 +328,20 @@ static auto tex_create_masks_from_surface(SDL_Surface *src, const std::string &f
   uint32_t   src_x      = 0;
   uint32_t   src_y      = 0;
 
-  SDL_Surface *dst_monochrome = sdl_compat_create_rgb_surface((int) (src_width), (int) (src_height), 32, rmask, gmask, bmask, amask);
+  SDL_Surface *dst_monochrome
+      = sdl_compat_create_rgb_surface((int) (src_width), (int) (src_height), 32, rmask, gmask, bmask, amask);
   NEWPTR(MTYPE_SDL, dst_monochrome, "SDL_CreateRGBSurface17");
 
-  SDL_Surface *dst_mask = sdl_compat_create_rgb_surface((int) (src_width), (int) (src_height), 32, rmask, gmask, bmask, amask);
+  SDL_Surface *dst_mask
+      = sdl_compat_create_rgb_surface((int) (src_width), (int) (src_height), 32, rmask, gmask, bmask, amask);
   NEWPTR(MTYPE_SDL, dst_mask, "SDL_CreateRGBSurface18");
 
-  SDL_Surface *dst_outline_w_black_inside = sdl_compat_create_rgb_surface((int) (src_width), (int) (src_height), 32, rmask, gmask, bmask, amask);
+  SDL_Surface *dst_outline_w_black_inside
+      = sdl_compat_create_rgb_surface((int) (src_width), (int) (src_height), 32, rmask, gmask, bmask, amask);
   NEWPTR(MTYPE_SDL, dst_outline_w_black_inside, "SDL_CreateRGBSurface19");
 
-  SDL_Surface *dst_outline_w_invis_inside = sdl_compat_create_rgb_surface((int) (src_width), (int) (src_height), 32, rmask, gmask, bmask, amask);
+  SDL_Surface *dst_outline_w_invis_inside
+      = sdl_compat_create_rgb_surface((int) (src_width), (int) (src_height), 32, rmask, gmask, bmask, amask);
   NEWPTR(MTYPE_SDL, dst_outline_w_invis_inside, "SDL_CreateRGBSurface19");
 
   color const col_white(255, 255, 255, 255);
@@ -372,7 +376,9 @@ static auto tex_create_masks_from_surface(SDL_Surface *src, const std::string &f
       //
       if (col_orig.a > 0) {
         auto       col_monochrome = col_orig;
-        auto const avg   = (uint8_t) (((int) (col_monochrome.r) + (int) (col_monochrome.g) + (int) (col_monochrome.b)) / UI_LIGHT_BACKGROUND);
+        auto const avg            = (uint8_t) (
+            ((int) (col_monochrome.r) + (int) (col_monochrome.g) + (int) (col_monochrome.b))
+            / UI_LIGHT_BACKGROUND);
         col_monochrome.r = avg;
         col_monochrome.g = avg;
         col_monochrome.b = avg;

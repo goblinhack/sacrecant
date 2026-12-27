@@ -1467,7 +1467,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_mob_minion_count_get(Gamep g, Levelsp v, Levelp l, Thingp mob) -> int;
 [[nodiscard]] auto thing_mob_spawn_a_minion_at(Gamep g, Levelsp v, Levelp l, Thingp mob, Tpp tp_minion, const bpoint &at) -> Thingp;
 [[nodiscard]] auto thing_mob_spawn_a_minion(Gamep g, Levelsp v, Levelp l, Thingp mob, Tpp tp_minion) -> Thingp;
-[[nodiscard]] auto thing_monst_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, const bool prefer_older_tiles) -> bool;
+[[nodiscard]] auto thing_monst_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, bool prefer_older_tiles) -> bool;
 [[nodiscard]] auto thing_monst_move_try(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
 [[nodiscard]] auto thing_monst_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> ThingScore;
 [[nodiscard]] auto thing_move_path_apply(Gamep g, Levelsp v, Levelp l, Thingp me, const std::vector< bpoint > &move_path) -> bool;
@@ -1773,7 +1773,7 @@ auto thing_mob_dump_minions(Gamep g, Levelsp v, Levelp l, Thingp mob) -> void;
 auto thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_monst_target_clear(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at) -> void;
-auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const ThingScore &score) -> void;
+auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const ThingScore &val) -> void;
 auto thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_move_finish(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;

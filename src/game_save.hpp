@@ -682,7 +682,8 @@ auto Game::save(const std::string &file_to_save) -> bool
 
 #ifdef USE_LZ4
   const auto *which = "LZ4";
-  dst_size          = LZ4_compress_default(static_cast< const char * >(src), (char *) (dst), (int) (src_size), (int) (dst_capacity));
+  dst_size          = LZ4_compress_default(static_cast< const char * >(src), (char *) (dst), (int) (src_size),
+                                           (int) (dst_capacity));
   if (dst_size != 0)
 #else
   auto which  = "LZ0";
@@ -767,8 +768,8 @@ auto Game::save(const std::string &file_to_save) -> bool
   //
   // Check the writes, else a full disk gives a truncated save that is reported as saved.
   //
-  bool write_ok
-      = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1) && (fwrite(dst, (size_t) (dst_size), 1, ofile) == 1);
+  bool write_ok = (fwrite(reinterpret_cast< char * >(&src_size), sizeof(src_size), 1, ofile) == 1)
+               && (fwrite(dst, (size_t) (dst_size), 1, ofile) == 1);
   if (fclose(ofile) != 0) {
     write_ok = false;
   }

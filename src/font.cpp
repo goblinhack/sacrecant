@@ -99,9 +99,9 @@ static auto font_load(const std::string &name) -> Fontp
   //
   // Massive hack until all the wid code is updated to wstring
   //
-  int16_t char_index = (int16_t) (u);
+  auto char_index = (int16_t) (u);
   if (char_index < 0) {
-    char_index = (int16_t) -char_index;
+    char_index = (int16_t) (-char_index);
   }
 
   if (char_index >= FONT_CHAR_MAX) {

@@ -9,6 +9,7 @@
 #endif
 
 #ifdef USE_LZ4
+#include <filesystem>
 #include <lz4.h>
 #else
 #include "3rdparty/minilzo.hpp"
@@ -74,7 +75,8 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   log("GAME: read config: serialized_size        = %d", my.t.serialized_size);
 
   if (my.t.serialized_size != sizeof(Config)) {
-    game_load_error = std::format("bad save file header size: found {}, expected {} bytes", my.t.serialized_size, (int) (sizeof(Config)));
+    game_load_error
+        = std::format("bad save file header size: found {}, expected {} bytes", my.t.serialized_size, (int) (sizeof(Config)));
     return in;
   }
 
@@ -1351,8 +1353,8 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
   // stream will own, rather than making copies of it.
   //
   std::string decompressed((size_t) (dst_size), '\0');
-  auto       *src = static_cast< void * >(data);
-  auto       *dst = static_cast< void * >(decompressed.data());
+  auto       *src = (void *) (data);
+  auto       *dst = (void *) (decompressed.data());
 
   if (! game_headers_only) {
     VERIFY(MTYPE_GAME, this);
@@ -1370,7 +1372,8 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
 #ifdef USE_LZ4
   const auto *which   = "LZ4";
   long        new_len = 0;
-  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), (char *) (dst), (int) (src_size), (int) (dst_size));
+  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), (char *) (dst), (int) (src_size),
+                                            (int) (dst_size));
   if ((new_len >= 0) && (new_len == dst_size))
 #else
   auto     which   = "LZ0";
@@ -1454,6 +1457,17 @@ auto Game::load_config() const -> std::string
 
   auto          filename = saved_dir + "config";
   std::ifstream in(filename);
+  if (! in.is_open()) {
+    //
+    // save_config falls back to the current directory if it cannot write to the save directory
+    //
+    std::error_code ec;
+    if (std::filesystem::is_regular_file("config", ec)) {
+      filename = "config";
+      in.clear();
+      in.open(filename);
+    }
+  }
   if (in.is_open()) {
     con("Loading config from '%s'", filename.c_str());
     in >> bits(*(&game->config));

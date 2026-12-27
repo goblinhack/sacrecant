@@ -193,7 +193,7 @@ static void wid_collect_mouse_over_end(Gamep g, Widp w)
     items.erase(found);
   }
 
-  if (! wid_collect_window) {
+  if (wid_collect_window == nullptr) {
     //
     // No need to update the widget as it's not shown
     //

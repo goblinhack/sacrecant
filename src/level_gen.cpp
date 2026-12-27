@@ -291,15 +291,15 @@ public:
   ~LevelGenAll() = default;
 
   //
-  // Statistics
+  // Statistics. Atomic, as levels are generated on several threads at once.
   //
-  int level_create_fail {};
-  int level_place_first_room_fail {};
-  int level_place_subsequent_room_fail {};
-  int level_tried_to_place_existing_room_fail {};
-  int level_find_door_fail_count {};
-  int level_not_enough_rooms {};
-  int level_no_exit_room {};
+  std::atomic< int > level_create_fail;
+  std::atomic< int > level_place_first_room_fail;
+  std::atomic< int > level_place_subsequent_room_fail;
+  std::atomic< int > level_tried_to_place_existing_room_fail;
+  std::atomic< int > level_find_door_fail_count;
+  std::atomic< int > level_not_enough_rooms;
+  std::atomic< int > level_no_exit_room;
 
   //
   // Fixed or proc gen levels
@@ -966,7 +966,7 @@ static void room_check_is_traversable(class Room *r)
         for (int ry = 0; ry < r->height; ry++) {
           std::string tmp;
           for (int rx = 0; rx < r->width; rx++) {
-            if (reached[ (size_t) ((ry * r->width) + rx) ]) {
+            if (reached[ (size_t) ((ry * r->width) + rx) ] != 0U) {
               tmp += ".";
             } else {
               tmp += " ";
@@ -1395,7 +1395,7 @@ static auto room_random_get(RoomType room_type) -> class Room *
   //
   for (;;) {
     auto *r = room_all[ room_type ][ (size_t) (PCG_RANDOM_RANGE(0, (int) room_all[ room_type ].size())) ];
-    if ((r->chance >= CHANCE_NORMAL) || ((int) PCG_RANDOM_RANGE(0, CHANCE_NORMAL) < r->chance)) {
+    if ((r->chance >= CHANCE_NORMAL) || (PCG_RANDOM_RANGE(0, CHANCE_NORMAL) < r->chance)) {
       return r;
     }
   }
@@ -3083,13 +3083,13 @@ static void level_gen_stats_dump(LevelGenAll *lga)
   TRACE();
 
   DBG("LEVELGEN: level generation errors:");
-  DBG("LEVELGEN: - create level fail:               %d", lga->level_create_fail);
-  DBG("LEVELGEN: - place first room fail:           %d", lga->level_place_first_room_fail);
-  DBG("LEVELGEN: - place subsequent room fail:      %d", lga->level_place_subsequent_room_fail);
-  DBG("LEVELGEN: - find door to place room fail:    %d", lga->level_find_door_fail_count);
-  DBG("LEVELGEN: - tried to place a duplicate room: %d", lga->level_tried_to_place_existing_room_fail);
-  DBG("LEVELGEN: - not enough rooms generated:      %d", lga->level_not_enough_rooms);
-  DBG("LEVELGEN: - no exit room generated:          %d", lga->level_no_exit_room);
+  DBG("LEVELGEN: - create level fail:               %d", lga->level_create_fail.load());
+  DBG("LEVELGEN: - place first room fail:           %d", lga->level_place_first_room_fail.load());
+  DBG("LEVELGEN: - place subsequent room fail:      %d", lga->level_place_subsequent_room_fail.load());
+  DBG("LEVELGEN: - find door to place room fail:    %d", lga->level_find_door_fail_count.load());
+  DBG("LEVELGEN: - tried to place a duplicate room: %d", lga->level_tried_to_place_existing_room_fail.load());
+  DBG("LEVELGEN: - not enough rooms generated:      %d", lga->level_not_enough_rooms.load());
+  DBG("LEVELGEN: - no exit room generated:          %d", lga->level_no_exit_room.load());
 }
 
 //
@@ -6368,7 +6368,7 @@ void level_gen_create_levels(Gamep g, Levelsp v)
     level_gen_create_fixed_or_proc_gen_level(g, lga, (LevelArrIdx) level_arr_idx);
   }
   v->is_generating_levels = false;
-#elif defined(__EMSCRIPTEN_PTHREADS__)
+#elifdef __EMSCRIPTEN_PTHREADS__
   //
   // The browser cannot start a new worker while the main thread is blocked in join(), so never use more
   // threads than were created up front (PTHREAD_POOL_SIZE); the main thread does a share of the work.

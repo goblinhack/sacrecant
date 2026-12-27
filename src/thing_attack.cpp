@@ -20,7 +20,9 @@
 #include "my_ui.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
+#include <string>
 #include <vector>
 
 //
@@ -396,7 +398,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 
     cand.target_at = target_at;
     cand.id        = it->id;
-    cand.is_set    = true;
+    cand.is_set    = 1U;
 
     if (it == attacker) {
       THING_DBG(g, v, l, attacker, "cand-ignore self: %s", to_string(g, v, l, cand).c_str());
@@ -406,8 +408,8 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     //
     // Don't let argusul get too close
     //
-    if (distance_avoid) {
-      auto dist = (int) ceil(distance(at, target_at));
+    if (distance_avoid != 0) {
+      auto dist = (int) (ceil(distance(at, target_at)));
       if (dist <= distance_avoid) {
         THING_DBG(g, v, l, attacker, "cand-ignore too close: %s", to_string(g, v, l, cand).c_str());
         continue;
@@ -553,7 +555,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
           //
           if (thing_is_cannibal(attacker)) {
             if (it_health <= my_health / 2) {
-              cand.score += (float) it_health;
+              cand.score += (float) (it_health);
               THING_DBG(g, v, l, attacker, "cand-add, cannibal: %s", to_string(g, v, l, cand).c_str());
               cands.push_back(cand);
               continue;
@@ -583,7 +585,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
           //
           // Prefer weaker candidates.
           //
-          cand.score -= (float) it_health;
+          cand.score -= (float) (it_health);
           cands.push_back(cand);
           THING_DBG(g, v, l, attacker, "cand-add meat monst: %s", to_string(g, v, l, cand).c_str());
           continue;
@@ -593,7 +595,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         // Eat when hungry.
         //
         if (my_health < my_health_max) {
-          cand.score += (float) it_health;
+          cand.score += (float) (it_health);
           cands.push_back(cand);
           THING_DBG(g, v, l, attacker, "cand-add food: %s", to_string(g, v, l, cand).c_str());
           continue;
@@ -627,9 +629,9 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
     //
     // Ensure things like monsters always win over for lesser targets, for example doors
     //
-    auto ta = thing_find_optional(g, v, a.id);
+    auto *ta = thing_find_optional(g, v, a.id);
     if (ta) {
-      auto tb = thing_find_optional(g, v, b.id);
+      auto *tb = thing_find_optional(g, v, b.id);
       if (tb) {
         if (thing_priority(ta) < thing_priority(tb)) {
           return true;
@@ -668,8 +670,8 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   }
 
   for (auto cand : cands) {
-    auto victim = thing_find_optional(g, v, cand.id);
-    if (! victim) {
+    auto *victim = thing_find_optional(g, v, cand.id);
+    if (victim == nullptr) {
       continue;
     }
 

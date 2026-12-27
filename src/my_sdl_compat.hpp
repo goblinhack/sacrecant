@@ -1421,7 +1421,10 @@ static inline auto sdl_compat_create_window(const char *title, int w, int h, uin
   return SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, (uint32_t) (flags));
 }
 
-static inline void sdl_compat_set_window_fullscreen(SDL_Window *window, uint64_t flags) { SDL_SetWindowFullscreen(window, (uint32_t) (flags)); }
+static inline void sdl_compat_set_window_fullscreen(SDL_Window *window, uint64_t flags)
+{
+  SDL_SetWindowFullscreen(window, (uint32_t) (flags));
+}
 
 static inline auto sdl_compat_create_rgb_surface(int w, int h, int bpp, uint32_t rmask, uint32_t gmask, uint32_t bmask, uint32_t amask)
     -> SDL_Surface *

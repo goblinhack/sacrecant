@@ -356,7 +356,8 @@ static void wid_temple_sacrifice_select_sacrifice_via_mouse_over_end(Gamep g, Wi
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_temple_sacrifice_select_sacrifice_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_temple_sacrifice_select_sacrifice_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button)
+    -> bool
 {
   TRACE();
 

@@ -132,7 +132,8 @@ void gl_init_fbo(Gamep g, FboEnum fbo)
       DBG("GL: init FBO %u, %ux%u", i, tex_width, tex_height);
     }
 
-    gl_init_fbo_(i, &g_render_buf_id[ i ], &g_fbo_id[ i ], &g_fbo_tex_id[ i ], (GLuint) (tex_width), (GLuint) (tex_height));
+    gl_init_fbo_(i, &g_render_buf_id[ i ], &g_fbo_id[ i ], &g_fbo_tex_id[ i ], (GLuint) (tex_width),
+                 (GLuint) (tex_height));
     g_fbo_size[ i ] = isize((short) (tex_width), (short) (tex_height));
 
     gl_enter_2d_mode(g, tex_width, tex_height);

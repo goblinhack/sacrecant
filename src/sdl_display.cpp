@@ -2,6 +2,7 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include "cfg.hpp"
 #include "my_build.hpp"
 #include "my_callstack.hpp"
 #include "my_color_defs.hpp"
@@ -21,7 +22,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
-#include <print>
+#include <format>
 #include <thread>
 
 void sdl_display(Gamep g)
@@ -134,7 +135,8 @@ static inline void sdl_list_video_size()
   for (i = 0; i < sdl_compat_num_display_modes(); ++i) {
     SDL_DisplayMode mode;
     sdl_compat_get_display_mode(i, &mode);
-    DBG("+ SDL video            : %dx%d available, ratio %f", mode.w, mode.h, (double) (((float) (mode.w)) / ((float) (mode.h))));
+    DBG("+ SDL video            : %dx%d available, ratio %f", mode.w, mode.h,
+        (double) (((float) (mode.w)) / ((float) (mode.h))));
   }
 }
 
@@ -415,10 +417,10 @@ static inline void sdl_list_video_size()
 #ifdef __EMSCRIPTEN_PTHREADS__
   con("__EMSCRIPTEN_PTHREADS__  : enabled");
 #endif
-#if defined(WEB_BUILD)
+#ifdef WEB_BUILD
   con("WEB_BUILD                : enabled");
 #endif
-#if defined(WEB_THREADS_BUILD)
+#ifdef WEB_THREADS_BUILD
   con("WEB_THREADS_BUILD        : enabled");
 #endif
   con("thread count             : %d", std::thread::hardware_concurrency());
@@ -427,7 +429,7 @@ static inline void sdl_list_video_size()
 #ifdef MY_COMMITS
   con("Commit info");
   con("===========");
-  for (auto c : commits) {
+  for (const auto &c : commits) {
     con("%s", c.c_str());
   }
   con("-");
@@ -436,7 +438,7 @@ static inline void sdl_list_video_size()
 #ifdef MY_FIXES
   con("Bugfix info");
   con("===========");
-  for (auto c : fixes) {
+  for (const auto &c : fixes) {
     con("%s", c.c_str());
   }
   con("-");
