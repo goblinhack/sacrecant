@@ -56,6 +56,10 @@ void thing_dmap(Gamep g, Levelsp v, Levelp l, Thingp me, bool reverse)
     return;
   }
 
+  if (! level_is_player_level(g, v, l)) {
+    return;
+  }
+
   uint8_t const minx = 0;
   uint8_t const miny = 0;
   uint8_t const maxx = MAP_WIDTH - 1;

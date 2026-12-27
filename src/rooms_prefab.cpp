@@ -12948,15 +12948,15 @@ void rooms_prefab(Gamep g)
   //
   room_add(g, CHANCE_NORMAL, ROOM_FLAG_CHECK_EXITS, __FUNCTION__, __LINE__,
            /* line */ "       ^       ",
-           /* line */ " ....ww.....xx ",
-           /* line */ " .ww..ww...ww. ",
-           /* line */ " ..ww..ww.ww.. ",
-           /* line */ "^...ww..www...^",
+           /* line */ " .....w.....xx ",
+           /* line */ " ..w...w...w.. ",
+           /* line */ " ...w...w.w... ",
+           /* line */ "^....w...w....^",
            /* line */ " wwwwwwwwGwwww ",
-           /* line */ " ...ww..www... ",
-           /* line */ " ..ww..ww.ww.. ",
-           /* line */ " .ww..ww...ww. ",
-           /* line */ " xx...ww.....$ ",
+           /* line */ " ....w..w.w... ",
+           /* line */ " ...w..w...w.. ",
+           /* line */ " ..w..w.....w. ",
+           /* line */ " xx...w......$ ",
            /* line */ "        ^      ",
            /* end */ nullptr);
 

@@ -1299,9 +1299,6 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
 //
 void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
-  THING_DBG(g, v, l, me, "monst event loop, move_rem %d", thing_move_remaining(g, v, l, me));
-  TRACE_INDENT();
-
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
     return;
@@ -1310,6 +1307,13 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
   if (thing_is_dead(me)) {
     return;
   }
+
+  if (! level_is_player_level(g, v, l)) {
+    return;
+  }
+
+  THING_DBG(g, v, l, me, "monst event loop, move_rem %d", thing_move_remaining(g, v, l, me));
+  TRACE_INDENT();
 
   const int player_speed = thing_speed(g, v, l, player);
   auto      rem          = thing_move_remaining(g, v, l, me);
