@@ -1346,15 +1346,13 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     return false;
   }
 
-  auto *src = malloc((size_t) (src_size) MALLOC_PAD);
-  if (src == nullptr) {
-    CROAK("malloc %ld failed", (long) (src_size));
-  }
-  auto *dst = malloc((size_t) (dst_size) MALLOC_PAD);
-  if (dst == nullptr) {
-    CROAK("malloc %ld failed", (long) (dst_size));
-  }
-  memcpy(src, data, (size_t) (src_size));
+  //
+  // The decompressed data can be over a gigabyte, so decompress straight into the string that the
+  // stream will own, rather than making copies of it.
+  //
+  std::string decompressed((size_t) (dst_size), '\0');
+  auto       *src = static_cast< void * >(data);
+  auto       *dst = static_cast< void * >(decompressed.data());
 
   if (! game_headers_only) {
     VERIFY(MTYPE_GAME, this);
@@ -1399,8 +1397,6 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
         (long) (dst_size),                 //
         user_visible_time_ms() - start,    //
         file_to_load.c_str());
-    free(dst);
-    free(src);
     VERIFY(MTYPE_GAME, this);
     wid_progress_bar_destroy(this);
     return false;
@@ -1419,8 +1415,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     }
   }
 
-  std::string const  s(static_cast< const char * >(dst), (size_t) (dst_size));
-  std::istringstream in(s);
+  std::istringstream in(std::move(decompressed));
 
   game_load_error = "";
   in >> bits(target);
@@ -1428,15 +1423,11 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
     if (! game_headers_only) {
       wid_error(game, "load error, " + game_load_error);
     }
-    free(dst);
-    free(src);
     VERIFY(MTYPE_GAME, this);
     wid_progress_bar_destroy(this);
     return false;
   }
 
-  free(dst);
-  free(src);
 
   if (! game_headers_only) {
     VERIFY(MTYPE_GAME, this);

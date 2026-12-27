@@ -614,10 +614,11 @@ auto Game::save(const std::string &file_to_save) -> bool
     wid_progress_bar(this, "Stringifying...", 0.4F);
   }
 
-  auto data = s.str(); // This is a bit slow, but the buffer may not be contiguous
-  s.seekg(0, std::ios::end);
-  long src_size = s.tellg();
-  s.seekg(0, std::ios::beg);
+  //
+  // Move the buffer out of the stream rather than copying it; it can be over a gigabyte
+  //
+  auto data     = std::move(s).str();
+  long src_size = (long) (data.size());
 
   void *src = nullptr;
   if (need_larger_src_buffer) {
