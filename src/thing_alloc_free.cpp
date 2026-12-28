@@ -56,8 +56,8 @@ static bool memory_test = true;
   }
 
   for (auto tries = 0; tries < max_tries; tries++) {
-    auto                                ext_id = (ThingExtId) (last_ext_id[ level_arr_idx ] + tries);
-    ext_id %= (ThingExtId)  THING_EXT_ID_MAX;
+    auto ext_id = (ThingExtId) (last_ext_id[ level_arr_idx ] + tries);
+    ext_id %= (ThingExtId) THING_EXT_ID_MAX;
     if (ext_id == 0U) [[unlikely]] {
       continue;
     }

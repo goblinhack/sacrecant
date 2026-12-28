@@ -850,8 +850,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
-  int health_how_much = (int) (((float) (thing_health(g, v, l, me)) / (float) (health_max))
-                                           * ((float)  UI_STAT_BAR_STEPS - 1));
+  int health_how_much = (int) (((float) (thing_health(g, v, l, me)) / (float) (health_max)) * ((float) UI_STAT_BAR_STEPS - 1));
   health_how_much     = std::min(health_how_much, UI_STAT_BAR_STEPS - 1);
   health_how_much     = std::max(health_how_much, 0);
   auto icon           = "stat_bar." + std::to_string(health_how_much + 1);
@@ -908,8 +907,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
-  int mana_how_much = (int) (((float) (thing_mana(g, v, l, me)) / (float) (mana_max))
-                                         * ((float)  UI_STAT_BAR_STEPS - 1));
+  int mana_how_much = (int) (((float) (thing_mana(g, v, l, me)) / (float) (mana_max)) * ((float) UI_STAT_BAR_STEPS - 1));
   mana_how_much     = std::min(mana_how_much, UI_STAT_BAR_STEPS - 1);
   mana_how_much     = std::max(mana_how_much, 0);
   auto icon         = "stat_bar." + std::to_string(mana_how_much + 1);
@@ -978,11 +976,10 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
-  int stamina_how_much
-      = (int) (((float) (stamina) / (float) (stamina_max)) * ((float)  UI_STAT_BAR_STEPS - 1));
-  stamina_how_much = std::min(stamina_how_much, UI_STAT_BAR_STEPS - 1);
-  stamina_how_much = std::max(stamina_how_much, 0);
-  auto icon        = "stat_bar." + std::to_string(stamina_how_much + 1);
+  int stamina_how_much = (int) (((float) (stamina) / (float) (stamina_max)) * ((float) UI_STAT_BAR_STEPS - 1));
+  stamina_how_much     = std::min(stamina_how_much, UI_STAT_BAR_STEPS - 1);
+  stamina_how_much     = std::max(stamina_how_much, 0);
+  auto icon            = "stat_bar." + std::to_string(stamina_how_much + 1);
 
   wid_set_shape_square(w);
   wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
@@ -1039,11 +1036,10 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
     return false;
   }
 
-  int stealth_how_much
-      = (int) (((float) (stealth) / (float) (stealth_max)) * ((float)  UI_STAT_BAR_STEPS - 1));
-  stealth_how_much = std::min(stealth_how_much, UI_STAT_BAR_STEPS - 1);
-  stealth_how_much = std::max(stealth_how_much, 0);
-  auto icon        = "stat_bar." + std::to_string(stealth_how_much + 1);
+  int stealth_how_much = (int) (((float) (stealth) / (float) (stealth_max)) * ((float) UI_STAT_BAR_STEPS - 1));
+  stealth_how_much     = std::min(stealth_how_much, UI_STAT_BAR_STEPS - 1);
+  stealth_how_much     = std::max(stealth_how_much, 0);
+  auto icon            = "stat_bar." + std::to_string(stealth_how_much + 1);
 
   wid_set_shape_square(w);
   wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
@@ -2618,8 +2614,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
       //
       int lifespan_how_much = UI_STAT_BAR_STEPS - 1;
       if (lifespan_max > 0) {
-        lifespan_how_much = (int) (((float) (thing_lifespan(g, v, l, buff)) / (float) (lifespan_max))
-                                               * ((float)  UI_STAT_BAR_STEPS - 1));
+        lifespan_how_much = (int) (((float) (thing_lifespan(g, v, l, buff)) / (float) (lifespan_max)) * ((float) UI_STAT_BAR_STEPS - 1));
       }
       lifespan_how_much = std::min(lifespan_how_much, UI_STAT_BAR_STEPS - 1);
       lifespan_how_much = std::max(lifespan_how_much, 0);
@@ -2690,8 +2685,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
       //
       int lifespan_how_much = UI_STAT_BAR_STEPS - 1;
       if (lifespan_max > 0) {
-        lifespan_how_much = (int) (((float) (thing_lifespan(g, v, l, buff)) / (float) (lifespan_max))
-                                               * ((float)  UI_STAT_BAR_STEPS - 1));
+        lifespan_how_much = (int) (((float) (thing_lifespan(g, v, l, buff)) / (float) (lifespan_max)) * ((float) UI_STAT_BAR_STEPS - 1));
       }
       lifespan_how_much = std::min(lifespan_how_much, UI_STAT_BAR_STEPS - 1);
       lifespan_how_much = std::max(lifespan_how_much, 0);

@@ -29,7 +29,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <strings.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -39,6 +38,7 @@
 #include <iostream>
 #include <locale>
 #include <print>
+#include <strings.h>
 
 //
 // Used to stop the compiler removing unused code I want to keep

@@ -1170,24 +1170,21 @@ static void gfx_ui_init_light()
 {
   TRACE();
   const char *tiles[] = {"light"};
-  tile_load_arr("data/gfx/light.tga", "light", (int) (TILE_WIDTH) * 48, (int) (TILE_HEIGHT) * 48, ARRAY_SIZE(tiles),
-                tiles);
+  tile_load_arr("data/gfx/light.tga", "light", (int) (TILE_WIDTH) * 48, (int) (TILE_HEIGHT) * 48, ARRAY_SIZE(tiles), tiles);
 }
 
 static void gfx_ui_init_worlds()
 {
   TRACE();
   const char *tiles[] = {"is_level_select_bg"};
-  tile_load_arr("data/gfx/ui/worlds.tga", "worlds", (int) (TILE_WIDTH) * 48, (int) (TILE_HEIGHT) * 48, ARRAY_SIZE(tiles),
-                tiles);
+  tile_load_arr("data/gfx/ui/worlds.tga", "worlds", (int) (TILE_WIDTH) * 48, (int) (TILE_HEIGHT) * 48, ARRAY_SIZE(tiles), tiles);
 }
 
 static void gfx_ui_init_lava()
 {
   TRACE();
   const char *tiles[] = {"lava_bg"};
-  tile_load_arr("data/gfx/tiles_lava.tga", "lava", (int) (TILE_WIDTH) * MAP_WIDTH, (int) (TILE_HEIGHT) * MAP_WIDTH,
-                ARRAY_SIZE(tiles), tiles);
+  tile_load_arr("data/gfx/tiles_lava.tga", "lava", (int) (TILE_WIDTH) *MAP_WIDTH, (int) (TILE_HEIGHT) *MAP_WIDTH, ARRAY_SIZE(tiles), tiles);
 
   if (! g_opt_tests && ! g_opt_do_level_gen) {
     auto *tex = tex_find("lava");

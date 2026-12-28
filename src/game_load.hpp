@@ -75,8 +75,7 @@ auto operator>>(std::istream &in, Bits< Config & > my) -> std::istream &
   log("GAME: read config: serialized_size        = %d", my.t.serialized_size);
 
   if (my.t.serialized_size != sizeof(Config)) {
-    game_load_error
-        = std::format("bad save file header size: found {}, expected {} bytes", my.t.serialized_size, (int) (sizeof(Config)));
+    game_load_error = std::format("bad save file header size: found {}, expected {} bytes", my.t.serialized_size, (int) (sizeof(Config)));
     return in;
   }
 
@@ -1372,8 +1371,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
 #ifdef USE_LZ4
   const auto *which   = "LZ4";
   long        new_len = 0;
-  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), (char *) (dst), (int) (src_size),
-                                            (int) (dst_size));
+  new_len             = LZ4_decompress_safe(static_cast< const char * >(src), (char *) (dst), (int) (src_size), (int) (dst_size));
   if ((new_len >= 0) && (new_len == dst_size))
 #else
   auto     which   = "LZ0";

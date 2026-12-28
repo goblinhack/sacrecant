@@ -133,7 +133,7 @@ static void wid_powerup_display(Gamep g)
   tl.x += (short) (center);
   br.x += (short) (center);
 
-  auto      zoomed = ((float) (user_visible_time_ms() - wid_powerup_window_created_ms)) / (float) (duration_total);
+  auto      zoomed        = ((float) (user_visible_time_ms() - wid_powerup_window_created_ms)) / (float) (duration_total);
   int const zoom_w_amount = (int) (zoomed * w);
 
   tl.x += (short) (zoom_w_amount);

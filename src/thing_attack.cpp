@@ -594,11 +594,15 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
         //
         // Eat when hungry.
         //
-        if (my_health < my_health_max) {
-          cand.score += (float) (it_health);
-          cands.push_back(cand);
-          THING_DBG(g, v, l, attacker, "cand-add food: %s", to_string(g, v, l, cand).c_str());
-          continue;
+        if (thing_is_edible(it)) {
+          if (thing_is_able_to_eat_food(attacker)) {
+            if (my_health < my_health_max) {
+              cand.score += (float) (it_health);
+              cands.push_back(cand);
+              THING_DBG(g, v, l, attacker, "cand-add food: %s", to_string(g, v, l, cand).c_str());
+              continue;
+            }
+          }
         }
 
         THING_DBG(g, v, l, attacker, "cand-ignore food: %s", to_string(g, v, l, cand).c_str());

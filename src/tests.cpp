@@ -83,6 +83,7 @@
   if (!test_load_monst_crosses_lava()) { return false; }
   if (!test_load_monst_crosses_rubble()) { return false; }
   if (!test_load_monst_crosses_water()) { return false; }
+  if (!test_load_monst_does_not_eat_food()) { return false; }
   if (!test_load_monst_door_locked()) { return false; }
   if (!test_load_monst_door_slam_attack()) { return false; }
   if (!test_load_monst_door_unlocked()) { return false; }

@@ -70,6 +70,11 @@ static auto thing_eat_item(Gamep g, Levelsp v, Levelp l, Thingp item, Thingp eat
     return false;
   }
 
+  if (! thing_is_able_to_eat_food(eater)) {
+    THING_DBG(g, v, l, eater, "cannot eat food");
+    return false;
+  }
+
   if (thing_is_ethereal(g, v, l, eater) || thing_is_wall_walker(g, v, l, eater)) {
     THING_DBG(g, v, l, eater, "failed to eat");
     TRACE_INDENT();

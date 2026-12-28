@@ -162,6 +162,7 @@ void levels_test(Gamep g)
   {
     LevelGenOverrides overrides;
 
+    overrides.o[ 'm' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("argusul"); };
     overrides.o[ 'a' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("chocolate_frog"); };
     overrides.o[ 'b' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("clown_meat"); };
     overrides.o[ 'c' ].get_tp = [](char /*c*/, bpoint /*p*/) -> Tpp { return tp_find_mand("minotorte"); };
@@ -170,7 +171,7 @@ void levels_test(Gamep g)
 
     level_fixed_add(g, CHANCE_NORMAL, LEVEL_TYPE_TEST, "food", __FUNCTION__, __LINE__, overrides, 0,
                     /* line */ "xxxxxxxxxxx",
-                    /* line */ "x.........x",
+                    /* line */ "x........mx",
                     /* line */ "x..a......x",
                     /* line */ "x......e..x",
                     /* line */ "x@..b.....x",

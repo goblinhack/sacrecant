@@ -105,6 +105,7 @@ const std::initializer_list< std::string > tests = {
     "monst_crosses_lava",
     "monst_crosses_rubble",
     "monst_crosses_water",
+    "monst_does_not_eat_food",
     "monst_door_locked",
     "monst_door_slam_attack",
     "monst_door_unlocked",

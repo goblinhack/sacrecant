@@ -150,8 +150,8 @@ static void thing_display_tile_blit(Gamep g, const bpoint &p, Tilep &tile, //
 
               auto idx = (p.x + (p.y * MAP_WIDTH)) % max_color_change_idx;
               if (color_change_value[ idx ].val == 0) {
-                color_change_value[ idx ].val         = (uint8_t)                               OS_RANDOM_RANGE(0, 40);
-                color_change_value[ idx ].last_change = game_time_ms_cached() - (ts_t)  OS_RANDOM_RANGE(0, 900);
+                color_change_value[ idx ].val         = (uint8_t) OS_RANDOM_RANGE(0, 40);
+                color_change_value[ idx ].last_change = game_time_ms_cached() - (ts_t) OS_RANDOM_RANGE(0, 900);
               }
 
               auto color_change = color_change_value[ idx ].val;
@@ -835,8 +835,7 @@ static void thing_display_falling(Gamep g, Levelsp v, Levelp l, const bpoint &p,
   TRACE_DEBUG();
 
   int const fall_height = thing_is_falling(t);
-  int const dh
-      = (int) (((0.5F * ((float) (br.y - tl.y))) / (float) (500)) * (float) (fall_height));
+  int const dh          = (int) (((0.5F * ((float) (br.y - tl.y))) / (float) (500)) * (float) (fall_height));
 
   auto mid = (tl + br) / (short) (2);
   blit_flush();

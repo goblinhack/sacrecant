@@ -18,7 +18,7 @@ static auto tp_eyes_in_a_jar_description_get(Gamep g, Levelsp v, Levelp l, Thing
 {
   TRACE();
 
-  return "half tort, half minotaur dessert";
+  return "pickled eyes in a jar";
 }
 
 static auto tp_eyes_in_a_jar_detail_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string

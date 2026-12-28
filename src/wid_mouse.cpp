@@ -138,8 +138,7 @@ void wid_mouse_over_end(Gamep g)
   }
 
   if ((w->on_mouse_over_begin == nullptr) && (w->on_mouse_down == nullptr)) {
-    if (((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_BG ]))
-        || ((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_TEXT_FG ]))) {
+    if (((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_BG ])) || ((bool) (w->cfg[ WID_MODE_OVER ].color_set[ WID_COLOR_TEXT_FG ]))) {
       //
       // Changes appearance on mouse over, so choose this wid even
       // if it has no over callback.

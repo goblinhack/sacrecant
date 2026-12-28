@@ -409,8 +409,8 @@ void sdl_tick(Gamep g)
 
     accel = std::min(accel, (float) (UI_SCROLL_JOY_SCALE_MAX));
 
-    int x = (int) ((float) (sdl.mouse_x) + ((float) (mx) * accel));
-    int y = (int) ((float) (sdl.mouse_y) + ((float) (my) * accel));
+    int x = (int) ((float) (sdl.mouse_x) + ((float) (mx) *accel));
+    int y = (int) ((float) (sdl.mouse_y) + ((float) (my) *accel));
 
     x = std::max(x, 0);
 

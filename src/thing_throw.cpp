@@ -169,8 +169,7 @@ static void thing_throw_truncate(Gamep g, Levelsp v, Levelp l, Thingp thrower, b
   const auto how_far_i_want_to_throw = std::floor(distance(curr_at, to));
 
   THING_DBG(g, v, l, thrower, "curr_at (%d,%d), throw to (%d,%d)", curr_at.x, curr_at.y, to.x, to.y);
-  THING_DBG(g, v, l, thrower, "how_far_i_want_to_throw %f, how_far_i_can_throw %d", (double) (how_far_i_want_to_throw),
-            how_far_i_can_throw);
+  THING_DBG(g, v, l, thrower, "how_far_i_want_to_throw %f, how_far_i_can_throw %d", (double) (how_far_i_want_to_throw), how_far_i_can_throw);
   TRACE_INDENT();
 
   //

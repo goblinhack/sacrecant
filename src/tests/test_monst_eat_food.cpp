@@ -28,7 +28,7 @@
         "X.....X"
         "X@...mX"
         "X.....X"
-        "Xf....X"
+        "X$....X"
         "XXXXXXX";
   std::string const expect1
       = "XXXXXXX"
@@ -44,7 +44,7 @@
   //
   LevelGenOverrides overrides;
   overrides.o[ 'm' ].get_tp = [](char c, bpoint p) -> Tpp { return tp_find_mand("mantisman"); };
-  overrides.o[ 'f' ].get_tp = [](char c, bpoint p) -> Tpp { return tp_find_mand("fairy_cake"); };
+  overrides.o[ '$' ].get_tp = [](char c, bpoint p) -> Tpp { return tp_find_mand("fairy_cake"); };
   Levelp  l                 = nullptr;
   Levelsp v                 = game_test_init(g, &l, level_num, w, h, start.c_str(), overrides);
   Thingp  monst             = {};

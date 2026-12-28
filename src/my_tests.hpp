@@ -81,6 +81,7 @@ auto test_load_monst_crosses_chasm() -> bool;
 auto test_load_monst_crosses_lava() -> bool;
 auto test_load_monst_crosses_rubble() -> bool;
 auto test_load_monst_crosses_water() -> bool;
+auto test_load_monst_does_not_eat_food() -> bool;
 auto test_load_monst_door_locked() -> bool;
 auto test_load_monst_door_slam_attack() -> bool;
 auto test_load_monst_door_unlocked() -> bool;

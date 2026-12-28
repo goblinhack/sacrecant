@@ -203,8 +203,7 @@ void cave_generation_keep_largest_blob(Gamep g, Cave *c)
   //
   for (x = MAP_LEVEL_BLOB_CENTERING; x < MAP_WIDTH - MAP_LEVEL_BLOB_CENTERING; x++) {
     for (y = MAP_LEVEL_BLOB_CENTERING; y < MAP_HEIGHT - MAP_LEVEL_BLOB_CENTERING; y++) {
-      if (((bool) (c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ]))
-          && (! (bool) (c->blob.id[ x ][ y ]))) {
+      if (((bool) (c->curr[ x + MAP_LEVEL_CELLULAR_BORDER ][ y + MAP_LEVEL_CELLULAR_BORDER ])) && (! (bool) (c->blob.id[ x ][ y ]))) {
         //
         // Flood fill and get the size of this blob
         //

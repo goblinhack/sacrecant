@@ -459,15 +459,12 @@ auto thing_monst_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore
     return false;
   }
 
-  if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y)))
-      != 0U) {
+  if ((uint32_t) (fov_map_get(&ext->can_see, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) != 0U) {
     //
     // Prefer tiles we can see with a higher score
     //
     target.score = 2;
-  } else if ((uint32_t) (
-                 fov_map_get(&ext->has_seen, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y)))
-             != 0U) {
+  } else if ((uint32_t) (fov_map_get(&ext->has_seen, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) != 0U) {
     //
     // Prefer tiles we have seen with a slightly lower higher score
     //
