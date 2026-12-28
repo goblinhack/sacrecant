@@ -27,7 +27,7 @@ jobs:
           mkdir -p "$HOME/shim" && ln -s /usr/bin/g++-14 "$HOME/shim/g++"
           echo "$HOME/shim" >> "$GITHUB_PATH"
       - run: ./RUNME --rel --lto --github --gcc
-      - run: sh packaging/linux/stage.sh
+      - run: sh build/packaging/linux/stage.sh
       # The snap packs the files that stage.sh laid out
       - uses: snapcore/action-build@v1
       - uses: actions/upload-artifact@v4

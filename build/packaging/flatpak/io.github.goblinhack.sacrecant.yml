@@ -1,4 +1,4 @@
-# Flatpak for Bazzite, Steam Deck and other Linux systems. Build with: sh packaging/flatpak/flatpak.sh
+# Flatpak for Bazzite, Steam Deck and other Linux systems. Build with: sh build/packaging/flatpak/flatpak.sh
 # The game is compiled inside the SDK, so nothing needs installing on the host beyond flatpak-builder.
 app-id: io.github.goblinhack.sacrecant
 runtime: org.freedesktop.Platform
@@ -19,10 +19,10 @@ modules:
     buildsystem: simple
     build-commands:
       - ./RUNME --gcc
-      - sh packaging/flatpak/install.sh /app
+      - sh build/packaging/flatpak/install.sh /app
     sources:
       - type: dir
-        path: ../..
+        path: ../../..
         skip:
           - .git
           - .flatpak-builder

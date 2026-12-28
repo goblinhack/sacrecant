@@ -15,6 +15,6 @@ fi
 
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 $BUILDER --user --force-clean --install-deps-from=flathub --repo="$DIST/flatpak-repo" \
-    "$DIST/flatpak-build" "packaging/flatpak/$ID.yml"
+    "$DIST/flatpak-build" "build/packaging/flatpak/$ID.yml"
 flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
     "$DIST/flatpak-repo" "$DIST/sacrecant-$MYVER-$(uname -m).flatpak" "$ID"

@@ -1,6 +1,6 @@
 # Shared by the packaging scripts; source from the top of the repository
 set -eu
-TOP=$(cd "$(dirname "$0")/../.." && pwd)
+TOP=$(cd "$(dirname "$0")/../../.." && pwd)
 cd "$TOP"
 . build/VERSION
 DIST="$TOP/dist"

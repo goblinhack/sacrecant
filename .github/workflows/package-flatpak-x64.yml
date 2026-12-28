@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder
-      - run: sh packaging/flatpak/flatpak.sh
+      - run: sh build/packaging/flatpak/flatpak.sh
       - uses: actions/upload-artifact@v4
         with:
           name: flatpak-x64

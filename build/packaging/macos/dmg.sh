@@ -34,7 +34,7 @@ fi
 ICONS="$DIST/dmg/icon.iconset"
 mkdir "$ICONS"
 for s in 16 32 128 256; do
-    sips -z $s $s packaging/sacrecant.png --out "$ICONS/icon_${s}x${s}.png" >/dev/null
+    sips -z $s $s build/packaging/sacrecant.png --out "$ICONS/icon_${s}x${s}.png" >/dev/null
 done
 iconutil -c icns "$ICONS" -o "$C/Resources/sacrecant.icns"
 rm -rf "$ICONS"

@@ -87,22 +87,22 @@ all: pre
 # Installable packages, written to dist/. Build the game with ./RUNME first.
 #
 deb:
-	@sh packaging/linux/deb.sh
+	@sh build/packaging/linux/deb.sh
 
 snap:
-	@sh packaging/linux/snap.sh
+	@sh build/packaging/linux/snap.sh
 
 dmg:
-	@sh packaging/macos/dmg.sh
+	@sh build/packaging/macos/dmg.sh
 
 flatpak:
-	@sh packaging/flatpak/flatpak.sh
+	@sh build/packaging/flatpak/flatpak.sh
 
 web:
-	@sh packaging/web/package.sh
+	@sh build/packaging/web/package.sh
 
 win-installer:
-	@sh packaging/windows/installer.sh
+	@sh build/packaging/windows/installer.sh
 
 .PHONY: all clean_files clean clobber format pre deb snap dmg win-installer flatpak web
 

@@ -29,4 +29,4 @@ fi
 
 winpath() { if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else echo "$1"; fi; }
 "$MAKENSIS" -V2 "-DVERSION=$MYVER" "-DSTAGE=$(winpath "$S")" "-DICON=$(winpath "$S/sacrecant.ico")" \
-    "-DOUTFILE=$(winpath "$DIST/sacrecant-$MYVER$SUFFIX-installer.exe")" packaging/windows/installer.nsi
+    "-DOUTFILE=$(winpath "$DIST/sacrecant-$MYVER$SUFFIX-installer.exe")" build/packaging/windows/installer.nsi

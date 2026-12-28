@@ -2,7 +2,7 @@
 . "$(dirname "$0")/../common.sh"
 need dpkg-deb "apt install dpkg"
 need dpkg-shlibdeps "apt install dpkg-dev"
-sh packaging/linux/stage.sh
+sh build/packaging/linux/stage.sh
 
 ARCH=$(dpkg --print-architecture)
 ROOT="$DIST/deb"
