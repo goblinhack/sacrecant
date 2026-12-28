@@ -130,6 +130,7 @@ static bool tp_blitzhound_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attack
   tp_flag_set(tp, is_able_to_be_teleported);
   tp_flag_set(tp, is_able_to_breathe);
   tp_flag_set(tp, is_able_to_crush_grass);
+  tp_flag_set(tp, is_able_to_eat_food);
   tp_flag_set(tp, is_able_to_fall_sound);
   tp_flag_set(tp, is_able_to_fall);
   tp_flag_set(tp, is_able_to_heal);
@@ -156,7 +157,6 @@ static bool tp_blitzhound_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attack
   tp_flag_set(tp, is_intelligent);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_meat_eater);
-  tp_flag_set(tp, is_able_to_eat_food);
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_monst);

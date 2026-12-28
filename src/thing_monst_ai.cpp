@@ -4,21 +4,18 @@
 
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
-#include "my_color_defs.hpp"
 #include "my_dice_rolls.hpp"
+#include "my_fov_map.hpp"
 #include "my_fov_map_inlines.hpp" // NOLINT
-#include "my_game_popups.hpp"
+#include "my_game_defs.hpp"
 #include "my_level.hpp"
 #include "my_level_inlines.hpp" // NOLINT
-#include "my_main.hpp"
 #include "my_random.hpp"
-#include "my_string.hpp"
 #include "my_thing.hpp"
 #include "my_thing_callbacks.hpp"
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
-#include "my_ui.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -386,7 +383,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
   //
   // How far to look for a target?
   //
-  int radius = thing_distance_vision(g, v, l, me) + 1;
+  int const radius = thing_distance_vision(g, v, l, me) + 1;
   if (radius == 0) {
     thing_err(g, v, l, me, "unexpected value for radius");
     return false;
@@ -453,10 +450,10 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
     //
     // Skip already tried tiles
     //
-    if (fov_map_get(&tried, (uint8_t) target.target_at.x, (uint8_t) target.target_at.y)) {
+    if (fov_map_get(&tried, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y))) {
       continue;
     }
-    fov_map_set(&tried, (uint8_t) target.target_at.x, (uint8_t) target.target_at.y);
+    fov_map_set(&tried, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y));
 
     if (! thing_monst_ai_assess_tile(g, v, l, me, target, prefer_older_tiles)) {
       continue;
@@ -573,4 +570,3 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
 
   return false;
 }
-

@@ -12,6 +12,7 @@
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp"
 #include "my_time.hpp"
+#include "my_tp.hpp"
 #include "my_types.hpp"
 
 #include <cstdint>
@@ -77,10 +78,39 @@ void thing_dmap(Gamep g, Levelsp v, Levelp l, Thingp me, bool reverse)
     return;
   }
 
-  uint8_t const minx = 0;
-  uint8_t const miny = 0;
-  uint8_t const maxx = MAP_WIDTH - 1;
-  uint8_t const maxy = MAP_HEIGHT - 1;
+  int8_t minx = 0;
+  int8_t miny = 0;
+  int8_t maxx = MAP_WIDTH - 1;
+  int8_t maxy = MAP_HEIGHT - 1;
+
+  auto at = thing_at(g, v, l, me);
+
+  if (thing_is_player(me)) {
+    //
+    // Need to dmap with the full map
+    //
+  } else {
+    //
+    // Only need enough for followers etc to find us
+    //
+    int8_t radius = 0;
+
+    FOR_ALL_MINIONS(g, v, l, me, minion) { radius = std::max(radius, (int8_t) thing_distance_minion_from_mob_max(g, v, l, minion)); }
+
+    FOR_ALL_FOLLOWERS(g, v, l, me, follower) { radius = std::max(radius, (int8_t) thing_distance_follower_from_leader_max(g, v, l, follower)); }
+
+    if (radius) {
+      minx = at.x - radius;
+      maxx = at.x + radius;
+      miny = at.y - radius;
+      maxy = at.y + radius;
+
+      minx = std::max(minx, (int8_t) 0);
+      miny = std::max(miny, (int8_t) 0);
+      maxx = std::min(maxx, (int8_t) (MAP_WIDTH - 1));
+      maxy = std::min(maxy, (int8_t) (MAP_HEIGHT - 1));
+    }
+  }
 
   auto *dmap = thing_dmap_struct(g, v, me);
   if (dmap == nullptr) [[unlikely]] {

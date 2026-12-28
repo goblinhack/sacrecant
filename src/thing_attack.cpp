@@ -5,9 +5,7 @@
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_color_defs.hpp"
-#include "my_dice_rolls.hpp"
 #include "my_game_popups.hpp"
-#include "my_level.hpp"
 #include "my_level_inlines.hpp" // NOLINT
 #include "my_main.hpp"
 #include "my_random.hpp"
@@ -19,8 +17,6 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 
-#include <algorithm>
-#include <cmath>
 #include <cstdint>
 #include <string>
 #include <vector>

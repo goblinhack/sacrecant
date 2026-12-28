@@ -142,6 +142,7 @@ static void tp_argusul_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_flag_set(tp, is_able_to_be_invisible);
   tp_flag_set(tp, is_able_to_be_levitated);
   tp_flag_set(tp, is_able_to_be_teleported);
+  tp_flag_set(tp, is_able_to_eat_food);
   tp_flag_set(tp, is_able_to_fire_weapons);
   tp_flag_set(tp, is_able_to_lunge);
   tp_flag_set(tp, is_able_to_move_diagonally);
@@ -160,7 +161,6 @@ static void tp_argusul_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_flag_set(tp, is_blit_centered);
   tp_flag_set(tp, is_blit_hit_outline_w_invis_inside);
   tp_flag_set(tp, is_blit_hit_solid_white);
-  tp_flag_set(tp, is_able_to_eat_food);
   tp_flag_set(tp, is_blit_shown_in_chasms);
   tp_flag_set(tp, is_blocker_trap_activation);
   tp_flag_set(tp, is_collision_circle_large);
@@ -171,7 +171,6 @@ static void tp_argusul_tick_begin(Gamep g, Levelsp v, Levelp l, Thingp me)
   tp_flag_set(tp, is_levitating);
   tp_flag_set(tp, is_loggable);
   tp_flag_set(tp, is_meat_eater);
-  tp_flag_set(tp, is_able_to_eat_food);
   tp_flag_set(tp, is_meat);
   tp_flag_set(tp, is_memory_ext);
   tp_flag_set(tp, is_monst);

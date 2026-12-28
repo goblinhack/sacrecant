@@ -122,12 +122,8 @@ static auto level_cursor_path_draw_line_attempt(Gamep g, Levelsp v, Levelp l, Th
 
   minx = std::max(minx, 0);
   miny = std::max(miny, 0);
-  if (maxx >= MAP_WIDTH) {
-    maxx = MAP_WIDTH - 1;
-  }
-  if (maxy >= MAP_HEIGHT) {
-    maxy = MAP_HEIGHT - 1;
-  }
+  maxx = std::min(maxx, MAP_WIDTH - 1);
+  maxy = std::min(maxy, MAP_HEIGHT - 1);
 
   //
   // Seems better to use the entire map, as that way we can scroll and still see a path
