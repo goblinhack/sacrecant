@@ -31,8 +31,8 @@
         "xxxxxxx";
   std::string const expect1
       = "xxxxxxx"
-        "x..m..x"
-        "x...xxx"
+        "x.....x"
+        "x.m.xxx"
         "x.....x"
         "x.....x"
         "x@....x"

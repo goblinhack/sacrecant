@@ -30,10 +30,10 @@
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
   std::string const expect2
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
-        "x........xx!...m..........x"
+        "x........xx!..............x"
         "x........xx!!..m..........x"
-        "x.......@mx!!!.g..........x"
-        "x........xx!!..mm.........x"
+        "x.......@mx!!!.g..mm......x"
+        "x........xx!!..m..........x"
         "x........xx!..............x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";
 

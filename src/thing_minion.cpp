@@ -168,7 +168,7 @@
 
     ThingScore cand = {};
 
-    for (auto a_cand : thing_attack_cands_get(g, v, l, me, target_at)) {
+    for (auto a_cand : thing_monst_ai_get_attack_cands(g, v, l, me, target_at)) {
       cand = a_cand;
       break;
     }

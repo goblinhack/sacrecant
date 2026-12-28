@@ -31,7 +31,7 @@
       = "xxxxxxxxxxxxxxxxxxxxxxxxxxx"
         "x.........................x"
         "x.........................x"
-        "x@mWWWWWWWWWWWWWWWWWWWWWW.."
+        "x@WWWWWWWWWWWWWWmWWWWWWWW.."
         "x.........................x"
         "x.........................x"
         "xxxxxxxxxxxxxxxxxxxxxxxxxxx";

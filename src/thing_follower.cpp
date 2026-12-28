@@ -253,7 +253,7 @@
       }
       tried[ target.target_at.x ][ target.target_at.y ] = true;
 
-      if (! thing_monst_assess_tile(g, v, l, me, target, false)) {
+      if (! thing_monst_ai_assess_tile(g, v, l, me, target, false)) {
         continue;
       }
 
@@ -261,7 +261,7 @@
       // Get the best attack cand at this tile
       //
       target.is_set = 0U;
-      for (auto cand : thing_attack_cands_get(g, v, l, me, target.target_at)) {
+      for (auto cand : thing_monst_ai_get_attack_cands(g, v, l, me, target.target_at)) {
         //
         // Merge with the current score
         //

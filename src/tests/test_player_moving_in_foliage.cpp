@@ -69,8 +69,8 @@
         "X`````X"
         "X`````X"
         "X.....X"
-        "X..m..X"
         "X.....X"
+        "X..m..X"
         "X.....X"
         "X.....X"
         "XXXXXXX";
@@ -81,8 +81,8 @@
         "X`````X"
         "X.....X"
         "X.....X"
-        "X..m..X"
         "X.....X"
+        "X..m..X"
         "X.....X"
         "XXXXXXX";
   std::string const expect6

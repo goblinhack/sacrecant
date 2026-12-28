@@ -7,6 +7,14 @@
 
 #include "my_fov_map.hpp"
 
+static inline void fov_map_set(FovMap *fov, const uint8_t x, const uint8_t y)
+{
+  const auto     bit    = (uint16_t) (((uint16_t) (y) *MAP_WIDTH) + (uint16_t) (x));
+  const uint16_t index  = bit / 8U;
+  const uint8_t  offset = bit % 8U;
+  fov->bits[ index ] |= (uint8_t) (1U << offset);
+}
+
 static inline void fov_map_set(FovMap *fov, const uint8_t x, const uint8_t y, const uint8_t val)
 {
   const auto     bit    = (uint16_t) (((uint16_t) (y) *MAP_WIDTH) + (uint16_t) (x));

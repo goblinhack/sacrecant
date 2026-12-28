@@ -186,9 +186,9 @@ static void level_raycast_light_tile(const bpoint &tile, ThingPlayerp light, Thi
   // Only apply color to the tile once
   //
   if (! fov_map_get(&light->is_lit, (uint8_t) (tile.x), (uint8_t) (tile.y))) {
-    fov_map_set(&light->is_lit, (uint8_t) (tile.x), (uint8_t) (tile.y), 1U);
-    fov_map_set(&ext->has_seen, (uint8_t) (tile.x), (uint8_t) (tile.y), 1U);
-    fov_map_set(&ext->can_see, (uint8_t) (tile.x), (uint8_t) (tile.y), 1U);
+    fov_map_set(&light->is_lit, (uint8_t) (tile.x), (uint8_t) (tile.y));
+    fov_map_set(&ext->has_seen, (uint8_t) (tile.x), (uint8_t) (tile.y));
+    fov_map_set(&ext->can_see, (uint8_t) (tile.x), (uint8_t) (tile.y));
   }
 }
 

@@ -117,7 +117,7 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
         if (thing_is_player(ctx.me)) {
           auto *light = thing_player_struct(ctx.g);
           if (light != nullptr) {
-            fov_map_set(&light->is_lit, (uint8_t) (p.x), (uint8_t) (p.y), 1U);
+            fov_map_set(&light->is_lit, (uint8_t) (p.x), (uint8_t) (p.y));
           }
         }
 
@@ -125,7 +125,7 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
         // Can see tile. If not seen already, light it
         //
         if (! fov_map_get(ctx.can_see_tile, (uint8_t) (p.x), (uint8_t) (p.y))) {
-          fov_map_set(ctx.can_see_tile, (uint8_t) (p.x), (uint8_t) (p.y), 1U);
+          fov_map_set(ctx.can_see_tile, (uint8_t) (p.x), (uint8_t) (p.y));
 
           //
           // Per tile can see callback check
@@ -147,7 +147,7 @@ static void level_fov_do(const short       distance_from_origin, // Polar distan
         //
         // Has seen this tile
         //
-        fov_map_set(ctx.has_seen_tile, (uint8_t) (p.x), (uint8_t) (p.y), 1U);
+        fov_map_set(ctx.has_seen_tile, (uint8_t) (p.x), (uint8_t) (p.y));
       }
     }
 
@@ -352,7 +352,7 @@ void level_fov(const FovContext &ctx)
     if (thing_is_player(ctx.me)) {
       auto *light = thing_player_struct(ctx.g);
       if (light != nullptr) {
-        fov_map_set(&light->is_lit, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y), 1U);
+        fov_map_set(&light->is_lit, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y));
       }
     }
 
@@ -360,7 +360,7 @@ void level_fov(const FovContext &ctx)
     // If not seen already, light it
     //
     if (! fov_map_get(ctx.can_see_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y))) {
-      fov_map_set(ctx.can_see_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y), 1U);
+      fov_map_set(ctx.can_see_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y));
 
       //
       // Per tile can see callback check
@@ -372,6 +372,6 @@ void level_fov(const FovContext &ctx)
   }
 
   if (ctx.has_seen_tile != nullptr) {
-    fov_map_set(ctx.has_seen_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y), 1U);
+    fov_map_set(ctx.has_seen_tile, (uint8_t) (ctx.pov.x), (uint8_t) (ctx.pov.y));
   }
 }
