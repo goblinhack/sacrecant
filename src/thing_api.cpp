@@ -2951,17 +2951,6 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_able_to_eat_items) != 0;
 }
 
-[[nodiscard]] auto thing_is_dmap(Thingp t) -> bool
-{
-  TRACE_DEBUG();
-
-  if (t == nullptr) {
-    no_thing_pointer();
-    return false;
-  }
-  return tp_flag(thing_tp(t), is_dmap) != 0;
-}
-
 [[nodiscard]] auto thing_is_obs_to_spawning(Thingp t) -> bool
 {
   TRACE_DEBUG();

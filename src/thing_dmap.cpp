@@ -17,6 +17,22 @@
 #include <cstdint>
 #include <cstring>
 
+[[nodiscard]] auto thing_is_dmap(Gamep g, Levelsp v, Levelp l, Thingp t) -> bool
+{
+  TRACE_DEBUG();
+
+  if (t == nullptr) {
+    no_thing_pointer();
+    return false;
+  }
+
+  if (thing_leader_follower_count_get(g, v, l, t) > 0) {
+    return true;
+  }
+
+  return tp_flag(thing_tp(t), is_dmap) != 0;
+}
+
 //
 // Get the dmap associated with the thing
 //
@@ -49,7 +65,7 @@ void thing_dmap(Gamep g, Levelsp v, Levelp l, Thingp me, bool reverse)
 {
   TRACE();
 
-  if (! thing_is_dmap(me)) {
+  if (! thing_is_dmap(g, v, l, me)) {
     return;
   }
 

@@ -102,7 +102,7 @@ static bool tp_fairy_cake_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, Thin
   tp_flag_set(tp, is_treasure);
   tp_flag_set(tp, is_unlucky);
   tp_name_a_or_an_set(tp, "a fairy cake");
-  tp_name_apostrophize_set(tp, "fairy cake's'");
+  tp_name_apostrophize_set(tp, "fairy cake's");
   tp_name_long_set(tp, "fairy cake");
   tp_name_pluralize_set(tp, "fairy cake");
   tp_name_short_set(tp, "fairy cake");

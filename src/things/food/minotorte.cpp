@@ -100,7 +100,7 @@ static bool tp_minotorte_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, Thing
   tp_flag_set(tp, is_tick_on_eaten);
   tp_flag_set(tp, is_treasure);
   tp_name_a_or_an_set(tp, "a minotorte");
-  tp_name_apostrophize_set(tp, "minotorte's'");
+  tp_name_apostrophize_set(tp, "minotorte's");
   tp_name_long_set(tp, "minotorte");
   tp_name_pluralize_set(tp, "minotorte");
   tp_name_short_set(tp, "minotorte");

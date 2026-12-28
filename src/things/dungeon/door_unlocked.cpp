@@ -155,14 +155,11 @@ static auto tp_door_unlocked_at_display_get_tile_info(Gamep g, Levelsp v, Levelp
       } else {
         topcon("You slam the door!");
       }
+    } else {
+      topcon("The locked door closes.");
     }
 
     (void) thing_noise_incr(g, v, l, me, THING_NOISE_DOOR_SLAM);
-    return true;
-  }
-
-  if (thing_is_player(opener)) {
-    topcon("The locked door closes.");
   }
 
   return true;

@@ -193,7 +193,7 @@ static bool tp_mantisman_on_missing(Gamep g, Levelsp v, Levelp l, Thingp attacke
   tp_is_immune_to_add(tp, THING_EVENT_WATER_DAMAGE);
   tp_monst_group_add(tp, MONST_GROUP1);
   tp_name_a_or_an_set(tp, "a mantisman");
-  tp_name_apostrophize_set(tp, "mantismans'");
+  tp_name_apostrophize_set(tp, "mantismen's");
   tp_name_long_set(tp, "mantisman");
   tp_name_pluralize_set(tp, "mantismen");
   tp_name_short_set(tp, "mantisman");

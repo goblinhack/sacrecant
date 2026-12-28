@@ -743,7 +743,7 @@ void thing_dead(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
   // Do adjacent tiles need updating due to the destruction of this tiled thing?
   //
   if (e.event_type != THING_EVENT_FINI) {
-    if (thing_is_dmap(me) || thing_is_tiled(me)) {
+    if (thing_is_dmap(g, v, l, me) || thing_is_tiled(me)) {
       level_update_paths_set(g, v, l, thing_at(g, v, l, me));
     }
 

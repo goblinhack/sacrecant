@@ -138,6 +138,13 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
 
     thing_is_follower_set(g, v, l, new_follower);
 
+    //
+    // If not created yet, make the dmap
+    //
+    if (! thing_is_dmap(g, v, l, leader)) {
+      thing_dmap(g, v, l, leader);
+    }
+
     return new_follower;
   }
 
@@ -244,6 +251,13 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
     THING_DBG(g, v, l, new_follower, "adopted follower");
 
     thing_is_follower_set(g, v, l, new_follower);
+
+    //
+    // If not created yet, make the dmap
+    //
+    if (! thing_is_dmap(g, v, l, leader)) {
+      thing_dmap(g, v, l, leader);
+    }
 
     return true;
   }

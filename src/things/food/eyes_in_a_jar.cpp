@@ -95,7 +95,7 @@ static bool tp_eyes_in_a_jar_on_eaten(Gamep g, Levelsp v, Levelp l, Thingp me, T
   tp_flag_set(tp, is_tick_on_eaten);
   tp_flag_set(tp, is_treasure);
   tp_name_a_or_an_set(tp, "eyes in a jar");
-  tp_name_apostrophize_set(tp, "eyes in a jar's'");
+  tp_name_apostrophize_set(tp, "eyes in a jar's");
   tp_name_long_set(tp, "eyes in a jar");
   tp_name_pluralize_set(tp, "eyes in a jar");
   tp_name_short_set(tp, "eyes in a jar");

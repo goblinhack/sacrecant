@@ -59,17 +59,21 @@ cleanup:
 fixall: format tidy format cleanup spell
 
 clean_files:
-	@rm -rf data/sounds/
-	@rm -rf data/gfx/
+	rm -rf data/sounds/
+	rm -rf data/gfx/
 	rm -rf appdata/$(TARGET)/stdout*
 	rm -rf appdata/$(TARGET)/stderr*
-	@rm -f build.log
-	@rm -f $(TARGET)
-	@rm -f $(TARGET).html
-	@rm -f $(TARGET).js
-	@rm -f $(TARGET).wasm
-	@rm -rf $(TARGET).dsym
-	@rm -f $(TARGET).exe
+	rm -f build.log
+	rm -f index.html
+	rm -f sacrecant-create-release.sh
+	rm -f $(TARGET)
+	rm -f $(TARGET).html
+	rm -f $(TARGET).zip
+	rm -f $(TARGET).js
+	rm -f $(TARGET).sh
+	rm -f $(TARGET).wasm
+	rm -rf $(TARGET).dsym
+	rm -f $(TARGET).exe
 
 clean: clean_files
 	$(foreach var,$(DIRS), $(MAKE) -C $(var) $@; )

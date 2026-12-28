@@ -1112,7 +1112,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_dir_tl(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_tr(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_up(Thingp me) -> bool;
-[[nodiscard]] auto thing_is_dmap(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_dmap(Gamep g, Levelsp v, Levelp l, Thingp t) -> bool;
 [[nodiscard]] auto thing_is_door_locked(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_door_secret(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_door_unlocked(Thingp t) -> bool;
