@@ -21,11 +21,11 @@
   //
   std::string const start
       = "XXXXXXXXXXXXXXX"
-        "X...@~~,~~m~~.X"
+        "X@...~~,~~m~~.X"
         "XXXXXXXXXXXXXXX";
   std::string const expect1
       = "XXXXXXXXXXXXXXX"
-        "X...@m~,~~.~~.X"
+        "X@...m~,~~.~~.X"
         "XXXXXXXXXXXXXXX";
 
   //

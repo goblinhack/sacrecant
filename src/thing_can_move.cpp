@@ -283,14 +283,19 @@
         }
       }
     }
+  }
 
-    switch (thing_assess_tile(g, v, l, to, me)) {
-      case THING_ENVIRON_HATES :    return false;
-      case THING_ENVIRON_DISLIKES :
-      case THING_ENVIRON_NEUTRAL :
-      case THING_ENVIRON_LIKES :
-      case THING_ENVIRON_ENUM_MAX : break;
-    }
+  //
+  // Do this outside the loop, so we do it only once, and handle cases where there are no
+  // things, on templates e.g. an eel needs to look for water, but the tile might only have
+  // a floor tp.
+  //
+  switch (thing_assess_tile(g, v, l, to, me)) {
+    case THING_ENVIRON_HATES :    return false;
+    case THING_ENVIRON_DISLIKES :
+    case THING_ENVIRON_NEUTRAL :
+    case THING_ENVIRON_LIKES :
+    case THING_ENVIRON_ENUM_MAX : break;
   }
 
   return true;

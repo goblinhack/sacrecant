@@ -66,7 +66,7 @@ static bool tp_spell_poison_spray_on_cast_per_tile(Gamep g, Levelsp v, Levelp l,
         if (user == it) {
           topcon("%s fails to poison itself!", The_user_thing.c_str());
         } else {
-          topcon("%s fail to poison %s, it is immune!", The_user_thing.c_str(), the_thing.c_str());
+          topcon("%s fails to poison %s, it is immune!", The_user_thing.c_str(), the_thing.c_str());
         }
       }
       continue;

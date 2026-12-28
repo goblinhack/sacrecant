@@ -24,8 +24,8 @@
   std::string const start
       = "XXXXXXXXXXXXXXX"
         "X....~~~~~~~~.X"
-        "X....~m~~~~~~.X"
-        "X...@~~~~~m~~.X"
+        "X....m.~~~~~~.X"
+        "X...@m~~~~.~~.X"
         "X....~~~~~~~~.X"
         "X.............X"
         "XXXXXXXXXXXXXXX";
@@ -104,22 +104,21 @@
 
   for (auto tries = 0; tries < 100; tries++) {
     TEST_LOOP_PROGRESS(t, g, v, l, tries, w, h);
+
+    if (thing_is_dead(player)) {
+      break;
+    }
+
     TEST_ASSERT(t, game_event_wait(g), "failed to wait");
 
     if (! game_wait_for_tick_to_finish(g, v, l)) {
       TEST_FAILED(t, "wait loop failed");
       goto exit;
     }
+  }
 
-    if (wid_console_find_text(g, "You are killed by the coil eel")) {
-      got_one = true;
-      break;
-    }
-
-    if (wid_console_find_text(g, "did not find console text You are poisoned and die")) {
-      got_one = true;
-      break;
-    }
+  if (wid_console_find_text(g, "You are poisoned and die")) {
+    got_one = true;
   }
 
   TEST_ASSERT(t, got_one, "did not find console text");
