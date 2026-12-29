@@ -8,8 +8,9 @@
 #define MALLOC_PAD *2
 #endif
 
-#ifdef USE_LZ4
 #include <filesystem>
+
+#ifdef USE_LZ4
 #include <lz4.h>
 #else
 #include "3rdparty/minilzo.hpp"
