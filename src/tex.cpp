@@ -72,6 +72,23 @@ static std::unordered_map< std::string, Texp > textures_outline_w_invis_inside;
   return true;
 }
 
+//
+// The pixels are only needed in main memory until the tiles have been set up; the GPU has its own copy
+//
+void tex_free_surfaces()
+{
+  TRACE();
+  for (auto &t : textures) {
+    auto *surface = t.second->surface;
+    if (surface != nullptr) {
+      VERIFY(MTYPE_SDL, surface);
+      SDL_FreeSurface(surface);
+      OLDPTR(MTYPE_SDL, surface);
+      t.second->surface = nullptr;
+    }
+  }
+}
+
 void tex_fini()
 {
   TRACE();

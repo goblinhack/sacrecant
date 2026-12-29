@@ -28,6 +28,7 @@
 [[nodiscard]] auto tex_init() -> bool;
 
 auto tex_fini() -> void;
+void tex_free_surfaces();
 auto tex_free(Texp tex) -> void;
 void tex_load_sprites(Texp *tex, Texp *tex_monochrome, Texp *tex_mask,
                       Texp              *tex_outline_w_black_inside, // newline

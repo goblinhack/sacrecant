@@ -8091,6 +8091,11 @@ void gfx_init()
   gfx_ui_init_transition();
   gfx_ui_init_worlds();
   // end sort marker1 }
+
+  //
+  // All tiles exist now, so the sprite sheets are no longer needed in main memory
+  //
+  tex_free_surfaces();
 }
 
 void gfx_fini() { TRACE(); }
