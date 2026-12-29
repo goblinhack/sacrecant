@@ -15,10 +15,13 @@
 #include "my_types.hpp"
 
 #include <array>
+#include <atomic>
 #include <cmath>
+#include <csignal>
 #include <cstdint>
 #include <map>
 #include <string>
+#include <thread>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -56,16 +59,62 @@ public:
   std::string name;
   SDL_RWops  *rw = {};
 #ifdef USE_SDL3
-  MIX_Audio *chunk = {};
+  std::atomic< MIX_Audio * > chunk = {};
 #else
-  Mix_Chunk *chunk = {};
+  std::atomic< Mix_Chunk * > chunk = {};
 #endif
+  std::atomic< bool > decoded = {}; // Set once decoding has finished, successfully or not
   uint8_t *data = {};
   int      len  = {};
   float    volume {};
 };
 
 static std::multimap< std::string, class Sound * > all;
+
+//
+// Sounds waiting to be decoded, in load order, and the thread that decodes them. Declared after "all" so
+// that at exit the thread is stopped before the sounds go away.
+//
+static std::vector< Sound * > to_decode;
+static std::jthread           decoder;
+
+static void sound_decode(Sound *m)
+{
+#ifdef USE_SDL3
+  m->chunk = MIX_LoadAudio_IO(audio_mixer_get(), m->rw, true /* predecode */, false /* we close the stream */);
+#else
+  m->chunk = Mix_LoadWAV_RW(m->rw, 0 /* A non-zero value mean is will automatically close/free the src for you. */);
+#endif
+  m->decoded = true;
+}
+
+void sounds_decode_start()
+{
+#if defined(WEB_BUILD) && ! defined(WEB_THREADS_BUILD)
+  for (auto *m : to_decode) {
+    sound_decode(m);
+  }
+#else
+  decoder = std::jthread([](const std::stop_token &stop) {
+#ifndef _WIN32
+    //
+    // Leave ctrl-c and friends to the main thread
+    //
+    sigset_t set;
+    sigemptyset(&set);
+    sigaddset(&set, SIGINT);
+    sigaddset(&set, SIGTERM);
+    pthread_sigmask(SIG_BLOCK, &set, nullptr);
+#endif
+    for (auto *m : to_decode) {
+      if (stop.stop_requested()) {
+        return;
+      }
+      sound_decode(m);
+    }
+  });
+#endif
+}
 
 static bool sound_init_done;
 
@@ -138,11 +187,29 @@ void sound_fade_out(Gamep g)
 #endif
 }
 
+//
+// Must be called before the audio device is closed
+//
+void sounds_decode_stop()
+{
+  if (decoder.joinable()) {
+    decoder.request_stop();
+    if (decoder.get_id() == std::this_thread::get_id()) {
+      decoder.detach(); // exiting from a crash on the decoder itself; cannot join ourselves
+    } else {
+      decoder.join();
+    }
+  }
+}
+
 void sound_fini()
 {
   TRACE();
 
   log("FINI: sound fini");
+
+  sounds_decode_stop();
+  to_decode.clear();
 
   if (sound_init_done) {
     sound_init_done = false;
@@ -217,18 +284,7 @@ static auto find_one(const std::string &name_alias) -> Sound *
     return false;
   }
 
-#ifdef USE_SDL3
-  m->chunk = MIX_LoadAudio_IO(audio_mixer_get(), m->rw, true /* predecode */, false /* we close the stream */);
-#else
-  m->chunk = Mix_LoadWAV_RW(m->rw, 0 /* A non-zero value mean is will automatically close/free the src for you. */);
-#endif
-  if (m->chunk == nullptr) {
-    ERR("Mix_LoadWAV_RW fail [%s]: %s %s", name.c_str(), Mix_GetError(), SDL_GetError());
-    SDL_ClearError();
-    delete m;
-    return false;
-  }
-
+  to_decode.push_back(m);
   all.insert(std::make_pair(name_alias, m));
 
   // DBG("Load %s", name.c_str());
@@ -241,7 +297,15 @@ static auto find_one(const std::string &name_alias) -> Sound *
 {
   TRACE();
 
-  if (m->chunk == nullptr) {
+  //
+  // Still being decoded? Stay quiet rather than stall the game.
+  //
+  if (! m->decoded) {
+    return true;
+  }
+
+  auto *chunk = m->chunk.load();
+  if (chunk == nullptr) {
     if (me != nullptr) {
       thing_err(g, v, l, me, "cannot find sound chunk %s", m->name_alias.c_str());
     } else {
@@ -288,15 +352,15 @@ static auto find_one(const std::string &name_alias) -> Sound *
     auto            *track = tracks[ (size_t) chan ];
     SDL_PropertiesID props = SDL_CreateProperties();
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_LOOPS_NUMBER, loops);
-    if (! MIX_SetTrackAudio(track, m->chunk) || ! MIX_SetTrackGain(track, volume / (float) (MIX_MAX_VOLUME)) || ! MIX_PlayTrack(track, props)) {
+    if (! MIX_SetTrackAudio(track, chunk) || ! MIX_SetTrackGain(track, volume / (float) (MIX_MAX_VOLUME)) || ! MIX_PlayTrack(track, props)) {
       chan = -1;
     }
     SDL_DestroyProperties(props);
   }
 #else
-  Mix_VolumeChunk(m->chunk, (int) (volume));
+  Mix_VolumeChunk(chunk, (int) (volume));
 
-  auto chan = Mix_PlayChannel(-1, m->chunk, loops);
+  auto chan = Mix_PlayChannel(-1, chunk, loops);
 #endif
   if (chan == -1) {
     if (me != nullptr) {

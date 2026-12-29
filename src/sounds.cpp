@@ -68,4 +68,9 @@ void sounds_load(Gamep g)
   (void) sound_load(1.0F /* volume */, "data/sounds/missiles/beam_weapon.ogg", "beam_weapon", 10 /* concurrent_max */);
   (void) sound_load(1.0F /* volume */, "data/sounds/missiles/projectile.ogg", "projectile", 10 /* concurrent_max */);
   (void) sound_load(1.0F /* volume */, "data/sounds/treasure/key.ogg", "key");
+
+  //
+  // Decode in the background; it takes most of a second
+  //
+  sounds_decode_start();
 }

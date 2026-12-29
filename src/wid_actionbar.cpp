@@ -800,7 +800,7 @@ static auto wid_actionbar_create_window(Gamep g) -> bool
 
 #ifndef WEB_BUILD
   if (DEBUG || level_is_level_select(g, v, l)) {
-    if (v->tick != 1U) {
+    if (v->tick != 0U) {
       opt_save = true;
       opt_load = true;
     }

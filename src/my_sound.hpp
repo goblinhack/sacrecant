@@ -18,6 +18,8 @@ using soundp = class Sound *;
     -> bool;
 [[nodiscard]] auto sound_play(Gamep g, const std::string &alias, float scale = 1.0, int loops = 0) -> bool;
 
+void sounds_decode_start();
+void sounds_decode_stop();
 auto sound_fini() -> void;
 auto sounds_load(Gamep g) -> void;
 auto sound_fade_out(Gamep g) -> void;

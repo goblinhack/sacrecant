@@ -2,6 +2,7 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include "my_sound.hpp"
 #include "my_audio.hpp"
 #include "my_callstack.hpp"
 #include "my_main.hpp"
@@ -71,6 +72,7 @@ void audio_fini()
 
 void audio_fini()
 {
+  sounds_decode_stop(); // the decoder thread uses the audio device
   log("FINI: audio fini");
   TRACE_INDENT();
 
