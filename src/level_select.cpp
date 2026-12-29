@@ -249,11 +249,11 @@ static auto level_select_get_level_from_grid_coords(Levelsp v, bpoint p) -> Leve
   // Try to fall down into the boss level if the y depth is one below the boss level
   //
   switch (p.y) {
-    case 3 :
-    case 7 :
-    case 11 :
-    case 15 :
-    case 19 :
+    case (LEVEL_ARR_IDX_BOSS_1 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_1 % LEVEL_GRID_ACROSS) :
+    case (LEVEL_ARR_IDX_BOSS_2 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_2 % LEVEL_GRID_ACROSS) :
+    case (LEVEL_ARR_IDX_BOSS_3 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_3 % LEVEL_GRID_ACROSS) :
+    case (LEVEL_ARR_IDX_BOSS_4 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_4 % LEVEL_GRID_ACROSS) :
+    case (LEVEL_ARR_IDX_BOSS_5 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_5 % LEVEL_GRID_ACROSS) :
       {
         p.x = LEVEL_ARR_IDX_BOSS_OFFSET;
 
@@ -500,7 +500,7 @@ static auto level_select_count_levels(LevelSelect *s) -> int
       //
       // Boss level?
       //
-      if ((y % 4) == 3) {
+      if ((y % 6) == 5) {
         if (x == LEVEL_ARR_IDX_BOSS_OFFSET) {
           level_is_boss_level_set(g, v, l);
         }
@@ -571,11 +571,11 @@ static auto level_select_count_levels(LevelSelect *s) -> int
         // Allow transition from boss to next level
         //
         switch (y) {
-          case 3 :
-          case 7 :
-          case 11 :
-          case 15 :
-          case 19 :
+          case (LEVEL_ARR_IDX_BOSS_1 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_1 % LEVEL_GRID_ACROSS) :
+          case (LEVEL_ARR_IDX_BOSS_2 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_2 % LEVEL_GRID_ACROSS) :
+          case (LEVEL_ARR_IDX_BOSS_3 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_3 % LEVEL_GRID_ACROSS) :
+          case (LEVEL_ARR_IDX_BOSS_4 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_4 % LEVEL_GRID_ACROSS) :
+          case (LEVEL_ARR_IDX_BOSS_5 / LEVEL_GRID_DOWN) + (LEVEL_ARR_IDX_BOSS_5 % LEVEL_GRID_ACROSS) :
             for (const auto &px : s->data) {
               LevelSelectCell const *o = &px[ y - 1 ];
               if ((o != nullptr) && (o->is_set != 0U) && (o->level_arr_idx == player_level->level_arr_idx)) {

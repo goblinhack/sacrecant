@@ -29,7 +29,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <strings.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -39,6 +38,7 @@
 #include <iostream>
 #include <locale>
 #include <print>
+#include <strings.h>
 
 //
 // Used to stop the compiler removing unused code I want to keep
@@ -439,6 +439,16 @@ static void parse_args(int argc, char *argv[])
     std::println("- APPDATA as '{}'", appdata);
     std::println("- STDOUT as '{}'", g_log_stdout_filename);
     std::println("- STDERR as '{}'", g_log_stderr_filename);
+  }
+
+  //
+  // We write one file per thread for debugging, so increase the limit
+  //
+  IF_DEBUG2
+  {
+    TRACE_DEBUG();
+    auto s = std::format("INIT: file limit is {}", raise_open_file_limit(LEVEL_ARR_IDX_MAX * 2 + 100));
+    log("%s", s.c_str());
   }
 
   //////////////////////////////////////////////////////////////////////////////

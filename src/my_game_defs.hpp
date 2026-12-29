@@ -9,39 +9,21 @@
 // The level map dimensions
 //
 enum {
-#ifdef WEB_BUILD
-  //
-  // Lower values as the web build is slow
-  //
-  MAP_HEIGHT = 48,
-  MAP_WIDTH  = 48,
-  //
-  // Medium level
-  //
-  MAP_MED_HEIGHT = 48,
-  MAP_MED_WIDTH  = 48,
-  //
-  // Small level
-  //
-  MAP_SMALL_HEIGHT = 48,
-  MAP_SMALL_WIDTH  = 48,
-#else
   //
   // If you increase this, lava_bg will need resized
   //
-  MAP_HEIGHT = 64,
-  MAP_WIDTH  = 64,
+  MAP_HEIGHT = 68,
+  MAP_WIDTH  = 68,
   //
   // Medium level
   //
-  MAP_MED_HEIGHT = 56,
-  MAP_MED_WIDTH  = 56,
+  MAP_MED_HEIGHT = 60,
+  MAP_MED_WIDTH  = 60,
   //
   // Small level
   //
   MAP_SMALL_HEIGHT = 48,
   MAP_SMALL_WIDTH  = 48,
-#endif
   //
   // The hard border at the edge of the level
   //
@@ -65,9 +47,9 @@ enum {
   // I Per level ID (enough for THING_ID_PER_LEVEL_REQ)
   // L Level        (enough for LEVEL_ARR_IDX_MAX - 1)
   //
-  THING_LEVEL_ID_BITS           = 7,
+  THING_LEVEL_ID_BITS           = 8,
   THING_PER_LEVEL_THING_ID_BITS = 15,
-  THING_ENTROPY_BITS            = 10,
+  THING_ENTROPY_BITS            = 9,
 
   //
   // Mouse scrolling speed
@@ -221,7 +203,7 @@ enum {
   // This is the level selection grid
   //
   LEVEL_GRID_ACROSS = 5,
-  LEVEL_GRID_DOWN   = 20,
+  LEVEL_GRID_DOWN   = 30,
 
   //
   // This is the maximum number of levels we need to generate.
@@ -234,33 +216,38 @@ enum {
   // 0 x x x x
   // x x x x x
   // x x x x x
-  //    15      boss
+  // x x x x x
+  //    25      boss
   // x x x x x
   // x x x x x
   // x x x x x
-  //    31      boss
+  // x x x x x
+  //    51      boss
   // x x x x x
   // x x x x x
   // x x x x x
-  //    47      boss
+  // x x x x x
+  //    77      boss
   // x x x x x
   // x x x x x
   // x x x x x
-  //    63      boss
+  // x x x x x
+  //    103      boss
   // x x x x x
   // x x x x x
   // x x x x x
-  //    79      boss
-  //    80      level select
-  //    81      LEVEL_ARR_IDX_MAX
+  // x x x x x
+  //    129      boss
+  //    130      level select
+  //    131      LEVEL_ARR_IDX_MAX
   //
-  LEVEL_ARR_IDX_MAX          = (((LEVEL_GRID_ACROSS * LEVEL_GRID_DOWN) + 1) - EMPTY_LEVEL_COUNT), // 81
-  LEVEL_ARR_IDX_LEVEL_SELECT = (LEVEL_ARR_IDX_MAX - 1),                                           // 80
-  LEVEL_ARR_IDX_BOSS_5       = 79,
-  LEVEL_ARR_IDX_BOSS_4       = 63,
-  LEVEL_ARR_IDX_BOSS_3       = 47,
-  LEVEL_ARR_IDX_BOSS_2       = 31,
-  LEVEL_ARR_IDX_BOSS_1       = 15,
+  LEVEL_ARR_IDX_MAX          = (((LEVEL_GRID_ACROSS * LEVEL_GRID_DOWN) + 1) - EMPTY_LEVEL_COUNT), // 131
+  LEVEL_ARR_IDX_LEVEL_SELECT = (LEVEL_ARR_IDX_MAX - 1),                                           // 130
+  LEVEL_ARR_IDX_BOSS_5       = 129,
+  LEVEL_ARR_IDX_BOSS_4       = 103,
+  LEVEL_ARR_IDX_BOSS_3       = 77,
+  LEVEL_ARR_IDX_BOSS_2       = 51,
+  LEVEL_ARR_IDX_BOSS_1       = 25,
   LEVEL_ARR_IDX_BOSS_OFFSET  = 2, // Boss levels are in the middle of the grid
 
   THING_ARR_INDEX_BITS = (THING_LEVEL_ID_BITS + THING_PER_LEVEL_THING_ID_BITS),

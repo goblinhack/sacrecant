@@ -3735,6 +3735,11 @@ static auto level_gen_new_class(Gamep g, LevelArrIdx level_arr_idx, uint32_t att
     lg->map_height = MAP_HEIGHT;
   }
 
+#ifdef WEB_BUILD
+  lg->map_width  = MAP_SMALL_HEIGHT;
+  lg->map_height = MAP_SMALL_HEIGHT;
+#endif
+
   lg->min_room_count = MIN_LEVEL_ROOM_COUNT + (level_arr_idx / 10);
   lg->max_room_count = lg->min_room_count + 20;
   lg->debug          = DEBUG2;

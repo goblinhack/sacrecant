@@ -15,6 +15,67 @@
 #include <print>
 #include <string>
 
+#include <limits.h>
+
+#ifdef _WIN32
+#include <stdio.h>
+#else
+#include <sys/resource.h>
+#endif
+
+/*
+ * Try to raise the open file limit to `wanted`. Never lowers it.
+ * Returns the resulting limit (which may be less than `wanted`),
+ * or -1 if the current limit can't be read.
+ */
+[[nodiscard]] long long raise_open_file_limit(long long wanted)
+{
+#ifdef _WIN32
+  /* Applies to the C runtime only, not to native HANDLEs. */
+  int current = _getmaxstdio();
+  int target  = wanted > 8192 ? 8192 : (int) wanted;
+
+  if (target <= current)
+    return current;
+
+  if (_setmaxstdio(target) == -1 && target > 2048)
+    _setmaxstdio(2048); /* older runtimes cap at 2048 */
+
+  return _getmaxstdio();
+#else
+  struct rlimit rl;
+
+  if (getrlimit(RLIMIT_NOFILE, &rl) != 0)
+    return -1;
+
+  if (wanted > 0 && rl.rlim_cur != RLIM_INFINITY && (rlim_t) wanted > rl.rlim_cur) {
+    rlim_t old    = rl.rlim_cur;
+    rlim_t target = (rlim_t) wanted;
+
+    if (rl.rlim_max != RLIM_INFINITY && target > rl.rlim_max)
+      target = rl.rlim_max;
+
+    rl.rlim_cur = target;
+    if (setrlimit(RLIMIT_NOFILE, &rl) != 0) {
+#if defined(__APPLE__) && defined(OPEN_MAX)
+      /* macOS may reject values above OPEN_MAX */
+      if (target > OPEN_MAX && old < OPEN_MAX) {
+        rl.rlim_cur = OPEN_MAX;
+        setrlimit(RLIMIT_NOFILE, &rl);
+      }
+#else
+      (void) old;
+#endif
+    }
+
+    if (getrlimit(RLIMIT_NOFILE, &rl) != 0)
+      return -1;
+  }
+
+  return rl.rlim_cur == RLIM_INFINITY ? LLONG_MAX : (long long) rl.rlim_cur;
+#endif
+}
+
 //
 // Remap stdout to a file of our choosing.
 //

@@ -1177,7 +1177,7 @@ static void gfx_ui_init_worlds()
 {
   TRACE();
   const char *tiles[] = {"is_level_select_bg"};
-  tile_load_arr("data/gfx/ui/worlds.tga", "worlds", (int) (TILE_WIDTH) * 48, (int) (TILE_HEIGHT) * 48, ARRAY_SIZE(tiles), tiles);
+  tile_load_arr("data/gfx/ui/worlds.tga", "worlds", 576, 816, ARRAY_SIZE(tiles), tiles);
 }
 
 static void gfx_ui_init_lava()

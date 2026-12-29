@@ -78,6 +78,11 @@ void wid_level_select(Gamep g, Levelsp v, Levelp l)
   log("Level select menu: select");
   TRACE();
 
+  //
+  // Need to fade out ambience from previous level
+  //
+  sound_fade_out(g);
+
   if (wid_level_select_window != nullptr) {
     wid_level_select_destroy();
     if (wid_rightbar_thing_info_count(g, v) != 0) {

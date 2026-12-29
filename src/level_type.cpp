@@ -105,19 +105,29 @@ auto level_is_boss_final_level_set(Gamep g, Levelsp v, Levelp l, bool val) -> vo
       {true, true, true, true, true},     //
       {true, true, true, true, true},     //
       {true, true, true, true, true},     //
-      {false, false, true, false, false}, //
-      {true, true, true, true, true},     //
-      {true, true, true, true, true},     //
-      {true, true, true, true, true},     //
-      {false, false, true, false, false}, //
-      {true, true, true, true, true},     //
       {true, true, true, true, true},     //
       {true, true, true, true, true},     //
       {false, false, true, false, false}, //
       {true, true, true, true, true},     //
       {true, true, true, true, true},     //
       {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
       {false, false, true, false, false}, //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {false, false, true, false, false}, //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
+      {false, false, true, false, false}, //
+      {true, true, true, true, true},     //
+      {true, true, true, true, true},     //
       {true, true, true, true, true},     //
       {true, true, true, true, true},     //
       {true, true, true, true, true},     //
