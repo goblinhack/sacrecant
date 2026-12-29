@@ -72,7 +72,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, owner);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -144,7 +144,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, owner);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -190,7 +190,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, owner);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return -1;
   }
 
@@ -223,7 +223,7 @@
   int count = 0;
 
   auto *ext = thing_ext_struct(g, v, owner);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -254,7 +254,7 @@ void thing_inventory_dump(Gamep g, Levelsp v, Levelp l, Thingp owner)
   }
 
   auto *ext = thing_ext_struct(g, v, owner);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 

@@ -792,7 +792,7 @@ static const int ROOM_CHECK_JUMP_DISTANCE = 3; // the lowest jump distance of an
 }
 
 //
-// Same line walk as draw_line(), which rejects room edge co-ordinates so cannot be used here
+// Same line walk as draw_line(), which rejects room edge coordinates so cannot be used here
 //
 [[nodiscard]] static auto room_jump_is_clear(class Room *r, bpoint from, bpoint to) -> bool
 {

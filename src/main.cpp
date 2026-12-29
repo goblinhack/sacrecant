@@ -29,6 +29,7 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
+#include <strings.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -38,7 +39,6 @@
 #include <iostream>
 #include <locale>
 #include <print>
-#include <strings.h>
 
 //
 // Used to stop the compiler removing unused code I want to keep
@@ -447,7 +447,7 @@ static void parse_args(int argc, char *argv[])
   IF_DEBUG2
   {
     TRACE_DEBUG();
-    auto s = std::format("INIT: file limit is {}", raise_open_file_limit(LEVEL_ARR_IDX_MAX * 2 + 100));
+    auto s = std::format("INIT: file limit is {}", raise_open_file_limit((LEVEL_ARR_IDX_MAX * 2) + 100));
     log("%s", s.c_str());
   }
 
@@ -540,7 +540,7 @@ static void parse_args(int argc, char *argv[])
   extern Gamep game;
   (void) game_load_last_config(appdata.c_str());
   g = game;
-  if (g == nullptr) {
+  if (g == nullptr) [[unlikely]] {
     CROAK("no game config was loaded");
   }
   game_init(g);

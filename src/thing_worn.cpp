@@ -38,7 +38,7 @@ auto thing_strip_item(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp item, T
   }
 
   auto *ext = thing_ext_struct(g, v, owner);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -184,7 +184,7 @@ auto thing_strip_item(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp item, T
   }
 
   auto *ext = thing_ext_struct(g, v, owner);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return nullptr;
   }
 
@@ -277,7 +277,7 @@ static auto thing_wear_item_do(Gamep g, Levelsp v, Levelp l, Thingp owner, Thing
   }
 
   auto *ext = thing_ext_struct(g, v, owner);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 

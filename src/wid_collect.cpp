@@ -381,7 +381,7 @@ void wid_collect_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vector< 
   }
 
   auto *ext = thing_ext_struct(g, v, player);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 

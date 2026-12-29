@@ -2,11 +2,11 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_sound.hpp"
 #include "my_audio.hpp"
 #include "my_callstack.hpp"
 #include "my_main.hpp"
 #include "my_sdl_compat.hpp" // NOLINT
+#include "my_sound.hpp"
 
 #include <cmath>
 

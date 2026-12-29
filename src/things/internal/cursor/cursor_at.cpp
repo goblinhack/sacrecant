@@ -90,7 +90,7 @@ static auto tp_cursor_at_display_get_tile_info(Gamep g, Levelsp v, Levelp l, con
   // Non zero cursor path, change the cursor to a positive color
   //
   auto *ext = thing_ext_struct(g, v, player);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return tile;
   }
 

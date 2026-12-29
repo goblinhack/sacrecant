@@ -96,7 +96,7 @@ static void wid_powerup_display(Gamep g)
   TRACE();
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     //
     // Without a player there is nothing to draw, but still honour the timeout. Otherwise the window never
     // goes away and wid_powerup_select refuses to run again.

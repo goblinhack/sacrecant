@@ -57,7 +57,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -74,7 +74,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -96,7 +96,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -113,7 +113,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 

@@ -51,7 +51,7 @@ void thing_mob_dead(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e)
   }
 
   auto *ext = thing_ext_struct(g, v, mob);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -96,7 +96,7 @@ void thing_mob_dead(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e)
   }
 
   auto *ext = thing_ext_struct(g, v, mob);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return nullptr;
   }
 
@@ -221,7 +221,7 @@ void thing_mob_dead(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e)
   }
 
   auto *ext = thing_ext_struct(g, v, mob);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -331,7 +331,7 @@ void thing_mob_dump_minions(Gamep g, Levelsp v, Levelp l, Thingp mob)
   }
 
   auto *ext = thing_ext_struct(g, v, mob);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 

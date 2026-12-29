@@ -146,7 +146,7 @@ static void level_display_effect_spell_target(Gamep g, Levelsp v, Levelp l, FboE
   TRACE_DEBUG();
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return;
   }
 

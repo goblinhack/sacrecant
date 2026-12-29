@@ -173,7 +173,7 @@ static auto wid_player_total_sac_points(Gamep g) -> int
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -218,7 +218,7 @@ static void wid_player_update_selections(Gamep g)
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -324,7 +324,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_begin(Gamep g
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -346,7 +346,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -368,7 +368,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -427,7 +427,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -454,7 +454,7 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_begin(Game
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -476,7 +476,7 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_end(Gamep 
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -498,12 +498,12 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_end(Gamep 
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return false;
   }
 
   auto *l = game_level_get(g, v);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -551,7 +551,7 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_begin(Gamep g,
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -573,7 +573,7 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_end(Gamep g, W
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -595,7 +595,7 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_end(Gamep g, W
   }
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -801,7 +801,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
   TRACE_INDENT();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 

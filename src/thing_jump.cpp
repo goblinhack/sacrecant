@@ -432,7 +432,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -449,7 +449,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -487,7 +487,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -504,7 +504,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -521,7 +521,7 @@ static auto thing_jump_something_in_the_way(Gamep g, Levelsp v, Levelp l, Thingp
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 

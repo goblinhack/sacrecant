@@ -614,7 +614,7 @@ auto Game::save(const std::string &file_to_save) -> bool
     //
     auto xsputn(const char *p, std::streamsize n) -> std::streamsize override
     {
-      data.append(p, (size_t) n);
+      data.append(p, (size_t) (n));
       return n;
     }
     //

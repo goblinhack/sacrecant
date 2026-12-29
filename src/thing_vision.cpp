@@ -321,7 +321,7 @@ void thing_vision_calculate(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -368,7 +368,7 @@ void thing_vision_calculate(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -385,7 +385,7 @@ void thing_vision_calculate(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -402,7 +402,7 @@ void thing_vision_calculate(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 

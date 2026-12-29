@@ -23,7 +23,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -40,7 +40,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -72,7 +72,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -94,7 +94,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -117,7 +117,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -134,7 +134,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -166,7 +166,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -184,7 +184,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -259,7 +259,7 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -276,7 +276,7 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -293,7 +293,7 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -310,7 +310,7 @@ auto thing_spell_mana_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thing
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 

@@ -30,7 +30,7 @@ static void thing_dump_buffs(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 
@@ -60,7 +60,7 @@ static void thing_dump_buffs(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -87,7 +87,7 @@ static void thing_dump_buffs(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return nullptr;
   }
 
@@ -113,7 +113,7 @@ static void thing_hook_sort(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 
@@ -179,7 +179,7 @@ static void thing_hook_sort(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return nullptr;
   }
 
@@ -295,7 +295,7 @@ static void thing_hook_sort(Gamep g, Levelsp v, Levelp l, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 

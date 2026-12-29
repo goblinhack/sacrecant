@@ -240,7 +240,7 @@ void wid_throw_item_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vecto
   }
 
   auto *ext = thing_ext_struct(g, v, player);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 

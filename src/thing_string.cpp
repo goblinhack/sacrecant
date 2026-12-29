@@ -25,7 +25,7 @@
   //  log("to_string: thing id %08" PRIX32 "", me->id);
 
   auto *tp = thing_tp(me);
-  if (tp == nullptr) {
+  if (tp == nullptr) [[unlikely]] {
     no_tp_pointer();
     return "<no tp>";
   }

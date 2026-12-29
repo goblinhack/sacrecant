@@ -44,7 +44,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
   }
 
   auto *ext = thing_ext_struct(g, v, leader);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -87,7 +87,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
   }
 
   auto *ext = thing_ext_struct(g, v, leader);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     THING_DBG(g, v, l, leader, "failed to spawn %s (no memory)", tp_name_short(tp_follower).c_str());
     no_thing_ext_pointer();
     return nullptr;
@@ -194,7 +194,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
   }
 
   auto *ext = thing_ext_struct(g, v, leader);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     THING_DBG(g, v, l, leader, "failed to adopt %s (no memory)", to_string(g, v, l, new_follower).c_str());
     no_thing_ext_pointer();
     return false;
@@ -296,7 +296,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
   }
 
   auto *ext = thing_ext_struct(g, v, leader);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -412,7 +412,7 @@ void thing_leader_dump_followers(Gamep g, Levelsp v, Levelp l, Thingp leader)
   }
 
   auto *ext = thing_ext_struct(g, v, leader);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 
@@ -438,7 +438,7 @@ void thing_leader_dump_followers(Gamep g, Levelsp v, Levelp l, Thingp leader)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 

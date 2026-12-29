@@ -66,7 +66,7 @@ void thing_player_init(Gamep g)
   // Spawn the player
   //
   auto *player = thing_spawn(g, v, l, tp, at);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -207,7 +207,7 @@ void thing_player_init(Gamep g)
 [[nodiscard]] auto thing_player_mouse_down(Gamep g, Levelsp v, Levelp l, int x, int y, uint32_t button) -> bool
 {
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return true;
   }
 
@@ -1186,7 +1186,7 @@ static auto player_move_delta(Gamep g, Levelsp v, Levelp l, int dx, int dy) -> b
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -1439,7 +1439,7 @@ void player_reached_exit_do(Gamep g, Levelsp v, Levelp l)
   TRACE_INDENT();
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     level_err(g, v, l, "no player to reach exit");
     return;
   }
@@ -1491,7 +1491,7 @@ void player_reached_temple_do(Gamep g, Levelsp v, Levelp l)
   TRACE_INDENT();
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     level_err(g, v, l, "no player to reach temple");
     return;
   }
@@ -1579,7 +1579,7 @@ void player_collision_handle(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE_INDENT();
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 

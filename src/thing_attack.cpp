@@ -419,7 +419,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -436,7 +436,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -453,7 +453,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -470,7 +470,7 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 

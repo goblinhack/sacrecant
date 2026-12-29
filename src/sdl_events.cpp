@@ -48,7 +48,7 @@ void sdl_get_drawable_size(int *x, int *y)
 }
 
 //
-// How window co-ordinates, which SDL uses for the mouse, map to the pixels the game draws
+// How window coordinates, which SDL uses for the mouse, map to the pixels the game draws
 //
 struct SdlMouseMap {
   float scale_x {};
@@ -57,9 +57,9 @@ struct SdlMouseMap {
 };
 
 //
-// Work out how to convert between SDL mouse co-ordinates and game pixels.
+// Work out how to convert between SDL mouse coordinates and game pixels.
 //
-// SDL reports the mouse in "window co-ordinates": relative to the top left of the window, wherever the
+// SDL reports the mouse in "window coordinates": relative to the top left of the window, wherever the
 // window is on the screen, so the window position must not be added. The game draws in pixels, and the
 // two differ on high DPI (e.g. Retina) displays, so we scale by drawable size / window size.
 //

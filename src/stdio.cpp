@@ -15,7 +15,7 @@
 #include <print>
 #include <string>
 
-#include <limits.h>
+#include <climits>
 
 #ifdef _WIN32
 #include <stdio.h>
@@ -28,7 +28,7 @@
  * Returns the resulting limit (which may be less than `wanted`),
  * or -1 if the current limit can't be read.
  */
-[[nodiscard]] long long raise_open_file_limit(long long wanted)
+[[nodiscard]] auto raise_open_file_limit(long long wanted) -> long long
 {
 #ifdef _WIN32
   /* Applies to the C runtime only, not to native HANDLEs. */
@@ -43,17 +43,19 @@
 
   return _getmaxstdio();
 #else
-  struct rlimit rl;
+  struct rlimit rl{};
 
-  if (getrlimit(RLIMIT_NOFILE, &rl) != 0)
+  if (getrlimit(RLIMIT_NOFILE, &rl) != 0) {
     return -1;
+}
 
-  if (wanted > 0 && rl.rlim_cur != RLIM_INFINITY && (rlim_t) wanted > rl.rlim_cur) {
-    rlim_t old    = rl.rlim_cur;
-    rlim_t target = (rlim_t) wanted;
+  if (wanted > 0 && rl.rlim_cur != RLIM_INFINITY && static_cast<rlim_t>(wanted) > rl.rlim_cur) {
+    rlim_t const old    = rl.rlim_cur;
+    auto target = static_cast<rlim_t>(wanted);
 
-    if (rl.rlim_max != RLIM_INFINITY && target > rl.rlim_max)
+    if (rl.rlim_max != RLIM_INFINITY && target > rl.rlim_max) {
       target = rl.rlim_max;
+}
 
     rl.rlim_cur = target;
     if (setrlimit(RLIMIT_NOFILE, &rl) != 0) {
@@ -68,11 +70,12 @@
 #endif
     }
 
-    if (getrlimit(RLIMIT_NOFILE, &rl) != 0)
+    if (getrlimit(RLIMIT_NOFILE, &rl) != 0) {
       return -1;
+}
   }
 
-  return rl.rlim_cur == RLIM_INFINITY ? LLONG_MAX : (long long) rl.rlim_cur;
+  return rl.rlim_cur == RLIM_INFINITY ? LLONG_MAX : static_cast<long long>(rl.rlim_cur);
 #endif
 }
 

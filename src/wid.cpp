@@ -506,7 +506,7 @@ void wid_set_thing_context(Gamep g, Levelsp v, Widp w, Thingp t)
   }
 
   auto *l = game_level_get(g, v);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     no_level_pointer();
     return;
   }
@@ -619,7 +619,7 @@ void wid_set_tp_context(Gamep g, Widp w, Tpp tp)
     return;
   }
 
-  if (tp == nullptr) {
+  if (tp == nullptr) [[unlikely]] {
     no_thing_pointer();
     return;
   }
@@ -656,7 +656,7 @@ void wid_unset_tp_context(Gamep g, Widp w, Tpp tp)
     return;
   }
 
-  if (tp == nullptr) {
+  if (tp == nullptr) [[unlikely]] {
     no_thing_pointer();
     return;
   }

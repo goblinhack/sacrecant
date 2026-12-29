@@ -20,7 +20,12 @@
 #include <csignal>
 #include <cstdint>
 #include <map>
+#include <stop_token>
+#include <signal.h>
+#include <pthread.h>
 #include <string>
+#include <sys/_types/_sigset_t.h>
+#include <sys/signal.h>
 #include <thread>
 #include <unordered_map>
 #include <utility>
@@ -61,9 +66,9 @@ public:
 #ifdef USE_SDL3
   std::atomic< MIX_Audio * > chunk = {};
 #else
-  std::atomic< Mix_Chunk * > chunk = {};
+  std::atomic< Mix_Chunk * > chunk;
 #endif
-  std::atomic< bool > decoded = {}; // Set once decoding has finished, successfully or not
+  std::atomic< bool > decoded; // Set once decoding has finished, successfully or not
   uint8_t            *data    = {};
   int                 len     = {};
   float               volume {};
@@ -108,13 +113,13 @@ void sounds_decode_start()
   //
   // Multi thread loading
   //
-  decoder = std::jthread([](const std::stop_token &stop) {
+  decoder = std::jthread([](const std::stop_token &stop) -> void {
 
 #ifndef _WIN32
     //
     // Leave ctrl-c and friends to the main thread
     //
-    sigset_t set;
+    sigset_t set = 0;
     sigemptyset(&set);
     sigaddset(&set, SIGINT);
     sigaddset(&set, SIGTERM);

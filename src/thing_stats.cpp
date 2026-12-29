@@ -178,7 +178,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return THING_STAT_DEFAULT;
   }
 
@@ -392,7 +392,7 @@
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return THING_STAT_DEFAULT;
   }
 
@@ -504,7 +504,7 @@
   // Override the level. This can happen during falling and the level we want to use is that of the thing.
   //
   l = thing_level(g, v, me);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     thing_err(g, v, me, "no level");
     return false;
   }

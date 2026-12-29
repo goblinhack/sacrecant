@@ -15,6 +15,7 @@
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
+#include <algorithm>
 #include <cstdint>
 #include <cstring>
 
@@ -95,18 +96,18 @@ void thing_dmap(Gamep g, Levelsp v, Levelp l, Thingp me, bool reverse)
     //
     int8_t radius = 0;
 
-    FOR_ALL_MINIONS(g, v, l, me, minion) { radius = std::max(radius, (int8_t) thing_distance_minion_from_mob_max(g, v, l, minion)); }
+    FOR_ALL_MINIONS(g, v, l, me, minion) { radius = std::max(radius, (int8_t) (thing_distance_minion_from_mob_max(g, v, l, minion))); }
 
-    FOR_ALL_FOLLOWERS(g, v, l, me, follower) { radius = std::max(radius, (int8_t) thing_distance_follower_from_leader_max(g, v, l, follower)); }
+    FOR_ALL_FOLLOWERS(g, v, l, me, follower) { radius = std::max(radius, (int8_t) (thing_distance_follower_from_leader_max(g, v, l, follower))); }
 
-    if (radius) {
+    if (radius != 0) {
       minx = at.x - radius;
       maxx = at.x + radius;
       miny = at.y - radius;
       maxy = at.y + radius;
 
-      minx = std::max(minx, (int8_t) 0);
-      miny = std::max(miny, (int8_t) 0);
+      minx = std::max(minx, (int8_t) (0));
+      miny = std::max(miny, (int8_t) (0));
       maxx = std::min(maxx, (int8_t) (MAP_WIDTH - 1));
       maxy = std::min(maxy, (int8_t) (MAP_HEIGHT - 1));
     }

@@ -652,7 +652,7 @@ void thing_dead(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e)
 {
   TRACE();
 
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     no_levels_pointer();
   }
 

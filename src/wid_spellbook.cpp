@@ -223,7 +223,7 @@ static void wid_spellbook_mouse_over_begin(Gamep g, Widp w, int /*relx*/, int /*
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -241,7 +241,7 @@ static void wid_spellbook_mouse_over_end(Gamep g, Widp w)
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -259,17 +259,17 @@ static void wid_spellbook_mouse_over_end(Gamep g, Widp w)
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *l = game_level_get(g, v);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -492,17 +492,17 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *l = game_level_get(g, v);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -520,17 +520,17 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *l = game_level_get(g, v);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -548,17 +548,17 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *l = game_level_get(g, v);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -576,17 +576,17 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
   TRACE();
 
   auto *v = levels_memory_alloc(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *l = game_level_get(g, v);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     return 0;
   }
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return 0;
   }
 

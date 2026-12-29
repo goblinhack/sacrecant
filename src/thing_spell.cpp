@@ -216,7 +216,7 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -233,7 +233,7 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -250,7 +250,7 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -267,7 +267,7 @@ auto thing_spell_cost_for(Gamep g, Levelsp v, Levelp l, Thingp spell, Thingp use
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -372,7 +372,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -389,7 +389,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -422,7 +422,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -439,7 +439,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -460,7 +460,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -477,7 +477,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -511,7 +511,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -528,7 +528,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -549,7 +549,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -566,7 +566,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -599,7 +599,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -616,7 +616,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -637,7 +637,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -654,7 +654,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -688,7 +688,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -705,7 +705,7 @@ void thing_on_cast_do_set(Tpp tp, thing_on_cast_do_t callback)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 

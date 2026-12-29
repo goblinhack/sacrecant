@@ -119,13 +119,13 @@ static void robot_mode_handler_playing(Gamep g, Robot *robot)
   }
 
   auto *l = game_level_get(g, v);
-  if (l == nullptr) {
+  if (l == nullptr) [[unlikely]] {
     CROAK("no level");
     return;
   }
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     CROAK("no player");
     return;
   }

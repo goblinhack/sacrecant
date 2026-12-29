@@ -1612,7 +1612,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   TRACE();
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -1671,7 +1671,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   TRACE();
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -1728,7 +1728,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   TRACE();
 
   auto *player = thing_player(g);
-  if (player == nullptr) {
+  if (player == nullptr) [[unlikely]] {
     return false;
   }
 

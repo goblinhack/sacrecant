@@ -4363,7 +4363,7 @@ void game_cand_sacrifice_set(Gamep g, Thingp me)
   g->sacrifice_prev_cand  = me;
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 
@@ -4505,7 +4505,7 @@ void game_cand_spell_set(Gamep g, Thingp me)
   g->spell_prev_cand  = me;
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 
@@ -4643,7 +4643,7 @@ void game_cand_boost_set(Gamep g, Thingp me)
   }
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 

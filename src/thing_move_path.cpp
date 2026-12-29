@@ -21,7 +21,7 @@ void thing_move_path_reset(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE();
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 
@@ -37,7 +37,7 @@ void thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE();
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 
@@ -56,7 +56,7 @@ void thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE();
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return 0;
   }
 
@@ -82,7 +82,7 @@ void thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me)
   move_confirmed = false;
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -122,7 +122,7 @@ void thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me)
   move_confirmed = false;
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -150,7 +150,7 @@ void thing_move_path_dump(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE_INDENT();
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return;
   }
 
@@ -168,7 +168,7 @@ auto thing_move_path_identical(Gamep g, Levelsp v, Levelp l, Thingp me, const st
   TRACE();
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -196,7 +196,7 @@ static auto thing_move_path_confirmed(Gamep g, Levelsp v, Levelp l, Thingp me, c
   TRACE();
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -260,7 +260,7 @@ static auto thing_move_path_confirmed(Gamep g, Levelsp v, Levelp l, Thingp me, c
   TRACE();
 
   auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) {
+  if (ext == nullptr) [[unlikely]] {
     return false;
   }
 
