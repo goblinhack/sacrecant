@@ -27,7 +27,9 @@
 #ifdef __APPLE__
 #include <sys/_types/_sigset_t.h> // NOLINT
 #endif
-#include <sys/signal.h>
+#ifndef _WIN32
+#include <sys/signal.h> // NOLINT
+#endif
 #include <thread>
 #include <unordered_map>
 #include <utility>
