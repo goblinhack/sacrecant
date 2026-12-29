@@ -64,9 +64,9 @@ public:
   std::atomic< Mix_Chunk * > chunk = {};
 #endif
   std::atomic< bool > decoded = {}; // Set once decoding has finished, successfully or not
-  uint8_t *data = {};
-  int      len  = {};
-  float    volume {};
+  uint8_t            *data    = {};
+  int                 len     = {};
+  float               volume {};
 };
 
 static std::multimap< std::string, class Sound * > all;
@@ -76,7 +76,14 @@ static std::multimap< std::string, class Sound * > all;
 // that at exit the thread is stopped before the sounds go away.
 //
 static std::vector< Sound * > to_decode;
-static std::jthread           decoder;
+
+#if defined(WEB_BUILD) && ! defined(WEB_THREADS_BUILD)
+//
+// No jthread support
+//
+#else
+static std::jthread decoder;
+#endif
 
 static void sound_decode(Sound *m)
 {
@@ -91,11 +98,18 @@ static void sound_decode(Sound *m)
 void sounds_decode_start()
 {
 #if defined(WEB_BUILD) && ! defined(WEB_THREADS_BUILD)
+  //
+  // Single thread loading
+  //
   for (auto *m : to_decode) {
     sound_decode(m);
   }
 #else
+  //
+  // Multi thread loading
+  //
   decoder = std::jthread([](const std::stop_token &stop) {
+
 #ifndef _WIN32
     //
     // Leave ctrl-c and friends to the main thread
@@ -106,6 +120,7 @@ void sounds_decode_start()
     sigaddset(&set, SIGTERM);
     pthread_sigmask(SIG_BLOCK, &set, nullptr);
 #endif
+
     for (auto *m : to_decode) {
       if (stop.stop_requested()) {
         return;
@@ -192,6 +207,11 @@ void sound_fade_out(Gamep g)
 //
 void sounds_decode_stop()
 {
+#if defined(WEB_BUILD) && ! defined(WEB_THREADS_BUILD)
+//
+// Not supported
+//
+#else
   if (decoder.joinable()) {
     decoder.request_stop();
     if (decoder.get_id() == std::this_thread::get_id()) {
@@ -200,6 +220,7 @@ void sounds_decode_stop()
       decoder.join();
     }
   }
+#endif
 }
 
 void sound_fini()
