@@ -127,7 +127,6 @@ void sound_fade_out(Gamep g)
 {
   TRACE();
 
-  return;
 #ifdef USE_SDL3
   for (size_t c = 0; c < max_channels; c++) {
     MIX_StopTrack(tracks[ c ], MIX_TrackMSToFrames(tracks[ c ], 1000));
