@@ -111,7 +111,7 @@ enum {
 //
 // Popups
 //
-enum { UI_WID_POPUP_WIDTH_NORMAL = 18, UI_WID_POPUP_WIDTH_WIDE = 60 };
+enum { UI_WID_POPUP_WIDTH_NORMAL = 18, UI_WID_POPUP_WIDTH_WIDE = 60, UI_WID_POPUP_WIDTH_EXTRA_WIDE = 80 };
 
 //
 // Left and right bar sizes

@@ -1724,7 +1724,7 @@ void Game::load_select()
   game_load_error = "";
 
   int const    menu_height = UI_MAX_SAVE_SLOTS + 8;
-  int const    menu_width  = UI_WID_POPUP_WIDTH_WIDE;
+  int const    menu_width  = UI_WID_POPUP_WIDTH_EXTRA_WIDE;
   spoint const outer_tl((TERM_WIDTH / 2) - (menu_width / 2), (TERM_HEIGHT / 2) - (menu_height / 2));
   spoint const outer_br((TERM_WIDTH / 2) + (menu_width / 2), (TERM_HEIGHT / 2) + (menu_height / 2));
   wid_load = new WidPopup(game, "game load", outer_tl, outer_br, nullptr, "", false, false);

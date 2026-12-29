@@ -602,7 +602,39 @@ auto Game::save(const std::string &file_to_save) -> bool
     wid_progress_bar(this, "Serializing...", 0.2F);
   }
 
-  std::stringstream s(std::ios::in | std::ios::out | std::ios::binary);
+  //
+  // Serialize into a buffer that is reserved up front. The data is hundreds of megabytes, and letting a
+  // stringstream grow to that size copies it over and over.
+  //
+  struct StringAppendBuf : std::streambuf {
+    std::string data;
+
+    //
+    // Writes count characters to the output sequence from the character array
+    //
+    auto xsputn(const char *p, std::streamsize n) -> std::streamsize override
+    {
+      data.append(p, (size_t) n);
+      return n;
+    }
+    //
+    // Appends the character c to the put area of the buffer, reallocating if possible.
+    // if c == EOF, does nothing.
+    //
+    auto overflow(int_type ch) -> int_type override
+    {
+      if (! traits_type::eq_int_type(ch, traits_type::eof())) {
+        data.push_back(traits_type::to_char_type(ch));
+      }
+      return traits_type::not_eof(ch);
+    }
+  } buf;
+
+  if (levels != nullptr) {
+    buf.data.reserve(sizeof(*levels) + (16 * 1024 * 1024));
+  }
+
+  std::ostream s(&buf);
 
   const class Game &c = *this;
   s << bits(c);
@@ -617,7 +649,9 @@ auto Game::save(const std::string &file_to_save) -> bool
   //
   // Move the buffer out of the stream rather than copying it; it can be over a gigabyte
   //
-  auto data     = std::move(s).str();
+  // For example, using bug.str() here involves a copy
+  //
+  auto data     = std::move(buf.data);
   long src_size = (long) (data.size());
 
   void *src = nullptr;
@@ -1068,7 +1102,7 @@ auto Game::save_select() -> bool
   }
 
   int const    menu_height = UI_MAX_SAVE_SLOTS + 8;
-  int const    menu_width  = UI_WID_POPUP_WIDTH_WIDE;
+  int const    menu_width  = UI_WID_POPUP_WIDTH_EXTRA_WIDE;
   spoint const outer_tl((TERM_WIDTH / 2) - (menu_width / 2), (TERM_HEIGHT / 2) - (menu_height / 2));
   spoint const outer_br((TERM_WIDTH / 2) + (menu_width / 2), (TERM_HEIGHT / 2) + (menu_height / 2));
   wid_save = new WidPopup(game, "game save", outer_tl, outer_br, nullptr, "", false, false);
