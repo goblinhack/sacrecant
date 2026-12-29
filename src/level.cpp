@@ -595,13 +595,18 @@ void level_destroy(Gamep g, Levelsp v, Levelp l)
   if (filter_needed) {
     FOR_ALL_THINGS_ON_LEVEL_NO_BREAK_UNSAFE(g, v, l, it)
     {
+      //
+      // Test the flag first; the filter is much more expensive
+      //
+      if (tp_flag(thing_tp(it), f) == 0) {
+        continue;
+      }
+
       if (level_flag_filter(g, v, l, f, me, it)) {
         continue;
       }
 
-      if (tp_flag(thing_tp(it), f) != 0) {
-        out.push_back(it);
-      }
+      out.push_back(it);
     }
   } else {
     FOR_ALL_THINGS_ON_LEVEL_NO_BREAK_UNSAFE(g, v, l, it)
@@ -626,13 +631,18 @@ void level_destroy(Gamep g, Levelsp v, Levelp l)
   if (filter_needed) {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
     {
+      //
+      // Test the flag first; the filter is much more expensive
+      //
+      if (tp_flag(thing_tp(it), f) == 0) {
+        continue;
+      }
+
       if (level_flag_filter(g, v, l, f, me, it)) {
         continue;
       }
 
-      if (tp_flag(thing_tp(it), f) != 0) {
-        out.push_back(it);
-      }
+      out.push_back(it);
     }
   } else {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
@@ -694,13 +704,18 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   if (filter_needed) {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
     {
+      //
+      // Test the flag first; the filter is much more expensive
+      //
+      if (tp_flag(thing_tp(it), f) == 0) {
+        continue;
+      }
+
       if (level_flag_filter(g, v, l, f, me, it)) {
         continue;
       }
 
-      if (tp_flag(thing_tp(it), f) != 0) {
-        return it;
-      }
+      return it;
     }
   } else {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
@@ -735,24 +750,34 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   if (filter_needed) {
     FOR_ALL_TPS_AT(g, v, l, it, p)
     {
+      //
+      // Test the flag first; the filter is much more expensive
+      //
+      if (tp_flag(it, f) == 0) {
+        continue;
+      }
+
       if (level_flag_filter(g, v, l, f, me, it)) {
         continue;
       }
 
-      if (tp_flag(it, f) != 0) {
-        return true;
-      }
+      return true;
     }
 
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
     {
+      //
+      // Test the flag first; the filter is much more expensive
+      //
+      if (tp_flag(thing_tp(it), f) == 0) {
+        continue;
+      }
+
       if (level_flag_filter(g, v, l, f, me, it)) {
         continue;
       }
 
-      if (tp_flag(thing_tp(it), f) != 0) {
-        return true;
-      }
+      return true;
     }
   } else {
     FOR_ALL_TPS_AT(g, v, l, it, p)
@@ -793,9 +818,17 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   TRACE();
 
   const auto filter_needed = level_flag_filter_needed(g, v, l, f, me);
+
   if (filter_needed) {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
     {
+      //
+      // Test the flag first; the filter is much more expensive
+      //
+      if (tp_flag(thing_tp(it), f) == 0) {
+        continue;
+      }
+
       if (level_flag_filter(g, v, l, f, me, it)) {
         continue;
       }
@@ -804,9 +837,7 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
         continue;
       }
 
-      if (tp_flag(thing_tp(it), f) != 0) {
-        return it;
-      }
+      return it;
     }
   } else {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
@@ -844,9 +875,17 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   TRACE();
 
   const auto filter_needed = level_flag_filter_needed(g, v, l, f, me);
+
   if (filter_needed) {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
     {
+      //
+      // Test the flag first; the filter is much more expensive
+      //
+      if (tp_flag(thing_tp(it), f) == 0) {
+        continue;
+      }
+
       if (level_flag_filter(g, v, l, f, me, it)) {
         continue;
       }
@@ -855,9 +894,7 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
         continue;
       }
 
-      if (tp_flag(thing_tp(it), f) != 0) {
-        return it;
-      }
+      return it;
     }
   } else {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
@@ -902,6 +939,13 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
   if (filter_needed) {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
     {
+      //
+      // Test the flag first; the filter is much more expensive
+      //
+      if (tp_flag(thing_tp(it), f) == 0) {
+        continue;
+      }
+
       if (level_flag_filter(g, v, l, f, me, it)) {
         continue;
       }
@@ -910,9 +954,7 @@ void level_update_flags(Gamep g, Levelsp v, Levelp l)
         continue;
       }
 
-      if (tp_flag(thing_tp(it), f) != 0) {
-        count++;
-      }
+      count++;
     }
   } else {
     FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, p)
