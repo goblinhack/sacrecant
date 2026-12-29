@@ -555,6 +555,9 @@ void robot_mode_handler(Gamep g)
           return;
         }
 
+        if (g_robot == nullptr) {
+          g_robot = new Robot(); // --quick-start and --level skip the main menu
+        }
         robot_mode_handler_playing(g, g_robot);
       }
       break;
