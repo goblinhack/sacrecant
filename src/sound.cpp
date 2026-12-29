@@ -24,6 +24,9 @@
 #include <signal.h>
 #include <stop_token>
 #include <string>
+#ifdef __APPLE__
+#include <sys/_types/_sigset_t.h> // NOLINT
+#endif
 #include <sys/signal.h>
 #include <thread>
 #include <unordered_map>
@@ -118,11 +121,11 @@ void sounds_decode_start()
     //
     // Leave ctrl-c and friends to the main thread
     //
-    sigset_t set = 0;
-    sigemptyset(&set);
-    sigaddset(&set, SIGINT);
-    sigaddset(&set, SIGTERM);
-    pthread_sigmask(SIG_BLOCK, &set, nullptr);
+    sigset_t s = {}; // NOLINT
+    sigemptyset(&s);
+    sigaddset(&s, SIGINT);
+    sigaddset(&s, SIGTERM);
+    pthread_sigmask(SIG_BLOCK, &s, nullptr);
 #endif
 
     for (auto *m : to_decode) {
