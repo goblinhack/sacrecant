@@ -22,7 +22,7 @@
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }

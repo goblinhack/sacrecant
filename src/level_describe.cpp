@@ -93,7 +93,7 @@ void level_cursor_describe_update(Gamep g, Levelsp v)
     return false;
   }
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -173,7 +173,7 @@ void level_cursor_describe_update(Gamep g, Levelsp v)
     return false;
   }
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }

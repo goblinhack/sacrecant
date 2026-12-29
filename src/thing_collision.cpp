@@ -1194,7 +1194,7 @@ void tp_collision_init(Tpp tp)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -1205,7 +1205,7 @@ void tp_collision_init(Tpp tp)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -1216,7 +1216,7 @@ void tp_collision_init(Tpp tp)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -1227,7 +1227,7 @@ void tp_collision_init(Tpp tp)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -1238,7 +1238,7 @@ void tp_collision_init(Tpp tp)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -1256,7 +1256,7 @@ void tp_collision_init(Tpp tp)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }

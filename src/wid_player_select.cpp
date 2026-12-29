@@ -329,7 +329,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_begin(Gamep g
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -351,7 +351,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -373,7 +373,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -432,7 +432,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -459,7 +459,7 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_begin(Game
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -481,7 +481,7 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_end(Gamep 
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -508,7 +508,7 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_end(Gamep 
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -556,7 +556,7 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_begin(Gamep g,
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -578,7 +578,7 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_end(Gamep g, W
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -600,7 +600,7 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_end(Gamep g, W
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return false;
   }
 

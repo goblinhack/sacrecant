@@ -698,7 +698,7 @@ static auto level_select_count_levels(LevelSelect *s) -> int
         }
 
         auto *t = thing_spawn(g, v, level_select, tp, at);
-        if (t == nullptr) {
+        if (t == nullptr) [[unlikely]] {
           return false;
         }
 

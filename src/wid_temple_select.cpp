@@ -326,7 +326,7 @@ static void wid_temple_sacrifice_select_sacrifice_via_mouse_over_begin(Gamep g, 
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -348,7 +348,7 @@ static void wid_temple_sacrifice_select_sacrifice_via_mouse_over_end(Gamep g, Wi
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -375,7 +375,7 @@ static void wid_temple_sacrifice_select_sacrifice_via_mouse_over_end(Gamep g, Wi
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return false;
   }
 
@@ -438,7 +438,7 @@ static void wid_temple_sacrifice_select_boost_via_mouse_over_begin(Gamep g, Widp
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -456,7 +456,7 @@ static void wid_temple_sacrifice_select_boost_via_mouse_over_end(Gamep g, Widp w
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -483,7 +483,7 @@ static void wid_temple_sacrifice_select_boost_via_mouse_over_end(Gamep g, Widp w
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return false;
   }
 

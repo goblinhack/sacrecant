@@ -351,7 +351,7 @@ void thing_mob_dump_minions(Gamep g, Levelsp v, Levelp l, Thingp mob)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -362,7 +362,7 @@ void thing_mob_dump_minions(Gamep g, Levelsp v, Levelp l, Thingp mob)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -373,7 +373,7 @@ void thing_mob_dump_minions(Gamep g, Levelsp v, Levelp l, Thingp mob)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }

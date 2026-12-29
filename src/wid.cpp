@@ -516,7 +516,7 @@ void wid_set_thing_context(Gamep g, Levelsp v, Widp w, Thingp t)
     return;
   }
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return;
   }
@@ -560,7 +560,7 @@ void wid_unset_thing_context(Gamep g, Levelsp v, Widp w, Thingp t)
     return;
   }
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return;
   }

@@ -19,7 +19,7 @@
 {
   TRACE();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return nullptr;
   }
@@ -62,7 +62,7 @@
 //
 void thing_level_warp_to_entrance(Gamep g, Levelsp v, Levelp new_level, Thingp t)
 {
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -86,7 +86,7 @@ void thing_level_warp_to_exit(Gamep g, Levelsp v, Levelp new_level, Thingp t)
 {
   TRACE();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 

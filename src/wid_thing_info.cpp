@@ -568,7 +568,7 @@ static void wid_thing_info_thing_mouse_over_begin(Gamep g, Widp w, int /*relx*/,
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -586,7 +586,7 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 
@@ -607,7 +607,7 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
   }
 
   auto *t = wid_get_thing_context(g, v, w, 0);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return false;
   }
 

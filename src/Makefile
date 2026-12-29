@@ -155,12 +155,13 @@ tidy:
 
 cleanup:
 	git checkout 3rdparty
-	$(SCRIPT_DIR)/splat "if (g == nullptr) [[unlikely]] {" "if (g == nullptr) [[unlikely]] {" "*pp" do
-	$(SCRIPT_DIR)/splat "if (v == nullptr) [[unlikely]] {" "if (v == nullptr) [[unlikely]] {" "*pp" do
-	$(SCRIPT_DIR)/splat "if (l == nullptr) [[unlikely]] {" "if (l == nullptr) [[unlikely]] {" "*pp" do
-	$(SCRIPT_DIR)/splat "if (ext == nullptr) [[unlikely]] {" "if (ext == nullptr) [[unlikely]] {" "*pp" do
-	$(SCRIPT_DIR)/splat "if (player == nullptr) [[unlikely]] {" "if (player == nullptr) [[unlikely]] {" "*pp" do
-	$(SCRIPT_DIR)/splat "if (tp == nullptr) [[unlikely]] {" "if (tp == nullptr) [[unlikely]] {" "*pp" do
+	$(SCRIPT_DIR)/splat "if (g == nullptr) {" "if (g == nullptr) [[unlikely]] {" "*pp" do
+	$(SCRIPT_DIR)/splat "if (v == nullptr) {" "if (v == nullptr) [[unlikely]] {" "*pp" do
+	$(SCRIPT_DIR)/splat "if (l == nullptr) {" "if (l == nullptr) [[unlikely]] {" "*pp" do
+	$(SCRIPT_DIR)/splat "if (t == nullptr) {" "if (t == nullptr) [[unlikely]] {" "*pp" do
+	$(SCRIPT_DIR)/splat "if (ext == nullptr) {" "if (ext == nullptr) [[unlikely]] {" "*pp" do
+	$(SCRIPT_DIR)/splat "if (player == nullptr) {" "if (player == nullptr) [[unlikely]] {" "*pp" do
+	$(SCRIPT_DIR)/splat "if (tp == nullptr) {" "if (tp == nullptr) [[unlikely]] {" "*pp" do
 	$(SCRIPT_DIR)/splat "if (0)" "if (compiler_unused)" "*pp" do
 	$(SCRIPT_DIR)/splat "1 \|\| compiler_unused" "compiler_unused" "*pp" do
 	$(SCRIPT_DIR)/splat "Gamep *\/\*g\*\/" "Gamep g" "*pp" do

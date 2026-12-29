@@ -4218,7 +4218,7 @@ void game_map_ascii_toggle(Gamep g)
   }
 
   Thingp t = g->player_cand;
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return nullptr;
   }
 

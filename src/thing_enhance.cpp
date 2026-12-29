@@ -15,7 +15,7 @@ void thing_enhance(Gamep g, Levelsp v, Levelp l, Thingp t, Tpp tp)
 {
   TRACE();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return;
   }
 

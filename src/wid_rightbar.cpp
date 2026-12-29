@@ -63,7 +63,7 @@ void wid_rightbar_create_minimap_level(Gamep g)
   //
   for (auto n = 0; std::cmp_less(n, v->describe_count); n++) {
     auto *t = thing_find_optional(g, v, v->describe[ n ]);
-    if (t == nullptr) {
+    if (t == nullptr) [[unlikely]] {
       continue;
     }
 
@@ -87,7 +87,7 @@ void wid_rightbar_create_minimap_level(Gamep g)
   //
   for (auto n = 0; std::cmp_less(n, v->describe_count); n++) {
     auto *t = thing_find_optional(g, v, v->describe[ n ]);
-    if (t == nullptr) {
+    if (t == nullptr) [[unlikely]] {
       continue;
     }
 
@@ -127,7 +127,7 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> bool
     case STATE_PLAYING :
       for (auto n = 0; std::cmp_less(n, v->describe_count); n++) {
         auto *t = thing_find_optional(g, v, v->describe[ n ]);
-        if (t == nullptr) {
+        if (t == nullptr) [[unlikely]] {
           continue;
         }
 
@@ -148,7 +148,7 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> bool
 
       for (auto n = 0; std::cmp_less(n, v->describe_count); n++) {
         auto *t = thing_find_optional(g, v, v->describe[ n ]);
-        if (t == nullptr) {
+        if (t == nullptr) [[unlikely]] {
           continue;
         }
 

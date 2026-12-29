@@ -171,7 +171,7 @@
 
   bool  did_level_changed_for_player = false;
   auto *old_level                    = thing_level(g, v, me);
-  if (old_level == nullptr) {
+  if (old_level == nullptr) [[unlikely]] {
     thing_err(g, v, new_level, me, "warp to oob %d,%d, failed, no old level", to.x, to.y);
     return false;
   }
@@ -333,7 +333,7 @@ void thing_move_finish(Gamep g, Levelsp v, Levelp l, Thingp me)
   TRACE();
 
   auto *player_struct = thing_player_struct(g);
-  if (player_struct == nullptr) {
+  if (player_struct == nullptr) [[unlikely]] {
     return;
   }
 
@@ -418,7 +418,7 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return 0;
   }
@@ -430,7 +430,7 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return 0;
   }
@@ -441,7 +441,7 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return 0;
   }
@@ -452,7 +452,7 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return 0;
   }
@@ -466,7 +466,7 @@ void thing_update_pos(Gamep g, Levelsp v, Levelp l, Thingp me)
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return {0, 0};
   }
@@ -477,7 +477,7 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return;
   }
@@ -487,11 +487,11 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
 //
 // Return false to ignore this obstacle
 //
-[[nodiscard]] static auto thing_should_ignore_obstacle(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
+[[nodiscard]] static auto thing_should_ignore_obstacle(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (obs == nullptr) [[unlikely]] {
     no_thing_pointer();
     return true;
   }
@@ -499,8 +499,8 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
   //
   // Ignore dead doors
   //
-  if (thing_is_dead(me)) {
-    if (! thing_is_obs_when_dead(me)) {
+  if (thing_is_dead(obs)) {
+    if (! thing_is_obs_when_dead(obs)) {
       return true;
     }
   }
@@ -508,15 +508,15 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
   //
   // Ignore open doors
   //
-  if (thing_is_openable(me)) {
-    if (thing_is_open(me)) {
+  if (thing_is_openable(obs)) {
+    if (thing_is_open(obs)) {
       return true;
     }
   }
 
   if (player_or_monst != nullptr) {
     if (thing_is_player(player_or_monst)) {
-      if (thing_is_magic_wall(me)) {
+      if (thing_is_magic_wall(obs)) {
         //
         // Only ignore if we have keys
         //
@@ -527,13 +527,13 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
     //
     // e.g. a mob, monst, locked door vault and this is a wall walker, ensure we cannot pass
     //
-    if (thing_is_obs_to_wall_walker(me)) {
+    if (thing_is_obs_to_wall_walker(obs)) {
       if (thing_is_wall_walker(g, v, l, player_or_monst)) {
         return false;
       }
     }
 
-    if (thing_is_wall(me)) {
+    if (thing_is_wall(obs)) {
       if (thing_is_wall_walker(g, v, l, player_or_monst)) {
         return true;
       }
@@ -542,20 +542,17 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
     //
     // e.g. a vault and this is an ethereal monst, ensure we cannot pass
     //
-    if (thing_is_obs_to_ethereal(me)) {
+    if (thing_is_obs_to_ethereal(obs)) {
       if (thing_is_ethereal(g, v, l, player_or_monst)) {
         return false;
       }
     }
 
-    if (thing_is_levitating(g, v, l, player_or_monst)) {
-      if (thing_is_flat(me)) {
-        return true;
-      }
-    }
-
-    if (thing_is_flying(g, v, l, player_or_monst)) {
-      if (thing_is_flat(me)) {
+    //
+    // Check for flatness first. It is cheap, while levitating and flying have to search hooks and inventory.
+    //
+    if (thing_is_flat(obs)) {
+      if (thing_is_levitating(g, v, l, player_or_monst) || thing_is_flying(g, v, l, player_or_monst)) {
         return true;
       }
     }
@@ -564,51 +561,99 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
   return false;
 }
 
-[[nodiscard]] auto thing_is_obs_to_movement(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
+[[nodiscard]] auto thing_is_obs_to_movement(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
 {
   TRACE_DEBUG();
 
-  if (thing_should_ignore_obstacle(g, v, l, me, player_or_monst)) {
+  if (obs == nullptr) [[unlikely]] {
+    no_thing_pointer();
+    return true;
+  }
+
+  //
+  // Most things fail this cheap test, so do it before the obstacle filter
+  //
+  if (tp_flag(thing_tp(obs), is_obs_to_movement) == 0) {
     return false;
   }
 
-  return tp_flag(thing_tp(me), is_obs_to_movement) != 0;
-}
-
-[[nodiscard]] auto thing_is_obs_to_cursor_path(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
-{
-  TRACE_DEBUG();
-
-  if (thing_should_ignore_obstacle(g, v, l, me, player_or_monst)) {
+  if (thing_should_ignore_obstacle(g, v, l, obs, player_or_monst)) {
     return false;
   }
 
-  return tp_flag(thing_tp(me), is_obs_to_cursor_path) != 0;
+  return tp_flag(thing_tp(obs), is_obs_to_movement) != 0;
 }
 
-[[nodiscard]] auto thing_is_obs_to_paths(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
+[[nodiscard]] auto thing_is_obs_to_cursor_path(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
 {
   TRACE_DEBUG();
 
-  if (thing_should_ignore_obstacle(g, v, l, me, player_or_monst)) {
+  if (obs == nullptr) [[unlikely]] {
+    no_thing_pointer();
+    return true;
+  }
+
+  //
+  // Most things fail this cheap test, so do it before the obstacle filter
+  //
+  if (tp_flag(thing_tp(obs), is_obs_to_cursor_path) == 0) {
     return false;
   }
 
-  return tp_flag(thing_tp(me), is_obs_to_paths) != 0;
+  if (thing_should_ignore_obstacle(g, v, l, obs, player_or_monst)) {
+    return false;
+  }
+
+  return tp_flag(thing_tp(obs), is_obs_to_cursor_path) != 0;
 }
 
-[[nodiscard]] auto thing_is_obs_to_jumping_onto(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
+[[nodiscard]] auto thing_is_obs_to_paths(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
 {
   TRACE_DEBUG();
 
-  if (thing_should_ignore_obstacle(g, v, l, me, player_or_monst)) {
+  if (obs == nullptr) [[unlikely]] {
+    no_thing_pointer();
+    return true;
+  }
+
+  //
+  // Most things fail this cheap test, so do it before the obstacle filter
+  //
+  if (tp_flag(thing_tp(obs), is_obs_to_paths) == 0) {
+    return false;
+  }
+
+  if (thing_should_ignore_obstacle(g, v, l, obs, player_or_monst)) {
+    return false;
+  }
+
+  return tp_flag(thing_tp(obs), is_obs_to_paths) != 0;
+}
+
+[[nodiscard]] auto thing_is_obs_to_jumping_onto(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
+{
+  TRACE_DEBUG();
+
+  if (obs == nullptr) [[unlikely]] {
+    no_thing_pointer();
+    return true;
+  }
+
+  //
+  // Most things fail this cheap test, so do it before the obstacle filter
+  //
+  if (tp_flag(thing_tp(obs), is_obs_to_jumping_onto) == 0) {
+    return false;
+  }
+
+  if (thing_should_ignore_obstacle(g, v, l, obs, player_or_monst)) {
     return false;
   }
 
   //
   // Allow players to land on chasms intentionally. Monsters don't want to.
   //
-  if (thing_is_chasm(me)) {
+  if (thing_is_chasm(obs)) {
     if (thing_is_player(player_or_monst)) {
       return false;
     }
@@ -617,64 +662,112 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
   //
   // Allow engulfers to land on you
   //
-  if (thing_is_able_to_be_engulfed(g, v, l, me)) {
+  if (thing_is_able_to_be_engulfed(g, v, l, obs)) {
     if (thing_is_able_to_engulf(player_or_monst)) {
       return false;
     }
   }
 
-  return tp_flag(thing_tp(me), is_obs_to_jumping_onto) != 0;
+  return tp_flag(thing_tp(obs), is_obs_to_jumping_onto) != 0;
 }
 
-[[nodiscard]] auto thing_is_obs_to_jumping_over(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
+[[nodiscard]] auto thing_is_obs_to_jumping_over(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
 {
   TRACE_DEBUG();
 
-  if (thing_should_ignore_obstacle(g, v, l, me, player_or_monst)) {
+  if (obs == nullptr) [[unlikely]] {
+    no_thing_pointer();
+    return true;
+  }
+
+  //
+  // Most things fail this cheap test, so do it before the obstacle filter
+  //
+  if (tp_flag(thing_tp(obs), is_obs_to_jumping_over) == 0) {
     return false;
   }
 
-  return tp_flag(thing_tp(me), is_obs_to_jumping_over) != 0;
+  if (thing_should_ignore_obstacle(g, v, l, obs, player_or_monst)) {
+    return false;
+  }
+
+  return tp_flag(thing_tp(obs), is_obs_to_jumping_over) != 0;
 }
 
-[[nodiscard]] auto thing_is_cursor_path_warning(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
+[[nodiscard]] auto thing_is_cursor_path_warning(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
 {
   TRACE_DEBUG();
 
-  if (thing_should_ignore_obstacle(g, v, l, me, player_or_monst)) {
+  if (obs == nullptr) [[unlikely]] {
+    no_thing_pointer();
+    return true;
+  }
+
+  //
+  // Most things fail this cheap test, so do it before the obstacle filter
+  //
+  if (tp_flag(thing_tp(obs), is_cursor_path_warning) == 0) {
     return false;
   }
 
-  return tp_flag(thing_tp(me), is_cursor_path_warning) != 0;
+  if (thing_should_ignore_obstacle(g, v, l, obs, player_or_monst)) {
+    return false;
+  }
+
+  return tp_flag(thing_tp(obs), is_cursor_path_warning) != 0;
 }
 
-[[nodiscard]] auto thing_is_cursor_path_hazard(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
+[[nodiscard]] auto thing_is_cursor_path_hazard(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
 {
   TRACE_DEBUG();
 
-  if (thing_should_ignore_obstacle(g, v, l, me, player_or_monst)) {
+  if (obs == nullptr) [[unlikely]] {
+    no_thing_pointer();
+    return true;
+  }
+
+  //
+  // Most things fail this cheap test, so do it before the obstacle filter
+  //
+  if (tp_flag(thing_tp(obs), is_cursor_path_hazard) == 0) {
     return false;
   }
 
-  return tp_flag(thing_tp(me), is_cursor_path_hazard) != 0;
+  if (thing_should_ignore_obstacle(g, v, l, obs, player_or_monst)) {
+    return false;
+  }
+
+  return tp_flag(thing_tp(obs), is_cursor_path_hazard) != 0;
 }
 
-[[nodiscard]] auto thing_is_cursor_path_jump_over(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool
+[[nodiscard]] auto thing_is_cursor_path_jump_over(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool
 {
   TRACE_DEBUG();
 
-  if (thing_should_ignore_obstacle(g, v, l, me, player_or_monst)) {
+  if (obs == nullptr) [[unlikely]] {
+    no_thing_pointer();
+    return true;
+  }
+
+  //
+  // Most things fail this cheap test, so do it before the obstacle filter
+  //
+  if (tp_flag(thing_tp(obs), is_cursor_path_jump_over) == 0) {
     return false;
   }
 
-  return tp_flag(thing_tp(me), is_cursor_path_jump_over) != 0;
+  if (thing_should_ignore_obstacle(g, v, l, obs, player_or_monst)) {
+    return false;
+  }
+
+  return tp_flag(thing_tp(obs), is_cursor_path_jump_over) != 0;
 }
 
 [[nodiscard]] auto thing_is_needs_move_confirm(Thingp me) -> bool
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -685,7 +778,7 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -701,7 +794,7 @@ void thing_moving_from_set(Thingp me, const bpoint &val)
 {
   TRACE_DEBUG();
 
-  if (me == nullptr) {
+  if (me == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }

@@ -78,7 +78,7 @@
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -89,7 +89,7 @@ void thing_is_corpse_set(Gamep g, Levelsp v, Levelp l, Thingp t, bool val)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return;
   }
@@ -115,7 +115,7 @@ void thing_is_corpse_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }

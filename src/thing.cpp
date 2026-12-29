@@ -54,7 +54,7 @@ void no_thing_ext_pointer()
   }
 
   auto *t = thing_find(g, v, id);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return nullptr;
   }
 
@@ -72,7 +72,7 @@ void no_thing_ext_pointer()
   }
 
   auto *t = thing_find(g, v, id);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return nullptr;
   }
 
@@ -91,7 +91,7 @@ void no_thing_ext_pointer()
   }
 
   auto *t = thing_find(g, v, id);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     *out = nullptr;
     return nullptr;
   }
@@ -129,7 +129,7 @@ void no_thing_ext_pointer()
   }
 
   auto *t = thing_find(g, v, id);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return nullptr;
   }
 

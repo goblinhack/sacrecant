@@ -21,7 +21,7 @@
   auto at = make_bpoint(real_at);
 
   auto *t = thing_alloc(g, v, l, tp, at);
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     return nullptr;
   }
 

@@ -20,7 +20,7 @@
   THING_DBG(g, v, l, t, "%s", __FUNCTION__);
   TRACE_INDENT();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -85,7 +85,7 @@
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return false;
   }
@@ -96,7 +96,7 @@ void thing_is_unlocked_set(Gamep g, Levelsp v, Levelp l, Thingp t, bool val)
 {
   TRACE_DEBUG();
 
-  if (t == nullptr) {
+  if (t == nullptr) [[unlikely]] {
     no_thing_pointer();
     return;
   }
