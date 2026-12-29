@@ -493,6 +493,7 @@ auto game_unset_currently_saving_snapshot(Gamep) -> void;
 auto game_unset_request_reset_state_change(Gamep) -> void;
 auto game_unset_request_to_save_snapshot(Gamep) -> void;
 auto game_request_to_save_snapshot_set(Gamep) -> void;
+void game_tip(Gamep, const char *id, const char *text);
 void no_game_pointer();
 auto game_unset_request_to_update_same_level(Gamep) -> void;
 auto game_add_new_hiscore(Gamep g, uint32_t score, LevelArrIdx level_arr_idx, const char *name, const char *reason) -> void;

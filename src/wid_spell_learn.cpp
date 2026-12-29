@@ -913,6 +913,8 @@ void wid_spell_learn(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType 
 
   wid_spell_filter = filter;
 
+  game_tip(g, "spells", "Spend SPs on new spells, or on upgrades for spells you know.");
+
   auto *level_select = game_level_get(g, v, LEVEL_ARR_IDX_LEVEL_SELECT);
   if (level_select == nullptr) {
     return;

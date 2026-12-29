@@ -30,6 +30,7 @@
 #include "my_ui.hpp"
 #include "my_wid.hpp"
 #include "my_wids.hpp"
+#include <fstream>
 
 #include <algorithm>
 #include <array>
@@ -1766,6 +1767,31 @@ void Game::tick()
   // Check widgets are not getting too numerous
   //
   wid_sanity_check(g);
+}
+
+//
+// Show a hint for new players, once only. Which hints have been seen is kept beside the saved games.
+//
+void game_tip(Gamep g, const char *id, const char *text)
+{
+  TRACE();
+
+  if ((g == nullptr) || g_opt_tests || g_opt_robot) {
+    return;
+  }
+
+  auto const    file = g->saved_dir + "tips-seen";
+  std::ifstream in(file);
+  for (std::string line; std::getline(in, line);) {
+    if (line == id) {
+      return;
+    }
+  }
+
+  topcon_newline();
+  topcon(UI_WARN_FMT_STR "Tip: %s" UI_RESET_FMT, text);
+
+  std::ofstream(file, std::ios::app) << id << '\n';
 }
 
 void game_request_to_save_snapshot_set(Gamep g)

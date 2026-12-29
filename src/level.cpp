@@ -331,6 +331,12 @@ void level_is_completed_by_player_falling(Gamep g, Levelsp v, Levelp l)
   level_update_visibility(g, v, new_level);
   game_request_to_remake_ui_set(g);
 
+  if (level_is_level_select(g, v, new_level)) {
+    game_tip(g, "level-select", "Pick an open door to enter a level. You can save your game here.");
+  } else {
+    game_tip(g, "first-level", "Find the way out. Use your SPs to buy spells.");
+  }
+
   //
   // Autosave on each move between levels. Not at the start of a new game, else it would overwrite the
   // autosave of the previous run before anything has happened in this one.

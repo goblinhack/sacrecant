@@ -992,6 +992,7 @@ void wid_temple_sacrifice_select(Gamep g, Levelsp v, Levelp l, Thingp player)
   wid_update(g, wid_temple_sacrifice_select_window);
 
   game_state_change(g, STATE_TEMPLE_SELECT_MENU, "temple_select");
+  game_tip(g, "temple", "A temple trades a sacrifice for SPs, to spend on boosts. Choose with care.");
 
   if (! added_a_sacrifice) {
     topcon(UI_IMPORTANT_FMT_STR "The temple is closed to you mortal. You can sacrifice no more!" UI_RESET_FMT);
