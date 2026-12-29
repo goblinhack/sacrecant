@@ -719,6 +719,17 @@ auto operator>>(std::istream &in, Bits< class Game & > my) -> std::istream &
     } else {
       game_load_error = "Incompatible version. Expected version " MYVER ", found version " + my.t.version;
     }
+
+    //
+    // Refresh game tips
+    //
+    try {
+      auto const file = my.t.saved_dir + "tips-seen";
+      std::filesystem::remove(file);
+    } catch (...) {
+      ;
+    }
+
     return in;
   }
 
