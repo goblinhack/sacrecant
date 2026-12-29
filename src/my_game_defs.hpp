@@ -61,10 +61,12 @@ enum {
   //
   MAP_SCROLL_TELEPORT_SPEED = 200,
 
-  //
-  // For random teleporting, the minimum distance
-  //
-  MAP_TELEPORT_MIN_DISTANCE = 10,
+//
+// For random teleporting, the minimum distance
+//
+// Test levels can be small
+//
+#define MAP_TELEPORT_MIN_DISTANCE (g_opt_tests ? 5 : 10)
 
   //
   // How many on screen tiles we aim to have

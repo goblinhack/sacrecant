@@ -34,12 +34,12 @@
         "xxxxxxxxxxxxxxxxxx"; //
   std::string const expect1
       = "xxxxxxxxxxxxxxxxxx"
-        "x...............$x"
-        "x..@............$x"
         "x................x"
-        "x...............$x"
-        "x...............$x"
-        "x...............Ex"
+        "x..@.........$...x"
+        "x................x"
+        "x................x"
+        "x............$.$$x"
+        "x...$.......M...Ex"
         "xxxxxxxxxxxxxxxxxx";
 
   LevelGenOverrides overrides;

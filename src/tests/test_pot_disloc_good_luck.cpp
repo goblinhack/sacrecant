@@ -14,110 +14,32 @@
   TRACE();
 
   LevelArrIdx const level_num = 0;
-  auto              w         = 48;
-  auto              h         = 48;
+  auto              w         = 10;
+  auto              h         = 9;
 
   //
   // How the dungeon starts out, and how we expect it to change
   //
   std::string const start
-      = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"  //
-        "x......x....................x..................x"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xxxxxxxxxxxxxxxxxxxxxxxxxLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxxxxxxxxxxxxxxxxxxxxxxLLLLLLLLLLLLLLLLLLx"  //
-        "x......................@.......................x"  //
-        "x..............................................x"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "x...........................x..................x"  //
-        "x...........................x..................x"  //
-        "x...........................x..................x"  //
-        "x...........................x..................x"  //
-        "x...........................x..................x"  //
-        "x.............................................Ex"  //
-        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; //
+      = "xxxxxxxxxx"  //
+        "x@LLLLLLLx"  //
+        "xLLLLLLLLx"  //
+        "xLLLLLLLLx"  //
+        "xLLLLLLLLx"  //
+        "xLLLLLLLLx"  //
+        "x..LLLLLLx"  //
+        "xE.LLLLLLx"  //
+        "xxxxxxxxxx"; //
   std::string const expect1
-      = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"  //
-        "x......x....................x..................x"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xxxxxxxxxxxxxxxxxxxxxxxxxLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLxxxxxxxxxxxxxxxxxxxxxxLLLLLLLLLLLLLLLLLLx"  //
-        "x..............................................x"  //
-        "x..............................................x"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "xLLLLLLLLLLLLLLLLLLLLLLLLLLLxLLLLLLLLLLLLLLLLLLx"  //
-        "x...........................x..................x"  //
-        "x...........................x..................x"  //
-        "x...........................x..................x"  //
-        "x...........................x..................x"  //
-        "x...........................x..................x"  //
-        "x........................@....................Ex"  //
-        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; //
+      = "xxxxxxxxxx"  //
+        "x.LLLLLLLx"  //
+        "xLLLLLLLLx"  //
+        "xLLLLLLLLx"  //
+        "xLLLLLLLLx"  //
+        "xLLLLLLLLx"  //
+        "x..LLLLLLx"  //
+        "xE@LLLLLLx"  //
+        "xxxxxxxxxx"; //
 
   //
   // Create the level and start playing

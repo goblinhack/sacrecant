@@ -482,7 +482,10 @@ void thing_is_teleporting_unset(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   if (good_luck) {
     THING_DBG(g, v, l, me, "teleport, try with good luck");
+  } else {
+    THING_DBG(g, v, l, me, "teleport, try with bad luck");
   }
+  TRACE_INDENT();
 
   bpoint to;
   bool   got_one {};
