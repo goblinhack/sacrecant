@@ -20,11 +20,10 @@
 #include <csignal>
 #include <cstdint>
 #include <map>
-#include <stop_token>
-#include <signal.h>
 #include <pthread.h>
+#include <signal.h>
+#include <stop_token>
 #include <string>
-#include <sys/_types/_sigset_t.h>
 #include <sys/signal.h>
 #include <thread>
 #include <unordered_map>
@@ -69,8 +68,8 @@ public:
   std::atomic< Mix_Chunk * > chunk;
 #endif
   std::atomic< bool > decoded; // Set once decoding has finished, successfully or not
-  uint8_t            *data    = {};
-  int                 len     = {};
+  uint8_t            *data = {};
+  int                 len  = {};
   float               volume {};
 };
 
