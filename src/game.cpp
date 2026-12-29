@@ -281,6 +281,11 @@ public:
   bool request_to_save_game {};
 
   //
+  // Set when the player moves between levels; the autosave is written once things have settled
+  //
+  bool request_to_save_snapshot {};
+
+  //
   // Set when the mouse is moved
   //
   bool request_to_update_cursor {};
@@ -904,6 +909,7 @@ void Game::cleanup()
 
   request_to_remake_ui       = {};
   request_to_save_game       = {};
+  request_to_save_snapshot   = {};
   request_to_update_cursor   = {};
   request_reached_exit       = {};
   request_reached_temple     = {};
@@ -1762,6 +1768,68 @@ void Game::tick()
   wid_sanity_check(g);
 }
 
+void game_request_to_save_snapshot_set(Gamep g)
+{
+  TRACE();
+
+  if (g == nullptr) [[unlikely]] {
+    no_game_pointer();
+    return;
+  }
+
+  g->request_to_save_snapshot = true;
+}
+
+void game_unset_request_to_save_snapshot(Gamep g)
+{
+  TRACE();
+
+  if (g == nullptr) [[unlikely]] {
+    no_game_pointer();
+    return;
+  }
+
+  g->request_to_save_snapshot = false;
+}
+
+//
+// Write the autosave, if one is wanted and it is a safe time to do it
+//
+static void game_autosave(Gamep g)
+{
+  TRACE();
+
+  if ((g == nullptr) || ! g->request_to_save_snapshot || g_opt_tests) {
+    return;
+  }
+
+#ifndef WEB_BUILD
+  if ((game_state(g) != STATE_PLAYING) && (game_state(g) != STATE_LEVEL_SELECT_MENU)) {
+    return; // try again later
+  }
+
+  auto *v = game_levels_get(g);
+  if (v == nullptr) {
+    return;
+  }
+
+  auto *l = game_level_get(g, v);
+  if ((l == nullptr) || l->tick_in_progress) {
+    return; // never save half way through a move
+  }
+
+  auto *player = thing_player(g);
+  if ((player == nullptr) || thing_is_dead(player)) {
+    return; // the last autosave should be from when the player was alive
+  }
+
+  game_unset_request_to_save_snapshot(g);
+  if (! g->save_snapshot()) {
+    topcon(UI_WARN_FMT_STR "Autosave failed." UI_RESET_FMT);
+  }
+#endif
+}
+
 void game_tick(Gamep g)
 {
   TRACE();
@@ -1771,6 +1839,8 @@ void game_tick(Gamep g)
     return;
   }
   g->tick();
+
+  game_autosave(g);
 }
 
 [[nodiscard]] auto game_tick_get(Gamep g, Levelsp v) -> uint32_t

@@ -1587,6 +1587,7 @@ auto Game::load_snapshot() -> bool
   if (! game_load_error.empty()) {
     load_failed(this_save_file);
   } else {
+    state_change(STATE_LOADED, "reset");
     state_change(STATE_PLAYING, "loaded snapshot");
     con("Loaded snapshot from '%s'", this_save_file.c_str());
     topcon("Loaded the game from %s", this_save_file.c_str());
