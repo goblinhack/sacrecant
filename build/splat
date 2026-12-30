@@ -7,7 +7,6 @@
 #
 # Nothing is done unless [do] is added, so you can test out that it works.
 # 
-# NOTE needs "addchar", found in the same dir as this tool.
 #
 # on macos, so /[[:<:]]myWord[[:>:]]/
 #
@@ -47,35 +46,18 @@ doit=$4
 #echo "### $0: Searching for <$pattern>, replacing with <$replacement>"
 
 SPLATFILE=${TOP}/.splatfile$$
-SPLATFILE_TMP=${TOP}/.splatfile_tmp$$
 SPL=${TOP}/.spl$$
 
 
 pattern=$(printf '%s\n' "$pattern" | sed -e "s/\\\</[[:<:]]/g" -e "s/\\\>/[[:>:]]/g")
 
-###############################################################################
-# Build our complex sed line
-###############################################################################
-echo "s/$pattern/$replacement/g" > ${SPLATFILE}
-
-###############################################################################
-# Add backslashes for sed to understand multi-line changes
-###############################################################################
-addchar ${SPLATFILE}
-
-###############################################################################
-# Need a newline for sed
-###############################################################################
-echo "" >> ${SPLATFILE}
-
-sed "
-s/NEWLINE/\\\\012/g
-s/#/\\\\#/g" ${SPLATFILE} >${SPLATFILE_TMP}
-
-mv -f ${SPLATFILE_TMP} ${SPLATFILE}
+# Build the sed script in one pass: backslash every line but the last (so that
+# multi-line arguments work), expand NEWLINE and escape #
+printf '%s\n' "s/$pattern/$replacement/g" |
+sed -e '$!s/$/\\/' -e 's/NEWLINE/\\012/g' -e 's/#/\\#/g' > ${SPLATFILE}
 
 print "### sed command: "
-cat  ${SPLATFILE}
+# cat  ${SPLATFILE}
 
 # print "### Finding relevant files that match <$3>..."
 
@@ -88,7 +70,7 @@ cat  ${SPLATFILE}
 # grep can't pre-filter multi-line patterns, so for those every text file is checked
 search=$pattern
 case "$search" in
-    *NEWLINE*|*'\n'*|*'\012'*) search='' ;;
+    *NEWLINE*|*$'\n'*|*'\n'*|*'\012'*) search='' ;;
 esac
 
 # Skip excluded directories entirely, then let a few grep processes pick out

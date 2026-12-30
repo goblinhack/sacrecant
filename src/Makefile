@@ -241,7 +241,6 @@ cleanup:
 	$(SCRIPT_DIR)/splat-del "include.*SDL" "*cpp" do 
 	$(SCRIPT_DIR)/splat-del "include.*OpenGL" "*cpp" do
 	$(SCRIPT_DIR)/splat "<_" "<" "*cpp" do
-	@echo "Done"
 
 .PHONY: format tidy cleanup
 

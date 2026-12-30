@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 #
 # splat-del "pattern" "files" [do]
 #
@@ -7,7 +7,6 @@
 #
 # Nothing is done unless [do] is added, so you can test out that it works.
 # 
-# NOTE needs "addchar", found in the same dir as this tool.
 #
 print() {
         case "`echo -n`" in
@@ -41,57 +40,39 @@ mkdir -p $TOP 2>/dev/null
 pattern=$1
 doit=$3
 
-echo "### $0: Searching for <$pattern>, deleting"
+# echo "### $0: Searching for <$pattern>, deleting"
 
 SPLATFILE=${TOP}/.splatfile$$
-SPLATFILE_TMP=${TOP}/.splatfile_tmp$$
 SPLATLIST=${TOP}/.splatlist$$
 SPL=${TOP}/.spl$$
 
-###############################################################################
-# Build our sed line
-###############################################################################
-echo "/$pattern/d" > ${SPLATFILE}
-
-###############################################################################
-# Add backslashes for sed to understand multi-line changes
-###############################################################################
-addchar ${SPLATFILE}
-
-###############################################################################
-# Need a newline for sed
-###############################################################################
-echo "" >> ${SPLATFILE}
-
-sed "
-s/NEWLINE/\\\\012/g
-s/#/\\\\#/g" ${SPLATFILE} >${SPLATFILE_TMP}
-
-mv -f ${SPLATFILE_TMP} ${SPLATFILE}
+# Build the sed script in one pass: backslash every line but the last (so that
+# multi-line arguments work), expand NEWLINE and escape #
+printf '%s\n' "/$pattern/d" |
+sed -e '$!s/$/\\/' -e 's/NEWLINE/\\012/g' -e 's/#/\\#/g' > ${SPLATFILE}
 
 print "### sed command: "
-cat  ${SPLATFILE}
+# cat  ${SPLATFILE}
 
-print "### Finding relevant files that match <$3>..."
+# grep can't pre-filter multi-line patterns, so for those every text file is checked
+search=$pattern
+case "$search" in
+    *NEWLINE*|*$'\n'*|*'\n'*|*'\012'*) search='' ;;
+esac
 
-find ./ -follow -name "$2" -type f  -not -wholename "*.svn*" -print > ${SPLATLIST}
-
-echo "done"
-
-for i in `cat ${SPLATLIST}`
-do
+# A few grep processes pick out the text files (-I skips binaries) that have
+# a matching line, so sed and diff only run on those
+find ./ -follow -name "$2" -type f -not -wholename "*.svn*" -print0 |
+xargs -0 grep -I -l --null -e "$search" -- |
+while IFS= read -r -d '' i; do
 	file=$i
 
-	if [ `file $i | egrep "(Visual|bmp|jpg|CVS|SPARC|ELF|binary|ar archive)" | wc -l` -gt 0 ]
-	then
-		# echo "### Skipping <$i>"
-		continue
-	fi
-
-	if [ -d $file ]
-	then
-		continue
-	fi
+	# names the old "file | egrep" test also skipped
+	case "$i" in
+	    *Visual*|*bmp*|*jpg*|*CVS*|*SPARC*|*ELF*|*binary*)
+	    continue
+	    ;;
+	esac
 
 	case "$i" in
 	    *unix-*|*mz|*ms|*.bmp|*.jpg|*.gz|*.tar|*dll|*.lib|*.o|*.a|*.exe|*.bz*|*.zip)
@@ -141,9 +122,9 @@ do
 	    ;;
 	esac
 
-	sed -f ${SPLATFILE} $file >${SPL}
+	sed -f ${SPLATFILE} "$file" >${SPL}
 
-	diff -ru $file ${SPL} > ${SPL}.diff
+	diff -ru "$file" ${SPL} > ${SPL}.diff
 
 	if [ $? -ne 0 ]
 	then
@@ -155,11 +136,11 @@ do
 			then
 #				print "diffs found, splatting..."
 				echo
-				cp -r ${SPL} $file
+				cp -r ${SPL} "$file"
 				rm ${SPL}
 				echo "done"
 			else
-				echo "!!! Splat file has no size: $i, skipping"
+				echo "!!! Splat file has no size: $file, skipping"
 			fi
 		fi
 		cat ${SPL}.diff
