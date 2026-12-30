@@ -18,7 +18,6 @@
 #include "my_log.hpp"
 #include "my_main.hpp"
 #include "my_ptrcheck.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
@@ -2811,7 +2810,7 @@ static auto wid_new_scroll_bar(Gamep g, Widp parent, const std::string &name, Wi
   {
     fpoint const tl(0, 0);
     fpoint const br(1, 1);
-    Widp         scrollbar = wid_new_scroll_bar(g, pit, name, scrollbar_owner, 1U);
+    Widp         scrollbar = wid_new_scroll_bar(g, pit, name, scrollbar_owner, true);
     wid_set_pos_pct(scrollbar, tl, br);
 
     wid_update_internal(g, scrollbar);
@@ -2874,7 +2873,7 @@ static auto wid_new_scroll_bar(Gamep g, Widp parent, const std::string &name, Wi
   {
     fpoint const tl(0, 0);
     fpoint const br(1, 1);
-    Widp         scrollbar = wid_new_scroll_bar(g, pit, name, scrollbar_owner, 0U);
+    Widp         scrollbar = wid_new_scroll_bar(g, pit, name, scrollbar_owner, false);
     wid_set_pos_pct(scrollbar, tl, br);
 
     wid_update_internal(g, scrollbar);
@@ -3590,7 +3589,7 @@ void wid_get_children_size(Widp owner, int *w, int *h)
   float      maxy         = 0;
   float      minx         = 0;
   float      maxx         = 0;
-  bool       first        = 1u;
+  bool       first        = true;
 
   //
   // Find out the space that the children take up then use this to
@@ -3610,7 +3609,7 @@ void wid_get_children_size(Widp owner, int *w, int *h)
       miny  = (float) (tminy);
       maxx  = (float) (tmaxx);
       maxy  = (float) (tmaxy);
-      first = 0u;
+      first = false;
       continue;
     }
 

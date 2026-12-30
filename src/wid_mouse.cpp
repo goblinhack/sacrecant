@@ -11,7 +11,6 @@
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_main.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
@@ -840,7 +839,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
       w = w->parent;
     }
 
-    bool done = 0u;
+    bool done = false;
 
     if (w == nullptr) [[unlikely]] {
       //
@@ -888,7 +887,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
 
             got_one = 1;
             wid_move_delta(g, w->scrollbar_vert, 0, -wheely);
-            done = 1u;
+            done = true;
           }
         }
 
@@ -897,7 +896,7 @@ void wid_mouse_motion(Gamep g, int x, int y, int relx, int rely, int wheelx, int
 
             got_one = 1;
             wid_move_delta(g, w->scrollbar_horiz, -wheelx, 0);
-            done = 1u;
+            done = true;
           }
         }
 

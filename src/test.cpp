@@ -359,7 +359,7 @@ void test_init()
 {
   TRACE();
 
-  test_init_done = 1u;
+  test_init_done = true;
 
   if (! tests_init()) {
     CROAK("tests_init failed");
@@ -373,7 +373,7 @@ void test_fini()
   if (! test_init_done) {
     return;
   }
-  test_init_done = 0u;
+  test_init_done = false;
 
   for (auto &test : test_name_map) {
     delete test.second;

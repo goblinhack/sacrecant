@@ -12,14 +12,12 @@
 #include "my_main.hpp"
 #include "my_random_name.hpp"
 #include "my_robot.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_spoint.hpp"
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
-#include "my_wid.hpp"
 #include "my_wids.hpp"
 
 #include <cmath>

@@ -12,7 +12,6 @@
 #include "my_level.hpp"
 #include "my_level_inlines.hpp" // NOLINT
 #include "my_main.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -340,7 +339,7 @@ static void wid_player_update_spending(Gamep g, Levelsp v, Levelp l, Thingp play
   auto c    = std::format("Avail:{}", avail);
   auto line = std::format("{:<25}{:>10}{:>10}", a, b, c);
 
-  wid_set_text_lhs(wid_available_sp, 1u);
+  wid_set_text_lhs(wid_available_sp, true);
   wid_set_text(wid_available_sp, line);
   wid_update(g, wid_available_sp);
 }
@@ -516,17 +515,17 @@ static void wid_spell_learn_spell_via_mouse_over_end(Gamep g, Widp w)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *spell = wid_get_thing_context(g, v, w, 0);
@@ -565,17 +564,17 @@ static void wid_spell_learn_spell_via_mouse_over_end(Gamep g, Widp w)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *spell = wid_get_thing_context(g, v, w, 0);
@@ -727,17 +726,17 @@ static void wid_spell_learn_spell_via_mouse_over_end(Gamep g, Widp w)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   if (wid_spell_filter == THING_STAT_ARCANA_PYRO) {
@@ -755,17 +754,17 @@ static void wid_spell_learn_spell_via_mouse_over_end(Gamep g, Widp w)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   if (wid_spell_filter == THING_STAT_ARCANA_GEO) {
@@ -783,17 +782,17 @@ static void wid_spell_learn_spell_via_mouse_over_end(Gamep g, Widp w)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   if (wid_spell_filter == THING_STAT_ARCANA_BIO) {
@@ -811,17 +810,17 @@ static void wid_spell_learn_spell_via_mouse_over_end(Gamep g, Widp w)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   if (wid_spell_filter == THING_STAT_ARCANA_NECRO) {
@@ -957,7 +956,7 @@ void wid_spell_learn(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType 
     wid_set_pos(wid_spell_learn_window, tl, br);
     wid_set_style(wid_spell_learn_window, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_on_key_down(wid_spell_learn_window, wid_spell_learn_key_down);
-    wid_set_text_top(wid_spell_learn_window, 1u);
+    wid_set_text_top(wid_spell_learn_window, true);
     wid_raise(g, wid_spell_learn_window);
   }
 
@@ -970,7 +969,7 @@ void wid_spell_learn(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType 
     wid_set_text(w, UI_INFO_FMT_STR "Choose spell(s) to learn and add to your spellbook.");
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
-    wid_set_text_centerx(w, 1u);
+    wid_set_text_centerx(w, true);
     y_at += 2;
   }
 
@@ -983,7 +982,7 @@ void wid_spell_learn(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType 
 
     spoint const tl(1, y_at);
     spoint const br(button_width, y_at + button_height);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_pos(w, tl, br);
     wid_set_text(w, UI_INFO_FMT_STR "Spell name                 Arcana     SP Cost");
     y_at++;
@@ -1172,7 +1171,7 @@ void wid_spell_learn(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType 
     spoint const br(button_width, y_at + button_height + 1);
     wid_set_pos(w, tl, br);
 
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Filters:");
   }
 
@@ -1265,7 +1264,7 @@ void wid_spell_learn(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType 
     spoint const br(button_width, y_at + button_height);
     wid_set_pos(wid_available_sp, tl, br);
 
-    wid_set_text_lhs(wid_available_sp, 1u);
+    wid_set_text_lhs(wid_available_sp, true);
     wid_player_update_spell_selections(g, v, l, player);
     wid_player_update_spending(g, v, l, player);
   }

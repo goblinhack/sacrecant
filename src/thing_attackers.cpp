@@ -124,8 +124,8 @@
   //
   // Choose a random slot
   //
-  auto slot_index   = PCG_RANDOM_RANGE(0, THING_ATTACKER_MAX);
-  auto *slot         = &ext->attackers.attacker[ slot_index ];
+  auto  slot_index  = PCG_RANDOM_RANGE(0, THING_ATTACKER_MAX);
+  auto *slot        = &ext->attackers.attacker[ slot_index ];
   *slot             = {};
   slot->attacker_id = new_attacker->id;
 

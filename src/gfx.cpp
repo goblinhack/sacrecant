@@ -211,7 +211,7 @@ void gfx_update(Gamep g)
     zoom = game_map_zoom_get(g);
   }
 
-  if (0 && game_map_zoom_is_full_map_visible(g)) {
+  if (false && game_map_zoom_is_full_map_visible(g)) {
     //
     // Zoomed out to see the entire map
     //

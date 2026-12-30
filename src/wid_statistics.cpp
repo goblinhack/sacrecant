@@ -8,7 +8,6 @@
 #include "my_game_defs.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -295,7 +294,7 @@ void wid_statistics_show(Gamep g, Levelsp v, Levelp l, Thingp player)
       wid_set_text(wid_statistics_window, "Ye status of final demise");
     }
 
-    wid_set_text_top(wid_statistics_window, 1u);
+    wid_set_text_top(wid_statistics_window, true);
   }
 
   auto *tp = thing_tp(player);

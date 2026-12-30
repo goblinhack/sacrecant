@@ -859,7 +859,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
   wid_set_color(w, WID_COLOR_TEXT_FG, UI_HIGHLIGHT_COLOR);
   wid_set_tilename(TILE_LAYER_BOX_BG, w, icon);
-  wid_set_text_lhs(w, 1u);
+  wid_set_text_lhs(w, true);
 
   if (thing_is_player(me)) {
     wid_set_on_mouse_over_begin(w, wid_thing_info_stats_health_mouse_over_begin);
@@ -916,7 +916,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
   wid_set_color(w, WID_COLOR_TEXT_FG, UI_HIGHLIGHT_COLOR);
   wid_set_tilename(TILE_LAYER_BOX_BG, w, icon);
-  wid_set_text_lhs(w, 1u);
+  wid_set_text_lhs(w, true);
 
   if (thing_is_player(me)) {
     wid_set_on_mouse_over_begin(w, wid_thing_info_stats_mana_mouse_over_begin);
@@ -985,7 +985,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
   wid_set_color(w, WID_COLOR_TEXT_FG, UI_HIGHLIGHT_COLOR);
   wid_set_tilename(TILE_LAYER_BOX_BG, w, icon);
-  wid_set_text_lhs(w, 1u);
+  wid_set_text_lhs(w, true);
 
   if (thing_is_player(me)) {
     wid_set_on_mouse_over_begin(w, wid_thing_info_stats_stamina_mouse_over_begin);
@@ -1045,7 +1045,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
   wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
   wid_set_color(w, WID_COLOR_TEXT_FG, UI_HIGHLIGHT_COLOR);
   wid_set_tilename(TILE_LAYER_BOX_BG, w, icon);
-  wid_set_text_lhs(w, 1u);
+  wid_set_text_lhs(w, true);
 
   if (thing_is_player(me)) {
     wid_set_on_mouse_over_begin(w, wid_thing_info_stats_stealth_mouse_over_begin);
@@ -2624,7 +2624,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
       wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
       wid_set_color(w, WID_COLOR_TEXT_FG, UI_HIGHLIGHT_COLOR);
       wid_set_tilename(TILE_LAYER_BOX_BG, w, icon);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
       wid_set_thing_context(g, v, w, buff);
       wid_set_on_mouse_over_begin(w, wid_thing_info_thing_mouse_over_begin);
       wid_set_on_mouse_over_end(w, wid_thing_info_thing_mouse_over_end);
@@ -2695,7 +2695,7 @@ static void wid_thing_info_overlay(std::string &line, size_t pos, std::string_vi
       wid_set_style(w, UI_WID_STYLE_SPARSE_NONE);
       wid_set_color(w, WID_COLOR_TEXT_FG, UI_HIGHLIGHT_COLOR);
       wid_set_tilename(TILE_LAYER_BOX_BG, w, icon);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
       wid_set_thing_context(g, v, w, buff);
       wid_set_on_mouse_over_begin(w, wid_thing_info_thing_mouse_over_begin);
       wid_set_on_mouse_over_end(w, wid_thing_info_thing_mouse_over_end);

@@ -39,6 +39,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <format>
+#include <ios>
 #include <list>
 #include <map>
 #include <string>
@@ -1835,7 +1836,7 @@ static void game_autosave(Gamep g)
   }
 
   auto *v = game_levels_get(g);
-  if (v == nullptr) {
+  if (v == nullptr) [[unlikely]] {
     return;
   }
 
@@ -2512,7 +2513,7 @@ void game_mouse_wheel_ud_negated_unset(Gamep g)
 
   if (g == nullptr) [[unlikely]] {
     no_game_pointer();
-    return 0;
+    return false;
   }
   return g->config.config_ascii_mode;
 }

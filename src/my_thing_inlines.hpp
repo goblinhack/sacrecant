@@ -195,7 +195,7 @@
   TRACE_DEBUG();
   if (me == nullptr) {
     no_thing_pointer();
-    return 0;
+    return false;
   }
 
   return tp_flag(thing_tp(me), is_fire) != 0;
@@ -206,7 +206,7 @@
   TRACE_DEBUG();
   if (me == nullptr) {
     no_thing_pointer();
-    return 0;
+    return false;
   }
 
   return tp_flag(thing_tp(me), is_lava) != 0;

@@ -77,7 +77,7 @@ void audio_fini()
   TRACE_INDENT();
 
   Mix_CloseAudio();
-  audio_init_done = 0u;
+  audio_init_done = false;
 }
 
 [[nodiscard]] auto audio_init() -> bool
@@ -125,7 +125,7 @@ void audio_fini()
       return false;
     }
 
-    audio_init_done = 1u;
+    audio_init_done = true;
   }
 
   return true;

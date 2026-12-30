@@ -241,7 +241,7 @@ static void wid_console_wid_create(Gamep g)
 
         wid_set_show_cursor(child);
         wid_set_name(child, "console input");
-        wid_set_focusable(child, 1);
+        wid_set_focusable(child, true);
         wid_move_delta(g, child, 1, 0);
         wid_console_input_line = child;
 
@@ -382,5 +382,5 @@ void wid_console_raise(Gamep g)
   wid_visible(g, wid_console_window);
   wid_raise(g, wid_console_window);
   wid_update(g, wid_console_window);
-  wid_set_do_not_lower(wid_console_window, 1);
+  wid_set_do_not_lower(wid_console_window, true);
 }

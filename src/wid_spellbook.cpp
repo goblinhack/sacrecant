@@ -21,6 +21,7 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 #include "my_wid.hpp"
+#include "my_wid_text_box.hpp"
 #include "my_wids.hpp"
 
 #include <algorithm>
@@ -28,6 +29,7 @@
 #include <cstring>
 #include <format>
 #include <string>
+#include <vector>
 
 static Widp          wid_available_mana;
 static Widp          wid_spellbook_window;
@@ -103,7 +105,7 @@ static void wid_player_update_spending(Gamep g, Levelsp v, Levelp l, Thingp play
   auto b     = std::format("{}", avail);
   auto line  = std::format("{:<37}{:>10}", a, b);
 
-  wid_set_text_lhs(wid_available_mana, 1u);
+  wid_set_text_lhs(wid_available_mana, true);
   wid_set_text(wid_available_mana, line);
   wid_update(g, wid_available_mana);
 }
@@ -258,17 +260,17 @@ static void wid_spellbook_mouse_over_end(Gamep g, Widp w)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *spell = wid_get_thing_context(g, v, w, 0);
@@ -491,17 +493,17 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   if (wid_spell_filter == THING_STAT_ARCANA_GEO) {
@@ -519,17 +521,17 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   if (wid_spell_filter == THING_STAT_ARCANA_PYRO) {
@@ -547,17 +549,17 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   if (wid_spell_filter == THING_STAT_ARCANA_BIO) {
@@ -575,17 +577,17 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
 
   auto *v = levels_memory_alloc(g);
   if (v == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *l = game_level_get(g, v);
   if (l == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {
-    return 0;
+    return false;
   }
 
   if (wid_spell_filter == THING_STAT_ARCANA_NECRO) {
@@ -690,7 +692,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
     wid_set_pos(wid_spellbook_window, tl, br);
     wid_set_style(wid_spellbook_window, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_on_key_down(wid_spellbook_window, wid_spellbook_key_down);
-    wid_set_text_top(wid_spellbook_window, 1u);
+    wid_set_text_top(wid_spellbook_window, true);
     wid_raise(g, wid_spellbook_window);
   }
 
@@ -708,7 +710,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
     }
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
-    wid_set_text_centerx(w, 1U);
+    wid_set_text_centerx(w, true);
     y_at += 2;
   }
 
@@ -721,7 +723,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
 
     spoint const tl(1, y_at);
     spoint const br(button_width, y_at + button_height);
-    wid_set_text_lhs(w, 1U);
+    wid_set_text_lhs(w, true);
     wid_set_pos(w, tl, br);
     wid_set_text(w, UI_INFO_FMT_STR "Spell name                 Arcana     Mana Cost");
     y_at++;
@@ -822,7 +824,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
     spoint const br(button_width, y_at + button_height + 1);
     wid_set_pos(w, tl, br);
 
-    wid_set_text_lhs(w, 1U);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Filters:");
   }
 
@@ -915,7 +917,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
     spoint const br(button_width, y_at + button_height);
     wid_set_pos(wid_available_mana, tl, br);
 
-    wid_set_text_lhs(wid_available_mana, 1u);
+    wid_set_text_lhs(wid_available_mana, true);
     wid_player_update_spell_selections(g, v, l, player);
     wid_player_update_spending(g, v, l, player);
   }

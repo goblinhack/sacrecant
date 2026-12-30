@@ -924,7 +924,7 @@ static void thing_levitating_shadow(Gamep g, const bpoint &p, spoint tl, spoint 
   tl.y -= (short) (offset);
   br.y -= (short) (offset);
 
-  height *= (float) sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
+  height *= sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
   height /= 16.0F;
   height = (float) ((int) (std::floor((height / single_pix_size)) * single_pix_size));
 
@@ -949,7 +949,7 @@ static void thing_levitating_bounce(spoint &tl, spoint &br, Tilep tile)
   tl.y -= (short) (offset);
   br.y -= (short) (offset);
 
-  height *= (float) sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
+  height *= sinf((time_step / 1000.0F) * std::numbers::pi_v< float >);
   height /= 8.0F;
   height = (float) ((int) (std::floor((height / single_pix_size)) * single_pix_size));
 

@@ -14,7 +14,6 @@
 #include "my_level_inlines.hpp" // NOLINT
 #include "my_main.hpp"
 #include "my_random.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -309,7 +308,7 @@ static void wid_player_update_selections(Gamep g)
   {
     auto total_sac_points = wid_player_total_sac_points(g);
     auto line             = std::format("SPs for spell casting: {}", total_sac_points);
-    wid_set_text_lhs(wid_total, 1u);
+    wid_set_text_lhs(wid_total, true);
     wid_set_text(wid_total, line);
     wid_update(g, wid_total);
   }
@@ -360,7 +359,8 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_player_and_sacrfifice_select_player_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
+[[nodiscard]] static auto wid_player_and_sacrfifice_select_player_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button)
+    -> bool // NOLINT
 {
   TRACE();
 
@@ -490,7 +490,8 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_end(Gamep 
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_player_and_sacrfifice_select_sacrifice_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
+[[nodiscard]] static auto wid_player_and_sacrfifice_select_sacrifice_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button)
+    -> bool // NOLINT
 {
   TRACE();
 
@@ -843,7 +844,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
     wid_set_pos(wid_player_and_sacrfifice_select_window, tl, br);
     wid_set_style(wid_player_and_sacrfifice_select_window, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_on_key_down(wid_player_and_sacrfifice_select_window, wid_player_and_sacrfifice_select_key_down);
-    wid_set_text_top(wid_player_and_sacrfifice_select_window, 1u);
+    wid_set_text_top(wid_player_and_sacrfifice_select_window, true);
     wid_raise(g, wid_player_and_sacrfifice_select_window);
   }
 
@@ -856,7 +857,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
     wid_set_text(w, UI_INFO_FMT_STR "Choose a Sacrecant and at least one sacrifice.");
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
-    wid_set_text_centerx(w, 1u);
+    wid_set_text_centerx(w, true);
     y_at += 1;
   }
 
@@ -869,7 +870,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
     wid_set_text(w, UI_INFO1_FMT_STR "Or press 'SPACE' for unlucky dip!");
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
-    wid_set_text_centerx(w, 1u);
+    wid_set_text_centerx(w, true);
     y_at += 2;
   }
 
@@ -882,7 +883,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
     spoint const tl(1, y_at);
     spoint const br(button_width, y_at + button_height);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_pos(w, tl, br);
     wid_set_text(w, UI_INFO_FMT_STR "Sacrecant                                  SPs ");
     y_at++;
@@ -975,7 +976,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
       spoint const tl(3, y_at);
       spoint const br(6, y_at + button_height);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
 
       wid_set_mode(w, WID_MODE_NORMAL);
       wid_set_color(w, WID_COLOR_TEXT_FG, GRAY50);
@@ -1016,7 +1017,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
       spoint const tl(6, y_at);
       spoint const br(button_width, y_at + button_height);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
       wid_set_pos(w, tl, br);
       wid_set_text(w, line);
 
@@ -1042,7 +1043,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
     spoint const tl(1, y_at);
     spoint const br(button_width, y_at + button_height);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_pos(w, tl, br);
     wid_set_text(w, UI_INFO_FMT_STR "Sacrifices");
     y_at++;
@@ -1108,7 +1109,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
       spoint const tl(3, y_at);
       spoint const br(6, y_at + button_height);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
 
       wid_set_mode(w, WID_MODE_NORMAL);
       wid_set_color(w, WID_COLOR_TEXT_FG, GRAY50);
@@ -1150,7 +1151,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
       spoint const tl(6, y_at);
       spoint const br(button_width, y_at + button_height);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
       wid_set_pos(w, tl, br);
       wid_set_text(w, line);
 
@@ -1179,7 +1180,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
       spoint const tl(1, y_at);
       spoint const br(button_width, y_at + button_height);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
       wid_set_pos(w, tl, br);
       wid_set_text(w, UI_INFO_FMT_STR "Boosts");
       y_at++;
@@ -1245,7 +1246,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
         spoint const tl(3, y_at);
         spoint const br(6, y_at + button_height);
-        wid_set_text_lhs(w, 1u);
+        wid_set_text_lhs(w, true);
 
         wid_set_mode(w, WID_MODE_NORMAL);
         wid_set_color(w, WID_COLOR_TEXT_FG, GRAY50);
@@ -1287,7 +1288,7 @@ void wid_player_and_sacrfifice_select(Gamep g)
 
         spoint const tl(6, y_at);
         spoint const br(button_width, y_at + button_height);
-        wid_set_text_lhs(w, 1u);
+        wid_set_text_lhs(w, true);
         wid_set_pos(w, tl, br);
         wid_set_text(w, line);
 

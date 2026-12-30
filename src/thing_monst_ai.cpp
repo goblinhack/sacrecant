@@ -452,7 +452,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
         }
       }
 
-      if (target.is_fleeing != 0u) {
+      if (target.is_fleeing != 0U) {
         best_target = target;
         continue;
       }

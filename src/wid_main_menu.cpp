@@ -13,7 +13,6 @@
 #include "my_globals.hpp"
 #include "my_main.hpp" // NOLINT
 #include "my_music.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"

@@ -11,7 +11,6 @@
 #include "my_main.hpp"
 #include "my_music.hpp"
 #include "my_ptrcheck.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_types.hpp"
 
 #include <cmath>

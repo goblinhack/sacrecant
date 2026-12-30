@@ -10,7 +10,6 @@
 #include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_ptrcheck.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sound.hpp"
 #include "my_thing.hpp"
 #include "my_types.hpp"
@@ -23,7 +22,7 @@
 #include <cstdint>
 #include <map>
 #include <pthread.h>
-#include <csignal>
+#include <signal.h>
 #include <stop_token>
 #include <string>
 #ifdef __APPLE__
@@ -381,7 +380,7 @@ static auto find_one(const std::string &name_alias) -> Sound *
   }
 
   if (chan != -1) {
-    auto            *track = tracks[ (size_t) (chan) ];
+    auto                  *track = tracks[ (size_t) (chan) ];
     SDL_PropertiesID const props = SDL_CreateProperties();
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_LOOPS_NUMBER, loops);
     if (! MIX_SetTrackAudio(track, chunk) || ! MIX_SetTrackGain(track, volume / (float) (MIX_MAX_VOLUME)) || ! MIX_PlayTrack(track, props)) {

@@ -860,7 +860,7 @@ auto wid_keyboard(Gamep g, const std::string &text, const std::string &title, wi
   }
 
   wid_keyboard_update_buttons(g, window);
-  wid_set_do_not_lower(window, 1);
+  wid_set_do_not_lower(window, true);
   wid_update(g, window);
   wid_raise(g, window);
   wid_set_focus(g, window);

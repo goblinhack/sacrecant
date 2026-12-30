@@ -255,8 +255,8 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
 
     s.score      = 10000;
     s.target_at  = escape.flee_to;
-    s.is_fleeing = 1u;
-    s.is_set     = 1u;
+    s.is_fleeing = 1U;
+    s.is_set     = 1U;
 
     thing_monst_target_set(g, v, l, me, s);
 

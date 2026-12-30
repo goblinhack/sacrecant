@@ -7,7 +7,6 @@
 #include "my_game.hpp"
 #include "my_gfx.hpp"
 #include "my_main.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -232,7 +231,7 @@ void wid_cfg_mouse_select(Gamep g)
     spoint const br(button_width, y_at);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Wheel mouse left/right invert");
   }
   {
@@ -265,7 +264,7 @@ void wid_cfg_mouse_select(Gamep g)
     spoint const br(button_width, y_at);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Wheel mouse up/down invert");
   }
   {

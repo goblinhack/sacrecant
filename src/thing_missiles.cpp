@@ -221,7 +221,7 @@
 
     auto *missile_ext = thing_ext_struct(g, v, missile);
     if (missile_ext == nullptr) [[unlikely]] {
-      return 0;
+      return false;
     }
 
     if (! (bool) (missile_ext->fired_by_id)) {

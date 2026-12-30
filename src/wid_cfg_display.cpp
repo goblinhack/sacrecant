@@ -542,7 +542,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
       spoint const br(12, y_at);
       wid_set_shape_none(w);
       wid_set_pos(w, tl, br);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
       wid_set_text(w, "Requested");
     }
     {
@@ -558,7 +558,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
       auto res = std::to_string(pending_mode.w) + "x" + std::to_string(pending_mode.h);
 
       wid_set_text(w, res);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
     }
 
     y_at++;
@@ -573,7 +573,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(12, y_at);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Display");
   }
   {
@@ -589,7 +589,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     auto res = std::to_string(game_window_pix_width_get(g)) + "x" + std::to_string(game_window_pix_height_get(g));
 
     wid_set_text(w, res);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
   }
 
   if (game_window_pix_width_get(g) != game_config_pix_width_get(g)) {
@@ -602,7 +602,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
       spoint const br(15, y_at + 1);
       wid_set_shape_none(w);
       wid_set_pos(w, tl, br);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
       wid_set_text(w, "Game");
     }
     {
@@ -618,7 +618,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
       auto res = std::to_string(game_config_pix_width_get(g)) + "x" + std::to_string(game_config_pix_height_get(g));
 
       wid_set_text(w, res);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
     }
   }
 
@@ -660,7 +660,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(width / 2, y_at + 2);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Terminal");
   }
   {
@@ -675,7 +675,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
 
     auto res = std::to_string(TERM_WIDTH) + "x" + std::to_string(TERM_HEIGHT);
     wid_set_text(w, res);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
   }
   y_at += 1;
 
@@ -691,7 +691,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(width / 2, y_at + 2);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Font actual pixel size");
   }
   {
@@ -708,7 +708,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     auto fh  = game_ascii_pix_height_get(g);
     auto res = std::to_string(fw) + "x" + std::to_string(fh);
     wid_set_text(w, res);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
   }
   y_at += 2;
 
@@ -725,7 +725,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(width / 2, y_at + 2);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Full desktop");
   }
   {
@@ -757,7 +757,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
       wid_set_shape_none(w);
       wid_set_pos(w, tl, br);
       wid_set_text(w, "^^ Disable to change resolution ^^");
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
     }
   }
 
@@ -774,7 +774,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(width / 2, y_at + 2);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Fullscreen");
   }
   {
@@ -807,7 +807,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(width / 2, y_at + 2);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Borderless window");
   }
   {
@@ -840,7 +840,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(width / 2, y_at + 2);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Vertical sync");
   }
   {
@@ -873,7 +873,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(width / 2, y_at + 2);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "Font");
   }
   {
@@ -908,7 +908,7 @@ void wid_cfg_display_select(Gamep g, bool menu_was_created_due_to_game_restartin
     spoint const br(width / 2, y_at + 2);
     wid_set_shape_none(w);
     wid_set_pos(w, tl, br);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, true);
     wid_set_text(w, "FPS counter");
   }
   {

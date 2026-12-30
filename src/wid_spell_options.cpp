@@ -8,10 +8,10 @@
 #include "my_game.hpp"
 #include "my_level.hpp"
 #include "my_main.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
+#include "my_string.hpp"
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
@@ -355,7 +355,7 @@ void wid_spell_options_show(Gamep g, Levelsp v, Levelp l, Thingp player, Thingp 
     wid_set_style(wid_spell_options_window, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_on_key_down(wid_spell_options_window, wid_spell_options_key_down);
     wid_set_text(wid_spell_options_window, "Spell options");
-    wid_set_text_top(wid_spell_options_window, 1u);
+    wid_set_text_top(wid_spell_options_window, true);
     wid_raise(g, wid_spell_options_window);
   }
 
@@ -368,7 +368,7 @@ void wid_spell_options_show(Gamep g, Levelsp v, Levelp l, Thingp player, Thingp 
     wid_set_text(w, UI_FMT_STR "Mouse select a spell option");
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
-    wid_set_text_centerx(w, 1U);
+    wid_set_text_centerx(w, true);
     y_at += 2;
   }
 
@@ -421,7 +421,7 @@ void wid_spell_options_show(Gamep g, Levelsp v, Levelp l, Thingp player, Thingp 
 
       spoint const tl(3, y_at);
       spoint const br(6, y_at + button_height);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
 
       wid_set_mode(w, WID_MODE_NORMAL);
       wid_set_color(w, WID_COLOR_TEXT_FG, GRAY50);
@@ -462,7 +462,7 @@ void wid_spell_options_show(Gamep g, Levelsp v, Levelp l, Thingp player, Thingp 
 
         spoint const tl(7, y_at);
         spoint const br(button_width, y_at + button_height);
-        wid_set_text_lhs(w, 1u);
+        wid_set_text_lhs(w, true);
         wid_set_pos(w, tl, br);
         wid_set_text(w, string_capitalize_all(line));
 

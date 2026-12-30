@@ -7,7 +7,6 @@
 #include "my_game.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"

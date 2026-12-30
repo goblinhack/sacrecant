@@ -9,7 +9,6 @@
 #include "my_game_inlines.hpp"
 #include "my_level.hpp"
 #include "my_main.hpp"
-#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -270,7 +269,7 @@ void wid_throw_item_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vecto
     wid_set_style(wid_throw_item_window, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_on_key_down(wid_throw_item_window, wid_throw_item_key_down);
     wid_set_text(wid_throw_item_window, "Select an item to throw");
-    wid_set_text_top(wid_throw_item_window, 1u);
+    wid_set_text_top(wid_throw_item_window, true);
     wid_raise(g, wid_throw_item_window);
   }
 
@@ -283,7 +282,7 @@ void wid_throw_item_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vecto
     wid_set_text(w, UI_FMT_STR "Mouse select an item or press key a-z");
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
-    wid_set_text_centerx(w, 1u);
+    wid_set_text_centerx(w, true);
     y_at += 2;
   }
 
@@ -335,7 +334,7 @@ void wid_throw_item_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vecto
 
       spoint const tl(3, y_at);
       spoint const br(6, y_at + button_height);
-      wid_set_text_lhs(w, 1u);
+      wid_set_text_lhs(w, true);
 
       wid_set_mode(w, WID_MODE_NORMAL);
       wid_set_color(w, WID_COLOR_TEXT_FG, GRAY50);
@@ -398,7 +397,7 @@ void wid_throw_item_show(Gamep g, Levelsp v, Levelp l, Thingp player, std::vecto
 
         spoint const tl(6, y_at);
         spoint const br(button_width, y_at + button_height);
-        wid_set_text_lhs(w, 1u);
+        wid_set_text_lhs(w, true);
         wid_set_pos(w, tl, br);
         wid_set_text(w, line);
 
