@@ -304,58 +304,6 @@ static auto file_io_read(const char *filename, int *len) -> uint8_t *;
 }
 
 /*
- * Does the requested file exist?
- */
-[[nodiscard]] auto file_non_zero_size_exists(const char *filename) -> uint8_t
-{
-  TRACE();
-
-  if (! (bool) (file_exists(filename))) {
-    return 0;
-  }
-
-  if (file_size(filename) == 0) {
-    return 0;
-  }
-
-  return 1;
-}
-
-/*
- * Remove the file if it exists.
- */
-[[nodiscard]] auto file_unlink(const char *filename) -> uint8_t
-{
-  TRACE();
-
-  if (! (bool) (file_exists(filename))) {
-    return 0;
-  }
-
-  unlink(filename);
-
-  return 1;
-}
-
-/*
- * Modification time.
- */
-[[nodiscard]] auto file_age(const char *filename) -> double
-{
-  TRACE();
-
-  struct stat buf {};
-
-  if (stat(filename, &buf) < 0) {
-    return -1;
-  }
-
-  time_t const now = time(nullptr);
-
-  return difftime(now, buf.st_mtime);
-}
-
-/*
  * If the first filename newer than the second ?
  */
 [[nodiscard]] auto file_exists_and_is_newer_than(const char *filename1, const char *filename2) -> uint8_t
