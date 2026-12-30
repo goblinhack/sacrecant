@@ -43,19 +43,19 @@
 
   return _getmaxstdio();
 #else
-  struct rlimit rl{};
+  struct rlimit rl {};
 
   if (getrlimit(RLIMIT_NOFILE, &rl) != 0) {
     return -1;
-}
+  }
 
-  if (wanted > 0 && rl.rlim_cur != RLIM_INFINITY && static_cast<rlim_t>(wanted) > rl.rlim_cur) {
+  if (wanted > 0 && rl.rlim_cur != RLIM_INFINITY && static_cast< rlim_t >(wanted) > rl.rlim_cur) {
     rlim_t const old    = rl.rlim_cur;
-    auto target = static_cast<rlim_t>(wanted);
+    auto         target = static_cast< rlim_t >(wanted);
 
     if (rl.rlim_max != RLIM_INFINITY && target > rl.rlim_max) {
       target = rl.rlim_max;
-}
+    }
 
     rl.rlim_cur = target;
     if (setrlimit(RLIMIT_NOFILE, &rl) != 0) {
@@ -72,10 +72,10 @@
 
     if (getrlimit(RLIMIT_NOFILE, &rl) != 0) {
       return -1;
-}
+    }
   }
 
-  return rl.rlim_cur == RLIM_INFINITY ? LLONG_MAX : static_cast<long long>(rl.rlim_cur);
+  return rl.rlim_cur == RLIM_INFINITY ? LLONG_MAX : static_cast< long long >(rl.rlim_cur);
 #endif
 }
 

@@ -234,7 +234,7 @@ static void thing_hook_sort(Gamep g, Levelsp v, Levelp l, Thingp me)
       return nullptr;
     }
 
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     slot->hook_id               = new_hook->id;
     new_hook_ext->hook_owner_id = me->id;
     ext->hooks.count++;
@@ -329,7 +329,7 @@ static void thing_hook_sort(Gamep g, Levelsp v, Levelp l, Thingp me)
     }
 
     ext->hooks.count--;
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     hook_ext->hook_owner_id = 0;
 
     if (e.event_type != THING_EVENT_NONE) {

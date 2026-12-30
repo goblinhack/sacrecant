@@ -2,8 +2,6 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include <algorithm>
-#include <cstdint>
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_game_defs.hpp"
@@ -12,6 +10,8 @@
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp"
 #include "my_types.hpp"
+#include <algorithm>
+#include <cstdint>
 
 #include <cstdint>
 #include <cstdlib>

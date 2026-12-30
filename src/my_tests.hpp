@@ -120,6 +120,7 @@ auto test_load_monst_secret_door() -> bool;
 auto test_load_monst_short_jump_around_chasm() -> bool;
 auto test_load_monst_slow_attack_multi() -> bool;
 auto test_load_monst_slow_attack_single() -> bool;
+auto test_load_monst_flee() -> bool;
 auto test_load_monst_slow() -> bool;
 auto test_load_monst_vision_direction() -> bool;
 auto test_load_monst_voider() -> bool;

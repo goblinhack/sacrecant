@@ -58,7 +58,7 @@
       continue;
     }
 
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     slot->thing_id = new_spell->id;
     slot->count    = 1;
 
@@ -141,7 +141,7 @@
       return true;
     }
 
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     return true;
   }
 

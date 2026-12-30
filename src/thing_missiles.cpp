@@ -119,7 +119,7 @@
       return nullptr;
     }
 
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     slot->missile_id             = new_missile->id;
     new_missile_ext->fired_by_id = me->id;
     ext->missiles.count++;
@@ -235,7 +235,7 @@
     }
 
     ext->missiles.count--;
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     missile_ext->fired_by_id = 0;
 
     if (e.event_type != THING_EVENT_NONE) {

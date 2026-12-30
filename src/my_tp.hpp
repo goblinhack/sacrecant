@@ -385,7 +385,7 @@
       list_macro(is_unused75, "is_unused75"),                                               /* newline */                                       \
       list_macro(is_unused76, "is_unused76"),                                               /* newline */                                       \
       list_macro(is_unused77, "is_unused77"),                                               /* newline */                                       \
-      list_macro(is_unused78, "is_unused78"),                                               /* newline */                                       \
+      list_macro(is_able_to_flee, "is_able_to_flee"),                                       /* newline */                                       \
       list_macro(is_mantisman, "is_mantisman"),                                             /* newline */                                       \
       list_macro(is_unused8, "is_unused8"),                                                 /* newline */                                       \
       list_macro(is_always_hot, "is_always_hot"),                                           /* newline */                                       \
@@ -915,6 +915,7 @@ class Tp;
 [[nodiscard]] auto tp_is_able_to_fall_sound(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_fall(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_fire_weapons(Tpp tp) -> bool;
+[[nodiscard]] auto tp_is_able_to_flee(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_heal(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_jump_attack(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_able_to_jump_land_then_pounce(Tpp tp) -> bool;
@@ -1278,7 +1279,6 @@ class Tp;
 [[nodiscard]] auto tp_is_unused75(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused76(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused77(Tpp tp) -> bool;
-[[nodiscard]] auto tp_is_unused78(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused8(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused83(Tpp tp) -> bool;
 [[nodiscard]] auto tp_is_unused9(Tpp tp) -> bool;

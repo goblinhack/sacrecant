@@ -250,7 +250,7 @@
       continue;
     }
 
-    ThingScore target {};
+    ThingTarget target {};
     target.target_at = target_at;
     target.is_set    = 1U;
 

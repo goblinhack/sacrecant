@@ -122,6 +122,7 @@
   if (!test_load_monst_short_jump_around_chasm()) { return false; }
   if (!test_load_monst_slow_attack_multi()) { return false; }
   if (!test_load_monst_slow_attack_single()) { return false; }
+  if (!test_load_monst_flee()) { return false; }
   if (!test_load_monst_slow()) { return false; }
   if (!test_load_monst_vision_direction()) { return false; }
   if (!test_load_monst_voider()) { return false; }

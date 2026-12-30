@@ -10,9 +10,9 @@
 
 #include <string>
 
-[[nodiscard]] auto      log_dir_create() -> std::string;
-[[nodiscard]] auto      redirect_stderr() -> FILE *;
-[[nodiscard]] auto      redirect_stdout() -> FILE *;
+[[nodiscard]] auto log_dir_create() -> std::string;
+[[nodiscard]] auto redirect_stderr() -> FILE *;
+[[nodiscard]] auto redirect_stdout() -> FILE *;
 [[nodiscard]] auto raise_open_file_limit(long long wanted) -> long long;
 
 void botcon_newline();

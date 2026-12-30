@@ -114,7 +114,7 @@
       continue;
     }
 
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     slot->thing_id = new_item->id;
     slot->count    = 1;
     return true;
@@ -171,7 +171,7 @@
       return true;
     }
 
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     return true;
   }
 

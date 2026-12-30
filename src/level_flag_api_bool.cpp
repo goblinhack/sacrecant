@@ -1404,10 +1404,10 @@
   return level_flag_bool(g, v, l, is_unused77, p, me);
 }
 
-[[nodiscard]] auto level_is_unused78_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
+[[nodiscard]] auto level_is_able_to_flee_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool
 {
   TRACE_DEBUG();
-  return level_flag_bool(g, v, l, is_unused78, p, me);
+  return level_flag_bool(g, v, l, is_able_to_flee, p, me);
 }
 
 [[nodiscard]] auto level_is_mantisman_bool(Gamep g, Levelsp v, Levelp l, const bpoint &p, Thingp me) -> bool

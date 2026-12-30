@@ -309,7 +309,7 @@
   return s;
 }
 
-[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, const ThingScore &s) -> std::string
+[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, const ThingTarget &s) -> std::string
 {
   TRACE();
 
@@ -318,13 +318,13 @@
   }
 
   if (s.id == 0U) {
-    return std::format("target(@{:2},{:2} score {})", s.target_at.x, s.target_at.y, s.score);
+    return std::format("target(@{},{} score {})", s.target_at.x, s.target_at.y, s.score);
   }
 
   auto it_s = to_string(g, v, l, s.id);
   if (it_s.empty()) {
-    return std::format("target(@{:2},{:2} score {})", s.target_at.x, s.target_at.y, s.score);
+    return std::format("target(@{},{} score {})", s.target_at.x, s.target_at.y, s.score);
   }
 
-  return std::format("target({} was at @{:2},{:2} score {})", it_s, s.target_at.x, s.target_at.y, s.score);
+  return std::format("target({} was at @{},{} score {})", it_s, s.target_at.x, s.target_at.y, s.score);
 }

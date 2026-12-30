@@ -26,7 +26,7 @@
 //
 // Do some common assessment of this tile. Return false to ignore the tile.
 //
-auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, ThingAi &opt) -> bool
+auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTarget &target, ThingAi &opt) -> bool
 {
   TRACE();
 
@@ -85,9 +85,9 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingSc
 // Get a vector of all the things we can attack here
 //
 [[nodiscard]] auto thing_monst_ai_get_attack_cands(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at, ThingEvent *e)
-    -> std::vector< ThingScore >
+    -> std::vector< ThingTarget >
 {
-  std::vector< ThingScore > cands;
+  std::vector< ThingTarget > cands;
 
   auto *attacker = me;
 
@@ -103,7 +103,7 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingSc
 
   FOR_ALL_THINGS_AT_UNSAFE(g, v, l, it, target_at)
   {
-    ThingScore cand = {};
+    ThingTarget cand = {};
 
     cand.target_at = target_at;
     cand.id        = it->id;
@@ -338,7 +338,7 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingSc
   //
   // Sort by priority and then score
   //
-  std::ranges::sort(cands, [ = ](const ThingScore &a, const ThingScore &b) -> bool {
+  std::ranges::sort(cands, [ = ](const ThingTarget &a, const ThingTarget &b) -> bool {
     //
     // Ensure things like monsters always win over for lesser targets, for example doors
     //
@@ -418,9 +418,9 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
   //
   FovMap tried = {};
 
-  ThingScore best_target = {};
-  ThingScore target      = {};
-  auto       old_target  = thing_monst_target(g, v, l, me);
+  ThingTarget best_target = {};
+  ThingTarget target      = {};
+  auto        old_target  = thing_monst_target(g, v, l, me);
 
   //
   // Keep trying to find a target
@@ -438,6 +438,8 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
       //
       // Reuse and prefer the old target.
       //
+      THING_DBG(g, v, l, me, "old target: %s", to_string(g, v, l, old_target).c_str());
+
       target = old_target;
       target.score += 1000;
       old_target.is_set = 0U;
@@ -448,6 +450,11 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
           target.target_at = thing_at(g, v, l, old_thing);
           target.score += 1000;
         }
+      }
+
+      if (target.is_fleeing) {
+        best_target = target;
+        continue;
       }
     }
 

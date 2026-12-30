@@ -1346,7 +1346,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
   return tp_flag(thing_tp(t), is_unused77) != 0;
 }
 
-[[nodiscard]] auto thing_is_unused78(Thingp t) -> bool
+[[nodiscard]] auto thing_is_able_to_flee(Thingp t) -> bool
 {
   TRACE_DEBUG();
 
@@ -1354,7 +1354,7 @@ void thing_is_on_map_unset(Gamep g, Levelsp v, Levelp l, Thingp t)
     no_thing_pointer();
     return false;
   }
-  return tp_flag(thing_tp(t), is_unused78) != 0;
+  return tp_flag(thing_tp(t), is_able_to_flee) != 0;
 }
 
 [[nodiscard]] auto thing_is_mantisman(Thingp t) -> bool

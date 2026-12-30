@@ -1327,10 +1327,10 @@
   return tp_flag(tp, is_unused77) != 0;
 }
 
-[[nodiscard]] auto tp_is_unused78(Tpp tp) -> bool
+[[nodiscard]] auto tp_is_able_to_flee(Tpp tp) -> bool
 {
   TRACE_DEBUG();
-  return tp_flag(tp, is_unused78) != 0;
+  return tp_flag(tp, is_able_to_flee) != 0;
 }
 
 [[nodiscard]] auto tp_is_mantisman(Tpp tp) -> bool

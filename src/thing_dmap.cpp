@@ -98,7 +98,10 @@ void thing_dmap(Gamep g, Levelsp v, Levelp l, Thingp me, bool reverse)
 
     FOR_ALL_MINIONS(g, v, l, me, minion) { radius = std::max(radius, (int8_t) (thing_distance_minion_from_mob_max(g, v, l, minion))); }
 
-    FOR_ALL_FOLLOWERS(g, v, l, me, follower) { radius = std::max(radius, (int8_t) (thing_distance_follower_from_leader_max(g, v, l, follower))); }
+    FOR_ALL_FOLLOWERS(g, v, l, me, follower)
+    {
+      radius = std::max(radius, (int8_t) (thing_distance_follower_from_leader_max(g, v, l, follower)));
+    }
 
     if (radius != 0) {
       minx = at.x - radius;

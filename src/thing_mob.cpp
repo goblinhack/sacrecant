@@ -134,7 +134,7 @@ void thing_mob_dead(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e)
       return nullptr;
     }
 
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     slot->minion_id        = new_minion->id;
     new_minion_ext->mob_id = mob->id;
     ext->minions.count++;
@@ -265,7 +265,7 @@ void thing_mob_dead(Gamep g, Levelsp v, Levelp l, Thingp mob, ThingEvent &e)
     }
 
     ext->minions.count--;
-    memset(slot, 0, sizeof(*slot));
+    *slot = {};
     minion_ext->mob_id = 0;
 
     if (e.event_type != THING_EVENT_NONE) {

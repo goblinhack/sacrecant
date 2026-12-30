@@ -166,7 +166,7 @@
       continue;
     }
 
-    ThingScore cand = {};
+    ThingTarget cand = {};
 
     for (auto a_cand : thing_monst_ai_get_attack_cands(g, v, l, me, target_at)) {
       cand = a_cand;

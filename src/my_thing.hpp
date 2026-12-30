@@ -52,6 +52,7 @@ using ThingIdPacked = union {
 
 #define THING_MINION_MAX   10
 #define THING_FOLLOWER_MAX 10
+#define THING_ATTACKER_MAX 4
 
 /* begin shell marker1 */
 /* shell printf "#define THING_HOOK_MAX " */
@@ -212,6 +213,21 @@ using ThingFollowers = struct ThingFollowers {
 };
 
 //
+// Attackers
+//
+using ThingAttacker = struct ThingAttacker {
+  ThingId attacker_id;
+};
+
+//
+// Who attacked me?
+//
+using ThingAttackers = struct ThingAttackers {
+  ThingAttacker attacker[ THING_ATTACKER_MAX ];
+  int8_t        count;
+};
+
+//
 // Buffs
 //
 using ThingHook = struct ThingHook {
@@ -286,7 +302,7 @@ using ThingDmap = struct ThingDmap {
 //
 // Used in monster targeting
 //
-using ThingScore = struct ThingScore {
+using ThingTarget = struct ThingTarget {
   //
   // This is what the target *was*. It might have died in the interim.
   //
@@ -297,6 +313,7 @@ using ThingScore = struct ThingScore {
   bpoint  target_at;
   float   score;
   uint8_t is_set;
+  uint8_t is_fleeing;
 };
 
 //
@@ -391,7 +408,7 @@ using ThingExt = struct ThingExt {
   //
   // What we're chasing currently. Might be the player or some random tile.
   //
-  ThingScore _monst_target;
+  ThingTarget _monst_target;
   //
   // Unused for player.
   //
@@ -404,6 +421,10 @@ using ThingExt = struct ThingExt {
   // All minions for this mob
   //
   ThingFollowers followers;
+  //
+  // All minions for this mob
+  //
+  ThingAttackers attackers;
   //
   // All projectiles currently en-route
   //
@@ -822,6 +843,8 @@ using Thing = struct Thing {
 // begin sort marker1 {
 [[nodiscard]] auto astar_solve(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint src, bpoint dst) -> std::vector< bpoint >;
 [[nodiscard]] auto level_vision_blocker_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at) -> bool;
+[[nodiscard]] auto thing_attacker_add(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp new_attacker) -> bool;
+[[nodiscard]] auto thing_attacker_count_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> int;
 [[nodiscard]] auto monst_state_to_string(MonstState state) -> std::string;
 [[nodiscard]] auto monst_state(Gamep g, Levelsp v, Levelp l, Thingp me) -> MonstState;
 [[nodiscard]] auto player_check_if_target_needs_jump_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
@@ -1004,6 +1027,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_able_to_fall_sound(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_able_to_fall(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
 [[nodiscard]] auto thing_is_able_to_fire_weapons(Thingp t) -> bool;
+[[nodiscard]] auto thing_is_able_to_flee(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_able_to_heal(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_able_to_jump_attack(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
 [[nodiscard]] auto thing_is_able_to_jump_land_then_pounce(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
@@ -1232,8 +1256,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_obs_to_fire(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_obs_to_gas(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_obs_to_hearing(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_obs_to_jumping_onto(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool;
 [[nodiscard]] auto thing_is_obs_to_jumping_onto(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
+[[nodiscard]] auto thing_is_obs_to_jumping_onto(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool;
 [[nodiscard]] auto thing_is_obs_to_jumping_out_of(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp player_or_monst) -> bool;
 [[nodiscard]] auto thing_is_obs_to_jumping_out_of(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool;
 [[nodiscard]] auto thing_is_obs_to_jumping_over(Gamep g, Levelsp v, Levelp l, Thingp obs, Thingp player_or_monst) -> bool;
@@ -1390,7 +1414,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_unused75(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused76(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused77(Thingp t) -> bool;
-[[nodiscard]] auto thing_is_unused78(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused8(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused83(Thingp t) -> bool;
 [[nodiscard]] auto thing_is_unused9(Thingp t) -> bool;
@@ -1477,10 +1500,10 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_mob_minion_count_get(Gamep g, Levelsp v, Levelp l, Thingp mob) -> int;
 [[nodiscard]] auto thing_mob_spawn_a_minion_at(Gamep g, Levelsp v, Levelp l, Thingp mob, Tpp tp_minion, const bpoint &at) -> Thingp;
 [[nodiscard]] auto thing_mob_spawn_a_minion(Gamep g, Levelsp v, Levelp l, Thingp mob, Tpp tp_minion) -> Thingp;
-[[nodiscard]] auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, ThingAi &opt) -> bool;
+[[nodiscard]] auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTarget &target, ThingAi &opt) -> bool;
 [[nodiscard]] auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi &opt) -> bool;
 [[nodiscard]] auto thing_monst_move_try(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
-[[nodiscard]] auto thing_monst_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> ThingScore;
+[[nodiscard]] auto thing_monst_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> ThingTarget;
 [[nodiscard]] auto thing_move_path_apply(Gamep g, Levelsp v, Levelp l, Thingp me, const std::vector< bpoint > &move_path) -> bool;
 [[nodiscard]] auto thing_move_path_confirmed(Gamep g, Levelsp v, Levelp l, Thingp me, const std::vector< bpoint > &move_path) -> bool;
 [[nodiscard]] auto thing_move_path_identical(Gamep g, Levelsp v, Levelp l, Thingp me, const std::vector< bpoint > &move_path) -> bool;
@@ -1646,7 +1669,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_weight(Thingp t) -> int;
 [[nodiscard]] auto thing_worn_get(Gamep g, Levelsp v, Levelp l, Thingp owner, WornType /*w*/) -> Thingp;
 [[nodiscard]] auto to_death_reason_string(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e) -> std::string;
-[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, const ThingScore &s) -> std::string;
+[[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, const ThingTarget &s) -> std::string;
 [[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, ThingEvent &e) -> std::string;
 [[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, ThingId me) -> std::string;
 [[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string;
@@ -1680,7 +1703,7 @@ using Thing = struct Thing {
     -> std::vector< bpoint >;
 
 [[nodiscard]] auto thing_monst_ai_get_attack_cands(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr)
-    -> std::vector< ThingScore >;
+    -> std::vector< ThingTarget >;
 
 // begin sort marker2 {
 auto level_vision_calculate_all(Gamep g, Levelsp v, Levelp l) -> void;
@@ -1784,7 +1807,7 @@ auto thing_mob_dump_minions(Gamep g, Levelsp v, Levelp l, Thingp mob) -> void;
 auto thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_monst_target_clear(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at) -> void;
-auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const ThingScore &val) -> void;
+auto thing_monst_target_set(Gamep g, Levelsp v, Levelp l, Thingp me, const ThingTarget &val) -> void;
 auto thing_monst_tick(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_move_finish(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
 auto thing_move_path_confirm(Gamep g, Levelsp v, Levelp l, Thingp me) -> void;
@@ -1905,6 +1928,25 @@ void thing_display(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp tp, Thingp
         if (AUTO(_follower_slot_) = &_follower_ext_->followers.follower[ _follower_n_ ])                                                        \
           if ((_follower_slot_)->follower_id)                                                                                                   \
             if (AUTO(_follower_) = thing_find_optional(g, v, _follower_slot_->follower_id))
+
+//
+// NOTE: break will not work
+//
+#define FOR_ALL_ATTACKER_SLOTS_NO_BREAK(_g_, _v_, _l_, _mob_, _attacker_slot_, _attacker_)                                                      \
+  if ((_g_) && (_v_) && (_l_))                                                                                                                  \
+    if (AUTO(_attacker_ext_) = thing_ext_struct(_g_, _v_, _mob_))                                                                               \
+      for (auto _attacker_n_ = 0; _attacker_n_ < THING_ATTACKER_MAX; _attacker_n_++)                                                            \
+        for (AUTO(_attacker_slot_) = &_attacker_ext_->attackers.attacker[ _attacker_n_ ]; _attacker_slot_; (_attacker_slot_) = nullptr)         \
+          for (AUTO(_attacker_) = thing_find_optional(g, v, (_attacker_slot_)->attacker_id), loop2 = reinterpret_cast< Thingp >(1);             \
+               loop2 == reinterpret_cast< Thingp >(1); loop2 = nullptr)
+
+#define FOR_ALL_ATTACKERS(_g_, _v_, _l_, _mob_, _attacker_)                                                                                     \
+  if ((_g_) && (_v_) && (_l_))                                                                                                                  \
+    if (AUTO(_attacker_ext_) = thing_ext_struct(_g_, _v_, _mob_))                                                                               \
+      for (auto _attacker_n_ = 0; _attacker_n_ < THING_ATTACKER_MAX; _attacker_n_++)                                                            \
+        if (AUTO(_attacker_slot_) = &_attacker_ext_->attackers.attacker[ _attacker_n_ ])                                                        \
+          if ((_attacker_slot_)->attacker_id)                                                                                                   \
+            if (AUTO(_attacker_) = thing_find_optional(g, v, _attacker_slot_->attacker_id))
 
 //
 // NOTE: break will not work
