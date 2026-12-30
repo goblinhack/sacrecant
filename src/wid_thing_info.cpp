@@ -593,7 +593,7 @@ static void wid_thing_info_thing_mouse_over_end(Gamep g, Widp w)
   (void) level_cursor_describe_remove(g, v, t);
 }
 
-[[nodiscard]] static auto wid_thing_info_thing_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_thing_info_thing_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 

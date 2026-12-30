@@ -13,6 +13,7 @@
 #include "my_globals.hpp"
 #include "my_main.hpp" // NOLINT
 #include "my_music.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -54,7 +55,7 @@ void wid_main_menu_hide(Gamep g)
 }
 
 #ifndef WEB_BUILD
-[[nodiscard]] static auto wid_main_menu_load(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_main_menu_load(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: load");
   TRACE_INDENT();
@@ -64,7 +65,7 @@ void wid_main_menu_hide(Gamep g)
 }
 #endif
 
-[[nodiscard]] static auto wid_main_menu_cfg(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_main_menu_cfg(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: cfg");
   TRACE_INDENT();
@@ -74,7 +75,7 @@ void wid_main_menu_hide(Gamep g)
   return true;
 }
 
-[[nodiscard]] static auto wid_main_menu_more(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_main_menu_more(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: more");
   TRACE_INDENT();
@@ -103,7 +104,7 @@ void wid_main_menu_hide(Gamep g)
   return true;
 }
 
-[[nodiscard]] static auto game_menu_random_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto game_menu_random_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: random seed");
   TRACE_INDENT();
@@ -115,7 +116,7 @@ void wid_main_menu_hide(Gamep g)
   return game_menu_new_game(g, y, button);
 }
 
-[[nodiscard]] static auto game_menu_current_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto game_menu_current_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: specific seed");
   TRACE_INDENT();
@@ -123,7 +124,7 @@ void wid_main_menu_hide(Gamep g)
   return game_menu_new_game(g, y, button);
 }
 
-[[nodiscard]] static auto game_menu_weekly_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto game_menu_weekly_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: weekly seed");
   TRACE_INDENT();
@@ -133,7 +134,7 @@ void wid_main_menu_hide(Gamep g)
   return game_menu_new_game(g, y, button);
 }
 
-[[nodiscard]] static auto game_menu_daily_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto game_menu_daily_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: daily seed");
   TRACE_INDENT();
@@ -143,7 +144,7 @@ void wid_main_menu_hide(Gamep g)
   return game_menu_new_game(g, y, button);
 }
 
-[[nodiscard]] static auto game_menu_previous_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto game_menu_previous_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: previous seed");
   TRACE_INDENT();
@@ -153,7 +154,7 @@ void wid_main_menu_hide(Gamep g)
   return game_menu_new_game(g, y, button);
 }
 
-[[nodiscard]] static auto wid_main_menu_quit(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_main_menu_quit(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Main menu: quit");
   TRACE_INDENT();

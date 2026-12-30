@@ -49,7 +49,7 @@ static ts_t wid_last_key_repeat;
 //
 static std::string last_menu_string;
 
-[[nodiscard]] static auto wid_actionbar_save(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_save(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -104,7 +104,7 @@ static void wid_actionbar_save_over_end(Gamep g, Widp w)
   wid_over_save = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_load(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_load(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar load");
   TRACE();
@@ -157,7 +157,7 @@ static void wid_actionbar_load_over_end(Gamep g, Widp w)
   wid_over_load = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_wait(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_wait(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar wait");
   TRACE();
@@ -167,7 +167,7 @@ static void wid_actionbar_load_over_end(Gamep g, Widp w)
   return game_event_wait(g);
 }
 
-[[nodiscard]] static auto wid_actionbar_repeat_wait(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_repeat_wait(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar wait");
   TRACE();
@@ -226,7 +226,7 @@ static void wid_actionbar_wait_over_end(Gamep g, Widp w)
   wid_over_wait = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_inventory(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_inventory(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar inventory");
   TRACE();
@@ -275,7 +275,7 @@ static void wid_actionbar_inventory_over_end(Gamep g, Widp w)
   wid_over_inventory = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_learn(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_learn(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar learn");
   TRACE();
@@ -284,7 +284,7 @@ static void wid_actionbar_inventory_over_end(Gamep g, Widp w)
   return game_event_learn(g);
 }
 
-[[nodiscard]] static auto wid_actionbar_cast(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_cast(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar cast");
   TRACE();
@@ -373,7 +373,7 @@ static void wid_actionbar_cast_over_end(Gamep g, Widp w)
   wid_over_cast = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_fire(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_fire(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar fire");
   TRACE();
@@ -395,7 +395,7 @@ static void wid_actionbar_cast_over_end(Gamep g, Widp w)
   return true;
 }
 
-[[nodiscard]] static auto wid_actionbar_repeat_fire(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_repeat_fire(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar fire");
   TRACE();
@@ -464,7 +464,7 @@ static void wid_actionbar_fire_over_end(Gamep g, Widp w)
   wid_over_fire = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_ascend(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_ascend(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar ascend");
   TRACE();
@@ -512,7 +512,7 @@ static void wid_actionbar_ascend_over_end(Gamep g, Widp w)
   wid_over_ascend = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_descend(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_descend(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar descend");
   TRACE();
@@ -561,7 +561,7 @@ static void wid_actionbar_descend_over_end(Gamep g, Widp w)
   wid_over_descend = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_quit(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_quit(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar quit");
   TRACE();
@@ -609,7 +609,7 @@ static void wid_actionbar_quit_over_end(Gamep g, Widp w)
   wid_over_quit = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_zoom_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_zoom_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar zoom_toggle");
   TRACE();
@@ -659,7 +659,7 @@ static void wid_actionbar_zoom_toggle_over_end(Gamep g, Widp w)
   wid_over_zoom_toggle = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_ascii_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_ascii_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar ascii_toggle");
   TRACE();
@@ -709,7 +709,7 @@ static void wid_actionbar_ascii_toggle_over_end(Gamep g, Widp w)
   wid_over_ascii_toggle = nullptr;
 }
 
-[[nodiscard]] static auto wid_actionbar_help(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_actionbar_help(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("actionbar help");
   TRACE();

@@ -6,6 +6,7 @@
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_main.hpp" // NOLINT
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -33,7 +34,7 @@ void wid_options_menu_destroy(Gamep g)
 }
 
 #ifndef WEB_BUILD
-[[nodiscard]] static auto wid_options_menu_display(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_options_menu_display(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Options menu: display");
   TRACE_INDENT();
@@ -44,7 +45,7 @@ void wid_options_menu_destroy(Gamep g)
 }
 #endif
 
-[[nodiscard]] static auto wid_options_menu_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_options_menu_seed(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Options menu: seed");
   TRACE_INDENT();
@@ -54,7 +55,7 @@ void wid_options_menu_destroy(Gamep g)
   return true;
 }
 
-[[nodiscard]] static auto wid_options_menu_player_name(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_options_menu_player_name(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Options menu: name");
   TRACE_INDENT();
@@ -64,7 +65,7 @@ void wid_options_menu_destroy(Gamep g)
   return true;
 }
 
-[[nodiscard]] static auto wid_options_menu_mouse(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_options_menu_mouse(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Options menu: mouse");
   TRACE_INDENT();
@@ -74,7 +75,7 @@ void wid_options_menu_destroy(Gamep g)
   return true;
 }
 
-[[nodiscard]] static auto wid_options_menu_keyboard(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_options_menu_keyboard(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Options menu: keyboard");
   TRACE_INDENT();
@@ -84,7 +85,7 @@ void wid_options_menu_destroy(Gamep g)
   return true;
 }
 
-[[nodiscard]] static auto wid_options_menu_sound(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_options_menu_sound(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Options menu: sound");
   TRACE_INDENT();
@@ -94,7 +95,7 @@ void wid_options_menu_destroy(Gamep g)
   return true;
 }
 
-[[nodiscard]] static auto wid_options_menu_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_options_menu_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Options menu: back");
   TRACE_INDENT();

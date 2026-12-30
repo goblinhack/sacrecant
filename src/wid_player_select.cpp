@@ -14,6 +14,7 @@
 #include "my_level_inlines.hpp" // NOLINT
 #include "my_main.hpp"
 #include "my_random.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -125,7 +126,7 @@ static void wid_player_and_sacrfifice_select_all_done(Gamep g)
   game_boost_clear(g);
 }
 
-[[nodiscard]] static auto wid_continue_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_continue_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -359,7 +360,7 @@ static void wid_player_and_sacrfifice_select_player_via_mouse_over_end(Gamep g, 
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_player_and_sacrfifice_select_player_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_player_and_sacrfifice_select_player_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -489,7 +490,7 @@ static void wid_player_and_sacrfifice_select_sacrifice_via_mouse_over_end(Gamep 
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_player_and_sacrfifice_select_sacrifice_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_player_and_sacrfifice_select_sacrifice_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -586,7 +587,7 @@ static void wid_player_and_sacrfifice_select_boost_via_mouse_over_end(Gamep g, W
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_player_and_sacrfifice_select_boost_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_player_and_sacrfifice_select_boost_via_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 

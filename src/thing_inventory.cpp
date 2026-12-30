@@ -114,7 +114,7 @@
       continue;
     }
 
-    *slot = {};
+    *slot          = {};
     slot->thing_id = new_item->id;
     slot->count    = 1;
     return true;

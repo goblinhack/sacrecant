@@ -194,11 +194,7 @@
   opt               = {};
   opt.prefer_closer = true;
 
-  if (thing_monst_ai_target_find(g, v, l, me, opt)) {
-    return true;
-  }
-
-  return false;
+  return thing_monst_ai_target_find(g, v, l, me, opt);
 }
 
 //

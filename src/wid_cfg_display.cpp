@@ -9,6 +9,7 @@
 #include "my_gfx.hpp"
 #include "my_globals.hpp"
 #include "my_main.hpp" // NOLINT
+#include "my_sdl_compat.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
@@ -19,7 +20,6 @@
 #include "my_wid_popup.hpp"
 #include "my_wids.hpp"
 
-#include "my_sdl_compat.hpp"
 #include <climits>
 #include <cmath>
 #include <cstdint>
@@ -83,7 +83,7 @@ static void wid_cfg_display_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_display_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: back");
   TRACE_INDENT();
@@ -100,7 +100,7 @@ static void wid_cfg_display_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_display_vsync_enable_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_vsync_enable_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: vsync toggle");
   TRACE_INDENT();
@@ -116,7 +116,7 @@ static void wid_cfg_display_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_display_font_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_font_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: font toggle");
   TRACE_INDENT();
@@ -135,7 +135,7 @@ static void wid_cfg_display_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_display_fullscreen_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_fullscreen_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: fullscreen toggle");
   TRACE_INDENT();
@@ -162,7 +162,7 @@ static void wid_cfg_display_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_display_fullscreen_desktop_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_fullscreen_desktop_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: desktop toggle");
   TRACE_INDENT();
@@ -189,7 +189,7 @@ static void wid_cfg_display_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_display_borderless_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_borderless_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: borderless toggle");
   TRACE_INDENT();
@@ -200,13 +200,13 @@ static void wid_cfg_display_destroy()
     game_gfx_borderless_set(g);
   }
 
-  SDL_SetWindowBordered(sdl.window, game_gfx_borderless_get(g) ? SDL_TRUE : SDL_FALSE);
+  SDL_SetWindowBordered(sdl.window, game_gfx_borderless_get(g) ? SDL_TRUE : SDL_FALSE); // NOLINT
 
   (void) wid_cfg_display_save(g, 0, 0);
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_other_fps_counter_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_other_fps_counter_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: fps toggle");
   TRACE_INDENT();
@@ -222,7 +222,7 @@ static void wid_cfg_display_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_display_resolution_apply(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_resolution_apply(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: apply");
   TRACE_INDENT();
@@ -297,7 +297,7 @@ static auto wid_cfg_display_find_closest_resolution() -> std::string
   return best_cand;
 }
 
-[[nodiscard]] static auto wid_cfg_display_resolution_incr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_resolution_incr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: resolution incr");
   TRACE_INDENT();
@@ -358,7 +358,7 @@ static auto wid_cfg_display_find_closest_resolution() -> std::string
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_display_resolution_decr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_display_resolution_decr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Display config menu: resolution decr");
   TRACE_INDENT();

@@ -392,7 +392,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
   //
   bpoint mob_at {};
   auto  *mob = thing_minion_mob_get(g, v, l, me);
-  if (mob) {
+  if (mob != nullptr) {
     mob_at = thing_at(g, v, l, mob);
   }
 
@@ -452,7 +452,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
         }
       }
 
-      if (target.is_fleeing) {
+      if (target.is_fleeing != 0u) {
         best_target = target;
         continue;
       }

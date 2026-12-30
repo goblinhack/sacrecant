@@ -8,10 +8,10 @@
 #include "my_game.hpp"
 #include "my_level.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
-#include "my_string.hpp"
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
@@ -90,7 +90,7 @@ static void wid_spell_options_mouse_over_end(Gamep g, Widp w)
   (void) level_cursor_describe_remove(g, v, t);
 }
 
-[[nodiscard]] static auto wid_spell_options_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_spell_options_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   DBG("spell option: mouse down");
   TRACE_INDENT();
@@ -291,7 +291,7 @@ static void wid_spell_options_key_down_which_spell(Gamep g, Widp w, int index)
   return false;
 }
 
-[[nodiscard]] static auto wid_spell_options_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_spell_options_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   wid_spell_options_destroy(g);
@@ -368,7 +368,7 @@ void wid_spell_options_show(Gamep g, Levelsp v, Levelp l, Thingp player, Thingp 
     wid_set_text(w, UI_FMT_STR "Mouse select a spell option");
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
-    wid_set_text_centerx(w, 1u);
+    wid_set_text_centerx(w, 1U);
     y_at += 2;
   }
 

@@ -18,10 +18,10 @@
 #include "my_wid_keyboard.hpp"
 #include "my_wids.hpp"
 
+#include <strings.h>
 #include <cstddef>
 #include <cstdint>
 #include <string>
-#include <strings.h>
 
 /*
  * How keys appear on screen
@@ -246,7 +246,7 @@ static void wid_keyboard_event(Gamep g, Widp w, int focusx, int focusy, const SD
   } else {
     SDL_Keysym key = {};
 #ifdef USE_SDL3
-    key.sym = (SDL_Keycode) add[ 0 ];
+    key.sym = (SDL_Keycode) (add[ 0 ]);
 #else
     key.sym = add[ 0 ];
 #endif
@@ -286,7 +286,7 @@ static void wid_keyboard_event(Gamep g, Widp w, int focusx, int focusy, const SD
   return true;
 }
 
-[[nodiscard]] static auto wid_keyboard_button_mouse_event(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_keyboard_button_mouse_event(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   int const focus  = wid_get_int_context(w);

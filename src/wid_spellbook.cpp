@@ -21,7 +21,6 @@
 #include "my_types.hpp"
 #include "my_ui.hpp"
 #include "my_wid.hpp"
-#include "my_wid_text_box.hpp"
 #include "my_wids.hpp"
 
 #include <algorithm>
@@ -29,7 +28,6 @@
 #include <cstring>
 #include <format>
 #include <string>
-#include <vector>
 
 static Widp          wid_available_mana;
 static Widp          wid_spellbook_window;
@@ -254,7 +252,7 @@ static void wid_spellbook_mouse_over_end(Gamep g, Widp w)
   game_request_to_remake_ui_set(g);
 }
 
-[[nodiscard]] static auto wid_spellbook_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_spellbook_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -487,7 +485,7 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
   return false;
 }
 
-[[nodiscard]] static auto wid_spellbook_stats_arcana_geo_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_spellbook_stats_arcana_geo_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -515,7 +513,7 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
   return true;
 }
 
-[[nodiscard]] static auto wid_spellbook_stats_arcana_pyro_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_spellbook_stats_arcana_pyro_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -543,7 +541,7 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
   return true;
 }
 
-[[nodiscard]] static auto wid_spellbook_stats_arcana_bio_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_spellbook_stats_arcana_bio_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -571,7 +569,7 @@ static void wid_spellbook_key_down_which_spell(Gamep g, Widp w, int index)
   return true;
 }
 
-[[nodiscard]] static auto wid_spellbook_stats_arcana_necro_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_spellbook_stats_arcana_necro_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -635,7 +633,7 @@ static void wid_spellbook_stats_mouse_over_end(Gamep g, Widp w)
   wid_over_stats = nullptr;
 }
 
-[[nodiscard]] static auto wid_spellbook_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_spellbook_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   wid_spellbook_destroy(g);
@@ -710,7 +708,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
     }
     wid_set_style(w, UI_WID_STYLE_BUTTON_OUTLINE);
     wid_set_shape_none(w);
-    wid_set_text_centerx(w, 1u);
+    wid_set_text_centerx(w, 1U);
     y_at += 2;
   }
 
@@ -723,7 +721,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
 
     spoint const tl(1, y_at);
     spoint const br(button_width, y_at + button_height);
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, 1U);
     wid_set_pos(w, tl, br);
     wid_set_text(w, UI_INFO_FMT_STR "Spell name                 Arcana     Mana Cost");
     y_at++;
@@ -824,7 +822,7 @@ void wid_spellbook(Gamep g, Levelsp v, Levelp l, Thingp player, ThingStatType fi
     spoint const br(button_width, y_at + button_height + 1);
     wid_set_pos(w, tl, br);
 
-    wid_set_text_lhs(w, 1u);
+    wid_set_text_lhs(w, 1U);
     wid_set_text(w, "Filters:");
   }
 

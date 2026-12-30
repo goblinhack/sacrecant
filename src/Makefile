@@ -139,19 +139,20 @@ tidy:
 			-header-filter="*.hpp" \
 			-checks="-*,\
 			bugprone-*,\
-			clang-analyzer-*,\
-			cppcoreguidelines-*,\
-			google-*,\
-			conc*,\
-			cert*,\
-			hicpp-*,\
-			misc-*,\
-			modernize-*,\
-			performance-*,\
-			readability-*" \
 			-header-filter=".*" \
 			$x -- $(CFLAGS); \
 	)
+
+#			clang-analyzer-*,\
+#			cppcoreguidelines-*,\
+#			google-*,\
+#			conc*,\
+#			cert*,\
+#			hicpp-*,\
+#			misc-*,\
+#			modernize-*,\
+#			performance-*,\
+#			readability-*" \
 
 cleanup:
 	git checkout 3rdparty

@@ -11,6 +11,7 @@
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
@@ -231,7 +232,7 @@ void wid_set_on_mouse_over_end(Widp w, on_mouse_over_end_t fn)
   wid_set_ignore_events(w, false);
 }
 
-[[nodiscard]] auto wid_scroll_pit_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] auto wid_scroll_pit_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 

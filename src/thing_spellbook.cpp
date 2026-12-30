@@ -58,7 +58,7 @@
       continue;
     }
 
-    *slot = {};
+    *slot          = {};
     slot->thing_id = new_spell->id;
     slot->count    = 1;
 

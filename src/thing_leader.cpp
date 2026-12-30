@@ -127,7 +127,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
       return nullptr;
     }
 
-    *slot = {};
+    *slot                       = {};
     slot->follower_id           = new_follower->id;
     new_follower_ext->leader_id = leader->id;
     ext->followers.count++;
@@ -241,7 +241,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
       return false;
     }
 
-    *slot = {};
+    *slot                       = {};
     slot->follower_id           = new_follower->id;
     new_follower_ext->leader_id = leader->id;
     ext->followers.count++;
@@ -340,7 +340,7 @@ void thing_leader_dead(Gamep g, Levelsp v, Levelp l, Thingp leader, ThingEvent &
     }
 
     ext->followers.count--;
-    *slot = {};
+    *slot                   = {};
     follower_ext->leader_id = 0;
 
     if (e.event_type != THING_EVENT_NONE) {

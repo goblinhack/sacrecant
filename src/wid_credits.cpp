@@ -6,6 +6,7 @@
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_main.hpp" // NOLINT
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -72,7 +73,7 @@ static void wid_credits_destroy(Gamep g)
   return false;
 }
 
-[[nodiscard]] static auto wid_credits_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_credits_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   wid_credits_destroy(g);

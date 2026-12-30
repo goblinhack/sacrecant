@@ -18,7 +18,9 @@
 #include "my_tp.hpp"
 #include "my_types.hpp"
 
+#include <cmath>
 #include <cstdint>
+#include <initializer_list>
 #include <string>
 #include <vector>
 
@@ -47,7 +49,7 @@ static auto thing_monst_flee_assess_monst(Gamep g, Levelsp v, Levelp l, Thingp m
 {
   TRACE_DEBUG();
 
-  if (! me) {
+  if (me == nullptr) {
     return;
   }
 
@@ -92,7 +94,7 @@ static auto thing_monst_flee_assess_monst(Gamep g, Levelsp v, Levelp l, Thingp m
     //
   }
 
-  if (! closest.attacker || (attacker_dist < closest.attacker_dist)) {
+  if ((closest.attacker == nullptr) || (attacker_dist < closest.attacker_dist)) {
     closest.attacker      = attacker;
     closest.attacker_dist = attacker_dist;
     closest.attacker_at   = attacker_at;
@@ -115,7 +117,7 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
     return;
   }
 
-  float escape_distance = distance(escape_cand, closest.attacker_at);
+  float const escape_distance = distance(escape_cand, closest.attacker_at);
   if (escape_distance <= escape.best_distance) {
     //
     // This point is worse, as in closer or the same to the attacker
@@ -176,7 +178,7 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
 
   FOR_ALL_ATTACKER_SLOTS_NO_BREAK(g, v, l, me, slot, attacker)
   {
-    if (! attacker) {
+    if (attacker == nullptr) {
       continue;
     }
 
@@ -204,7 +206,7 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
   //
   thing_monst_flee_assess_monst(g, v, l, me, thing_player(g), closest);
 
-  if (! closest.attacker) {
+  if (closest.attacker == nullptr) {
     return false;
   }
 
@@ -233,7 +235,7 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
   // Add additional points if the monster can jump flee
   //
   if (thing_is_able_to_jump(g, v, l, me) || thing_is_able_to_jump_attack(g, v, l, me)) {
-    auto jump_distance = (int8_t) (int) ceil(thing_distance_jump(g, v, l, me));
+    auto jump_distance = (int8_t) ((int) (ceil(thing_distance_jump(g, v, l, me))));
 
     for (auto delta : points) {
       auto escape_cand = at + (delta * jump_distance);
@@ -253,8 +255,8 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
 
     s.score      = 10000;
     s.target_at  = escape.flee_to;
-    s.is_fleeing = true;
-    s.is_set     = true;
+    s.is_fleeing = 1u;
+    s.is_set     = 1u;
 
     thing_monst_target_set(g, v, l, me, s);
 

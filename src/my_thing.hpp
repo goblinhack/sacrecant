@@ -843,8 +843,6 @@ using Thing = struct Thing {
 // begin sort marker1 {
 [[nodiscard]] auto astar_solve(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint src, bpoint dst) -> std::vector< bpoint >;
 [[nodiscard]] auto level_vision_blocker_at(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at) -> bool;
-[[nodiscard]] auto thing_attacker_add(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp new_attacker) -> bool;
-[[nodiscard]] auto thing_attacker_count_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> int;
 [[nodiscard]] auto monst_state_to_string(MonstState state) -> std::string;
 [[nodiscard]] auto monst_state(Gamep g, Levelsp v, Levelp l, Thingp me) -> MonstState;
 [[nodiscard]] auto player_check_if_target_needs_jump_confirm(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &to) -> bool;
@@ -880,6 +878,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_attack_proximity_check(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr) -> bool;
 [[nodiscard]] auto thing_attack_thing(Gamep g, Levelsp v, Levelp l, Thingp attacker, Thingp victim, ThingEvent *e_in = nullptr) -> bool;
 [[nodiscard]] auto thing_attacked_at(Gamep g, Levelsp v, Levelp l, Thingp me) -> bpoint;
+[[nodiscard]] auto thing_attacker_add(Gamep g, Levelsp v, Levelp l, Thingp me, Thingp new_attacker) -> bool;
+[[nodiscard]] auto thing_attacker_count_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> int;
 [[nodiscard]] auto thing_auto_wear_try(Gamep g, Levelsp v, Levelp l, Thingp owner, Thingp item, ThingEvent &e) -> bool;
 [[nodiscard]] auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, bpoint target, fpoint offset = {}) -> bool;
 [[nodiscard]] auto thing_beam_weapon_fire_at(Gamep g, Levelsp v, Levelp l, Thingp me, Tpp what, fpoint target, fpoint offset = {}) -> bool;

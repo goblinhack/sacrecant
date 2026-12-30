@@ -11,9 +11,11 @@
 #include "my_main.hpp"
 #include "my_music.hpp"
 #include "my_ptrcheck.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_types.hpp"
 
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <map>
 #include <string>
@@ -166,7 +168,7 @@ static auto find_one(const std::string &alias) -> Music *
   }
 
 #ifdef USE_SDL3
-  m->rw = SDL_RWFromMem(m->data, (size_t) m->len);
+  m->rw = SDL_RWFromMem(m->data, (size_t) (m->len));
 #else
   m->rw = SDL_RWFromMem(m->data, m->len);
 #endif
@@ -246,7 +248,7 @@ void music_update_volume(Gamep g)
   //
   bool play_failed = true;
   if ((music_track != nullptr) && MIX_SetTrackAudio(music_track, m->m)) {
-    SDL_PropertiesID props = SDL_CreateProperties();
+    SDL_PropertiesID const props = SDL_CreateProperties();
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_LOOPS_NUMBER, -1);
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_FADE_IN_MILLISECONDS_NUMBER, 2000);
     play_failed = ! MIX_PlayTrack(music_track, props);

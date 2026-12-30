@@ -13,7 +13,6 @@
 #include <algorithm>
 #include <cstdint>
 
-#include <cstdint>
 #include <cstdlib>
 
 static float lunge_amount[ 48 ];
@@ -136,7 +135,7 @@ static auto thing_is_lunging_incr(Gamep g, Levelsp v, Thingp me, int val) -> int
   //
   // The step is however long the last frame took, so clamp rather than wrap after a slow frame or a stall
   //
-  return (ext->_lunge_ms = (uint8_t) std::min(ext->_lunge_ms + val, (int) UINT8_MAX));
+  return (ext->_lunge_ms = (uint8_t) (std::min(ext->_lunge_ms + val, UINT8_MAX)));
 }
 
 //

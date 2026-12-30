@@ -184,7 +184,7 @@ void thing_player_init(Gamep g)
 //
 // Pass the event to things for consumption e.g. doors
 //
-[[nodiscard]] static auto thing_player_pass_event_to_other_things(Gamep g, Levelsp v, Levelp l, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto thing_player_pass_event_to_other_things(Gamep g, Levelsp v, Levelp l, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -204,7 +204,7 @@ void thing_player_init(Gamep g)
 //
 // Return true on the event being consumed
 //
-[[nodiscard]] auto thing_player_mouse_down(Gamep g, Levelsp v, Levelp l, int x, int y, uint32_t button) -> bool
+[[nodiscard]] auto thing_player_mouse_down(Gamep g, Levelsp v, Levelp l, int x, int y, uint32_t button) -> bool // NOLINT
 {
   auto *player = thing_player(g);
   if (player == nullptr) [[unlikely]] {

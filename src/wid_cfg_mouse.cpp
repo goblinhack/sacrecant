@@ -7,6 +7,7 @@
 #include "my_game.hpp"
 #include "my_gfx.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -29,7 +30,7 @@ static void wid_cfg_mouse_destroy()
   local_g_config_changed = false;
 }
 
-[[nodiscard]] static auto wid_cfg_mouse_cancel(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_mouse_cancel(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   con("Reload config");
@@ -43,7 +44,7 @@ static void wid_cfg_mouse_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_mouse_save(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_mouse_save(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -55,7 +56,7 @@ static void wid_cfg_mouse_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_mouse_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_mouse_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -66,7 +67,7 @@ static void wid_cfg_mouse_destroy()
   return wid_cfg_mouse_cancel(g, w, x, y, button);
 }
 
-[[nodiscard]] static auto wid_cfg_mouse_wheel_lr_negated(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_mouse_wheel_lr_negated(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   local_g_config_changed = true;
@@ -82,7 +83,7 @@ static void wid_cfg_mouse_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_mouse_wheel_ud_negated(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_mouse_wheel_ud_negated(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   local_g_config_changed = true;

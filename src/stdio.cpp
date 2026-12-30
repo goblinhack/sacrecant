@@ -16,6 +16,7 @@
 #include <string>
 
 #include <climits>
+#include <utility>
 
 #ifdef _WIN32
 #include <stdio.h>
@@ -49,7 +50,7 @@
     return -1;
   }
 
-  if (wanted > 0 && rl.rlim_cur != RLIM_INFINITY && static_cast< rlim_t >(wanted) > rl.rlim_cur) {
+  if (wanted > 0 && rl.rlim_cur != RLIM_INFINITY && std::cmp_greater(wanted, rl.rlim_cur)) {
     rlim_t const old    = rl.rlim_cur;
     auto         target = static_cast< rlim_t >(wanted);
 

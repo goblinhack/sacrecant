@@ -6,6 +6,7 @@
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -34,7 +35,7 @@ void wid_quit_destroy(Gamep g)
   game_state_reset(g, "widget quit destroy");
 }
 
-[[nodiscard]] static auto wid_quit_yes(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_quit_yes(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Quit menu: yes");
   TRACE_INDENT();
@@ -54,7 +55,7 @@ void wid_quit_destroy(Gamep g)
   return true;
 }
 
-[[nodiscard]] static auto wid_quit_no(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_quit_no(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Quit menu: no");
   TRACE_INDENT();

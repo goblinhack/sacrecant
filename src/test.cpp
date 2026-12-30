@@ -113,6 +113,7 @@ const std::initializer_list< std::string > tests = {
     "monst_fast",
     "monst_fish_jump",
     "monst_fish",
+    "monst_flee",
     "monst_flying",
     "monst_jump_land_then_pounce_over_water",
     "monst_jump_over_chasm",

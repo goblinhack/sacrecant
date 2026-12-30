@@ -8,6 +8,7 @@
 #include "my_game_inlines.hpp"
 #include "my_level.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -108,7 +109,7 @@ static Thingp g_item;
   return true;
 }
 
-[[nodiscard]] static auto wid_item_menu_drop(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_drop(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -168,7 +169,7 @@ static Thingp g_item;
   return true;
 }
 
-[[nodiscard]] static auto wid_item_menu_eat(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_eat(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -228,7 +229,7 @@ static Thingp g_item;
   return true;
 }
 
-[[nodiscard]] static auto wid_item_menu_use(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_use(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -292,7 +293,7 @@ static Thingp g_item;
   return true;
 }
 
-[[nodiscard]] static auto wid_item_menu_throw(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_throw(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -339,7 +340,7 @@ static Thingp g_item;
   return true;
 }
 
-[[nodiscard]] static auto wid_item_menu_wield(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_wield(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -396,7 +397,7 @@ static Thingp g_item;
   return true;
 }
 
-[[nodiscard]] static auto wid_item_menu_strip(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_strip(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -453,7 +454,7 @@ static Thingp g_item;
   return true;
 }
 
-[[nodiscard]] static auto wid_item_menu_wield_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_wield_toggle(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -483,7 +484,7 @@ static Thingp g_item;
   return wid_item_menu_wield(g, w, x, y, button);
 }
 
-[[nodiscard]] static auto wid_item_menu_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   (void) wid_item_menu_destroy();
@@ -491,7 +492,7 @@ static Thingp g_item;
   return true;
 }
 
-[[nodiscard]] static auto wid_item_menu_close(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_item_menu_close(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   (void) wid_item_menu_destroy();

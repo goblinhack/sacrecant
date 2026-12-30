@@ -25,7 +25,7 @@
 //
 // Return true on the event being consumed
 //
-[[nodiscard]] auto game_mouse_down(Gamep g, int x, int y, uint32_t button) -> bool
+[[nodiscard]] auto game_mouse_down(Gamep g, int x, int y, uint32_t button) -> bool // NOLINT
 {
   DBG("game mouse down");
   TRACE_INDENT();

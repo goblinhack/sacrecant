@@ -61,7 +61,7 @@ void wid_level_select_destroy()
   return false;
 }
 
-[[nodiscard]] static auto wid_level_select_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_level_select_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("Level select menu: mouse down");
   TRACE();

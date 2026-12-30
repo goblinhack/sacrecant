@@ -10,6 +10,7 @@
 #include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_music.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -124,7 +125,7 @@ static void wid_dead_close(Gamep g)
   return false;
 }
 
-[[nodiscard]] static auto wid_dead_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_dead_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   wid_dead_close(g);

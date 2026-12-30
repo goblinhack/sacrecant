@@ -10,6 +10,7 @@
 #include "my_globals.hpp"
 #include "my_main.hpp"
 #include "my_ptrcheck.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sound.hpp"
 #include "my_thing.hpp"
 #include "my_types.hpp"
@@ -18,10 +19,11 @@
 #include <atomic>
 #include <cmath>
 #include <csignal>
+#include <cstddef>
 #include <cstdint>
 #include <map>
 #include <pthread.h>
-#include <signal.h>
+#include <csignal>
 #include <stop_token>
 #include <string>
 #ifdef __APPLE__
@@ -68,7 +70,7 @@ public:
   std::string name;
   SDL_RWops  *rw = {};
 #ifdef USE_SDL3
-  std::atomic< MIX_Audio * > chunk = {};
+  std::atomic< MIX_Audio * > chunk;
 #else
   std::atomic< Mix_Chunk * > chunk;
 #endif
@@ -303,7 +305,7 @@ static auto find_one(const std::string &name_alias) -> Sound *
   }
 
 #ifdef USE_SDL3
-  m->rw = SDL_RWFromMem(m->data, (size_t) m->len);
+  m->rw = SDL_RWFromMem(m->data, (size_t) (m->len));
 #else
   m->rw = SDL_RWFromMem(m->data, m->len);
 #endif
@@ -371,16 +373,16 @@ static auto find_one(const std::string &name_alias) -> Sound *
   // Find a free track; this is what Mix_PlayChannel(-1,...) did for us.
   //
   int chan = -1;
-  for (size_t c = 0; c < (size_t) max_channels; c++) {
+  for (size_t c = 0; c < (size_t) (max_channels); c++) {
     if ((tracks[ c ] != nullptr) && ! MIX_TrackPlaying(tracks[ c ])) {
-      chan = (int) c;
+      chan = (int) (c);
       break;
     }
   }
 
   if (chan != -1) {
-    auto            *track = tracks[ (size_t) chan ];
-    SDL_PropertiesID props = SDL_CreateProperties();
+    auto            *track = tracks[ (size_t) (chan) ];
+    SDL_PropertiesID const props = SDL_CreateProperties();
     SDL_SetNumberProperty(props, MIX_PROP_PLAY_LOOPS_NUMBER, loops);
     if (! MIX_SetTrackAudio(track, chunk) || ! MIX_SetTrackGain(track, volume / (float) (MIX_MAX_VOLUME)) || ! MIX_PlayTrack(track, props)) {
       chan = -1;

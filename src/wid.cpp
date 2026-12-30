@@ -18,6 +18,7 @@
 #include "my_log.hpp"
 #include "my_main.hpp"
 #include "my_ptrcheck.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_event.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
@@ -32,6 +33,7 @@
 #include "my_wid_class.hpp"
 #include "my_wids.hpp"
 
+#include <strings.h>
 #include <array>
 #include <cstdarg>
 #include <cstddef>
@@ -40,7 +42,6 @@
 #include <cstring>
 #include <format>
 #include <string>
-#include <strings.h>
 #include <utility>
 #include <vector>
 

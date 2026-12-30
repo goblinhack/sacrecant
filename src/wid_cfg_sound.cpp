@@ -7,6 +7,7 @@
 #include "my_game.hpp"
 #include "my_main.hpp"
 #include "my_music.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -30,7 +31,7 @@ static void wid_cfg_sound_destroy()
   local_g_config_changed = false;
 }
 
-[[nodiscard]] static auto wid_cfg_sound_cancel(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_sound_cancel(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   con("Sound config menu: Reload config");
@@ -48,7 +49,7 @@ static void wid_cfg_sound_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_sound_save(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_sound_save(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -60,7 +61,7 @@ static void wid_cfg_sound_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_sound_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_sound_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -72,7 +73,7 @@ static void wid_cfg_sound_destroy()
   return wid_cfg_sound_cancel(g, w, x, y, button);
 }
 
-[[nodiscard]] static auto wid_cfg_sound_effects_volume_incr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_sound_effects_volume_incr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   local_g_config_changed = true;
@@ -86,7 +87,7 @@ static void wid_cfg_sound_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_sound_effects_volume_decr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_sound_effects_volume_decr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   local_g_config_changed = true;
@@ -100,7 +101,7 @@ static void wid_cfg_sound_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_sound_music_volume_incr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_sound_music_volume_incr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   local_g_config_changed = true;
@@ -115,7 +116,7 @@ static void wid_cfg_sound_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_cfg_sound_music_volume_decr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_cfg_sound_music_volume_decr(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   local_g_config_changed = true;

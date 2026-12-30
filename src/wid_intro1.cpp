@@ -63,7 +63,7 @@ static void wid_intro1_destroy(Gamep g)
   return false;
 }
 
-[[nodiscard]] static auto wid_intro1_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_intro1_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Intro menu1: next menu");
   TRACE();

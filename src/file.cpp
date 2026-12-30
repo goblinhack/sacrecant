@@ -23,7 +23,6 @@
 #include <print>
 #include <string>
 #include <sys/stat.h>
-#include <unistd.h>
 
 static auto file_io_read_if_exists(const char *filename, int *out_len) -> uint8_t *;
 static auto file_io_read(const char *filename, int *len) -> uint8_t *;

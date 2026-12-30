@@ -2,15 +2,11 @@
 // Copyright goblinhack@gmail.com
 //
 
-#include "my_bpoint.hpp"
 #include "my_callstack.hpp"
-#include "my_level.hpp"
 #include "my_level_inlines.hpp" // NOLINT
-#include "my_main.hpp"
 #include "my_random.hpp"
 #include "my_thing.hpp"
 #include "my_thing_inlines.hpp" // NOLINT
-#include "my_tp.hpp"
 #include "my_types.hpp"
 
 #include <cstring>
@@ -92,7 +88,7 @@
       //
     }
 
-    *slot = {};
+    *slot             = {};
     slot->attacker_id = new_attacker->id;
     ext->attackers.count++;
 
@@ -115,7 +111,7 @@
       continue;
     }
 
-    *slot = {};
+    *slot             = {};
     slot->attacker_id = new_attacker->id;
     ext->attackers.count++;
 
@@ -128,9 +124,9 @@
   //
   // Choose a random slot
   //
-  auto slot_index = PCG_RANDOM_RANGE(0, THING_ATTACKER_MAX);
-  auto slot       = &ext->attackers.attacker[ slot_index ];
-  *slot = {};
+  auto slot_index   = PCG_RANDOM_RANGE(0, THING_ATTACKER_MAX);
+  auto *slot         = &ext->attackers.attacker[ slot_index ];
+  *slot             = {};
   slot->attacker_id = new_attacker->id;
 
   return false;

@@ -6,6 +6,7 @@
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -90,7 +91,7 @@ static void wid_warning_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_warning_yes(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_warning_yes(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   DBG("widget warning: yes");
   TRACE();
@@ -103,7 +104,7 @@ static void wid_warning_destroy()
   return true;
 }
 
-[[nodiscard]] static auto wid_warning_no(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_warning_no(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   DBG("widget warning: no");
   TRACE();

@@ -1693,7 +1693,7 @@ static auto wid_load_key_down(Gamep g, Widp w, const struct SDL_Keysym *key) -> 
   return true;
 }
 
-static auto wid_load_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+static auto wid_load_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("GAME: load selected slot");
   TRACE_INDENT();
@@ -1704,7 +1704,7 @@ static auto wid_load_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) 
   return true;
 }
 
-static auto wid_load_saved_snapshot(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+static auto wid_load_saved_snapshot(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("GAME: load menu: load snapshot");
   TRACE_INDENT();
@@ -1714,7 +1714,7 @@ static auto wid_load_saved_snapshot(Gamep g, Widp w, int x, int y, uint32_t butt
   return true;
 }
 
-static auto wid_load_cancel(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+static auto wid_load_cancel(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   log("GAME: load menu: load cancel");
   TRACE_INDENT();

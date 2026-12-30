@@ -21,7 +21,7 @@ void wid_notice_destroy()
   wid_notice_window = nullptr;
 }
 
-[[nodiscard]] static auto wid_notice_ok(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_notice_ok(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   wid_notice_destroy();

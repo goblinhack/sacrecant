@@ -6,6 +6,7 @@
 #include "my_callstack.hpp"
 #include "my_game.hpp"
 #include "my_main.hpp" // NOLINT
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -32,7 +33,7 @@ static void wid_more_destroy()
   wid_more_window = nullptr;
 }
 
-[[nodiscard]] static auto wid_more_credits(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_more_credits(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Wid more: credits");
   TRACE_INDENT();
@@ -43,7 +44,7 @@ static void wid_more_destroy()
 }
 
 #ifndef WEB_BUILD
-[[nodiscard]] static auto wid_more_hiscores(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_more_hiscores(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Wid more: hiscores");
   TRACE_INDENT();
@@ -54,7 +55,7 @@ static void wid_more_destroy()
 }
 #endif
 
-[[nodiscard]] static auto wid_more_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_more_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   con("Wid more: back");
   TRACE_INDENT();

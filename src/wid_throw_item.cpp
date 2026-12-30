@@ -9,6 +9,7 @@
 #include "my_game_inlines.hpp"
 #include "my_level.hpp"
 #include "my_main.hpp"
+#include "my_sdl_compat.hpp"
 #include "my_sdl_proto.hpp"
 #include "my_sound.hpp"
 #include "my_spoint.hpp"
@@ -95,7 +96,7 @@ static void wid_throw_item_mouse_over_end(Gamep g, Widp w)
   (void) level_cursor_describe_remove(g, v, item);
 }
 
-[[nodiscard]] static auto wid_throw_item_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_throw_item_mouse_down(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
 
@@ -217,7 +218,7 @@ static void wid_throw_item_mouse_over_end(Gamep g, Widp w)
   return false;
 }
 
-[[nodiscard]] static auto wid_throw_item_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool
+[[nodiscard]] static auto wid_throw_item_back(Gamep g, Widp w, int x, int y, uint32_t button) -> bool // NOLINT
 {
   TRACE();
   wid_throw_item_destroy(g);
