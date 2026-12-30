@@ -138,6 +138,7 @@ tidy:
 			--system-headers=0 \
 			-header-filter="*.hpp" \
 			-checks="-*,\
+			readability-*,\
 			bugprone-*,\
 			clang-analyzer-*,\
 			cppcoreguidelines-*,\
@@ -152,7 +153,6 @@ tidy:
 			$x -- $(CFLAGS); \
 	)
 
-#			readability-*" \
 
 cleanup:
 	git checkout 3rdparty

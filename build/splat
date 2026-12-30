@@ -51,7 +51,7 @@ SPLATFILE_TMP=${TOP}/.splatfile_tmp$$
 SPL=${TOP}/.spl$$
 
 
-pattern=$(echo $pattern | sed -e "s/\\\</[[:<:]]/g" -e "s/\\\>/[[:>:]]/g")
+pattern=$(printf '%s\n' "$pattern" | sed -e "s/\\\</[[:<:]]/g" -e "s/\\\>/[[:>:]]/g")
 
 ###############################################################################
 # Build our complex sed line
@@ -85,78 +85,32 @@ cat  ${SPLATFILE}
 
 #echo "done"
 
-find ./ -follow -name "$3" -type f | egrep -v ".logs\/|.hg\/|.git\/|.maker\/|\/target\/" |
-while read -r i; do
-        NEED_FILE_CHECK=true
-	case "$i" in
-	    *unix-*|*mz|*ms|*.bmp|*.jpg|*.gz|*.tar|*dll|*.o|*.a|*.exe|*.zip)
-#echo skip $i
-	    continue
-            ;;
-            */data/*)
-#echo skip $i
-	    continue
-	    ;;
-            *.session)
-#echo skip $i
-	    continue
-	    ;;
-            *.dSYM*)
-#echo skip $i
-	    continue
-	    ;;
-            *.orig*)
-#echo skip $i
-	    continue
-	    ;;
-            *.modified*)
-#echo skip $i
-	    continue
-	    ;;
-            *.logs*)
-#echo skip $i
-	    continue
-	    ;;
-#            *transforms.json*)
-#	    continue
-#	    ;;
-            *.hg*)
-#echo skip $i
-	    continue
-	    ;;
-            .git*)
-#echo skip $i
-	    continue
-	    ;;
-	    *symbolic*)
-#echo skip $i
-	    continue
-	    ;;
-	    *ELF*)
-#echo skip $i
-	    continue
-	    ;;
-	    *.cpp|*.c|*.h|*.sh|*.py|*.txt)
-            NEED_FILE_CHECK=
-	    ;;
-	esac
+# grep can't pre-filter multi-line patterns, so for those every text file is checked
+search=$pattern
+case "$search" in
+    *NEWLINE*|*'\n'*|*'\012'*) search='' ;;
+esac
 
-	file=$i
-
-        if [ "$NEED_FILE_CHECK" != "" ]; then
-            file "$file" | grep -vq 'text'
-            if [ $? -eq 0 ]; then
-#                echo "### Skipping binary $i..."
+# Skip excluded directories entirely, then let a few grep processes pick out
+# the text files (-I skips binaries) that contain the pattern
+find ./ -follow -type d \( -name .git -o -name .hg -o -name target \) -prune -o \
+        -name "$3" -type f -print |
+egrep -v ".logs\/|.hg\/|.git\/|.maker\/|\/target\/" |
+tr '\n' '\0' |
+xargs -0 grep -I -l --null -e "$search" -- |
+while IFS= read -r -d '' file; do
+        case "$file" in
+            *unix-*|*mz|*ms|*.bmp|*.jpg|*.gz|*.tar|*dll|*.o|*.a|*.exe|*.zip|\
+            */data/*|*.session|*.dSYM*|*.orig*|*.modified*|*.logs*|*.hg*|.git*|\
+            *symbolic*|*ELF*)
                 continue
-            fi
-        fi
+                ;;
+        esac
 
-#	echo "### Diffing $i..."
+	sed -f ${SPLATFILE} "$file" >${SPL}
 
-	sed -f ${SPLATFILE} $file >${SPL}
-
-	#diff  --ignore-all-space --strip-trailing-cr  -ru $file ${SPL} > ${SPL}.diff
-	diff  --strip-trailing-cr  -ru $file ${SPL} > ${SPL}.diff
+	#diff  --ignore-all-space --strip-trailing-cr  -ru "$file" ${SPL} > ${SPL}.diff
+	diff  --strip-trailing-cr  -ru "$file" ${SPL} > ${SPL}.diff
 
 	if [ $? -ne 0 ]
 	then
@@ -168,11 +122,11 @@ while read -r i; do
 			then
 #				print "diffs found, splatting..."
 echo
-				cp -r ${SPL} $file
+				cp -r ${SPL} "$file"
 				rm ${SPL}
 #				echo "done"
 			else
-				echo "!!! Splat file has no size: $i, skipping"
+				echo "!!! Splat file has no size: $file, skipping"
 			fi
 		fi
 		cat ${SPL}.diff
