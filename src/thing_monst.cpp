@@ -447,7 +447,9 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     return false;
   }
 
-  return thing_monst_ai_target_find(g, v, l, me, false);
+  ThingAi opt       = {};
+  opt.prefer_closer = true;
+  return thing_monst_ai_target_find(g, v, l, me, opt);
 }
 
 //
@@ -458,7 +460,10 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
   THING_DBG(g, v, l, me, "choose wander target");
   TRACE_INDENT();
 
-  return thing_monst_ai_target_find(g, v, l, me, true);
+  ThingAi opt      = {};
+  opt.wander       = true;
+  opt.prefer_older = true;
+  return thing_monst_ai_target_find(g, v, l, me, opt);
 }
 
 //

@@ -105,6 +105,16 @@ ENUM_DEF_H(MONST_STATE_ENUM, MonstState)
 //
 // Spell container
 //
+using ThingAi = struct ThingAi {
+  bool wander {};
+  bool prefer_older {};
+  bool prefer_closer {};
+  bool prefer_closer_to_leader {};
+};
+
+//
+// Spell container
+//
 using ThingSpell = struct ThingSpell {
   //
   // The spell
@@ -1467,8 +1477,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_mob_minion_count_get(Gamep g, Levelsp v, Levelp l, Thingp mob) -> int;
 [[nodiscard]] auto thing_mob_spawn_a_minion_at(Gamep g, Levelsp v, Levelp l, Thingp mob, Tpp tp_minion, const bpoint &at) -> Thingp;
 [[nodiscard]] auto thing_mob_spawn_a_minion(Gamep g, Levelsp v, Levelp l, Thingp mob, Tpp tp_minion) -> Thingp;
-[[nodiscard]] auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, bool prefer_older_tiles) -> bool;
-[[nodiscard]] auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is_wandering) -> bool;
+[[nodiscard]] auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, ThingAi &opt) -> bool;
+[[nodiscard]] auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi &opt) -> bool;
 [[nodiscard]] auto thing_monst_move_try(Gamep g, Levelsp v, Levelp l, Thingp me, bpoint to) -> bool;
 [[nodiscard]] auto thing_monst_target(Gamep g, Levelsp v, Levelp l, Thingp me) -> ThingScore;
 [[nodiscard]] auto thing_move_path_apply(Gamep g, Levelsp v, Levelp l, Thingp me, const std::vector< bpoint > &move_path) -> bool;

@@ -26,7 +26,7 @@
 //
 // Do some common assessment of this tile. Return false to ignore the tile.
 //
-auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, bool prefer_older_tiles) -> bool
+auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingScore &target, ThingAi &opt) -> bool
 {
   TRACE();
 
@@ -55,7 +55,7 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingSc
     //
     // Prefer tiles we have seen with a slightly lower higher score
     //
-    if (prefer_older_tiles) {
+    if (opt.prefer_older) {
       target.score = 3;
     } else {
       target.score = 1;
@@ -365,20 +365,36 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingSc
 //
 // Choose somewhere random that we can see
 //
-auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is_wandering) -> bool
+auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi &opt) -> bool
 {
   THING_DBG(g, v, l, me, "choose best ai target");
   TRACE_INDENT();
 
-  auto at = thing_at(g, v, l, me);
+  auto focus = thing_at(g, v, l, me);
 
-  auto *ext = thing_ext_struct(g, v, me);
-  if (ext == nullptr) [[unlikely]] {
-    return false;
+  //
+  // Wandering around the leader?
+  //
+  bpoint leader_at {};
+  auto  *leader = thing_follower_leader_get(g, v, l, me);
+  if (leader != nullptr) {
+    leader_at = thing_at(g, v, l, leader);
+  } else {
+    opt.prefer_closer_to_leader = false;
   }
 
-  auto *leader = thing_follower_leader_get(g, v, l, me);
-  auto *mob    = thing_minion_mob_get(g, v, l, me);
+  if (opt.prefer_closer_to_leader) {
+    focus = leader_at;
+  }
+
+  //
+  // Wandering around a mob
+  //
+  bpoint mob_at {};
+  auto  *mob = thing_minion_mob_get(g, v, l, me);
+  if (mob) {
+    mob_at = thing_at(g, v, l, mob);
+  }
 
   //
   // How far to look for a target?
@@ -389,7 +405,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
     return false;
   }
 
-  THING_DBG(g, v, l, me, "choose target: radius: %d", radius);
+  THING_DBG(g, v, l, me, "choose target: @%d,%d radius: %d", focus.x, focus.y, radius);
   TRACE_INDENT();
 
   auto diameter          = radius * 2;
@@ -407,14 +423,6 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
   auto       old_target  = thing_monst_target(g, v, l, me);
 
   //
-  // When wandering, we prefer older tiles
-  //
-  auto prefer_older_tiles = false;
-  if (is_wandering) {
-    prefer_older_tiles = true;
-  }
-
-  //
   // Keep trying to find a target
   //
   while ((tile_was_assessed < max_tries) && (loop_count++ < max_tries * 10)) {
@@ -422,8 +430,8 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
     // Get a new target.
     //
     target             = {};
-    target.target_at.x = (int8_t) ((int) (at.x) - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, diameter));
-    target.target_at.y = (int8_t) ((int) (at.y) - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, diameter));
+    target.target_at.x = (int8_t) ((int) (focus.x) - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, diameter));
+    target.target_at.y = (int8_t) ((int) (focus.y) - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, diameter));
     target.is_set      = 1U;
 
     if (old_target.is_set != 0U) {
@@ -455,24 +463,33 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
     }
     fov_map_set(&tried, (uint8_t) (target.target_at.x), (uint8_t) (target.target_at.y));
 
-    if (! thing_monst_ai_assess_tile(g, v, l, me, target, prefer_older_tiles)) {
+    if (! thing_monst_ai_assess_tile(g, v, l, me, target, opt)) {
       continue;
     }
 
     tile_was_assessed++;
 
     //
-    // If we get here for a minion, make sure the minion stays close to the mob
+    // Make sure the minion stays close to the mob
     //
     if (mob != nullptr) {
-      if (distance(target.target_at, thing_at(g, v, l, mob)) >= (float) (thing_distance_minion_from_mob_max(g, v, l, me))) {
+      if (distance(target.target_at, mob_at) >= (float) (thing_distance_minion_from_mob_max(g, v, l, me))) {
         continue;
       }
     }
 
-    if (leader != nullptr) {
-      if (distance(target.target_at, thing_at(g, v, l, leader)) >= (float) (thing_distance_follower_from_leader_max(g, v, l, me))) {
-        continue;
+    if (opt.prefer_closer_to_leader) {
+      //
+      // We're already trying to choose a target close to the leader
+      //
+    } else {
+      //
+      // Make sure followers stays close to the leader
+      //
+      if (leader != nullptr) {
+        if (distance(target.target_at, leader_at) >= (float) (thing_distance_follower_from_leader_max(g, v, l, me))) {
+          continue;
+        }
       }
     }
 
@@ -503,7 +520,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
         //
         // If actively wanting to attack, we must have a target.
         //
-        if (! is_wandering) {
+        if (! opt.wander) {
           continue;
         }
 
@@ -514,16 +531,16 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
       }
     }
 
-    if (is_wandering) {
-      //
-      // Prefer tiles further away.
-      //
-      target.score += distance(at, target.target_at);
-    } else {
+    if (opt.prefer_closer) {
       //
       // Prefer closer tile
       //
-      target.score += ((int) (MAP_WIDTH)) - distance(at, target.target_at);
+      target.score += ((int) (MAP_WIDTH)) - distance(focus, target.target_at);
+    } else {
+      //
+      // Prefer tiles further away.
+      //
+      target.score += distance(focus, target.target_at);
     }
 
     THING_DBG(g, v, l, me, "final tile score: %s", to_string(g, v, l, target).c_str());
@@ -548,7 +565,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, bool is
     //
     // But can we reach this tile?
     //
-    auto path_to_reach = thing_monst_ai_solve(g, v, l, me, at, target.target_at);
+    auto path_to_reach = thing_monst_ai_solve(g, v, l, me, focus, target.target_at);
     if (path_to_reach.empty()) {
       THING_DBG(g, v, l, me, "no path to: %s", to_string(g, v, l, target).c_str());
       continue;
