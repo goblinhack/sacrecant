@@ -2,6 +2,8 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include <algorithm>
+#include <cstdint>
 #include "my_bpoint.hpp"
 #include "my_callstack.hpp"
 #include "my_game_defs.hpp"
@@ -131,7 +133,10 @@ static auto thing_is_lunging_incr(Gamep g, Levelsp v, Thingp me, int val) -> int
     return 0;
   }
 
-  return (ext->_lunge_ms = (uint8_t) (ext->_lunge_ms + val));
+  //
+  // The step is however long the last frame took, so clamp rather than wrap after a slow frame or a stall
+  //
+  return (ext->_lunge_ms = (uint8_t) std::min(ext->_lunge_ms + val, (int) UINT8_MAX));
 }
 
 //
