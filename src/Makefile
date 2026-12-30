@@ -145,13 +145,13 @@ tidy:
 			hicpp-*,\
 			misc-*,\
 			modernize-*,\
+			conc*,\
+			cert*,\
 			performance-*"\
 			-header-filter=".*" \
 			$x -- $(CFLAGS); \
 	)
 
-#			conc*,\
-#			cert*,\
 #			readability-*" \
 
 cleanup:

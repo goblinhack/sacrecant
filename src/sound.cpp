@@ -22,7 +22,7 @@
 #include <cstdint>
 #include <map>
 #include <pthread.h>
-#include <signal.h>
+#include <csignal>
 #include <stop_token>
 #include <string>
 #ifdef __APPLE__
