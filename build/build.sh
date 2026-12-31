@@ -1354,6 +1354,13 @@ function build_finished()
 ###############################################################################
 function build_info_add_for_console()
 {
+#   if [[ $OPT_GITHUB_BUILD != "" ]]; then
+    #
+    # Shallow clone can leave us with no tags
+    #
+    # git fetch --prune --unshallow --tags
+#   fi
+
   cat >my_build.tmp <<%%
 //
 // This is an auto generated file. Do not edit.

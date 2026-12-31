@@ -22,6 +22,8 @@ jobs:
         shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
       - uses: msys2/setup-msys2@v2
         with:
           msystem: CLANGARM64

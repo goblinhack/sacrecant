@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
     - uses: actions/checkout@v4
+      with:
+        fetch-depth: 100
     - name: dependencies
       run: |
         sudo apt-get update
