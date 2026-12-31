@@ -1411,6 +1411,21 @@ const std::initializer_list< std::string > fixes = {
   cat >>my_build.tmp <<%%
 };
 %%
+
+  if [[ $OPT_GITHUB_BUILD != "" ]]; then
+    cat my_build.tmp
+
+    echo debug build info
+    echo ================
+    set -x
+    git describe --tags --abbrev=0
+    LATEST_VER=$(git describe --tags --abbrev=0)
+    git log --oneline | head -4 | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/'
+    git log ${LATEST_VER}..HEAD --oneline | grep -E "feat:|bug:" | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/'
+    set +x
+    echo -
+  fi
+
   replace_if_changed my_build.tmp my_build.hpp
   # cat my_build.hpp 
 }
