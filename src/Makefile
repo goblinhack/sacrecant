@@ -48,7 +48,7 @@ $(shell sh $(SCRIPT_DIR)unity.sh tests $(UNITY_DIR) $(UNITY_BATCH))
 endif
 UNITY_SOURCES := $(wildcard $(UNITY_DIR)/*.cpp)
 UNITY_OBJS := $(UNITY_SOURCES:.cpp=.o)
-CPP_SOURCES_THINGS := $(filter things/boss/% things/spells/%,$(CPP_SOURCES_THINGS))
+CPP_SOURCES_THINGS :=
 CPP_SOURCES_TESTS :=
 endif
 

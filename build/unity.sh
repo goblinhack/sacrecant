@@ -12,9 +12,8 @@ batch=$3
 mkdir -p "$out"
 rm -f "$out/unity_$dir"_*.tmp
 
-# Boss and spell files reuse the same file-scope names, so they are compiled one by one
 list() {
-    find "$dir" -name '*.cpp' ! -path 'things/boss/*' ! -path 'things/spells/*'
+    find "$dir" -name '*.cpp'
 }
 
 list | LC_ALL=C sort | awk -v out="$out/unity_$dir" -v n="$batch" '

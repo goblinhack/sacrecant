@@ -20,14 +20,14 @@
 #include "../../my_ui.hpp"
 #include "my_boss_common.hpp"
 
-const std::initializer_list< bpoint > multi_tile_tiles = {
+const std::initializer_list< bpoint > tp_boss2_multi_tile_tiles = {
     bpoint(-2, 0),
     bpoint(-1, 0),
     bpoint(0, 0),
     bpoint(1, 0), //
 };
 
-const std::initializer_list< bpoint > tentacle_list = {
+const std::initializer_list< bpoint > tp_boss2_tentacle_list = {
     bpoint(0, -3), bpoint(-3, -3), bpoint(3, -3), bpoint(-3, 0), bpoint(3, 0), bpoint(-3, 3), bpoint(3, 3), bpoint(0, 3),
 };
 
@@ -166,7 +166,7 @@ static void tp_boss2_on_pushed(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : multi_tile_tiles) {
+  for (auto p : tp_boss2_multi_tile_tiles) {
     (void) thing_push_additional(g, v, l, me, at + p);
   }
 }
@@ -177,7 +177,7 @@ static void tp_boss2_on_popped(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : multi_tile_tiles) {
+  for (auto p : tp_boss2_multi_tile_tiles) {
     (void) thing_pop_additional(g, v, l, me, at + p);
   }
 }
@@ -200,7 +200,7 @@ void tp_boss2_on_spawned(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent *e_
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : tentacle_list) {
+  for (auto p : tp_boss2_tentacle_list) {
     (void) thing_mob_spawn_a_minion_at(g, v, l, me, tp_first(is_tentacle), at + p);
   }
 }
@@ -303,8 +303,8 @@ static void tp_boss2_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_health_set(tp, "12d8+100");
   tp_hearing_threshold_set(tp, 2); // smaller values => better hearing
   tp_is_immune_to_add(tp, THING_EVENT_WATER_DAMAGE);
-  tp_minion_max_set(tp, (int) (tentacle_list.size()));
-  tp_multi_tile_tiles_set(tp, multi_tile_tiles);
+  tp_minion_max_set(tp, (int) (tp_boss2_tentacle_list.size()));
+  tp_multi_tile_tiles_set(tp, tp_boss2_multi_tile_tiles);
   tp_name_a_or_an_set(tp, "kraken");
   tp_name_apostrophize_set(tp, "kraken's");
   tp_name_long_set(tp, "kraken");

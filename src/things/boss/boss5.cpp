@@ -21,7 +21,7 @@
 #include "../../my_ui.hpp"
 #include "my_boss_common.hpp"
 
-const std::initializer_list< bpoint > multi_tile_tiles = {
+const std::initializer_list< bpoint > tp_boss5_multi_tile_tiles = {
     bpoint(-1, -2), bpoint(0, -2), bpoint(1, -2), //
     bpoint(-1, -1), bpoint(0, -1), bpoint(1, -1), //
     bpoint(-1, 0),  bpoint(1, 0),                 //
@@ -32,7 +32,7 @@ const std::initializer_list< bpoint > multi_tile_tiles = {
 //
 // Approximate where the source is
 //
-const std::initializer_list< fpoint > source_list = {
+const std::initializer_list< fpoint > tp_boss5_source_list = {
     fpoint(0, 0),
 };
 
@@ -117,7 +117,7 @@ static bool tp_boss5_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
 
   TpSpecialAttack d;
 
-  std::vector< fpoint > sources(source_list);
+  std::vector< fpoint > sources(tp_boss5_source_list);
 
   if (thing_special_attack_get_random(g, v, l, attacker, target, d)) {
     THING_DBG(g, v, l, attacker, "boss special attack");
@@ -251,7 +251,7 @@ static void tp_boss5_on_pushed(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : multi_tile_tiles) {
+  for (auto p : tp_boss5_multi_tile_tiles) {
     (void) thing_push_additional(g, v, l, me, at + p);
   }
 }
@@ -262,7 +262,7 @@ static void tp_boss5_on_popped(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : multi_tile_tiles) {
+  for (auto p : tp_boss5_multi_tile_tiles) {
     (void) thing_pop_additional(g, v, l, me, at + p);
   }
 }
@@ -372,7 +372,7 @@ static void tp_boss5_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_is_immune_to_add(tp, THING_EVENT_FIRE_DAMAGE);
   tp_is_immune_to_add(tp, THING_EVENT_POISON_DAMAGE);
   tp_missile_count_max_set(tp, THING_MISSILE_MAX);
-  tp_multi_tile_tiles_set(tp, multi_tile_tiles);
+  tp_multi_tile_tiles_set(tp, tp_boss5_multi_tile_tiles);
   tp_name_a_or_an_set(tp, "lord batcat");
   tp_name_apostrophize_set(tp, "lord batcat's");
   tp_name_long_set(tp, "lord batcat");

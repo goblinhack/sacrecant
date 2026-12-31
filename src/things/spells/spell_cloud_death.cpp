@@ -14,7 +14,7 @@
 #include "../../my_ui.hpp"
 #include "my_spell_common.hpp"
 
-static const std::string upgrade_1_increase_radius = "increase radius and range";
+static const std::string tp_spell_cloud_death_upgrade_1_increase_radius = "increase radius and range";
 
 static auto tp_spell_cloud_death_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
 {
@@ -61,7 +61,7 @@ static auto tp_spell_cloud_death_on_upgrade_possible(Gamep g, Levelsp v, Levelp 
 
   bool upgradeable = false;
 
-  if (u.name == upgrade_1_increase_radius) {
+  if (u.name == tp_spell_cloud_death_upgrade_1_increase_radius) {
     upgradeable = (thing_spell_radius(g, v, l, me) < thing_spell_radius_max(g, v, l, me));
     upgradeable |= (thing_spell_range(g, v, l, me) < thing_spell_range_max(g, v, l, me));
   }
@@ -73,7 +73,7 @@ static auto tp_spell_cloud_death_on_upgrade_do(Gamep g, Levelsp v, Levelp l, Thi
 {
   TRACE();
 
-  if (u.name == upgrade_1_increase_radius) {
+  if (u.name == tp_spell_cloud_death_upgrade_1_increase_radius) {
     THING_DBG(g, v, l, me, "upgrade radius");
     TRACE_INDENT();
     (void) thing_spell_radius_incr(g, v, l, me);
@@ -113,7 +113,7 @@ static auto tp_spell_cloud_death_on_upgrade_do(Gamep g, Levelsp v, Levelp l, Thi
   tp_spell_upgrade_add(tp,
                        TpSpellUpgrade {
                            .type = "1", //
-                           .name = upgrade_1_increase_radius,
+                           .name = tp_spell_cloud_death_upgrade_1_increase_radius,
                        });
   tp_spell_option_add(tp,
                       TpSpellOption {

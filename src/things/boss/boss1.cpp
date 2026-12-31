@@ -19,7 +19,7 @@
 #include "../../my_ui.hpp"
 #include "my_boss_common.hpp"
 
-const std::initializer_list< bpoint > multi_tile_tiles = {
+const std::initializer_list< bpoint > tp_boss1_multi_tile_tiles = {
     bpoint(-3, -3), bpoint(-2, -3), bpoint(-1, -3), bpoint(0, -3), bpoint(1, -3), bpoint(2, -3), bpoint(3, -3), //
     bpoint(-3, -2), bpoint(-2, -2), bpoint(-1, -2), bpoint(0, -2), bpoint(1, -2), bpoint(2, -2), bpoint(3, -2), //
     bpoint(-3, -1), bpoint(-2, -1), bpoint(-1, -1), bpoint(0, -1), bpoint(1, -1), bpoint(2, -1), bpoint(3, -1), //
@@ -32,7 +32,7 @@ const std::initializer_list< bpoint > multi_tile_tiles = {
 //
 // Approximate where the eye-stalks are
 //
-const std::initializer_list< fpoint > eyestalks_list = {
+const std::initializer_list< fpoint > tp_boss1_eyestalks_list = {
     fpoint(-2, -2), fpoint(2, -3), fpoint(3, -1), fpoint(2, 2), fpoint(0, 3), fpoint(-2, 2),
 };
 
@@ -87,7 +87,7 @@ static bool tp_boss1_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
 
   TpSpecialAttack d;
 
-  std::vector< fpoint > eyestalks(eyestalks_list);
+  std::vector< fpoint > eyestalks(tp_boss1_eyestalks_list);
 
   if (thing_special_attack_get_random(g, v, l, attacker, target, d)) {
     e.special_attack = d;
@@ -178,7 +178,7 @@ static void tp_boss1_on_pushed(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : multi_tile_tiles) {
+  for (auto p : tp_boss1_multi_tile_tiles) {
     (void) thing_push_additional(g, v, l, me, at + p);
   }
 }
@@ -189,7 +189,7 @@ static void tp_boss1_on_popped(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : multi_tile_tiles) {
+  for (auto p : tp_boss1_multi_tile_tiles) {
     (void) thing_pop_additional(g, v, l, me, at + p);
   }
 }

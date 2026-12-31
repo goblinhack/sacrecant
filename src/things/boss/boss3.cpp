@@ -20,7 +20,7 @@
 #include "../../my_ui.hpp"
 #include "my_boss_common.hpp"
 
-const std::initializer_list< bpoint > multi_tile_tiles = {
+const std::initializer_list< bpoint > tp_boss3_multi_tile_tiles = {
     bpoint(0, -2), bpoint(1, -2),                                           //
     bpoint(0, -1), bpoint(1, -1),                                           //
     bpoint(0, 0),  bpoint(1, 0),                                            //
@@ -31,7 +31,7 @@ const std::initializer_list< bpoint > multi_tile_tiles = {
 //
 // Approximate where the stinger is
 //
-const std::initializer_list< fpoint > stinger_list = {
+const std::initializer_list< fpoint > tp_boss3_stinger_list = {
     fpoint(-1, -1),
     fpoint(-2, -1),
 };
@@ -104,7 +104,7 @@ static bool tp_boss3_on_attacking(Gamep g, Levelsp v, Levelp l, Thingp attacker,
 
   TpSpecialAttack d;
 
-  std::vector< fpoint > stingers(stinger_list);
+  std::vector< fpoint > stingers(tp_boss3_stinger_list);
 
   if (thing_special_attack_get_random(g, v, l, attacker, target, d)) {
     THING_DBG(g, v, l, attacker, "boss special attack");
@@ -193,7 +193,7 @@ static void tp_boss3_on_pushed(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : multi_tile_tiles) {
+  for (auto p : tp_boss3_multi_tile_tiles) {
     (void) thing_push_additional(g, v, l, me, at + p);
   }
 }
@@ -204,7 +204,7 @@ static void tp_boss3_on_popped(Gamep g, Levelsp v, Levelp l, Thingp me)
 
   auto at = thing_at(g, v, l, me);
 
-  for (auto p : multi_tile_tiles) {
+  for (auto p : tp_boss3_multi_tile_tiles) {
     (void) thing_pop_additional(g, v, l, me, at + p);
   }
 }
@@ -310,7 +310,7 @@ static void tp_boss3_on_level_changed_for_player(Gamep g, Levelsp v, Levelp l, T
   tp_hearing_threshold_set(tp, 2); // smaller values => better hearing
   tp_is_immune_to_add(tp, THING_EVENT_POISON_DAMAGE);
   tp_missile_count_max_set(tp, THING_MISSILE_MAX);
-  tp_multi_tile_tiles_set(tp, multi_tile_tiles);
+  tp_multi_tile_tiles_set(tp, tp_boss3_multi_tile_tiles);
   tp_name_a_or_an_set(tp, "god scorpios");
   tp_name_apostrophize_set(tp, "god scorpios'");
   tp_name_long_set(tp, "god, scorpios");

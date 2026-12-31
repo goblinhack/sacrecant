@@ -16,8 +16,8 @@
 
 #include <format>
 
-static const std::string upgrade_1_increase_radius = "increase radius and range";
-static const std::string upgrade_2_increase_damage = "increase damage";
+static const std::string tp_spell_hellish_onslaught_upgrade_1_increase_radius = "increase radius and range";
+static const std::string tp_spell_hellish_onslaught_upgrade_2_increase_damage = "increase damage";
 
 static auto tp_spell_hellish_onslaught_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
 {
@@ -97,12 +97,12 @@ static auto tp_spell_hellish_onslaught_on_upgrade_possible(Gamep g, Levelsp v, L
 
   bool upgradeable = false;
 
-  if (u.name == upgrade_1_increase_radius) {
+  if (u.name == tp_spell_hellish_onslaught_upgrade_1_increase_radius) {
     upgradeable = (thing_spell_radius(g, v, l, me) < thing_spell_radius_max(g, v, l, me));
     upgradeable |= (thing_spell_range(g, v, l, me) < thing_spell_range_max(g, v, l, me));
   }
 
-  if (u.name == upgrade_2_increase_damage) {
+  if (u.name == tp_spell_hellish_onslaught_upgrade_2_increase_damage) {
     upgradeable = true;
   }
 
@@ -113,7 +113,7 @@ static auto tp_spell_hellish_onslaught_on_upgrade_do(Gamep g, Levelsp v, Levelp 
 {
   TRACE();
 
-  if (u.name == upgrade_1_increase_radius) {
+  if (u.name == tp_spell_hellish_onslaught_upgrade_1_increase_radius) {
     THING_DBG(g, v, l, me, "upgrade radius");
     TRACE_INDENT();
     (void) thing_spell_radius_incr(g, v, l, me);
@@ -121,7 +121,7 @@ static auto tp_spell_hellish_onslaught_on_upgrade_do(Gamep g, Levelsp v, Levelp 
     return true;
   }
 
-  if (u.name == upgrade_2_increase_damage) {
+  if (u.name == tp_spell_hellish_onslaught_upgrade_2_increase_damage) {
     THING_DBG(g, v, l, me, "upgrade damage");
     TRACE_INDENT();
     auto spell_stat = thing_stat(g, v, l, me, THING_STAT_DMG);
@@ -161,12 +161,12 @@ static auto tp_spell_hellish_onslaught_on_upgrade_do(Gamep g, Levelsp v, Levelp 
   tp_spell_upgrade_add(tp,
                        TpSpellUpgrade {
                            .type = "1", //
-                           .name = upgrade_1_increase_radius,
+                           .name = tp_spell_hellish_onslaught_upgrade_1_increase_radius,
                        });
   tp_spell_upgrade_add(tp,
                        TpSpellUpgrade {
                            .type = "2", //
-                           .name = upgrade_2_increase_damage,
+                           .name = tp_spell_hellish_onslaught_upgrade_2_increase_damage,
                        });
   tp_spell_option_add(tp,
                       TpSpellOption {

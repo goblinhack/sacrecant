@@ -14,7 +14,7 @@
 #include "../../my_ui.hpp"
 #include "my_spell_common.hpp"
 
-static const std::string upgrade_1_increase_radius                 = "increase radius and range";
+static const std::string tp_spell_common_upgrade_1_increase_radius = "increase radius and range";
 const std::string        spell_option_targeted                     = "targeted";
 const std::string        spell_option_radial                       = "radial";
 const std::string        spell_option_radial_excluding_player_tile = "radial, excluding your tile";

@@ -37,6 +37,7 @@ appdata/
 build.log
 build/Makefile
 build/Makefile.template
+build/unity
 data/gfx/
 data/sounds/
 sacrecant

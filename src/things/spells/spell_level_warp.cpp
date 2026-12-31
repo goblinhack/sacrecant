@@ -16,7 +16,7 @@
 #include "../../my_ui.hpp"
 #include "my_spell_common.hpp"
 
-static const std::string upgrade_1_increase_radius = "increase radius and range";
+static const std::string tp_spell_level_warp_upgrade_1_increase_radius = "increase radius and range";
 
 static auto tp_spell_level_warp_get(Gamep g, Levelsp v, Levelp l, Thingp me) -> std::string
 {
