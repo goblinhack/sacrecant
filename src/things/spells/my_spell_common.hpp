@@ -2,6 +2,8 @@
 // Copyright goblinhack@gmail.com
 //
 
+#pragma once
+
 #include "../../my_callstack.hpp"
 #include "../../my_level_inlines.hpp"
 #include "../../my_main.hpp"

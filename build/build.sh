@@ -296,23 +296,20 @@ function get_core_count()
 {
   case "$MY_OS_NAME" in
       *Darwin*)
-        CORES=$(/usr/sbin/system_profiler -detailLevel full SPHardwareDataType 2>/dev/null | grep Cores | sed 's/.*: //g' | awk '{print $1}')
+        # system_profiler gives the same answer, but is much slower
+        CORES=$(sysctl -n hw.physicalcpu 2>/dev/null)
       ;;
-      *inux*)
-        CORES=$(grep -E -c "cpu cores|processor" /proc/cpuinfo)
-      ;;
-      *MING*|*MSYS*)
-        CORES=$(grep -E -c "cpu cores|processor" /proc/cpuinfo)
+      *inux*|*MING*|*MSYS*)
+        # counting lines of /proc/cpuinfo matched two per cpu
+        CORES=$(nproc 2>/dev/null)
       ;;
   esac
 
   if [ "$CORES" != "" ]
   then
-      log_info "Using ($CORES cpus)"
+      log_info "Multicore                  : ($CORES cpus)"
 
       CORES="-j $CORES"
-  else
-      log_info "Using single core"
   fi
 }
 
@@ -1126,6 +1123,24 @@ LDFLAGS=$LDFLAGS
 }
 
 ###############################################################################
+# Some build info
+###############################################################################
+function build_info()
+{
+  log_info "OS version                 :" $(uname -a)
+  cat /etc/*-release 2>/dev/null
+  lsb_release -a 2>/dev/null
+  cat /proc/version 2>/dev/null
+
+  log_info "Game version               : $MYVER"
+  CC_VER=$( $CC --version | head -1 )
+  log_info "Compiler version           :" $CC_VER
+  log_info "CFLAGS                     : $CFLAGS"
+  log_info "LDFLAGS                    :$LDFLAGS"
+  log_info "LDLIBS                     : $LDLIBS"
+}
+
+###############################################################################
 # Cleanup pre-build
 ###############################################################################
 function build_clean()
@@ -1147,17 +1162,6 @@ function build_clean()
 
   mkdir -p ../.o
   echo "$FLAGS_NOW" > $FLAGS_STAMP
-
-  log_info "OS version                 :"
-  cat /etc/*-release 2>/dev/null
-  lsb_release -a 2>/dev/null
-  cat /proc/version 2>/dev/null
-  uname -a
-
-  log_info "Game version               : $MYVER"
-
-  CC_VER=$( $CC --version | head -1 )
-  log_info "Compiler version           :" $CC_VER
 }
 
 ###############################################################################
@@ -1369,10 +1373,6 @@ function build_info_add_for_console()
   MY_LDLIBS=$(echo $LDLIBS | sed 's/\"//g')
   echo "#define MY_LDLIBS \"$MY_LDLIBS\"" >> my_build.tmp
 
-  log_info "CFLAGS                     : $CFLAGS"
-  log_info "LDFLAGS                    :$LDFLAGS"
-  log_info "LDLIBS                     : $LDLIBS"
-
   ###############################################################################
   # Add recent commits to the console output on launch
   ###############################################################################
@@ -1422,6 +1422,7 @@ build_config_file
 build_compiler_flags
 build_makefile
 get_core_count
+build_info
 build_clean
 build_info_add_for_console
 build_it

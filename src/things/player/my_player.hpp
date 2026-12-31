@@ -2,6 +2,8 @@
 // Copyright goblinhack@gmail.com
 //
 
+#pragma once
+
 #include "../../my_callstack.hpp"
 #include "../../my_color_defs.hpp"
 #include "../../my_dice_rolls.hpp"
