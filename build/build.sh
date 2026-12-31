@@ -1354,12 +1354,13 @@ function build_finished()
 ###############################################################################
 function build_info_add_for_console()
 {
-#   if [[ $OPT_GITHUB_BUILD != "" ]]; then
     #
-    # Shallow clone can leave us with no tags
+    # If you fail to get tags here, it may be due to shallow cloning
     #
     # git fetch --prune --unshallow --tags
-#   fi
+    #
+    # Or update the with: depth in github actions
+    #
 
   cat >my_build.tmp <<%%
 //
@@ -1422,14 +1423,14 @@ const std::initializer_list< std::string > fixes = {
   if [[ $OPT_GITHUB_BUILD != "" ]]; then
     cat my_build.tmp
 
-    echo debug build info
-    echo ================
-    set -x
-    git describe --tags --abbrev=0
-    LATEST_VER=$(git describe --tags --abbrev=0)
-    git log --oneline | head -4 | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/'
-    git log ${LATEST_VER}..HEAD --oneline | grep -E "feat:|bug:" | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/'
-    set +x
+    # echo debug build info
+    # echo ================
+    # set -x
+    # git describe --tags --abbrev=0
+    # LATEST_VER=$(git describe --tags --abbrev=0)
+    # git log --oneline | head -4 | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/'
+    # git log ${LATEST_VER}..HEAD --oneline | grep -E "feat:|bug:" | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/'
+    # set +x
     echo -
   fi
 
