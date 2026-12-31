@@ -536,16 +536,28 @@ function detect_sdl()
 }
 
 ###############################################################################
+# Only touch a generated file if its contents changed, so make does not rebuild
+###############################################################################
+function replace_if_changed()
+{
+    if [[ -f $2 && "$(cat $1)" == "$(cat $2)" ]]; then
+        rm -f $1
+    else
+        mv -f $1 $2
+    fi
+}
+
+###############################################################################
 # Common config file
 ###############################################################################
 function build_config_file() 
 {
     CONFIG_H=src/cfg.hpp
-    echo "#include \"my_cfg.hpp\"" > $CONFIG_H
     CFLAGS+=" -include cfg.hpp"
-    rm -f src/precompiled.hpp.gch
 
-    echo "#define MYVER \"$MYVER\"" >> $CONFIG_H
+    echo "#include \"my_cfg.hpp\"" > $CONFIG_H.tmp
+    echo "#define MYVER \"$MYVER\"" >> $CONFIG_H.tmp
+    replace_if_changed $CONFIG_H.tmp $CONFIG_H
 }
 
 ###############################################################################
@@ -1118,8 +1130,23 @@ LDFLAGS=$LDFLAGS
 ###############################################################################
 function build_clean()
 {
-  log_info "Cleaning"
-  (cd .. ; make clobber) | sed 's/^/  /g'
+  #
+  # An incremental build is only safe if the compiler and flags are unchanged
+  #
+  FLAGS_STAMP=../.o/build.flags
+  FLAGS_NOW="$($CC --version | head -1; cat $MAKEFILE)"
+
+  if [[ $OPT_INCREMENTAL != "" && -f $FLAGS_STAMP && "$(cat $FLAGS_STAMP)" == "$FLAGS_NOW" ]]; then
+    log_info "Incremental build"
+  else
+    log_info "Cleaning"
+    (cd .. ; make clobber) | sed 's/^/  /g'
+    # make clobber leaves this behind, and another compiler (e.g. em++) cannot read it
+    rm -f precompiled.hpp.gch
+  fi
+
+  mkdir -p ../.o
+  echo "$FLAGS_NOW" > $FLAGS_STAMP
 
   log_info "OS version                 :"
   cat /etc/*-release 2>/dev/null
@@ -1283,7 +1310,6 @@ function run_unit_tests()
 function build_finished_web()
 {
   cp $TARGET.html index.html
-  cp build/index.html index.html
   zip $TARGET.zip index.html $TARGET.wasm $TARGET.js
   echo "  python -m http.server"
   echo "then open localhost:8000"
@@ -1324,7 +1350,7 @@ function build_finished()
 ###############################################################################
 function build_info_add_for_console()
 {
-  cat >my_build.hpp <<%%
+  cat >my_build.tmp <<%%
 //
 // This is an auto generated file. Do not edit.
 //
@@ -1335,13 +1361,13 @@ function build_info_add_for_console()
   # Add compilation flags to the console output on launch
   ###############################################################################
   MY_CFLAGS=$(echo CC:$CC COMPILER_FLAGS:$COMPILER_FLAGS | sed 's/\"//g')
-  echo "#define MY_CFLAGS \"$MY_CFLAGS\"" >> my_build.hpp
+  echo "#define MY_CFLAGS \"$MY_CFLAGS\"" >> my_build.tmp
 
   MY_LDFLAGS=$(echo $LDFLAGS | sed 's/\"//g')
-  echo "#define MY_LDFLAGS \"$MY_LDFLAGS\"" >> my_build.hpp
+  echo "#define MY_LDFLAGS \"$MY_LDFLAGS\"" >> my_build.tmp
 
   MY_LDLIBS=$(echo $LDLIBS | sed 's/\"//g')
-  echo "#define MY_LDLIBS \"$MY_LDLIBS\"" >> my_build.hpp
+  echo "#define MY_LDLIBS \"$MY_LDLIBS\"" >> my_build.tmp
 
   log_info "CFLAGS                     : $CFLAGS"
   log_info "LDFLAGS                    :$LDFLAGS"
@@ -1350,7 +1376,7 @@ function build_info_add_for_console()
   ###############################################################################
   # Add recent commits to the console output on launch
   ###############################################################################
-  cat >>my_build.hpp <<%%
+  cat >>my_build.tmp <<%%
 //
 // The last n commits. Helps identify the build in the wild.
 //
@@ -1360,16 +1386,16 @@ function build_info_add_for_console()
 const std::initializer_list< std::string > commits = {
 %%
 
-  git log --oneline | head -4 | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/' >> my_build.hpp
+  git log --oneline | head -4 | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/' >> my_build.tmp
 
-  cat >>my_build.hpp <<%%
+  cat >>my_build.tmp <<%%
 };
 %%
 
   ###############################################################################
   # Add recent fixes
   ###############################################################################
-  cat >>my_build.hpp <<%%
+  cat >>my_build.tmp <<%%
 //
 // The last n fixes. Helps identify the build in the wild.
 //
@@ -1380,11 +1406,12 @@ const std::initializer_list< std::string > fixes = {
 %%
 
   LATEST_VER=$(git describe --tags --abbrev=0)
-  git log ${LATEST_VER}..HEAD --oneline | grep -E "feat:|bug:" | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/' >> my_build.hpp
+  git log ${LATEST_VER}..HEAD --oneline | grep -E "feat:|bug:" | sed -e 's/\"//g' -e 's/^/\"/' -e 's/$/\",/' >> my_build.tmp
 
-  cat >>my_build.hpp <<%%
+  cat >>my_build.tmp <<%%
 };
 %%
+  replace_if_changed my_build.tmp my_build.hpp
   # cat my_build.hpp 
 }
 

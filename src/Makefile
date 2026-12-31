@@ -33,9 +33,29 @@ CPP_SOURCES_THINGS := $(subst ./,,$(shell find $(SRC_DIR)/things -name \*.cpp))
 CPP_SOURCES_CORE := $(wildcard *.cpp)
 CPP_3RD_PARTY_SOURCES := $(subst ./,,$(shell find $(SRC_DIR)/3rdparty -name \*.cpp))
 ASM_SOURCES := $(wildcard *.S)
+
+#
+# Unity build of the many small things/ and tests/ files. Use UNITY=0 to compile them one by one.
+#
+UNITY ?= 1
+UNITY_BATCH ?= 16
+UNITY_DIR := $(BUILD_DIR)/unity
+
+ifeq ($(UNITY),1)
+ifeq ($(filter clean clobber,$(MAKECMDGOALS)),)
+$(shell sh $(SCRIPT_DIR)unity.sh things $(UNITY_DIR) $(UNITY_BATCH))
+$(shell sh $(SCRIPT_DIR)unity.sh tests $(UNITY_DIR) $(UNITY_BATCH))
+endif
+UNITY_SOURCES := $(wildcard $(UNITY_DIR)/*.cpp)
+UNITY_OBJS := $(UNITY_SOURCES:.cpp=.o)
+CPP_SOURCES_THINGS := $(filter things/boss/% things/spells/%,$(CPP_SOURCES_THINGS))
+CPP_SOURCES_TESTS :=
+endif
+
 SOURCES := $(CPP_3RD_PARTY_SOURCES) $(CPP_SOURCES_CORE) $(CPP_SOURCES_THINGS) $(CPP_SOURCES_TESTS) $(ASM_SOURCES)
 
 OBJECTS := $(call obj_name,$(SOURCES))
+OBJECTS += $(subst $(BUILD_DIR)/,,$(UNITY_OBJS))
 OBJ_FILES := $(addprefix $(BUILD_DIR)/,$(OBJECTS))
 
 DEP_FILES := $(OBJ_FILES:.o=.d)
@@ -58,8 +78,14 @@ PRECOMPILED_H_OBJ := $(PRECOMPILED_H).gch
 #
 # Must use the same flags as normal .cpp files for precompiled
 #
-$(PRECOMPILED_H_OBJ): $(PRECOMPILED_H) $(HPP_SOURCES)
-		$(CC) $(CFLAGS) -c -o $@ $<
+# clang (and em++) can instantiate the headers' templates once, in the PCH, instead of in every file
+PCH_FLAGS :=
+ifneq ($(filter clang em++,$(CHOSEN_COMPILER)),)
+PCH_FLAGS += -fpch-instantiate-templates
+endif
+
+$(PRECOMPILED_H_OBJ): $(PRECOMPILED_H) $(filter-out my_build.hpp,$(HPP_SOURCES))
+		$(CC) $(CFLAGS) $(PCH_FLAGS) -c -o $@ $<
 
 #
 # Precompiled headers are good for the initial build, but after that it
@@ -86,6 +112,9 @@ $(eval $(BUILD_DIR)/$(call obj_name,$x): $x $(PRECOMPILED_H_OBJ) ;\
 $(foreach x,$(CPP_SOURCES_TESTS),\
 $(eval $(BUILD_DIR)/$(call obj_name,$x): $x $(PRECOMPILED_H_OBJ) ;\
   $(CC) -include $(PRECOMPILED_H) $(CFLAGS) -c -o $$@ $$<))
+
+$(UNITY_OBJS): %.o: %.cpp $(PRECOMPILED_H_OBJ)
+	$(CC) -include $(PRECOMPILED_H) $(CFLAGS) -c -o $@ $<
 
 $(foreach x,$(CPP_3RD_PARTY_SOURCES),\
 $(eval $(BUILD_DIR)/$(call obj_name,$x): $x ;\
@@ -249,6 +278,7 @@ clean:
 	@rm -f $(BUILD_DIR)/*.o
 	@rm -f $(BUILD_DIR)/*.d
 	@rm -f $(BUILD_DIR)/*.gch
+	@rm -rf $(UNITY_DIR)
 	@rm -f $(BUILD_DIR)/test-tmp-file
 	@([ -d "$(BUILD_DIR)" ] && rmdir $(BUILD_DIR) 2>/dev/null) || true
 

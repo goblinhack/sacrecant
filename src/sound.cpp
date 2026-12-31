@@ -29,7 +29,7 @@
 #include <sys/_types/_sigset_t.h> // NOLINT
 #endif
 #ifndef _WIN32
-#include <sys/signal.h> // NOLINT
+#include <signal.h> // NOLINT
 #endif
 #include <thread>
 #include <unordered_map>
