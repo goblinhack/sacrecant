@@ -91,6 +91,7 @@
   if (!test_load_monst_fast()) { return false; }
   if (!test_load_monst_fish_jump()) { return false; }
   if (!test_load_monst_fish()) { return false; }
+  if (!test_load_monst_flee_eat_attack()) { return false; }
   if (!test_load_monst_flee()) { return false; }
   if (!test_load_monst_flying()) { return false; }
   if (!test_load_monst_jump_land_then_pounce_over_water()) { return false; }

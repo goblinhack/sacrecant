@@ -55,10 +55,6 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTa
 {
   TRACE();
 
-  if (is_oob_or_border(target.target_at)) {
-    return false;
-  }
-
   //
   // For tests, don't count empty spaces as an attempt
   //
@@ -351,6 +347,8 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTa
         // Eat when hungry.
         //
         if (thing_is_edible(it)) {
+          THING_DBG(g, v, l, attacker, "cand-add is edible food: %s", to_string(g, v, l, cand).c_str());
+
           if (thing_is_able_to_eat_food(attacker)) {
             if (my_health < my_health_max) {
               cand.score += (float) (it_health);
@@ -511,10 +509,6 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
     }
 
     if (is_oob_or_border(target.target_at)) {
-      continue;
-    }
-
-    if (level_is_empty_bool(g, v, l, target.target_at)) {
       continue;
     }
 

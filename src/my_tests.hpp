@@ -89,6 +89,7 @@ auto test_load_monst_eat_food() -> bool;
 auto test_load_monst_fast() -> bool;
 auto test_load_monst_fish_jump() -> bool;
 auto test_load_monst_fish() -> bool;
+auto test_load_monst_flee_eat_attack() -> bool;
 auto test_load_monst_flee() -> bool;
 auto test_load_monst_flying() -> bool;
 auto test_load_monst_jump_land_then_pounce_over_water() -> bool;
