@@ -27,7 +27,7 @@
 extern "C" {
 extern auto stbi_load_from_memory(const uint8_t *buffer, int len, int *x, int *y, int *comp, int req_comp) -> uint8_t *;
 extern void stbi_image_free(void *retval_from_stbi_load);
-};
+}
 
 class Tex
 {

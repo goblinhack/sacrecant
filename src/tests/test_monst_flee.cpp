@@ -28,7 +28,7 @@
         "XXXXXXXXXX";
   std::string const expect1
       = "XXXXXXXXXX"
-        "X@......mX"
+        "X@.....m.X"
         "XXXXXXXXXX";
 
   //

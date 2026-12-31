@@ -102,6 +102,7 @@ Compiler options:
   [--debug]  Enable additional in game debugging (-g3)
   [--sanity] Enable additional stack checking
   [--incremental] Only rebuild what has changed since the last build
+  [--asan] Build with the address and undefined behaviour checkers
 
 Target platform options:
   [--web]    Enable emscripten build
@@ -131,6 +132,7 @@ OPT_PROFILE_BUILD=
 OPT_GCC=
 OPT_SDL3=
 OPT_INCREMENTAL=
+OPT_ASAN=
 OPT_GITHUB_BUILD=
 OPT_UNIT_TEST_BUILD=
 
@@ -197,6 +199,10 @@ read_opts()
                 OPT_SDL3="yes"
                 shift
                 ;;
+            -*asan)
+                OPT_ASAN="yes"
+                shift
+                ;;
             -*incremental)
                 OPT_INCREMENTAL="yes"
                 shift
@@ -241,6 +247,7 @@ export OPT_PROFILE_BUILD
 export OPT_GCC
 export OPT_SDL3
 export OPT_INCREMENTAL
+export OPT_ASAN
 
 read_opts "$@"
 

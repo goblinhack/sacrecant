@@ -383,7 +383,8 @@ static void thing_attack_player_missed(Gamep g, Levelsp v, Levelp l, Thingp atta
 
   TRACE_INDENT();
 
-  auto cands = thing_monst_ai_get_attack_cands(g, v, l, me, target_at, e);
+  ThingAi opt {};
+  auto    cands = thing_monst_ai_get_attack_cands(g, v, l, me, target_at, opt, e);
   if (cands.empty()) {
     return false;
   }

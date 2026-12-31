@@ -106,16 +106,6 @@ ENUM_DEF_H(MONST_STATE_ENUM, MonstState)
 //
 // Spell container
 //
-using ThingAi = struct ThingAi {
-  bool wander {};
-  bool prefer_older {};
-  bool prefer_closer {};
-  bool prefer_closer_to_leader {};
-};
-
-//
-// Spell container
-//
 using ThingSpell = struct ThingSpell {
   //
   // The spell
@@ -314,6 +304,41 @@ using ThingTarget = struct ThingTarget {
   float   score;
   uint8_t is_set;
   uint8_t is_fleeing;
+};
+
+//
+// Who attacked me?
+//
+using ThingClosestAttacker = struct ThingClosestAttacker {
+  //
+  // The closest attacker
+  //
+  Thingp attacker {};
+  float  attacker_dist {};
+  bpoint attacker_at {};
+};
+
+using ThingEscape = struct ThingEscape {
+  //
+  // Higher values are preferred
+  //
+  float best_distance {};
+};
+
+//
+// Monster AI control
+//
+using ThingAi = struct ThingAi {
+  bool wander {};
+  bool prefer_older {};
+  bool prefer_closer {};
+  bool prefer_closer_to_leader {};
+  //
+  // Used in fleeing
+  //
+  ThingClosestAttacker closest {};
+  ThingEscape          escape {};
+  bool                 is_fleeing {};
 };
 
 //
@@ -1702,8 +1727,8 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_monst_ai_solve(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &at, const bpoint &target)
     -> std::vector< bpoint >;
 
-[[nodiscard]] auto thing_monst_ai_get_attack_cands(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingEvent *e = nullptr)
-    -> std::vector< ThingTarget >;
+[[nodiscard]] auto thing_monst_ai_get_attack_cands(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target, ThingAi &opt,
+                                                   ThingEvent *e = nullptr) -> std::vector< ThingTarget >;
 
 // begin sort marker2 {
 auto level_vision_calculate_all(Gamep g, Levelsp v, Levelp l) -> void;

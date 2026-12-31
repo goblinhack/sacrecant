@@ -804,6 +804,11 @@ function build_compiler_flags()
 
   log_info "Have llvm                  : $LLVM_PATH/bin"
 
+  if [[ $OPT_ASAN != "" ]]; then
+    CFLAGS+=" -fsanitize=address,undefined -fno-omit-frame-pointer"
+    LDFLAGS+=" -fsanitize=address,undefined"
+  fi
+
   #
   # Opt in with LTO=1 to try link time optimization on release builds
   #
@@ -1105,6 +1110,9 @@ CLANG_WARNING_FLAGS+=-Wconversion
 # Warn for implicit conversions that may change the sign of an integer value (e.g. int to unsigned).
 #
 CLANG_WARNING_FLAGS+=-Wsign-conversion
+CLANG_WARNING_FLAGS+=-Wshadow
+CLANG_WARNING_FLAGS+=-Wcomma
+CLANG_WARNING_FLAGS+=-Wextra-semi
 
 #
 # Compiler flags for each compiler

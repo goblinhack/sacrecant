@@ -781,6 +781,7 @@ static void level_display_fbo(Gamep g, Levelsp v, Levelp level_above, Levelp l, 
             case GAME_STATE_ENUM_MAX :      break;
           }
         }
+        break;
       default : break;
     }
 

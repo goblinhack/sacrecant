@@ -167,8 +167,9 @@
     }
 
     ThingTarget cand = {};
+    ThingAi     opt {};
 
-    for (auto a_cand : thing_monst_ai_get_attack_cands(g, v, l, me, target_at)) {
+    for (auto a_cand : thing_monst_ai_get_attack_cands(g, v, l, me, target_at, opt)) {
       cand = a_cand;
       break;
     }

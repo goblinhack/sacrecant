@@ -53,7 +53,7 @@ enum { TILE_HEIGHT = 12, TILE_WIDTH = 12 };
       list_macro(TILE_LAYER_TEXT_BG, "TILE_LAYER_TEXT_BG"), /* newline */                                                                       \
       list_macro(TILE_LAYER_TEXT_FG, "TILE_LAYER_TEXT_FG"), /* newline */
 
-ENUM_DEF_H(TILE_LAYER_ENUM, TileLayerEnum);
+ENUM_DEF_H(TILE_LAYER_ENUM, TileLayerEnum)
 
 [[nodiscard]] auto tile_tex(Tilep tile) -> class Tex *;
 [[nodiscard]] auto tile_init() -> bool;

@@ -150,7 +150,7 @@ static_assert((4 * sizeof(GLubyte)) % sizeof(GLfloat) == 0, "GL_PUSH_RGBA must a
       list_macro(FBO_SPRITE1, "FBO_SPRITE1"),                                                       /* newline */                               \
       list_macro(FBO_FULL_SCREEN_FINAL, "FBO_FULL_SCREEN_FINAL"),                                   /* newline */
 
-ENUM_DEF_H(FBO_ENUM, FboEnum);
+ENUM_DEF_H(FBO_ENUM, FboEnum)
 
 #define FBO_ENUM_FIRST ((FboEnum) (0))
 #define FBO_NONE       ((FboEnum) (FBO_ENUM_MAX))

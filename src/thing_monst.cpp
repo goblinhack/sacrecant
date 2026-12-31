@@ -25,22 +25,6 @@
 #include <vector>
 
 //
-//
-// Who attacked me?
-//
-using ThingClosestAttacker = struct ThingClosestAttacker {
-  Thingp attacker {};
-  float  attacker_dist {};
-  bpoint attacker_at {};
-};
-
-using ThingEscape = struct ThingEscape {
-  float  best_distance {};
-  bool   flee_to_set {};
-  bpoint flee_to {};
-};
-
-//
 // Should this hurt monster back away from the player? If so, set "to" to the tile to step to.
 //
 // Bosses, minions and followers stand their ground.
@@ -102,50 +86,11 @@ static auto thing_monst_flee_assess_monst(Gamep g, Levelsp v, Levelp l, Thingp m
 }
 
 //
-// Assess this tile to see if it is the best to escape to
-//
-static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &escape_cand, ThingEscape &escape,
-                                                ThingClosestAttacker &closest) -> void
-{
-  TRACE_DEBUG();
-
-  if (is_oob(escape_cand)) {
-    return;
-  }
-
-  if (level_is_empty_bool(g, v, l, escape_cand)) {
-    return;
-  }
-
-  float const escape_distance = distance(escape_cand, closest.attacker_at);
-  if (escape_distance <= escape.best_distance) {
-    //
-    // This point is worse, as in closer or the same to the attacker
-    //
-    return;
-  }
-
-  if (! thing_can_move_to_ai(g, v, l, me, escape_cand)) {
-    //
-    // Can't move here anyway
-    //
-    return;
-  }
-
-  //
-  // This is a better choice of escape
-  //
-  escape.best_distance = escape_distance;
-  escape.flee_to       = escape_cand;
-  escape.flee_to_set   = true;
-}
-
-//
 // Should this hurt monster back away from the player? If so, set "to" to the tile to step to.
 //
 // Bosses, minions and followers stand their ground.
 //
-[[nodiscard]] static auto thing_monst_flee_tile(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
+[[nodiscard]] static auto thing_monst_flee_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi &opt) -> bool
 {
   //
   // High morale creatures
@@ -168,8 +113,6 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
   if ((health <= 0) || (health * 3 >= thing_health_max(g, v, l, me))) {
     return false;
   }
-
-  auto const at = thing_at(g, v, l, me);
 
   //
   // Find the closest attacker to us
@@ -215,57 +158,14 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
   //
   THING_DBG(g, v, l, me, "flee: from %s", to_string(g, v, l, closest.attacker).c_str());
 
-  //
-  // Find a tile that is further from the closest attacker
-  //
-  const std::initializer_list< bpoint > points = {
-      bpoint(-1, -1), bpoint(1, -1), bpoint(0, -1), bpoint(-1, 0), bpoint(1, 0), bpoint(0, 0), bpoint(-1, 1), bpoint(1, 1), bpoint(0, 1),
-  };
-
   ThingEscape escape {};
   escape.best_distance = closest.attacker_dist;
 
-  for (auto delta : points) {
-    auto escape_cand = at + delta;
+  opt.closest    = closest;
+  opt.escape     = escape;
+  opt.is_fleeing = true;
 
-    thing_monst_flee_assess_escape_tile(g, v, l, me, escape_cand, escape, closest);
-  }
-
-  //
-  // Add additional points if the monster can jump flee
-  //
-  if (thing_is_able_to_jump(g, v, l, me) || thing_is_able_to_jump_attack(g, v, l, me)) {
-    auto jump_distance = (int8_t) ((int) (ceil(thing_distance_jump(g, v, l, me))));
-
-    for (auto delta : points) {
-      auto escape_cand = at + (delta * jump_distance);
-      thing_monst_flee_assess_escape_tile(g, v, l, me, escape_cand, escape, closest);
-    }
-  }
-
-  if (escape.flee_to_set) {
-    THING_DBG(g, v, l, me, "flee: to @%d,%d", escape.flee_to.x, escape.flee_to.y);
-
-    if (! thing_move_path_apply(g, v, l, me, std::vector< bpoint > {escape.flee_to})) {
-      THING_DBG(g, v, l, me, "flee: to @%d,%d, failed to apply", escape.flee_to.x, escape.flee_to.y);
-      return false;
-    }
-
-    ThingTarget s {};
-
-    s.score      = 10000;
-    s.target_at  = escape.flee_to;
-    s.is_fleeing = 1U;
-    s.is_set     = 1U;
-
-    thing_monst_target_set(g, v, l, me, s);
-
-    monst_state_change(g, v, l, me, MONST_STATE_CHASING);
-  } else {
-    THING_DBG(g, v, l, me, "flee: no tile");
-  }
-
-  return escape.flee_to_set;
+  return true;
 }
 
 //
@@ -693,8 +593,19 @@ static auto thing_monst_choose_best_target(Gamep g, Levelsp v, Levelp l, Thingp 
     return false;
   }
 
-  ThingAi opt       = {};
-  opt.prefer_closer = true;
+  ThingAi opt = {};
+
+  if (thing_monst_flee_tile(g, v, l, me, opt)) {
+    //
+    // Fleeing
+    //
+  } else {
+    //
+    // Attacking
+    //
+    opt.prefer_closer = true;
+  }
+
   return thing_monst_ai_target_find(g, v, l, me, opt);
 }
 
@@ -1135,20 +1046,10 @@ static auto thing_monst_choose_something_we_can_wander_to(Gamep g, Levelsp v, Le
     return true;
   }
 
-  bool const flee   = thing_monst_flee_tile(g, v, l, me);
-  auto      *player = thing_player(g);
-
   if (thing_monst_choose_best_target(g, v, l, me)) {
-    if (! flee || (player == nullptr) || (thing_monst_target(g, v, l, me).target_at != thing_at(g, v, l, player))) {
-      THING_DBG(g, v, l, me, "choose target: found best target");
-      TRACE_INDENT();
-      monst_state_change(g, v, l, me, MONST_STATE_CHASING);
-      return true;
-    }
-  }
-
-  if (flee) {
-    THING_DBG(g, v, l, me, "choose target: hurt, run away");
+    THING_DBG(g, v, l, me, "choose target: found best target");
+    TRACE_INDENT();
+    monst_state_change(g, v, l, me, MONST_STATE_CHASING);
     return true;
   }
 
@@ -1263,14 +1164,6 @@ void thing_monst_event_loop(Gamep g, Levelsp v, Levelp l, Thingp me)
       {
         THING_DBG(g, v, l, me, "try to attack");
         TRACE_INDENT();
-
-        //
-        // A hurt monster that can get away does so instead of attacking
-        //
-        if (thing_monst_flee_tile(g, v, l, me)) {
-          THING_DBG(g, v, l, me, "can flee");
-          break;
-        }
 
         if (thing_monst_attack(g, v, l, me)) {
           return;

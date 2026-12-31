@@ -24,6 +24,31 @@
 #include <vector>
 
 //
+// Assess this tile to see if it is the best to escape to
+//
+static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTarget &target, ThingAi &opt) -> void
+{
+  TRACE_DEBUG();
+
+  float const escape_distance = distance(target.target_at, opt.closest.attacker_at);
+
+  if (escape_distance < opt.escape.best_distance) {
+    //
+    // This point is worse, as in closer or the same to the attacker
+    //
+    return;
+  }
+
+  //
+  // This is a better choice of escape. Prefer further away
+  //
+  THING_DBG(g, v, l, me, "new best escape_distance %f", (double) escape_distance);
+  opt.escape.best_distance = escape_distance;
+  target.score += 1000;
+  target.score += escape_distance * 100;
+}
+
+//
 // Do some common assessment of this tile. Return false to ignore the tile.
 //
 auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTarget &target, ThingAi &opt) -> bool
@@ -68,6 +93,16 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTa
   }
 
   //
+  // The tile might be something we like, like meat. However, if that meat is attacking us
+  // and we want to flee, then it's no longer a thing we like.
+  //
+  if (opt.is_fleeing && opt.closest.attacker) {
+    if (thing_at(g, v, l, opt.closest.attacker) == target.target_at) {
+      target.score = -target.score;
+    }
+  }
+
+  //
   // Assess this tile
   //
   switch (thing_assess_tile(g, v, l, target.target_at, me)) {
@@ -84,7 +119,7 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTa
 //
 // Get a vector of all the things we can attack here
 //
-[[nodiscard]] auto thing_monst_ai_get_attack_cands(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at, ThingEvent *e)
+[[nodiscard]] auto thing_monst_ai_get_attack_cands(Gamep g, Levelsp v, Levelp l, Thingp me, const bpoint &target_at, ThingAi &opt, ThingEvent *e)
     -> std::vector< ThingTarget >
 {
   std::vector< ThingTarget > cands;
@@ -112,6 +147,18 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTa
     if (it == attacker) {
       THING_DBG(g, v, l, attacker, "cand-ignore self: %s", to_string(g, v, l, cand).c_str());
       continue;
+    }
+
+    if (opt.is_fleeing) {
+      if (opt.closest.attacker == it) {
+        THING_DBG(g, v, l, attacker, "cand-ignore monst: %s as fleeing closest attacker", to_string(g, v, l, cand).c_str());
+        continue;
+      }
+
+      if (thing_is_monst(it) || thing_is_player(it)) {
+        THING_DBG(g, v, l, attacker, "cand-ignore monst: %s as fleeing", to_string(g, v, l, cand).c_str());
+        continue;
+      }
     }
 
     //
@@ -434,7 +481,12 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
     target.target_at.y = (int8_t) ((int) (focus.y) - radius + PCG_RANDOM_RANGE_INCLUSIVE(0, diameter));
     target.is_set      = 1U;
 
-    if (old_target.is_set != 0U) {
+    if (opt.is_fleeing) {
+      //
+      // Skip the old target if fleeing
+      //
+      target.is_fleeing = true;
+    } else if (old_target.is_set != 0U) {
       //
       // Reuse and prefer the old target.
       //
@@ -459,6 +511,10 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
     }
 
     if (is_oob_or_border(target.target_at)) {
+      continue;
+    }
+
+    if (level_is_empty_bool(g, v, l, target.target_at)) {
       continue;
     }
 
@@ -500,6 +556,13 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
       }
     }
 
+    //
+    // Add some extra score for this tile, if it helps us escape our attacker
+    //
+    if (opt.is_fleeing) {
+      thing_monst_flee_assess_escape_tile(g, v, l, me, target, opt);
+    }
+
     THING_DBG(g, v, l, me, "tile score: %s", to_string(g, v, l, target).c_str());
     TRACE_INDENT();
 
@@ -508,7 +571,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
     //
     if (thing_is_intelligent(me)) {
       target.is_set = 0U;
-      for (auto cand : thing_monst_ai_get_attack_cands(g, v, l, me, target.target_at)) {
+      for (auto cand : thing_monst_ai_get_attack_cands(g, v, l, me, target.target_at, opt)) {
         //
         // Merge with the current score
         //
@@ -522,12 +585,12 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
       // No attack cand?
       //
       if (target.is_set == 0U) {
-        THING_DBG(g, v, l, me, "no target set: %s", to_string(g, v, l, target).c_str());
+        THING_DBG(g, v, l, me, "no attack cand target found");
 
         //
         // If actively wanting to attack, we must have a target.
         //
-        if (! opt.wander) {
+        if (! opt.wander && ! opt.is_fleeing) {
           continue;
         }
 
@@ -557,7 +620,8 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
     // If we have a best target, avoid solving AI if it is worse
     //
     if ((best_target.is_set != 0U) && (target.score < best_target.score)) {
-      THING_DBG(g, v, l, me, "not as good as best: %s", to_string(g, v, l, target).c_str());
+      THING_DBG(g, v, l, me, "not as good as best: (curr) %s", to_string(g, v, l, target).c_str());
+      THING_DBG(g, v, l, me, "not as good as best: (best) %s", to_string(g, v, l, best_target).c_str());
       continue;
     }
 
@@ -588,7 +652,11 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
   }
 
   if (best_target.is_set != 0U) {
-    THING_DBG(g, v, l, me, "choose target, best: %s", to_string(g, v, l, best_target).c_str());
+    if (opt.is_fleeing) {
+      THING_DBG(g, v, l, me, "choose target, flee: %s", to_string(g, v, l, best_target).c_str());
+    } else {
+      THING_DBG(g, v, l, me, "choose target, best: %s", to_string(g, v, l, best_target).c_str());
+    }
     return true;
   }
 
