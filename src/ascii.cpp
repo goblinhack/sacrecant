@@ -191,6 +191,10 @@ void ascii_clip_rect(int *x0, int *y0, int *x1, int *y1)
 
 [[nodiscard]] auto ascii_is_empty(int x, int y) -> bool
 {
+  if (ascii_ok(x, y) == 0) {
+    return true; // the mouse can be outside of the window
+  }
+
   AsciiCell const *cell = &(*cells)[ (size_t) (x) ][ (size_t) (y) ];
 
   for (auto depth = 0; depth < TILE_LAYER_ENUM_MAX; depth++) {

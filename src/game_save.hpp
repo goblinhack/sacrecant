@@ -1033,8 +1033,12 @@ static auto wid_save_key_up(Gamep g, Widp w, const struct SDL_Keysym *key) -> bo
               case '9' :
                 {
                   int const slot = c - '0';
-                  game->save(slot);
-                  wid_save_destroy(game);
+                  if (slot == UI_MAX_SAVE_SLOTS - 1) {
+                    (void) sound_play(g, "error"); // this slot is the snapshot, which only autosave writes
+                  } else {
+                    game->save(slot);
+                    wid_save_destroy(game);
+                  }
                   return true;
                 }
               case 'b' :
