@@ -1081,8 +1081,8 @@ auto operator>>(std::istream &in, Bits< class Game & > my) -> std::istream &
       return in;
     }
     in >> bits(tmp);
-    if (tmp != offsetof(ThingExt, _dormant)) {
-      game_load_error = "thing structure changed: offsetof(ThingExt, _dormant)";
+    if (tmp != offsetof(ThingExt, _ticks_to_stay_dormant)) {
+      game_load_error = "thing structure changed: offsetof(ThingExt, _ticks_to_stay_dormant)";
       return in;
     }
     in >> bits(tmp);

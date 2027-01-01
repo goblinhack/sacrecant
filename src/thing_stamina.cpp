@@ -110,7 +110,6 @@
     game_request_to_remake_ui_set(g);
     return ext->_stamina = 0;
   }
-  THING_DBG(g, v, l, me, "val %d", val);
 
   return thing_stamina_set(g, v, l, me, ext->_stamina - val);
 }

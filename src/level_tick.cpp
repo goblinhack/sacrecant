@@ -32,6 +32,20 @@ static void level_tick_in_progress(Gamep g, Levelsp v, Levelp l);
 static std::vector< ThingId > worklist;
 
 //
+// Tick difference accounting for wrapping
+//
+[[nodiscard]] Tick tick_difference(Tick a, Tick b)
+{
+  const Tick lim = (1 << (sizeof(Tick) * 8)) - 1;
+
+  if (b > a) {
+    return b - a;
+  }
+
+  return b + (lim - a) + 1;
+}
+
+//
 // Called at the end of the tick and then whenever needed, like at the end of an animation.
 //
 static void level_cleanup_things(Gamep g, Levelsp v, Levelp l)
@@ -363,13 +377,13 @@ static void level_tick_check_running_time(Gamep g, Levelsp v, Levelp l)
       Levelp player_level = thing_player_level(g);
       if (player_level != nullptr) {
         if (level_tick_is_in_progress(g, v, player_level)) {
-          LEVEL_DBG(g, v, l, "Tick %u: delay end, waiting for player level", v->tick);
+          LEVEL_DBG(g, v, l, "Tick %u, move %u: delay end, waiting for player level", v->tick, v->tick_move);
           return;
         }
       }
 
       if (! l->tick_end_requested) {
-        LEVEL_DBG(g, v, l, "Tick %u: end requested", v->tick);
+        LEVEL_DBG(g, v, l, "Tick %u, move %u: end requested", v->tick, v->tick_move);
       }
     }
 
@@ -516,7 +530,7 @@ static void level_tick_begin(Gamep g, Levelsp v, Levelp l)
   TRACE();
 
   if (level_is_player_level(g, v, l)) {
-    LEVEL_DBG(g, v, l, "Tick %u: begin", v->tick);
+    LEVEL_DBG(g, v, l, "Tick %u, move %u: begin", v->tick, v->tick_move);
 
 #ifndef WEB_BUILD
     con("-");
@@ -654,7 +668,7 @@ static void level_tick_in_progress(Gamep g, Levelsp v, Levelp l)
   TRACE();
 
   if (compiler_unused) {
-    LEVEL_DBG(g, v, l, "Tick %u: progress", v->tick);
+    LEVEL_DBG(g, v, l, "Tick %u/%u: progress", v->tick, v->tick_move);
   }
 
   //
@@ -704,9 +718,9 @@ static void level_tick_idle(Gamep g, Levelsp v, Levelp l)
   }
 
   if (ret) {
-    LEVEL_DBG(g, v, l, "Tick %u: requested new tick: %s", v->tick, why);
+    LEVEL_DBG(g, v, l, "Tick %u/%u: requested new tick: %s", v->tick, v->tick_move, why);
   } else {
-    LEVEL_DBG(g, v, l, "Tick %u: already requested, ignore: %s", v->tick, why);
+    LEVEL_DBG(g, v, l, "Tick %u, move %u: already requested, ignore: %s", v->tick, v->tick_move, why);
   }
 
   FOR_ALL_TICKING_LEVELS(g, v, iter)
@@ -749,7 +763,7 @@ static void level_tick_end(Gamep g, Levelsp v, Levelp l)
 {
   TRACE();
 
-  LEVEL_DBG(g, v, l, "Tick %u: ending", v->tick);
+  LEVEL_DBG(g, v, l, "Tick %u, move %u: ending", v->tick, v->tick_move);
 
   l->tick_end_requested = false;
   l->tick_in_progress   = false;
@@ -780,7 +794,7 @@ static void level_tick_end(Gamep g, Levelsp v, Levelp l)
     player_reached_entrance_do(g, v, l);
   }
 
-  LEVEL_DBG(g, v, l, "Tick %u: end", v->tick);
+  LEVEL_DBG(g, v, l, "Tick %u, move %u: end", v->tick, v->tick_move);
 }
 
 [[nodiscard]] auto level_tick_is_in_progress(Gamep g, Levelsp v, Levelp l) -> bool
@@ -891,7 +905,7 @@ static auto level_tick_process_pending_request(Gamep g, Levelsp v) -> uint32_t
     //
     iter->tick_begin_requested = false;
 
-    LEVEL_DBG(g, v, iter, "Tick %u: requested by level %u", v->tick, iter->level_arr_idx);
+    LEVEL_DBG(g, v, iter, "Tick %u, move %u: requested by level %u", v->tick, v->tick_move, iter->level_arr_idx);
 
     //
     // If this is the first level requesting a tick, reset the frame counters and move the
@@ -899,6 +913,11 @@ static auto level_tick_process_pending_request(Gamep g, Levelsp v) -> uint32_t
     //
     if ((v->level_tick_request_count++) == 0U) {
       v->tick++;
+      v->tick_move++;
+      if (! v->tick) {
+        v->tick = 1;
+      }
+
       level_tick_reset_frame_counter(g);
     }
   }
@@ -969,8 +988,8 @@ static void level_tick_time_step(Gamep g, Levelsp v, Levelp current_level)
   IF_DEBUG3
   { //
     if (level_is_player_level(g, v, current_level)) {
-      LEVEL_DBG(g, v, current_level, "Tick %u: tick-count %u time_step %f last_time_step %f frame %u frame_begin %u", v->tick,
-                v->level_ticking_count, (double) (v->time_step), (double) (v->last_time_step), v->frame, v->frame_begin);
+      LEVEL_DBG(g, v, current_level, "Tick %u, move %u: tick-count %u time_step %f last_time_step %f frame %u frame_begin %u", v->tick,
+                v->tick_move, v->level_ticking_count, (double) (v->time_step), (double) (v->last_time_step), v->frame, v->frame_begin);
     }
   }
 }
@@ -1040,11 +1059,11 @@ static void level_tick_monitor_progress(Gamep g, Levelsp v, Levelp current_level
   //
   IF_DEBUG3
   {
-    LEVEL_DBG(g, v, current_level, "Tick %u: req %u in-progress-count %u tick-end-count %u", v->tick, v->level_tick_request_count,
-              v->level_tick_in_progress_count, v->level_tick_done_count);
+    LEVEL_DBG(g, v, current_level, "Tick %u, move %u: req %u in-progress-count %u tick-end-count %u", v->tick, v->tick_move,
+              v->level_tick_request_count, v->level_tick_in_progress_count, v->level_tick_done_count);
 
     if ((v->level_tick_done_count != 0U) && (v->level_ticking_count == v->level_tick_done_count)) {
-      LEVEL_DBG(g, v, current_level, "Tick %u: all %u levels finished ticking", v->tick, v->level_tick_done_count);
+      LEVEL_DBG(g, v, current_level, "Tick %u, move %u: all %u levels finished ticking", v->tick, v->tick_move, v->level_tick_done_count);
     }
   }
 }

@@ -27,7 +27,7 @@
   //
   // Reset each new tick
   //
-  static uint32_t exploded_tick;
+  static Tick  exploded_tick;
   if (v->tick != exploded_tick) {
     exploded.clear();
     exploded_tick = v->tick;

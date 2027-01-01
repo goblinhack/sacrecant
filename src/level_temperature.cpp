@@ -135,7 +135,7 @@ void level_tick_begin_temperature(Gamep g, Levelsp v, Levelp l)
       //
       // Only cool down if not being actively heated.
       //
-      if (v->tick - t->tick_temperature_last_change < 5) {
+      if (tick_difference(t->tick_temperature_last_change, v->tick) < 5) {
         continue;
       }
 

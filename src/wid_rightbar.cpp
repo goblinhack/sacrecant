@@ -307,7 +307,7 @@ static auto wid_rightbar_thing_info_add(Gamep g, Levelsp v, Levelp l) -> bool
     //
     // Add move count
     //
-    auto mv = std::format("Move:{}", v->tick);
+    auto mv = std::format("Move:{}", v->tick_move);
     wid_rightbar->log(g, mv);
 
     wid_rightbar->log_empty_line(g);

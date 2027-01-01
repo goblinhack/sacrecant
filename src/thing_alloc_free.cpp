@@ -29,7 +29,6 @@ static uint16_t thing_id_entropy;
 
 static uint16_t last_ext_id[ LEVEL_ARR_IDX_MAX ];
 static uint16_t last_dmap_id[ LEVEL_ARR_IDX_MAX ];
-static uint16_t last_light_id[ LEVEL_ARR_IDX_MAX ];
 
 #ifdef ENABLE_PER_THING_MEMORY
 static bool memory_test = true;
@@ -463,7 +462,6 @@ void thing_alloc_free_fini(Gamep g)
 
   memset(last_ext_id, 0, sizeof(last_ext_id));
   memset(last_dmap_id, 0, sizeof(last_dmap_id));
-  memset(last_light_id, 0, sizeof(last_light_id));
 }
 
 [[nodiscard]] auto thing_is_removable_when_dead_on_err(Thingp me) -> bool

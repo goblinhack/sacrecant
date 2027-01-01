@@ -125,6 +125,10 @@ using Level = struct Level {
   // faster to malloc and memset versus default construction.
   //////////////////////////////////////////////////////////////
   //
+  // Used to keep track if we have ran the temperature checks yet this tick.
+  //
+  Tick tick_temperature;
+  //
   // Used to only tick things once per loop, even if they move slot
   //
   uint8_t iter[ MY_ITERS_MAX ];
@@ -165,10 +169,6 @@ using Level = struct Level {
   //
   uint32_t ts;
   uint32_t last_ts;
-  //
-  // Used to keep track if we have ran the temperature checks yet this tick.
-  //
-  uint32_t tick_temperature;
   //
   // This is the next level we would fall onto. It's used to show through chasms.
   //
@@ -349,7 +349,22 @@ using Levels = struct Levels {
   //
   // Tick increases one per move.
   //
-  uint32_t tick;
+  Tick tick;
+  //
+  // Keeps track of how many levels are ticking
+  //
+  uint8_t level_tick_done_count;
+  uint8_t level_tick_in_progress_count;
+  uint8_t level_tick_request_count;
+  uint8_t level_ticking_count;
+  //
+  // Current level being played.
+  //
+  LevelArrIdx level_arr_idx;
+  //
+  // Counts player movements
+  //
+  uint32_t tick_move;
   //
   // Increments once per event loop.
   //
@@ -359,11 +374,6 @@ using Levels = struct Levels {
   //
   uint32_t frame_begin;
   //
-  // Ranges from 0 to 1 when a tick is in progress.
-  //
-  float time_step;
-  float last_time_step;
-  //
   // For teleporting and movement.
   //
   uint32_t scroll_speed;
@@ -371,17 +381,11 @@ using Levels = struct Levels {
   // For keeping track of how many levels are ticking/done.
   //
   uint32_t level_count;
-  uint32_t level_tick_done_count;
-  uint32_t level_tick_in_progress_count;
-  uint32_t level_tick_request_count;
   //
-  // How many levels are ticking.
+  // Ranges from 0 to 1 when a tick is in progress.
   //
-  uint32_t level_ticking_count;
-  //
-  // Current level being played.
-  //
-  LevelArrIdx level_arr_idx;
+  float time_step;
+  float last_time_step;
   //
   // Flag array of all levels. The levels equate to one tile in the level grid.
   //

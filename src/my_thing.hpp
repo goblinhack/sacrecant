@@ -422,6 +422,20 @@ using ThingExt = struct ThingExt {
   uint8_t _lunge_ms;
   uint8_t _recoil_ms;
   //
+  // For mobs that pause during spawning
+  //
+  Tick _ticks_to_stay_dormant;
+  Tick _ticks_to_stay_dormant_max;
+  //
+  // How long to stay dead
+  //
+  Tick _ticks_to_stay_dead;
+  Tick _ticks_to_stay_dead_initial;
+  //
+  // Avoid drop carry loops
+  //
+  Tick tick_dropped;
+  //
   // Where we're lunging
   //
   ThingDirType lunge_dir;
@@ -483,16 +497,6 @@ using ThingExt = struct ThingExt {
   //
   uint16_t hook_sort_order;
   //
-  // For mobs that pause during spawning
-  //
-  int16_t _dormant; // can be decremented, so signed is safer
-  int16_t _dormant_max;
-  //
-  // How long to stay dead
-  //
-  int16_t _ticks_to_stay_dead; // can be decremented, so signed is safer
-  int16_t _ticks_to_stay_dead_initial;
-  //
   // Stamina of the item.
   //
   int16_t _stamina;
@@ -514,10 +518,6 @@ using ThingExt = struct ThingExt {
   // Wand/stave charges
   //
   int16_t _charge_count;
-  //
-  // Avoid drop carry loops
-  //
-  uint32_t tick_dropped;
   //
   // If owned, by whom
   //
@@ -714,21 +714,21 @@ using Thing = struct Thing {
   //
   // Current game tick this thing has completed
   //
-  uint32_t tick;
+  Tick tick;
   //
   // Used to keep track if we have ran the temperature checks yet this tick.
   //
-  uint32_t tick_temperature;
-  ts_t     tick_temperature_last_change;
+  Tick tick_temperature;
+  Tick tick_temperature_last_change;
   //
   // When this poor thing died.
   //
-  uint32_t tick_dead;
+  Tick tick_dead;
   //
   // Avoid fast teleport loops
   // Ensure only one event per tick
   //
-  uint32_t tick_event;
+  Tick tick_event;
   //
   // When this light source last flickered
   //
@@ -1165,6 +1165,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_described_when_killed(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_bl(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_br(Thingp me) -> bool;
+[[nodiscard]] auto tick_difference(Tick a, Tick b) -> Tick;
 [[nodiscard]] auto thing_is_dir_down(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_left(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_right(Thingp me) -> bool;

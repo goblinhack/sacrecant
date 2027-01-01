@@ -42,7 +42,9 @@
     return 0;
   }
 
-  THING_DBG(g, v, l, me, "sac points set to %u", val);
+  if (thing_is_player(me)) {
+    THING_DBG(g, v, l, me, "sac points set to %u", val);
+  }
 
   if (val > std::numeric_limits< decltype(ext->_sac_points) >::max()) {
     thing_err(g, v, l, me, "value overflow: %d", val);
@@ -56,7 +58,10 @@
   game_request_to_remake_ui_set(g);
   ext->_sac_points = (int16_t) (val);
 
-  THING_DBG(g, v, l, me, "sac points now %u", ext->_sac_points);
+  if (thing_is_player(me)) {
+    THING_DBG(g, v, l, me, "sac points now %u", ext->_sac_points);
+  }
+
   return ext->_sac_points;
 }
 
@@ -74,7 +79,9 @@
     return 0;
   }
 
-  THING_DBG(g, v, l, me, "sac points incr %u", val);
+  if (thing_is_player(me)) {
+    THING_DBG(g, v, l, me, "sac points incr %u", val);
+  }
 
   if (ext->_sac_points + val < 0) {
     thing_err(g, v, l, me, "value underflow: %d", val);
@@ -98,7 +105,9 @@
     return 0;
   }
 
-  THING_DBG(g, v, l, me, "sac points decr %u", val);
+  if (thing_is_player(me)) {
+    THING_DBG(g, v, l, me, "sac points decr %u", val);
+  }
 
   if (ext->_sac_points - val < 0) {
     thing_err(g, v, l, me, "value underflow: %d", val);

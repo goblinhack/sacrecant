@@ -29,7 +29,6 @@
 #include "my_wid.hpp"
 #include "my_wids.hpp"
 
-#include <strings.h>
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -39,6 +38,7 @@
 #include <iostream>
 #include <locale>
 #include <print>
+#include <strings.h>
 
 //
 // Used to stop the compiler removing unused code I want to keep
@@ -823,6 +823,56 @@ static void parse_args(int argc, char *argv[])
   }
 
   g_opt_no_slow_log_flush = false;
+
+#if 0
+  {
+    Tick a = 50;
+    Tick b = 100;
+    fprintf(stderr, "ZZZ NEIL %s %s %d %d .. %d .. diff %d\n", __FILE__, __FUNCTION__, __LINE__, a, b, tick_difference(a, b));
+  }
+
+  {
+    Tick a = 50;
+    Tick b = 200;
+    fprintf(stderr, "ZZZ NEIL %s %s %d %d .. %d .. diff %d\n", __FILE__, __FUNCTION__, __LINE__, a, b, tick_difference(a, b));
+  }
+
+  {
+    Tick a = 50;
+    Tick b = 255;
+    fprintf(stderr, "ZZZ NEIL %s %s %d %d .. %d .. diff %d\n", __FILE__, __FUNCTION__, __LINE__, a, b, tick_difference(a, b));
+  }
+
+  {
+    Tick a = 50;
+    Tick b = 0;
+    fprintf(stderr, "ZZZ NEIL %s %s %d %d .. %d .. diff %d\n", __FILE__, __FUNCTION__, __LINE__, a, b, tick_difference(a, b));
+  }
+
+  {
+    Tick a = 50;
+    Tick b = 10;
+    fprintf(stderr, "ZZZ NEIL %s %s %d %d .. %d .. diff %d\n", __FILE__, __FUNCTION__, __LINE__, a, b, tick_difference(a, b));
+  }
+
+  {
+    Tick a = 50;
+    Tick b = 49;
+    fprintf(stderr, "ZZZ NEIL %s %s %d %d .. %d .. diff %d\n", __FILE__, __FUNCTION__, __LINE__, a, b, tick_difference(a, b));
+  }
+
+  {
+    Tick a = 50;
+    Tick b = 50;
+    fprintf(stderr, "ZZZ NEIL %s %s %d %d .. %d .. diff %d\n", __FILE__, __FUNCTION__, __LINE__, a, b, tick_difference(a, b));
+  }
+
+  {
+    Tick a = 50;
+    Tick b = 51;
+    fprintf(stderr, "ZZZ NEIL %s %s %d %d .. %d .. diff %d\n", __FILE__, __FUNCTION__, __LINE__, a, b, tick_difference(a, b));
+  }
+#endif
 
   sdl_loop(g);
   wid_console_flush(g);

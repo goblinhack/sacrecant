@@ -99,7 +99,7 @@
     //
     // No "hot (500) deg mantisman"
     //
-    if (! thing_is_monst(t)) {
+    if (! thing_is_monst(t) && ! thing_is_chest(t)) {
       thing_temp_str = "(" + std::to_string(thing_temperature(t)) + " deg) ";
     }
 
