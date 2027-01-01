@@ -887,15 +887,19 @@ auto Game::save(int slot) -> bool
 
   log("GAME: saving: %s", this_save_file.c_str());
   game_headers_only = true;
-  save(this_save_file);
+  auto const info_saved = save(this_save_file);
   game_headers_only = false;
 
   this_save_file = saved_dir + "saved-slot-" + std::to_string(slot);
 
   log("GAME: saving: %s", this_save_file.c_str());
-  auto ret = save(this_save_file);
+  auto ret = save(this_save_file) && info_saved;
 
-  con("Saved the game to '%s'", this_save_file.c_str());
+  if (ret) {
+    con("Saved the game to '%s'", this_save_file.c_str());
+  } else {
+    topcon(UI_WARN_FMT_STR "Failed to save the game." UI_RESET_FMT);
+  }
 
   return ret;
 }
