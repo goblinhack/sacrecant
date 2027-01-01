@@ -1350,7 +1350,8 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
   // LZ4 and LZO cannot compress better than about 255:1, so a larger claimed size means a corrupt header.
   // Catch that now rather than trying to allocate gigabytes for it.
   //
-  if (dst_size > ((src_size + 16) * 256)) {
+  // (long is only 32 bits on Windows, so multiply in 64 bits)
+  if (dst_size > (((long long) (src_size) + 16) * 256)) {
     if (! game_headers_only) {
       wid_error(game, "load error, bad size in [" + file_to_load + "]");
     }

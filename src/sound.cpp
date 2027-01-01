@@ -24,6 +24,7 @@
 #include <pthread.h>
 #include <stop_token>
 #include <string>
+#include <sys/signal.h>
 #ifdef __APPLE__
 #include <sys/_types/_sigset_t.h> // NOLINT
 #endif

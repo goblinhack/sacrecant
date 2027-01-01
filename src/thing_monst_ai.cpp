@@ -42,7 +42,7 @@ static auto thing_monst_flee_assess_escape_tile(Gamep g, Levelsp v, Levelp l, Th
   //
   // This is a better choice of escape. Prefer further away
   //
-  THING_DBG(g, v, l, me, "new best escape_distance %f", (double) escape_distance);
+  THING_DBG(g, v, l, me, "new best escape_distance %f", (double) (escape_distance));
   opt.escape.best_distance = escape_distance;
   target.score += 1000;
   target.score += escape_distance * 100;
@@ -92,7 +92,7 @@ auto thing_monst_ai_assess_tile(Gamep g, Levelsp v, Levelp l, Thingp me, ThingTa
   // The tile might be something we like, like meat. However, if that meat is attacking us
   // and we want to flee, then it's no longer a thing we like.
   //
-  if (opt.is_fleeing && opt.closest.attacker) {
+  if (opt.is_fleeing && (opt.closest.attacker != nullptr)) {
     if (thing_at(g, v, l, opt.closest.attacker) == target.target_at) {
       target.score = -target.score;
     }
@@ -483,7 +483,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
       //
       // Skip the old target if fleeing
       //
-      target.is_fleeing = true;
+      target.is_fleeing = 1u;
     } else if (old_target.is_set != 0U) {
       //
       // Reuse and prefer the old target.

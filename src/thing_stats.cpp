@@ -253,7 +253,6 @@
   TRACE_DEBUG();
 
   auto              val       = thing_stat(g, v, l, me, stat);
-  auto              mod       = thing_stat_mod(g, v, l, me, stat);
   auto              mod_str   = thing_stat_mod_value_string(g, v, l, me, stat);
   std::string const stat_name = stat_to_name_short(stat);
   std::string       stat_str;
@@ -270,15 +269,7 @@
     default :              break;
   }
 
-  if (mod < -5) {
-    stat_str = std::format("{}{:2}/{:<2}", stat_name, val, mod_str);
-  } else if (mod < -3) {
-    stat_str = std::format("{}{:2}/{:<2}", stat_name, val, mod_str);
-  } else if (mod > 0) {
-    stat_str = std::format("{}{:2}/{:<2}", stat_name, val, mod_str);
-  } else {
-    stat_str = std::format("{}{:2}/{:<2}", stat_name, val, mod_str);
-  }
+  stat_str = std::format("{}{:2}/{:<2}", stat_name, val, mod_str);
 
   return stat_str;
 }
