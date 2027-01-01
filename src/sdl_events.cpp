@@ -171,6 +171,7 @@ void sdl_warp_mouse(Gamep g, int x, int y)
     case SDL_KEYDOWN :
     case SDL_KEYUP :
     case SDL_CONTROLLERDEVICEADDED :
+    case SDL_CONTROLLERDEVICEREMOVED :
     case SDL_CONTROLLERBUTTONDOWN :
     case SDL_CONTROLLERBUTTONUP :
     case SDL_CONTROLLERAXISMOTION :
@@ -415,6 +416,11 @@ void sdl_event(Gamep g, SDL_Event *event, bool &processed_mouse_motion_event)
     case SDL_MOUSEBUTTONUP :
       DBG("SDL: Event mouse button up");
       sdl_event_mouseup(g, event);
+      break;
+    case SDL_CONTROLLERDEVICEADDED :
+    case SDL_CONTROLLERDEVICEREMOVED :
+      sdl.event_count++;
+      sdl_joystick_changed();
       break;
     case SDL_TEXTINPUT :
       {

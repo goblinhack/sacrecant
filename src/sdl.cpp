@@ -106,6 +106,12 @@ static void sdl_init_rumble()
   log("- Opened Haptic for joy index %d", sdl.joy_index);
 }
 
+#ifdef USE_SDL3
+static SDL_Gamepad *sdl_controller;
+#else
+static SDL_GameController *sdl_controller;
+#endif
+
 static void sdl_init_joystick()
 {
   log("SDL: Init input:");
@@ -115,7 +121,6 @@ static void sdl_init_joystick()
   //
   // SDL3 identifies joysticks by an instance id and not an index.
   //
-  SDL_Gamepad const *controller = nullptr;
 
   log("- Init game controleer");
   SDL_InitSubSystem(SDL_INIT_GAMEPAD);
@@ -136,8 +141,8 @@ static void sdl_init_joystick()
   sdl.joy_index = 0;
   for (sdl.joy_index = 0; sdl.joy_index < njoysticks; ++sdl.joy_index) {
     if (SDL_IsGamepad(joysticks[ sdl.joy_index ])) {
-      controller = SDL_OpenGamepad(joysticks[ sdl.joy_index ]);
-      if (controller != nullptr) {
+      sdl_controller = SDL_OpenGamepad(joysticks[ sdl.joy_index ]);
+      if (sdl_controller != nullptr) {
         log("- Found gamecontroller");
         break;
       }
@@ -146,7 +151,7 @@ static void sdl_init_joystick()
     }
   }
 
-  if (controller == nullptr) {
+  if (sdl_controller == nullptr) {
     log("- No found gamecontroller");
     SDL_free(joysticks);
     return;
@@ -169,7 +174,6 @@ static void sdl_init_joystick()
 
   SDL_free(joysticks);
 #else
-  SDL_GameController const *controller = nullptr;
 
   log("- Init game controleer");
   SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER);
@@ -184,8 +188,8 @@ static void sdl_init_joystick()
   for (sdl.joy_index = 0; sdl.joy_index < SDL_NumJoysticks(); ++sdl.joy_index) {
 
     if (SDL_IsGameController(sdl.joy_index) != 0U) {
-      controller = SDL_GameControllerOpen(sdl.joy_index);
-      if (controller != nullptr) {
+      sdl_controller = SDL_GameControllerOpen(sdl.joy_index);
+      if (sdl_controller != nullptr) {
         log("- Found gamecontroller");
         break;
       }
@@ -194,7 +198,7 @@ static void sdl_init_joystick()
     }
   }
 
-  if (controller == nullptr) {
+  if (sdl_controller == nullptr) {
     log("- No found gamecontroller");
     return;
   }
@@ -214,6 +218,63 @@ static void sdl_init_joystick()
     warn("Couldn't open Joystick 0");
   }
 #endif
+}
+
+//
+// A controller was plugged in or pulled out
+//
+void sdl_joystick_changed()
+{
+  TRACE();
+
+#ifdef USE_SDL3
+  if ((sdl_controller != nullptr) && SDL_GamepadConnected(sdl_controller)) {
+    return; // ours is still there
+  }
+#else
+  if ((sdl_controller != nullptr) && (SDL_GameControllerGetAttached(sdl_controller) != 0U)) {
+    return; // ours is still there
+  }
+#endif
+
+  if (sdl.haptic != nullptr) {
+#ifdef USE_SDL3
+    SDL_CloseHaptic(sdl.haptic);
+#else
+    SDL_HapticClose(sdl.haptic);
+#endif
+    sdl.haptic = nullptr;
+  }
+
+  if (sdl.joy != nullptr) {
+#ifdef USE_SDL3
+    SDL_CloseJoystick(sdl.joy);
+#else
+    SDL_JoystickClose(sdl.joy);
+#endif
+    sdl.joy = nullptr;
+  }
+
+  if (sdl_controller != nullptr) {
+#ifdef USE_SDL3
+    SDL_CloseGamepad(sdl_controller);
+#else
+    SDL_GameControllerClose(sdl_controller);
+#endif
+    sdl_controller = nullptr;
+  }
+
+  //
+  // Nothing can be held down on a controller that has gone
+  //
+  sdl.joy_buttons = {};
+  if (sdl.joy_axes != nullptr) {
+    for (auto axis = 0; axis < std::max(sdl.joy_naxes, 6); axis++) {
+      sdl.joy_axes[ axis ] = 0;
+    }
+  }
+
+  sdl_init_joystick();
 }
 
 [[nodiscard]] auto sdl_init() -> bool

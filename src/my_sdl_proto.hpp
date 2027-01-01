@@ -47,6 +47,7 @@ auto sdl_fini(Gamep g) -> void;
 auto sdl_display_fini(Gamep g) -> void;
 auto sdl_flush_display(Gamep g, bool force = false) -> void;
 auto sdl_joy_rumble(float strength, uint32_t ms) -> void;
+auto sdl_joystick_changed() -> void;
 auto sdl_key_repeat_events(Gamep g) -> void;
 auto sdl_loop(Gamep g) -> void;
 void sdl_get_drawable_size(int *x, int *y);
