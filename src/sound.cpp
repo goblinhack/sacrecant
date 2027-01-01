@@ -24,12 +24,12 @@
 #include <pthread.h>
 #include <stop_token>
 #include <string>
-#include <sys/signal.h>
 #ifdef __APPLE__
 #include <sys/_types/_sigset_t.h> // NOLINT
 #endif
 #ifndef _WIN32
-#include <signal.h> // NOLINT
+#include <signal.h>     // NOLINT
+#include <sys/signal.h> // NOLINT
 #endif
 #include <thread>
 #include <unordered_map>

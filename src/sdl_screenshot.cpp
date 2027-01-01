@@ -2,6 +2,8 @@
 // Copyright goblinhack@gmail.com
 //
 
+#include <filesystem>
+
 #include "3rdparty/stb_image_write.hpp"
 #include "my_callstack.hpp"
 #include "my_color_defs.hpp"
@@ -71,6 +73,13 @@ void sdl_screenshot_do(Gamep g)
   }
 
   int const components = 3;
+
+  //
+  // Do not overwrite screenshots from earlier runs
+  //
+  while (std::filesystem::exists(std::format("screenshot.{}.png", count))) {
+    count++;
+  }
 
   auto png = std::format("screenshot.{}.png", count);
   stbi_write_png(png.c_str(), w, h, components, pixels.data(), 3 * w);
