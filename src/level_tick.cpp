@@ -34,7 +34,7 @@ static std::vector< ThingId > worklist;
 //
 // Tick difference accounting for wrapping
 //
-[[nodiscard]] Tick tick_difference(Tick a, Tick b)
+[[nodiscard]] auto tick_difference(Tick a, Tick b) -> Tick
 {
   const Tick lim = (1 << (sizeof(Tick) * 8)) - 1;
 
@@ -914,7 +914,7 @@ static auto level_tick_process_pending_request(Gamep g, Levelsp v) -> uint32_t
     if ((v->level_tick_request_count++) == 0U) {
       v->tick++;
       v->tick_move++;
-      if (! v->tick) {
+      if (v->tick == 0u) {
         v->tick = 1;
       }
 

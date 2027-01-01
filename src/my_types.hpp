@@ -246,7 +246,7 @@ using LevelArrIdx  = uint8_t;
 using TileIndex    = uint16_t;
 using TileTexIndex = uint16_t;
 using AnimIndex    = uint8_t;
-using Tick       = uint8_t;
+using Tick         = uint8_t;
 
 #define NULL_THING ((Thingp) (nullptr))
 #define NULL_TP    ((Tpp) (nullptr))

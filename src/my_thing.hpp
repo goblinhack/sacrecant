@@ -1165,7 +1165,6 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_is_described_when_killed(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_bl(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_br(Thingp me) -> bool;
-[[nodiscard]] auto tick_difference(Tick a, Tick b) -> Tick;
 [[nodiscard]] auto thing_is_dir_down(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_left(Thingp me) -> bool;
 [[nodiscard]] auto thing_is_dir_right(Thingp me) -> bool;
@@ -1694,6 +1693,7 @@ using Thing = struct Thing {
 [[nodiscard]] auto thing_weight_set(Gamep g, Levelsp v, Levelp l, Thingp t, uint32_t val) -> int;
 [[nodiscard]] auto thing_weight(Thingp t) -> int;
 [[nodiscard]] auto thing_worn_get(Gamep g, Levelsp v, Levelp l, Thingp owner, WornType /*w*/) -> Thingp;
+[[nodiscard]] auto tick_difference(Tick a, Tick b) -> Tick;
 [[nodiscard]] auto to_death_reason_string(Gamep g, Levelsp v, Levelp l, Thingp me, ThingEvent &e) -> std::string;
 [[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, const ThingTarget &s) -> std::string;
 [[nodiscard]] auto to_string(Gamep g, Levelsp v, Levelp l, ThingEvent &e) -> std::string;

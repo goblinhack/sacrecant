@@ -483,7 +483,7 @@ auto thing_monst_ai_target_find(Gamep g, Levelsp v, Levelp l, Thingp me, ThingAi
       //
       // Skip the old target if fleeing
       //
-      target.is_fleeing = 1u;
+      target.is_fleeing = 1U;
     } else if (old_target.is_set != 0U) {
       //
       // Reuse and prefer the old target.

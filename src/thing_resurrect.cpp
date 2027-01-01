@@ -7,7 +7,6 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
-#include <cstdint>
 
 [[nodiscard]] auto thing_resurrect(Gamep g, Levelsp v, Levelp l, Thingp me) -> bool
 {
@@ -65,7 +64,7 @@
     return 0;
   }
 
-  return ext->_ticks_to_stay_dead = (Tick) (val);
+  return ext->_ticks_to_stay_dead = static_cast<Tick>(val);
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -82,7 +81,7 @@
     return 0;
   }
 
-  return (ext->_ticks_to_stay_dead = (Tick) (ext->_ticks_to_stay_dead + val));
+  return (ext->_ticks_to_stay_dead = static_cast<Tick>(ext->_ticks_to_stay_dead + val));
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -102,7 +101,7 @@
   if ((int) (ext->_ticks_to_stay_dead) - val <= 0) {
     return ext->_ticks_to_stay_dead = 0;
   }
-  return ext->_ticks_to_stay_dead -= (Tick) (val);
+  return ext->_ticks_to_stay_dead -= static_cast<Tick>(val);
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_initial(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
@@ -136,7 +135,7 @@
     return 0;
   }
 
-  return ext->_ticks_to_stay_dead_initial = (Tick) (val);
+  return ext->_ticks_to_stay_dead_initial = static_cast<Tick>(val);
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_initial_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -153,7 +152,7 @@
     return 0;
   }
 
-  return (ext->_ticks_to_stay_dead_initial = (Tick) (ext->_ticks_to_stay_dead_initial + val));
+  return (ext->_ticks_to_stay_dead_initial = static_cast<Tick>(ext->_ticks_to_stay_dead_initial + val));
 }
 
 [[nodiscard]] auto thing_ticks_to_stay_dead_initial_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -173,7 +172,7 @@
   if ((int) (ext->_ticks_to_stay_dead_initial) - val <= 0) {
     return ext->_ticks_to_stay_dead_initial = 0;
   }
-  return ext->_ticks_to_stay_dead_initial -= (Tick) (val);
+  return ext->_ticks_to_stay_dead_initial -= static_cast<Tick>(val);
 }
 
 [[nodiscard]] auto thing_is_able_to_resurrect(Thingp t) -> bool

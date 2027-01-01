@@ -513,7 +513,7 @@ auto operator<<(std::ostream &out, Bits< const class Game & > const my) -> std::
     out << bits(tmp);                                             // all we're saving here is offsets for validation later
     tmp = offsetof(ThingExt, move_path);                          // all we're saving here is offsets for validation later
     out << bits(tmp);                                             // all we're saving here is offsets for validation later
-    tmp = offsetof(ThingExt, _ticks_to_stay_dormant);                           // all we're saving here is offsets for validation later
+    tmp = offsetof(ThingExt, _ticks_to_stay_dormant);             // all we're saving here is offsets for validation later
     out << bits(tmp);                                             // all we're saving here is offsets for validation later
     tmp = offsetof(ThingExt, _mana);                              // all we're saving here is offsets for validation later
     out << bits(tmp);                                             // all we're saving here is offsets for validation later
@@ -886,9 +886,9 @@ auto Game::save(int slot) -> bool
   auto this_save_file = saved_dir + "saved-slot-info-" + std::to_string(slot);
 
   log("GAME: saving: %s", this_save_file.c_str());
-  game_headers_only = true;
+  game_headers_only     = true;
   auto const info_saved = save(this_save_file);
-  game_headers_only = false;
+  game_headers_only     = false;
 
   this_save_file = saved_dir + "saved-slot-" + std::to_string(slot);
 

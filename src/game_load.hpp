@@ -1351,7 +1351,7 @@ auto Game::load(const std::string &file_to_load, class Game &target) -> bool
   // Catch that now rather than trying to allocate gigabytes for it.
   //
   // (long is only 32 bits on Windows, so multiply in 64 bits)
-  if (dst_size > (((long long) (src_size) + 16) * 256)) {
+  if (dst_size > ((static_cast<long long>(src_size) + 16) * 256)) {
     if (! game_headers_only) {
       wid_error(game, "load error, bad size in [" + file_to_load + "]");
     }

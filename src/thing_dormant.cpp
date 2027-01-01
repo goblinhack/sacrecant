@@ -7,7 +7,6 @@
 #include "my_thing_inlines.hpp"
 #include "my_tp.hpp"
 #include "my_types.hpp"
-#include <cstdint>
 
 [[nodiscard]] auto thing_dormant(Gamep g, Levelsp v, Levelp l, Thingp me) -> int
 {
@@ -49,7 +48,7 @@
   //
   thing_anim_init(g, v, l, me, (val > 0) ? THING_ANIM_TYPE_DORMANT : THING_ANIM_TYPE_IDLE);
 
-  return ext->_ticks_to_stay_dormant = (Tick) (val);
+  return ext->_ticks_to_stay_dormant = static_cast<Tick>(val);
 }
 
 [[nodiscard]] auto thing_dormant_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -66,7 +65,7 @@
     return 0;
   }
 
-  return (ext->_ticks_to_stay_dormant = (Tick) (ext->_ticks_to_stay_dormant + val));
+  return (ext->_ticks_to_stay_dormant = static_cast<Tick>(ext->_ticks_to_stay_dormant + val));
 }
 
 [[nodiscard]] auto thing_dormant_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -86,7 +85,7 @@
   if ((int) (ext->_ticks_to_stay_dormant) - val <= 0) {
     ext->_ticks_to_stay_dormant = 0;
   } else {
-    ext->_ticks_to_stay_dormant -= (Tick) (val);
+    ext->_ticks_to_stay_dormant -= static_cast<Tick>(val);
   }
 
   if (ext->_ticks_to_stay_dormant == 0) {
@@ -127,7 +126,7 @@
     return 0;
   }
 
-  return ext->_ticks_to_stay_dormant_max = (Tick) (val);
+  return ext->_ticks_to_stay_dormant_max = static_cast<Tick>(val);
 }
 
 [[nodiscard]] auto thing_dormant_max_incr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -144,7 +143,7 @@
     return 0;
   }
 
-  return (ext->_ticks_to_stay_dormant_max = (Tick) (ext->_ticks_to_stay_dormant_max + val));
+  return (ext->_ticks_to_stay_dormant_max = static_cast<Tick>(ext->_ticks_to_stay_dormant_max + val));
 }
 
 [[nodiscard]] auto thing_dormant_max_decr(Gamep g, Levelsp v, Levelp l, Thingp me, int val) -> int
@@ -164,5 +163,5 @@
   if ((int) (ext->_ticks_to_stay_dormant_max) - val <= 0) {
     return ext->_ticks_to_stay_dormant_max = 0;
   }
-  return ext->_ticks_to_stay_dormant_max -= (Tick) (val);
+  return ext->_ticks_to_stay_dormant_max -= static_cast<Tick>(val);
 }

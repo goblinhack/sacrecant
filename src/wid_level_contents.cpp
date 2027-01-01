@@ -197,7 +197,7 @@ void wid_level_show_contents(Gamep g, Levelsp v, Levelp l, WidPopup *parent)
     parent->log(g, UI_INFO_FMT_STR "This level appears empty...", TEXT_FORMAT_LHS);
   }
 
-  if (true) {
+  {
     static auto minimap_size = UI_RIGHTBAR_WIDTH - 8;
     static auto pad          = (UI_RIGHTBAR_WIDTH - minimap_size) / 2;
 
