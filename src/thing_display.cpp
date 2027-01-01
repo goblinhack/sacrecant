@@ -1084,7 +1084,8 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     //
     {
       color hit_color = RED;
-      hit_color.a     = (uint8_t) (a);
+      hit_color.g     = (uint8_t) (a);
+      hit_color.b     = (uint8_t) (a);
 
       ThingBlitOptions opt = {};
 
@@ -1103,7 +1104,8 @@ static void thing_display_it(Gamep g, Levelsp v, Levelp l, const bpoint &p, Tpp 
     //
     if (! thing_is_always_hot(t_maybe_null)) {
       color hot_color = ORANGE;
-      hot_color.a     = (uint8_t) (thing_is_hot(t_maybe_null));
+      hot_color.g     = (uint8_t) (thing_is_hot(t_maybe_null));
+      hot_color.b     = (uint8_t) (thing_is_hot(t_maybe_null));
 
       ThingBlitOptions opt = {};
 
